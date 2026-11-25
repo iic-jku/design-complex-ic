@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Harald Pretl">
-<meta name="dcterms.date" content="2026-11-11">
+<meta name="dcterms.date" content="2026-11-25">
 
 <title>Design of Complex Integrated Circuits</title>
 <style>
@@ -27,6 +27,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 /* CSS for citations */
 div.csl-bib-body { }
@@ -70,9 +105,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-67c19ae4ccf12187c21e9a49606d88c4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-7161d6debfbbeb18c199e9e749415f29.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-67c19ae4ccf12187c21e9a49606d88c4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-617cf3caa8875cc10634fc9bb1a184ba.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-8af7fdd94d4b5e2a6faf425b6f4c61d6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-617cf3caa8875cc10634fc9bb1a184ba.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -482,8 +517,21 @@ window.Quarto = {
   <li><a href="#floor-planning" id="toc-floor-planning" class="nav-link" data-scroll-target="#floor-planning"><span class="header-section-number">4.5.3</span> Floor Planning</a></li>
   </ul></li>
   <li><a href="#sec-layout-additional" id="toc-sec-layout-additional" class="nav-link" data-scroll-target="#sec-layout-additional"><span class="header-section-number">4.6</span> Additional Layout and Mask Structures</a></li>
-  <li><a href="#sec-layout-checks" id="toc-sec-layout-checks" class="nav-link" data-scroll-target="#sec-layout-checks"><span class="header-section-number">4.7</span> Layout Checks</a></li>
-  <li><a href="#sec-layout-extraction" id="toc-sec-layout-extraction" class="nav-link" data-scroll-target="#sec-layout-extraction"><span class="header-section-number">4.8</span> Layout Extraction</a></li>
+  <li><a href="#sec-layout-checks" id="toc-sec-layout-checks" class="nav-link" data-scroll-target="#sec-layout-checks"><span class="header-section-number">4.7</span> Layout Checks</a>
+  <ul class="collapse">
+  <li><a href="#design-rule-check" id="toc-design-rule-check" class="nav-link" data-scroll-target="#design-rule-check"><span class="header-section-number">4.7.1</span> Design Rule Check</a></li>
+  <li><a href="#layout-versus-schematic" id="toc-layout-versus-schematic" class="nav-link" data-scroll-target="#layout-versus-schematic"><span class="header-section-number">4.7.2</span> Layout Versus Schematic</a></li>
+  <li><a href="#electrical-rule-check" id="toc-electrical-rule-check" class="nav-link" data-scroll-target="#electrical-rule-check"><span class="header-section-number">4.7.3</span> Electrical Rule Check</a></li>
+  <li><a href="#reliability-checks" id="toc-reliability-checks" class="nav-link" data-scroll-target="#reliability-checks"><span class="header-section-number">4.7.4</span> Reliability Checks</a></li>
+  <li><a href="#tapeout-sign-off" id="toc-tapeout-sign-off" class="nav-link" data-scroll-target="#tapeout-sign-off"><span class="header-section-number">4.7.5</span> Tapeout Sign-Off</a></li>
+  </ul></li>
+  <li><a href="#sec-layout-extraction" id="toc-sec-layout-extraction" class="nav-link" data-scroll-target="#sec-layout-extraction"><span class="header-section-number">4.8</span> Layout Extraction</a>
+  <ul class="collapse">
+  <li><a href="#how-parasitic-extraction-works" id="toc-how-parasitic-extraction-works" class="nav-link" data-scroll-target="#how-parasitic-extraction-works"><span class="header-section-number">4.8.1</span> How Parasitic Extraction Works</a></li>
+  <li><a href="#device-versus-wiring-parasitics" id="toc-device-versus-wiring-parasitics" class="nav-link" data-scroll-target="#device-versus-wiring-parasitics"><span class="header-section-number">4.8.2</span> Device versus Wiring Parasitics</a></li>
+  <li><a href="#extraction-levels" id="toc-extraction-levels" class="nav-link" data-scroll-target="#extraction-levels"><span class="header-section-number">4.8.3</span> Extraction Levels</a></li>
+  <li><a href="#post-layout-verification-practice" id="toc-post-layout-verification-practice" class="nav-link" data-scroll-target="#post-layout-verification-practice"><span class="header-section-number">4.8.4</span> Post-Layout Verification Practice</a></li>
+  </ul></li>
   </ul></li>
   <li><a href="#sec-packaging" id="toc-sec-packaging" class="nav-link" data-scroll-target="#sec-packaging"><span class="header-section-number">5</span> IC Packaging</a>
   <ul class="collapse">
@@ -669,7 +717,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 11, 2026</p>
+      <p class="date">November 25, 2026</p>
     </div>
   </div>
   
@@ -2900,12 +2948,76 @@ Figure&nbsp;53: Precisely matched capacitor pair with <span class="math inline">
 </section>
 <section id="sec-layout-checks" class="level2" data-number="4.7">
 <h2 data-number="4.7" class="anchored" data-anchor-id="sec-layout-checks"><span class="header-section-number">4.7</span> Layout Checks</h2>
-<p>Three automated checks safeguard the layout before tapeout:</p>
+<p>Before tapeout, the layout must pass a set of automated checks. Three of them form the core of every verification flow (see <a href="#fig-custom-flow" class="quarto-xref">Figure&nbsp;79</a> and <a href="#fig-pnr-flow" class="quarto-xref">Figure&nbsp;78</a>):</p>
 <ul>
 <li><strong>DRC (design rule check):</strong> a program/run set that automatically checks the layout data for compliance with the design rules of the wafer fab. All flagged errors must be corrected; otherwise, manufacturing issues can occur.</li>
 <li><strong>LVS (layout versus schematic):</strong> a netlist extracted from the layout data is compared against the schematic netlist, checking connectivity of signals and power as well as device sizes (<span class="math inline">\(W\)</span> and <span class="math inline">\(L\)</span> of transistors, dimensions of <span class="math inline">\(R\)</span> and <span class="math inline">\(C\)</span>). Usually, all flagged errors must be corrected.</li>
 <li><strong>ERC (electrical rule check):</strong> additional checks not covered by DRC or LVS, such as floating MOSFET gates, floating wells, or antenna rules. Sometimes common mistakes (e.g., high-resistance connections) are covered in the ERC run set and checked automatically.</li>
 </ul>
+<p>All three checks are run by the same kind of tool (KLayout, Magic, and Netgen in the open-source flow; Siemens Calibre or Cadence Pegasus commercially) using run sets delivered with the PDK. They are only as good as their run sets: a clean report means that the layout complies with <em>the rules that were coded</em>, not that the chip works. The checks are therefore complemented by reliability checks and post-layout simulation (see <a href="#sec-layout-extraction" class="quarto-xref">Section&nbsp;4.8</a>).</p>
+<section id="design-rule-check" class="level3" data-number="4.7.1">
+<h3 data-number="4.7.1" class="anchored" data-anchor-id="design-rule-check"><span class="header-section-number">4.7.1</span> Design Rule Check</h3>
+<p>A DRC run set does not operate on the drawn layers alone. It first computes <strong>derived layers</strong> with Boolean and sizing operations, and then applies the geometric checks of <a href="#fig-layout-drc" class="quarto-xref">Figure&nbsp;46</a> to them. Using the generic layers of <a href="#tbl-layers" class="quarto-xref">Table&nbsp;8</a>, the gate of a MOSFET is the intersection of <code>RX</code> and <code>PC</code>, a PMOS gate is the part of it that additionally lies inside <code>BP</code> and <code>NW</code>, and so on. The following fragment in the style of a KLayout DRC script illustrates the principle (layer numbers, rule names, and values are made up):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode ruby code-with-copy"><code class="sourceCode ruby"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>rx  <span class="op">=</span> input(<span class="dv">1</span>, <span class="dv">0</span>)          <span class="co"># active area</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>pc  <span class="op">=</span> input(<span class="dv">5</span>, <span class="dv">0</span>)          <span class="co"># gate poly</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>bp  <span class="op">=</span> input(<span class="dv">14</span>, <span class="dv">0</span>)         <span class="co"># p-implant marker</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>nw  <span class="op">=</span> input(<span class="dv">31</span>, <span class="dv">0</span>)         <span class="co"># n-well</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>gate  <span class="op">=</span> rx <span class="op">&amp;</span> pc            <span class="co"># every MOSFET channel</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>pgate <span class="op">=</span> gate <span class="op">&amp;</span> bp <span class="op">&amp;</span> nw     <span class="co"># PMOS channels</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>pc<span class="at">.width</span>(<span class="fl">0.13</span><span class="at">.um</span>)<span class="at">.output</span>(<span class="st">"PC.a"</span>, <span class="st">"Min. PC width 0.13 um"</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>rx<span class="at">.space</span>(<span class="fl">0.21</span><span class="at">.um</span>)<span class="at">.output</span>(<span class="st">"RX.b"</span>, <span class="st">"Min. RX space 0.21 um"</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>nw<span class="at">.enclosing</span>(pgate, <span class="fl">0.31</span><span class="at">.um</span>)<span class="at">.output</span>(<span class="st">"NW.c"</span>, <span class="st">"Min. NW enclosure of PMOS gate"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Typical rule categories in a production run set are:</p>
+<ul>
+<li><strong>Geometric rules</strong> (width, spacing, enclosure, extension, minimum area, notches), often dependent on context: wide metal lines need a larger spacing, and long parallel runs may need a larger spacing than short ones.</li>
+<li><strong>Density rules</strong> (see <a href="#sec-layout-drc" class="quarto-xref">Section&nbsp;4.4</a>), evaluated in sliding windows over the whole chip.</li>
+<li><strong>Antenna rules</strong> (see <a href="#fig-layout-antenna" class="quarto-xref">Figure&nbsp;47</a>), evaluated as the ratio of the charge-collecting metal area to the connected gate area, separately for each metal level.</li>
+<li><strong>Latch-up rules</strong>, such as the maximum distance of an active area to the next well or substrate tie (<code>LU.a</code>/<code>LU.b</code> in IHP SG13CMOS5L, see <a href="#sec-latchup" class="quarto-xref">Section&nbsp;9.2</a>).</li>
+<li><strong>Grid and angle rules:</strong> all coordinates must be on the manufacturing grid of the foundry, and only Manhattan (and possibly 45°) geometries are allowed.</li>
+<li><strong>Recommended rules</strong> (design for manufacturing): relaxed dimensions and redundant vias that improve the yield (see <a href="#sec-economy-recurring" class="quarto-xref">Section&nbsp;7.3</a>) but are not mandatory.</li>
+</ul>
+<p>In practice, DRC is run <strong>early and often</strong>: on each cell while it is being drawn (Magic even checks interactively in the background), on each block when it is assembled, and on the full chip at the end. A DRC-clean cell is not automatically clean in its context; abutting cells, routing over cells, fill structures, and the pad ring create new interactions that only the full-chip run reveals. The IHP open-source PDK ships KLayout DRC decks with different rule coverage (a regular deck for fast iterations and a maximal deck for sign-off, see <a href="#sec-latchup" class="quarto-xref">Section&nbsp;9.2</a>); MPW shuttle providers typically run their own <strong>precheck</strong> on the submitted GDSII and reject the data if it fails.</p>
+<p>Flagged errors that are known to be harmless (e.g., in a foundry-supplied device template, a seal ring, or an ESD structure) can be <strong>waived</strong>. Every waiver must be documented and approved by the foundry, as the responsibility for a resulting manufacturing problem then lies with the designer (see <a href="#sec-project-reviews" class="quarto-xref">Section&nbsp;12.9</a>).</p>
+</section>
+<section id="layout-versus-schematic" class="level3" data-number="4.7.2">
+<h3 data-number="4.7.2" class="anchored" data-anchor-id="layout-versus-schematic"><span class="header-section-number">4.7.2</span> Layout Versus Schematic</h3>
+<p>LVS proves that the layout implements the circuit that was simulated. The check consists of three steps:</p>
+<ol type="1">
+<li><strong>Device recognition:</strong> devices are identified by the derived layers of the run set—a MOSFET by <code>RX</code> and <code>PC</code>, its type by <code>BP</code> and <code>NW</code>, a poly resistor by <code>PC</code> under <code>OP</code> (often plus a dedicated recognition layer). The device parameters (<span class="math inline">\(W\)</span>, <span class="math inline">\(L\)</span>, number of fingers, resistor length and width, capacitor area) are measured from the geometry.</li>
+<li><strong>Connectivity extraction:</strong> the conducting layers are connected through <code>CA</code>, <code>M1</code>, <code>V1</code>, <code>M2</code>, and so on, which yields the nets of the layout. Text labels on the metal layers assign net names and define the pins of a cell. The wells and the substrate are conducting layers as well; the bulk terminal of each MOSFET is connected to the well or substrate net it sits in.</li>
+<li><strong>Netlist comparison:</strong> the extracted netlist and the schematic netlist (e.g., exported from <code>xschem</code>) are compared as graphs. Devices and nets are matched, and device parameters are compared within a tolerance. Before the comparison, parallel devices (e.g., the fingers of <a href="#fig-layout-multifinger" class="quarto-xref">Figure&nbsp;48</a>) and series resistor segments are usually <strong>merged</strong>, so that a layout with four fingers of width <span class="math inline">\(W\)</span> matches a schematic device of width <span class="math inline">\(4 W\)</span>.</li>
+</ol>
+<p>Typical LVS errors and their causes are:</p>
+<ul>
+<li><strong>Shorts</strong> between nets, most critically between <span class="math inline">\(V_\mathrm{DD}\)</span> and <span class="math inline">\(V_\mathrm{SS}\)</span>, caused by overlapping metal or a misplaced via. A short merges two nets into one and often produces a long list of follow-up errors; the tools offer short-isolation features to locate the offending shape.</li>
+<li><strong>Opens</strong>, i.e., one schematic net that is split into several layout nets, caused by a missing contact or via.</li>
+<li><strong>Device mismatches:</strong> wrong <span class="math inline">\(W\)</span> or <span class="math inline">\(L\)</span>, a wrong number of fingers or unit resistors, or a wrong device type (e.g., a thin-oxide core device drawn instead of a 3.3 V I/O device).</li>
+<li><strong>Pin and label errors:</strong> swapped pins, misspelled labels, or labels placed on the wrong layer.</li>
+<li><strong>Bulk errors:</strong> a missing or wrong well or substrate connection, or a well that is connected to the wrong supply.</li>
+</ul>
+<p>A treacherous case is the <strong>virtual connection</strong>: some run sets join nets with identical labels even if they are not physically connected (useful for checking a block whose supply rails are connected only at the top level). If this setting is left on for the top level, LVS can pass although the chip contains an open—make sure that all nets are connected by metal in the final check!</p>
+</section>
+<section id="electrical-rule-check" class="level3" data-number="4.7.3">
+<h3 data-number="4.7.3" class="anchored" data-anchor-id="electrical-rule-check"><span class="header-section-number">4.7.3</span> Electrical Rule Check</h3>
+<p>The ERC looks for circuit topologies that are electrically questionable although the layout is DRC and LVS clean. It can be run on the schematic (e.g., <code>xschem</code> flags unconnected pins and conflicting drivers, see <a href="#fig-custom-flow" class="quarto-xref">Figure&nbsp;79</a>) as well as on the extracted layout netlist. Typical checks are:</p>
+<ul>
+<li><strong>Floating gates</strong> and floating wells, which lead to undefined operating points and leakage.</li>
+<li><strong>Soft connections:</strong> a net that is connected only through a well or the substrate instead of metal, resulting in a high-ohmic, current-dependent connection.</li>
+<li><strong>Voltage-domain checks:</strong> a thin-oxide core device whose gate or drain connects to a 3.3 V net is overstressed (see <a href="#sec-robust-circuits" class="quarto-xref">Section&nbsp;10.1</a>); signals crossing between supply domains need level shifters.</li>
+<li><strong>ESD checks:</strong> every pad must be connected to a protection device, and the resistance of the discharge path from each pad through the protection devices to the supply clamps must be small enough (see <a href="#sec-esd-basics" class="quarto-xref">Section&nbsp;9.1</a>).</li>
+<li><strong>Antenna and latch-up checks</strong>, which in some flows are part of the DRC run set rather than the ERC.</li>
+</ul>
+</section>
+<section id="reliability-checks" class="level3" data-number="4.7.4">
+<h3 data-number="4.7.4" class="anchored" data-anchor-id="reliability-checks"><span class="header-section-number">4.7.4</span> Reliability Checks</h3>
+<p>A final group of checks addresses the lifetime of the chip (see <a href="#sec-robust-circuits" class="quarto-xref">Section&nbsp;10.1</a>). For <strong>electromigration</strong>, the current in every wire and via is compared against the current-density limits of the PDK, which depend on the metal layer, the wire width, and the temperature. Supply lines and output drivers are the most critical nets; the remedies are wider lines and multiple vias. For the power network, a static and dynamic <strong>IR-drop analysis</strong> checks that the supply voltage at each cell stays within the specified tolerance under worst-case load current. Both checks require the resistance of the wiring and thus the extraction described in <a href="#sec-layout-extraction" class="quarto-xref">Section&nbsp;4.8</a>.</p>
+</section>
+<section id="tapeout-sign-off" class="level3" data-number="4.7.5">
+<h3 data-number="4.7.5" class="anchored" data-anchor-id="tapeout-sign-off"><span class="header-section-number">4.7.5</span> Tapeout Sign-Off</h3>
+<p>For the sign-off before tapeout (see <a href="#sec-project-reviews" class="quarto-xref">Section&nbsp;12.9</a>), all checks are repeated on the <strong>final, merged database</strong>, including fill structures, seal ring, pad ring, and logos, using the run sets of the exact PDK version the foundry expects. A good practice is a geometric <strong>XOR</strong> of the GDSII sent to the foundry against the GDSII that was verified: any difference indicates that the database changed after the checks (e.g., a last-minute edit or a wrong layer mapping during stream-out) and must be explained before the data is released.</p>
+</section>
 </section>
 <section id="sec-layout-extraction" class="level2" data-number="4.8">
 <h2 data-number="4.8" class="anchored" data-anchor-id="sec-layout-extraction"><span class="header-section-number">4.8</span> Layout Extraction</h2>
@@ -2916,6 +3028,23 @@ Figure&nbsp;53: Precisely matched capacitor pair with <span class="math inline">
 <li>Substrate effects (like crosstalk) can only be extracted from the actual placement.</li>
 </ul>
 <p>Considering layout effects in simulation is paramount and usually requires iteration between circuit design and layout: circuit design and simulation → layout creation → parasitic extraction → re-simulation → circuit and/or layout refinement → repeat. In the digital flow, wiring delays extracted from the layout are added to the gate-level netlist for timing analysis, and voltage drops in the power network (<span class="math inline">\(V_\mathrm{DD}\)</span>/<span class="math inline">\(V_\mathrm{SS}\)</span> droop and ripple) are extracted and considered as additional timing derating. For analog and high-performance circuits, simulation including layout parasitics is <strong>mandatory</strong> to guarantee the performance and functionality of the fabricated circuit!</p>
+<section id="how-parasitic-extraction-works" class="level3" data-number="4.8.1">
+<h3 data-number="4.8.1" class="anchored" data-anchor-id="how-parasitic-extraction-works"><span class="header-section-number">4.8.1</span> How Parasitic Extraction Works</h3>
+<p>Parasitic extraction builds on LVS: the recognized devices and nets are taken over, and for each net the parasitic elements are calculated from the geometry and a description of the process cross-section (thickness of each metal and dielectric layer, permittivities, sheet resistances, contact and via resistances; compare <a href="#fig-metal-stack" class="quarto-xref">Figure&nbsp;40</a>).</p>
+<ul>
+<li><strong>Resistance</strong> follows from <a href="#eq-layout-resistor" class="quarto-xref">Equation&nbsp;48</a> for each wire segment, plus the resistance of each contact and via. Since a single contact or via has a resistance of several ohms, arrays of vias are used for low-ohmic connections.</li>
+<li><strong>Capacitance</strong> consists of the <em>area</em> (plate) component to the layers above and below, the <em>fringe</em> component from the sidewalls, and the <em>lateral coupling</em> component to neighboring wires on the same layer. As shown in <a href="#sec-mosfet-scaling" class="quarto-xref">Section&nbsp;2.6</a>, the coupling capacitance per length does not decrease with scaling; in nm technologies with tall, narrow, closely spaced wires, it is often the dominant part.</li>
+</ul>
+<p>The extraction engines differ in how they solve the field problem. <strong>Rule-based</strong> (2.5D) extractors decompose the layout into simple configurations and look up the capacitance in tables that were pre-characterized with a field solver; they are fast enough for full chips. <strong>3D field solvers</strong> solve the electrostatic problem for the actual geometry; they are accurate but slow, and are used for critical nets or for calibrating the faster engines.</p>
+<p>The result is a netlist containing the original devices plus the parasitic <span class="math inline">\(R\)</span> and <span class="math inline">\(C\)</span> elements: a SPICE netlist (or DSPF) for analog simulation, or a SPEF file that is back-annotated for static timing analysis in the digital flow (see <a href="#sec-methodology-flow" class="quarto-xref">Section&nbsp;8.4</a>). To keep the simulation tractable, extractors offer <strong>network reduction</strong> (merging small resistors, dropping coupling capacitances below a threshold, for example using the TICER algorithm <span class="citation" data-cites="Sheehan_1999">(<a href="#ref-Sheehan_1999" role="doc-biblioref">Sheehan 1999</a>)</span>) and can restrict the extraction to selected nets.</p>
+</section>
+<section id="device-versus-wiring-parasitics" class="level3" data-number="4.8.2">
+<h3 data-number="4.8.2" class="anchored" data-anchor-id="device-versus-wiring-parasitics"><span class="header-section-number">4.8.2</span> Device versus Wiring Parasitics</h3>
+<p>The extractor must avoid counting parasitics twice. The intrinsic capacitances of a MOSFET (see <a href="#tbl-mosfet-caps" class="quarto-xref">Table&nbsp;2</a>), including the gate overlap capacitances, are already part of the compact model and must not be extracted again. Instead, the extractor calculates the <strong>instance parameters</strong> the model needs from the actual geometry: the source and drain areas and perimeters (<code>AS</code>, <code>AD</code>, <code>PS</code>, <code>PD</code>), which set the junction capacitances, and the number of fingers, which sets the gate resistance (see <a href="#eq-mosfet-gate-res-fingers" class="quarto-xref">Equation&nbsp;32</a>). A shared diffusion (see <a href="#fig-layout-multifinger" class="quarto-xref">Figure&nbsp;48</a> and <a href="#fig-layout-merged-diffusion" class="quarto-xref">Figure&nbsp;49</a>) thus directly shows up as a smaller drain capacitance in the post-layout simulation.</p>
+<p><strong>Layout-dependent effects</strong> (LDE) are handled the same way. Modern compact models (BSIM4, PSP, see <a href="#sec-simulation-models" class="quarto-xref">Section&nbsp;11.6</a>) provide instance parameters for the mechanical stress caused by shallow-trench isolation, which depends on the distance from the gate to the edges of the active area (<code>SA</code>, <code>SB</code>), and for the well-proximity effect, which depends on the distance to the well edge. If the PDK supports these parameters, the extractor measures the distances in the layout andpasses them to the model. The dummy devices of <a href="#fig-layout-dummies" class="quarto-xref">Figure&nbsp;50</a> mitigate exactly these effects, whose impact can only be quantified after extraction.</p>
+</section>
+<section id="extraction-levels" class="level3" data-number="4.8.3">
+<h3 data-number="4.8.3" class="anchored" data-anchor-id="extraction-levels"><span class="header-section-number">4.8.3</span> Extraction Levels</h3>
 <p>Different levels of extraction realism trade off accuracy against simulation speed:</p>
 <ul>
 <li><strong>C-decoupled:</strong> The parasitic capacitance of each node’s wiring is added as a lumped capacitor to ground. There is almost no impact on simulation speed (no new nodes are introduced), but no crosstalk between nodes is captured. This extraction can be used on fairly large circuits to add a first level of realism.</li>
@@ -2924,19 +3053,48 @@ Figure&nbsp;53: Precisely matched capacitor pair with <span class="math inline">
 <li><strong>RLCK-extracted:</strong> Parasitic <span class="math inline">\(R\)</span>, <span class="math inline">\(C\)</span>, <span class="math inline">\(L\)</span>, and <span class="math inline">\(k\)</span> of the wiring are extracted, resulting in a very accurate simulation including the main crosstalk effects—but the circuit network gets much larger, impacting simulation time and convergence.</li>
 <li><strong>EM simulation:</strong> Highest accuracy; the resulting <span class="math inline">\(S\)</span>-parameters are either used directly in frequency-domain simulations or transformed into equivalent lumped-element circuits. Huge simulation-time impact, but valid to very high frequencies (&gt; 100 GHz); usually only suitable for individual circuit blocks.</li>
 </ul>
+<p>On-chip inductance matters mainly for long, wide wires with fast edges (clock and supply networks) and for RF circuits; inductors and transmission lines are therefore characterized by EM simulation. For the supply network, the package inductance usually dominates (see <a href="#sec-packaging-parasitics" class="quarto-xref">Section&nbsp;5.5</a>). The <strong>substrate</strong> is a resistive network connecting all devices on the die; substrate extraction is needed to quantify the coupling from noisy digital blocks into sensitive analog blocks and the benefit of guard rings (see <a href="#sec-robust-parasitics" class="quarto-xref">Section&nbsp;10.3</a>).</p>
+<div id="nte-layout-wire-rc" class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note&nbsp;4: Example Calculation of the Wire RC Delay
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Consider a minimum-width wire in a thin metal layer with <span class="math inline">\(R_\square = 0.1\,\Omega/\square\)</span>, a width of <span class="math inline">\(w = 0.2\,\mu\text{m}\)</span>, and a total capacitance (to ground and to neighbors) of about <span class="math inline">\(0.2\,\text{fF}/\mu\text{m}\)</span>. For a length of <span class="math inline">\(l = 100\,\mu\text{m}\)</span>, <a href="#eq-layout-resistor" class="quarto-xref">Equation&nbsp;48</a> gives</p>
+<p><span class="math display">\[
+R = 0.1\,\Omega \cdot \frac{100\,\mu\text{m}}{0.2\,\mu\text{m}} = 50\,\Omega, \quad C = 100\,\mu\text{m} \cdot 0.2\,\text{fF}/\mu\text{m} = 20\,\text{fF}
+\]</span></p>
+<p>The Elmore delay <span class="citation" data-cites="Elmore_1948">(<a href="#ref-Elmore_1948" role="doc-biblioref">Elmore 1948</a>)</span> of the distributed RC line is <span class="math inline">\(RC/2 = 0.5\,\text{ps}\)</span>, which is negligible compared to the time the driving gate needs to charge the 20 fF. For <span class="math inline">\(l = 1\,\text{mm}\)</span>, however, <span class="math inline">\(R = 500\,\Omega\)</span> and <span class="math inline">\(C = 200\,\text{fF}\)</span>, and the wire delay grows <strong>quadratically</strong> to <span class="math inline">\(RC/2 = 50\,\text{ps}\)</span>—comparable to several gate delays. Long connections are therefore routed with wider wires on the thicker upper metal layers, or the architecture is adapted (see <a href="#sec-mosfet-scaling" class="quarto-xref">Section&nbsp;2.6</a>).</p>
+</div>
+</div>
+</section>
+<section id="post-layout-verification-practice" class="level3" data-number="4.8.4">
+<h3 data-number="4.8.4" class="anchored" data-anchor-id="post-layout-verification-practice"><span class="header-section-number">4.8.4</span> Post-Layout Verification Practice</h3>
+<p>A few practical guidelines help to get the most out of extraction:</p>
+<ul>
+<li><strong>Estimate early:</strong> add estimated wiring capacitances to critical nodes of the schematic before the layout exists, which avoids surprises at the end (see <a href="#sec-project-risk" class="quarto-xref">Section&nbsp;12.8</a>). Connect a 5 fF capacitor to each critical node as a rough estimate of the parasitic capacitance. (For nm CMOS technology, this is a reasonable order of magnitude.)</li>
+<li><strong>Compare pre- and post-layout results:</strong> a large deviation points to the nets that need attention; most extractors report the capacitance per net, which helps to locate them.</li>
+<li><strong>Use interconnect corners:</strong> metal and dielectric thicknesses vary in production, so the extraction can be run for typical, minimum, and maximum interconnect parameters, in addition to the device corners (see <a href="#sec-robust-corners" class="quarto-xref">Section&nbsp;10.2</a>).</li>
+<li><strong>Check sensitive nodes for coupling:</strong> high-impedance nodes, references, and clock lines are susceptible to capacitive crosstalk; shielding with grounded wires and increased spacing reduce it.</li>
+</ul>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Parasitic Extraction with KLayout-PEX
+<span class="screen-reader-only">Note</span>Parasitic Extraction with KPEX
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Our open-source parasitic extraction tool <a href="https://github.com/iic-jku/klayout-pex"><strong>KLayout-PEX</strong></a> (invoked as <code>kpex</code>) implements several of these extraction levels for KLayout, using different engines (an analytical 2.5D engine, a wrapper around MAGIC, and the FasterCap 3D field solver) that trade off speed against accuracy. Supported PDKs include IHP SG13G2 and SkyWater sky130A. Further information can be found in the <a href="https://iic-jku.github.io/klayout-pex-website/doc/doc.html">online documentation</a>.</p>
+<p>Our open-source parasitic extraction tool <a href="https://github.com/iic-jku/kpex"><strong>KPEX</strong></a> (invoked as <code>kpex</code>) implements several of these extraction levels for KLayout, using different engines (an analytical 2.5D engine, a wrapper around MAGIC, and the FasterCap 3D field solver) that trade off speed against accuracy. Supported PDKs include IHP SG13G2 and SkyWater sky130A. Further information can be found in the <a href="https://iic-jku.github.io/kpex-website/doc/doc.html">online documentation</a>.</p>
 </div>
 </div>
+</section>
 </section>
 </section>
 <section id="sec-packaging" class="level1" data-number="5">
@@ -3114,7 +3272,7 @@ L_\mathrm{m}' \approx 0.1 \ln \left[ 1 + \left( \frac{2h}{d} \right)^2 \right] \
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Note&nbsp;4: Example Calculation of the Bond-Wire Inductance
+Note&nbsp;5: Example Calculation of the Bond-Wire Inductance
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -3721,7 +3879,7 @@ Figure&nbsp;70: Good dice per wafer versus die size for a 300 mm wafer (2 mm edg
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Note&nbsp;5: IC Cost and Selling Price
+Note&nbsp;6: IC Cost and Selling Price
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -3789,7 +3947,7 @@ Figure&nbsp;71: Required selling price versus sales volume for this exemplary IC
 </div>
 </div>
 </div>
-<p>In the example of <a href="#nte-ic-cost" class="quarto-xref">Note&nbsp;5</a>, we can clearly see that at low sales volumes, the fixed costs dominate the selling price, whereas at high sales volumes, the selling price approaches twice the recurring cost. Since a fixed-cost dominated IC product is often simply too expensive, it is crucial to achieve sufficient sales volume to make the product economically viable.</p>
+<p>In the example of <a href="#nte-ic-cost" class="quarto-xref">Note&nbsp;6</a>, we can clearly see that at low sales volumes, the fixed costs dominate the selling price, whereas at high sales volumes, the selling price approaches twice the recurring cost. Since a fixed-cost dominated IC product is often simply too expensive, it is crucial to achieve sufficient sales volume to make the product economically viable.</p>
 </section>
 </section>
 <section id="sec-methodology" class="level1" data-number="8">
@@ -4416,7 +4574,7 @@ i_\mathrm{C} = C \frac{ d( v_1 - v_2 )}{dt}, \qquad
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Note&nbsp;6: MNA Example
+Note&nbsp;7: MNA Example
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -5195,6 +5353,9 @@ Doran, George T. 1981. <span>“There’s a <span>S.M.A.R.T.</span> Way to Write
 <div id="ref-Duvvury_1993" class="csl-entry" role="listitem">
 Duvvury, Charvaka, and Ajith Amerasekera. 1993. <span>“<span>ESD</span>: A Pervasive Reliability Concern for <span>IC</span> Technologies.”</span> <em>Proceedings of the IEEE</em> 81 (5): 690–702. <a href="https://doi.org/10.1109/5.220901">https://doi.org/10.1109/5.220901</a>.
 </div>
+<div id="ref-Elmore_1948" class="csl-entry" role="listitem">
+Elmore, W. C. 1948. <span>“The Transient Response of Damped Linear Networks with Particular Regard to Wideband Amplifiers.”</span> <em>Journal of Applied Physics</em> 19 (1): 55–63. <a href="https://doi.org/10.1063/1.1697872">https://doi.org/10.1063/1.1697872</a>.
+</div>
 <div id="ref-Forsberg_Mooz_1991" class="csl-entry" role="listitem">
 Forsberg, Kevin, and Harold Mooz. 1991. <span>“The Relationship of System Engineering to the Project Cycle.”</span> <em>Proceedings of the First Annual Symposium of the National Council on Systems Engineering (NCOSE)</em>, 57–65. <a href="https://doi.org/10.1002/j.2334-5837.1991.tb01484.x">https://doi.org/10.1002/j.2334-5837.1991.tb01484.x</a>.
 </div>
@@ -5303,6 +5464,9 @@ Sansen, Willy M. C. 2006. <em>Analog Design Essentials</em>. Springer.
 <div id="ref-Schmickl_2020" class="csl-entry" role="listitem">
 Schmickl, Stefan, Tim Schumacher, Patrick Fath, Thomas Faseth, and Harald Pretl. 2020. <span>“A 350-<span class="nocase">nW</span> Low-Noise Amplifier with Reduced Flicker-Noise for Bio-Signal Acquisition.”</span> <em>Austrochip Workshop on Microelectronics</em>, 9–12. <a href="https://doi.org/10.1109/Austrochip51129.2020.9232981">https://doi.org/10.1109/Austrochip51129.2020.9232981</a>.
 </div>
+<div id="ref-Sheehan_1999" class="csl-entry" role="listitem">
+Sheehan, Bernard N. 1999. <span>“<span>TICER</span>: Realizable Reduction of Extracted <span>RC</span> Circuits.”</span> <em>IEEE/ACM International Conference on Computer-Aided Design (ICCAD)</em>, 200–203.
+</div>
 <div id="ref-Smith_ASIC" class="csl-entry" role="listitem">
 Smith, Michael John Sebastian. 1997. <em>Application-Specific Integrated Circuits</em>. Addison-Wesley.
 </div>
@@ -5341,13 +5505,13 @@ Weste, Neil H. E., and David Money Harris. 2011. <em>CMOS VLSI Design: A Circuit
 </section><section class="quarto-appendix-contents" id="quarto-reuse"><h2 class="anchored quarto-appendix-heading">Reuse</h2><div class="quarto-appendix-contents"><div>Apache-2.0 license</div></div></section><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><div class="code-copy-outer-scaffold"><pre class="sourceCode quarto-appendix-bibtex code-with-copy"><code class="sourceCode bibtex">@online{pretl2026,
   author = {Pretl, Harald},
   title = {Design of {Complex} {Integrated} {Circuits}},
-  date = {2026-11-11},
+  date = {2026-11-25},
   url = {https://iic-jku.github.io/design-complex-ic},
   langid = {en-US}
 }
 </code></pre><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-pretl2026" class="csl-entry quarto-appendix-citeas" role="listitem">
 Pretl, Harald. 2026. <span>“Design of Complex Integrated
-Circuits.”</span> November 11. <a href="https://iic-jku.github.io/design-complex-ic">https://iic-jku.github.io/design-complex-ic</a>.
+Circuits.”</span> November 25. <a href="https://iic-jku.github.io/design-complex-ic">https://iic-jku.github.io/design-complex-ic</a>.
 </div></div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {

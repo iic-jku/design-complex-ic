@@ -1,229 +1,5 @@
 [
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Design of Complex Integrated Circuits",
-    "section": "",
-    "text": "Design of Complex Integrated Circuits\n\n\n\nQuarto Publish\n\n\n(c) 2017-2026 Harald Pretl and co-authors, Department for Integrated Circuits (ICD), Johannes Kepler University, Linz (JKU)\nThis is the material for a graduate-level course on the design of complex integrated circuits, held at JKU under course number 336.048 (“VL Entwurf komplexer integrierter Schaltungen”). Follow this link to access the material.\nThe course covers how integrated circuits are built (MOSFET operation, CMOS technology, layout, packaging, testing, and the economics of chip making) and how they are designed (design methodology, ESD protection, latch-up, robust design techniques, circuit simulation, and project management).\nAll course material is made publicly available and shared under the Apache-2.0 license.\nWe happily accept pull requests to fix typos or add content! If you want to discuss something that is not clear, please open an issue!"
-  },
-  {
-    "objectID": "slides/robust.html#sec-robust-circuits",
-    "href": "slides/robust.html#sec-robust-circuits",
-    "title": "Robust Design",
-    "section": "10.1 Robust Circuits and Layouts",
-    "text": "10.1 Robust Circuits and Layouts"
-  },
-  {
-    "objectID": "slides/robust.html#sec-robust-corners",
-    "href": "slides/robust.html#sec-robust-corners",
-    "title": "Robust Design",
-    "section": "10.2 Corner Models",
-    "text": "10.2 Corner Models"
-  },
-  {
-    "objectID": "slides/robust.html#sec-robust-parasitics",
-    "href": "slides/robust.html#sec-robust-parasitics",
-    "title": "Robust Design",
-    "section": "10.3 Include the Parasitics",
-    "text": "10.3 Include the Parasitics"
-  },
-  {
-    "objectID": "slides/robust.html#sec-robust-failure-mode",
-    "href": "slides/robust.html#sec-robust-failure-mode",
-    "title": "Robust Design",
-    "section": "10.4 Failure-Mode Thinking",
-    "text": "10.4 Failure-Mode Thinking"
-  },
-  {
-    "objectID": "slides/robust.html#sec-robust-debug",
-    "href": "slides/robust.html#sec-robust-debug",
-    "title": "Robust Design",
-    "section": "10.5 Debugging of ICs",
-    "text": "10.5 Debugging of ICs"
-  },
-  {
-    "objectID": "slides/intro.html#sec-intro-scale",
-    "href": "slides/intro.html#sec-intro-scale",
-    "title": "Introduction",
-    "section": "1.1 How Small Is a Nanometer?",
-    "text": "1.1 How Small Is a Nanometer?"
-  },
-  {
-    "objectID": "slides/intro.html#sec-intro-history",
-    "href": "slides/intro.html#sec-intro-history",
-    "title": "Introduction",
-    "section": "1.2 A Brief History of Semiconductors",
-    "text": "1.2 A Brief History of Semiconductors"
-  },
-  {
-    "objectID": "slides/index.html",
-    "href": "slides/index.html",
-    "title": "Lecture Slides",
-    "section": "",
-    "text": "Slide decks generated from the lecture notes, one per chapter. Press S for speaker notes, C for the chalkboard, and ? for all shortcuts.\n\nIntroduction\nThe MOSFET\nIC Technology\nThe Layout\nIC Packaging\nTesting\nEconomy of Integrated Circuits\nDesign Methodology\nElectrostatic Discharge and Latch-Up\nRobust Design\nSimulation of Integrated Circuits\nProject Management"
-  },
-  {
-    "objectID": "slides/packaging.html#sec-packaging-wafer-prep",
-    "href": "slides/packaging.html#sec-packaging-wafer-prep",
-    "title": "IC Packaging",
-    "section": "5.1 From Wafer to Packaged IC",
-    "text": "5.1 From Wafer to Packaged IC\n\nThe finished wafer is not yet a usable product: the individual dice have to be separated, connected, and protected. This chapter covers the path from the processed wafer to the packaged integrated circuit, the most important package families, thermal design, and the electrical parasitics that packages introduce."
-  },
-  {
-    "objectID": "slides/packaging.html#sec-packaging-bonding",
-    "href": "slides/packaging.html#sec-packaging-bonding",
-    "title": "IC Packaging",
-    "section": "5.2 Chip-to-Package Connection",
-    "text": "5.2 Chip-to-Package Connection"
-  },
-  {
-    "objectID": "slides/packaging.html#sec-packaging-types",
-    "href": "slides/packaging.html#sec-packaging-types",
-    "title": "IC Packaging",
-    "section": "5.3 Package Types",
-    "text": "5.3 Package Types"
-  },
-  {
-    "objectID": "slides/packaging.html#sec-packaging-thermal",
-    "href": "slides/packaging.html#sec-packaging-thermal",
-    "title": "IC Packaging",
-    "section": "5.4 Thermal Design",
-    "text": "5.4 Thermal Design"
-  },
-  {
-    "objectID": "slides/packaging.html#sec-packaging-parasitics",
-    "href": "slides/packaging.html#sec-packaging-parasitics",
-    "title": "IC Packaging",
-    "section": "5.5 Package Parasitics",
-    "text": "5.5 Package Parasitics"
-  },
-  {
-    "objectID": "slides/packaging.html#sec-packaging-qualification",
-    "href": "slides/packaging.html#sec-packaging-qualification",
-    "title": "IC Packaging",
-    "section": "5.6 Package Qualification",
-    "text": "5.6 Package Qualification"
-  },
-  {
-    "objectID": "slides/mosfet.html#sec-mosfet-nutshell",
-    "href": "slides/mosfet.html#sec-mosfet-nutshell",
-    "title": "The MOSFET",
-    "section": "2.1 MOSFET Operation in a Nutshell",
-    "text": "2.1 MOSFET Operation in a Nutshell\n\nThis chapter on the metal-oxide-semiconductor field-effect transistor (MOSFET) is largely based on (Hu 2010; Razavi 2014; Tsividis and McAndrew 2011), which are also recommended as further reading. In contrast to our Analog Circuit Design course, where we treated the MOSFET essentially as a numerically-characterized black box, we will derive a simple, first-order model of the MOSFET from the physics of the device, and then discuss the most important second-order effects. The goal is to understand the basic operation of the MOSFET and its \\(I\\)/\\(V\\) characteristic, which will be used in later chapters for circuit design."
-  },
-  {
-    "objectID": "slides/mosfet.html#sec-mosfet-iv",
-    "href": "slides/mosfet.html#sec-mosfet-iv",
-    "title": "The MOSFET",
-    "section": "2.2 Basic I/V Characteristic of the MOSFET",
-    "text": "2.2 Basic I/V Characteristic of the MOSFET"
-  },
-  {
-    "objectID": "slides/mosfet.html#sec-mosfet-second-order",
-    "href": "slides/mosfet.html#sec-mosfet-second-order",
-    "title": "The MOSFET",
-    "section": "2.3 Second-Order Effects in the MOSFET",
-    "text": "2.3 Second-Order Effects in the MOSFET\n\nNote that in the CMOS technology shown in Figure 11, the bulk nodes of all the NMOS transistors are tied to the common substrate (\\(V_\\mathrm{SS}\\)), while the bulk nodes of all the PMOS transistors are tied to the \\(n\\)-well (\\(V_\\mathrm{DD}\\)). Since the \\(n\\)-wells are separated from the substrate (and can be separated between different PMOS devices), the bulk nodes of selected PMOS can be tied to different potentials than \\(V_\\mathrm{DD}\\) (e.g., to the source of the PMOS), which is called body biasing. This can be used to adjust the threshold voltage of the PMOS transistors or to avoid the bulk effect (see Section 2.3.1)."
-  },
-  {
-    "objectID": "slides/mosfet.html#sec-mosfet-ac",
-    "href": "slides/mosfet.html#sec-mosfet-ac",
-    "title": "The MOSFET",
-    "section": "2.4 MOSFET AC Operation",
-    "text": "2.4 MOSFET AC Operation"
-  },
-  {
-    "objectID": "slides/mosfet.html#sec-mosfet-ssm",
-    "href": "slides/mosfet.html#sec-mosfet-ssm",
-    "title": "The MOSFET",
-    "section": "2.5 MOSFET Small-Signal Model",
-    "text": "2.5 MOSFET Small-Signal Model"
-  },
-  {
-    "objectID": "slides/mosfet.html#sec-mosfet-scaling",
-    "href": "slides/mosfet.html#sec-mosfet-scaling",
-    "title": "The MOSFET",
-    "section": "2.6 MOSFET Scaling",
-    "text": "2.6 MOSFET Scaling"
-  },
-  {
-    "objectID": "slides/mosfet.html#sec-mosfet-sce",
-    "href": "slides/mosfet.html#sec-mosfet-sce",
-    "title": "The MOSFET",
-    "section": "2.7 MOSFET Short-Channel Effects",
-    "text": "2.7 MOSFET Short-Channel Effects"
-  },
-  {
-    "objectID": "slides/mosfet.html#sec-mosfet-ihp",
-    "href": "slides/mosfet.html#sec-mosfet-ihp",
-    "title": "The MOSFET",
-    "section": "2.8 Simulated Characteristics in IHP SG13",
-    "text": "2.8 Simulated Characteristics in IHP SG13\n\nThe evolution of the FinFET is the nanosheet MOSFET, first introduced at the 3 nm node (and used by all foundries at 2 nm) and shown in Figure 18 (c). One advantage is the even better electrostatic control of the gate over the channel, as the stacked channels are completely wrapped by the gate—hence also called gate-all-around (GAA) MOSFET. In addition, the stacked channels can be either \\(n\\)- or \\(p\\)-type (or mixed), and could even use different materials, like SiGe or GaAs, opening the door to 3D integration."
-  },
-  {
-    "objectID": "slides/mosfet.html#sec-mosfet-sizing",
-    "href": "slides/mosfet.html#sec-mosfet-sizing",
-    "title": "The MOSFET",
-    "section": "2.9 MOSFET Sizing",
-    "text": "2.9 MOSFET Sizing"
-  },
-  {
-    "objectID": "slides/mosfet.html#sec-mosfet-summary",
-    "href": "slides/mosfet.html#sec-mosfet-summary",
-    "title": "The MOSFET",
-    "section": "2.10 Summary",
-    "text": "2.10 Summary"
-  },
-  {
-    "objectID": "slides/mosfet.html#sec-mosfet-si-properties",
-    "href": "slides/mosfet.html#sec-mosfet-si-properties",
-    "title": "The MOSFET",
-    "section": "2.11 Appendix: Silicon Material Properties",
-    "text": "2.11 Appendix: Silicon Material Properties"
-  },
-  {
-    "objectID": "slides/testing.html#sec-testing-flow",
-    "href": "slides/testing.html#sec-testing-flow",
-    "title": "Testing",
-    "section": "6.1 Post-Silicon Production Flow",
-    "text": "6.1 Post-Silicon Production Flow\n\nIntegrated circuits must be tested for functionality and specification compliance before they are shipped. Defects introduced during manufacturing, as well as parameter variations, are unavoidable—not every IC on a wafer is a good device (the yield is below 100 %). Typical defect causes are doping errors and fluctuations, under- or over-etching, misalignment of layers, and contamination by particles. A comprehensive treatment of IC test is given in (Wang et al. 2006); the related field of hardware security and trust is covered in (Bhunia and Tehranipoor 2018)."
-  },
-  {
-    "objectID": "slides/testing.html#sec-testing-equipment",
-    "href": "slides/testing.html#sec-testing-equipment",
-    "title": "Testing",
-    "section": "6.2 Test Equipment",
-    "text": "6.2 Test Equipment"
-  },
-  {
-    "objectID": "slides/testing.html#sec-testing-challenges",
-    "href": "slides/testing.html#sec-testing-challenges",
-    "title": "Testing",
-    "section": "6.3 Mixed-Signal Testing Challenges",
-    "text": "6.3 Mixed-Signal Testing Challenges\n\nThe DIB is a custom-designed PCB that hosts the package socket (for testing packaged ICs) or connects to the probe card (for wafer testing). It also contains interface circuits that cannot be handled by the tester hardware resources (e.g., special components required by the DUT). Contact to the packaged DUT is made with spring-loaded “pogo pins” in the socket. For wafer probing, different probe-card types are used: cantilever probe cards (needles coming in at an angle), vertical (“buckling-beam” or “cobra”) probe cards, and membrane probe cards for high pin counts and fine pitches.\nHandlers (robotic pick-and-place or gravity-fed) insert the DUT into the test socket on the DIB. After the test, the ICs are sorted into bins (good = pass, bad = fail, possibly multiple pass grades). The handler can also provide a temperature-controlled environment for hot/cold testing in addition to room-temperature testing (the latter is preferred for cost reasons)."
-  },
-  {
-    "objectID": "slides/testing.html#sec-testing-plan",
-    "href": "slides/testing.html#sec-testing-plan",
-    "title": "Testing",
-    "section": "6.4 The Test Plan",
-    "text": "6.4 The Test Plan"
-  },
-  {
-    "objectID": "slides/testing.html#sec-testing-types",
-    "href": "slides/testing.html#sec-testing-types",
-    "title": "Testing",
-    "section": "6.5 Types of Tests",
-    "text": "6.5 Types of Tests"
-  },
-  {
-    "objectID": "slides/testing.html#sec-testing-cpk",
-    "href": "slides/testing.html#sec-testing-cpk",
-    "title": "Testing",
-    "section": "6.6 Process Capability Index",
-    "text": "6.6 Process Capability Index\n\nFor analog test parameters, the variation over production must stay inside the test limits, which are derived from the datasheet limits minus guard bands: the lower specification limit (LSL) and the upper specification limit (USL)."
-  },
-  {
     "objectID": "dcic.html#sec-intro-scale",
     "href": "dcic.html#sec-intro-scale",
     "title": "Design of Complex Integrated Circuits",
@@ -431,14 +207,14 @@
     "href": "dcic.html#sec-layout-checks",
     "title": "Design of Complex Integrated Circuits",
     "section": "4.7 Layout Checks",
-    "text": "4.7 Layout Checks\nThree automated checks safeguard the layout before tapeout:\n\nDRC (design rule check): a program/run set that automatically checks the layout data for compliance with the design rules of the wafer fab. All flagged errors must be corrected; otherwise, manufacturing issues can occur.\nLVS (layout versus schematic): a netlist extracted from the layout data is compared against the schematic netlist, checking connectivity of signals and power as well as device sizes (\\(W\\) and \\(L\\) of transistors, dimensions of \\(R\\) and \\(C\\)). Usually, all flagged errors must be corrected.\nERC (electrical rule check): additional checks not covered by DRC or LVS, such as floating MOSFET gates, floating wells, or antenna rules. Sometimes common mistakes (e.g., high-resistance connections) are covered in the ERC run set and checked automatically."
+    "text": "4.7 Layout Checks\nBefore tapeout, the layout must pass a set of automated checks. Three of them form the core of every verification flow (see Figure 79 and Figure 78):\n\nDRC (design rule check): a program/run set that automatically checks the layout data for compliance with the design rules of the wafer fab. All flagged errors must be corrected; otherwise, manufacturing issues can occur.\nLVS (layout versus schematic): a netlist extracted from the layout data is compared against the schematic netlist, checking connectivity of signals and power as well as device sizes (\\(W\\) and \\(L\\) of transistors, dimensions of \\(R\\) and \\(C\\)). Usually, all flagged errors must be corrected.\nERC (electrical rule check): additional checks not covered by DRC or LVS, such as floating MOSFET gates, floating wells, or antenna rules. Sometimes common mistakes (e.g., high-resistance connections) are covered in the ERC run set and checked automatically.\n\nAll three checks are run by the same kind of tool (KLayout, Magic, and Netgen in the open-source flow; Siemens Calibre or Cadence Pegasus commercially) using run sets delivered with the PDK. They are only as good as their run sets: a clean report means that the layout complies with the rules that were coded, not that the chip works. The checks are therefore complemented by reliability checks and post-layout simulation (see Section 4.8).\n\n4.7.1 Design Rule Check\nA DRC run set does not operate on the drawn layers alone. It first computes derived layers with Boolean and sizing operations, and then applies the geometric checks of Figure 46 to them. Using the generic layers of Table 8, the gate of a MOSFET is the intersection of RX and PC, a PMOS gate is the part of it that additionally lies inside BP and NW, and so on. The following fragment in the style of a KLayout DRC script illustrates the principle (layer numbers, rule names, and values are made up):\nrx  = input(1, 0)          # active area\npc  = input(5, 0)          # gate poly\nbp  = input(14, 0)         # p-implant marker\nnw  = input(31, 0)         # n-well\n\ngate  = rx & pc            # every MOSFET channel\npgate = gate & bp & nw     # PMOS channels\n\npc.width(0.13.um).output(\"PC.a\", \"Min. PC width 0.13 um\")\nrx.space(0.21.um).output(\"RX.b\", \"Min. RX space 0.21 um\")\nnw.enclosing(pgate, 0.31.um).output(\"NW.c\", \"Min. NW enclosure of PMOS gate\")\nTypical rule categories in a production run set are:\n\nGeometric rules (width, spacing, enclosure, extension, minimum area, notches), often dependent on context: wide metal lines need a larger spacing, and long parallel runs may need a larger spacing than short ones.\nDensity rules (see Section 4.4), evaluated in sliding windows over the whole chip.\nAntenna rules (see Figure 47), evaluated as the ratio of the charge-collecting metal area to the connected gate area, separately for each metal level.\nLatch-up rules, such as the maximum distance of an active area to the next well or substrate tie (LU.a/LU.b in IHP SG13CMOS5L, see Section 9.2).\nGrid and angle rules: all coordinates must be on the manufacturing grid of the foundry, and only Manhattan (and possibly 45°) geometries are allowed.\nRecommended rules (design for manufacturing): relaxed dimensions and redundant vias that improve the yield (see Section 7.3) but are not mandatory.\n\nIn practice, DRC is run early and often: on each cell while it is being drawn (Magic even checks interactively in the background), on each block when it is assembled, and on the full chip at the end. A DRC-clean cell is not automatically clean in its context; abutting cells, routing over cells, fill structures, and the pad ring create new interactions that only the full-chip run reveals. The IHP open-source PDK ships KLayout DRC decks with different rule coverage (a regular deck for fast iterations and a maximal deck for sign-off, see Section 9.2); MPW shuttle providers typically run their own precheck on the submitted GDSII and reject the data if it fails.\nFlagged errors that are known to be harmless (e.g., in a foundry-supplied device template, a seal ring, or an ESD structure) can be waived. Every waiver must be documented and approved by the foundry, as the responsibility for a resulting manufacturing problem then lies with the designer (see Section 12.9).\n\n\n4.7.2 Layout Versus Schematic\nLVS proves that the layout implements the circuit that was simulated. The check consists of three steps:\n\nDevice recognition: devices are identified by the derived layers of the run set—a MOSFET by RX and PC, its type by BP and NW, a poly resistor by PC under OP (often plus a dedicated recognition layer). The device parameters (\\(W\\), \\(L\\), number of fingers, resistor length and width, capacitor area) are measured from the geometry.\nConnectivity extraction: the conducting layers are connected through CA, M1, V1, M2, and so on, which yields the nets of the layout. Text labels on the metal layers assign net names and define the pins of a cell. The wells and the substrate are conducting layers as well; the bulk terminal of each MOSFET is connected to the well or substrate net it sits in.\nNetlist comparison: the extracted netlist and the schematic netlist (e.g., exported from xschem) are compared as graphs. Devices and nets are matched, and device parameters are compared within a tolerance. Before the comparison, parallel devices (e.g., the fingers of Figure 48) and series resistor segments are usually merged, so that a layout with four fingers of width \\(W\\) matches a schematic device of width \\(4 W\\).\n\nTypical LVS errors and their causes are:\n\nShorts between nets, most critically between \\(V_\\mathrm{DD}\\) and \\(V_\\mathrm{SS}\\), caused by overlapping metal or a misplaced via. A short merges two nets into one and often produces a long list of follow-up errors; the tools offer short-isolation features to locate the offending shape.\nOpens, i.e., one schematic net that is split into several layout nets, caused by a missing contact or via.\nDevice mismatches: wrong \\(W\\) or \\(L\\), a wrong number of fingers or unit resistors, or a wrong device type (e.g., a thin-oxide core device drawn instead of a 3.3 V I/O device).\nPin and label errors: swapped pins, misspelled labels, or labels placed on the wrong layer.\nBulk errors: a missing or wrong well or substrate connection, or a well that is connected to the wrong supply.\n\nA treacherous case is the virtual connection: some run sets join nets with identical labels even if they are not physically connected (useful for checking a block whose supply rails are connected only at the top level). If this setting is left on for the top level, LVS can pass although the chip contains an open—make sure that all nets are connected by metal in the final check!\n\n\n4.7.3 Electrical Rule Check\nThe ERC looks for circuit topologies that are electrically questionable although the layout is DRC and LVS clean. It can be run on the schematic (e.g., xschem flags unconnected pins and conflicting drivers, see Figure 79) as well as on the extracted layout netlist. Typical checks are:\n\nFloating gates and floating wells, which lead to undefined operating points and leakage.\nSoft connections: a net that is connected only through a well or the substrate instead of metal, resulting in a high-ohmic, current-dependent connection.\nVoltage-domain checks: a thin-oxide core device whose gate or drain connects to a 3.3 V net is overstressed (see Section 10.1); signals crossing between supply domains need level shifters.\nESD checks: every pad must be connected to a protection device, and the resistance of the discharge path from each pad through the protection devices to the supply clamps must be small enough (see Section 9.1).\nAntenna and latch-up checks, which in some flows are part of the DRC run set rather than the ERC.\n\n\n\n4.7.4 Reliability Checks\nA final group of checks addresses the lifetime of the chip (see Section 10.1). For electromigration, the current in every wire and via is compared against the current-density limits of the PDK, which depend on the metal layer, the wire width, and the temperature. Supply lines and output drivers are the most critical nets; the remedies are wider lines and multiple vias. For the power network, a static and dynamic IR-drop analysis checks that the supply voltage at each cell stays within the specified tolerance under worst-case load current. Both checks require the resistance of the wiring and thus the extraction described in Section 4.8.\n\n\n4.7.5 Tapeout Sign-Off\nFor the sign-off before tapeout (see Section 12.9), all checks are repeated on the final, merged database, including fill structures, seal ring, pad ring, and logos, using the run sets of the exact PDK version the foundry expects. A good practice is a geometric XOR of the GDSII sent to the foundry against the GDSII that was verified: any difference indicates that the database changed after the checks (e.g., a last-minute edit or a wrong layer mapping during stream-out) and must be explained before the data is released."
   },
   {
     "objectID": "dcic.html#sec-layout-extraction",
     "href": "dcic.html#sec-layout-extraction",
     "title": "Design of Complex Integrated Circuits",
     "section": "4.8 Layout Extraction",
-    "text": "4.8 Layout Extraction\nThe layout implementation has a large effect on the performance of the final circuit:\n\nWiring adds delays (\\(R\\), \\(L\\), \\(C\\)) and coupling (\\(k\\), \\(C\\)) to the circuits.\nLayout-dependent effects (LDE), like well proximity, can only be modeled with information about the actual layout of the devices and their surroundings.\nSubstrate effects (like crosstalk) can only be extracted from the actual placement.\n\nConsidering layout effects in simulation is paramount and usually requires iteration between circuit design and layout: circuit design and simulation → layout creation → parasitic extraction → re-simulation → circuit and/or layout refinement → repeat. In the digital flow, wiring delays extracted from the layout are added to the gate-level netlist for timing analysis, and voltage drops in the power network (\\(V_\\mathrm{DD}\\)/\\(V_\\mathrm{SS}\\) droop and ripple) are extracted and considered as additional timing derating. For analog and high-performance circuits, simulation including layout parasitics is mandatory to guarantee the performance and functionality of the fabricated circuit!\nDifferent levels of extraction realism trade off accuracy against simulation speed:\n\nC-decoupled: The parasitic capacitance of each node’s wiring is added as a lumped capacitor to ground. There is almost no impact on simulation speed (no new nodes are introduced), but no crosstalk between nodes is captured. This extraction can be used on fairly large circuits to add a first level of realism.\nC-coupled: Parasitic capacitances to the substrate and between nodes are added; capacitive crosstalk is modeled, but no inductive effects. Moderate impact on simulation speed (more elements in the circuit matrix).\nRC-extracted: Parasitic \\(R\\) and \\(C\\) of the wiring are extracted and added to the netlist, yielding a realistic model of performance and crosstalk without inductive effects. This has a large impact on simulation speed, as many new nodes are introduced; this mode should be used for circuit blocks of moderate complexity.\nRLCK-extracted: Parasitic \\(R\\), \\(C\\), \\(L\\), and \\(k\\) of the wiring are extracted, resulting in a very accurate simulation including the main crosstalk effects—but the circuit network gets much larger, impacting simulation time and convergence.\nEM simulation: Highest accuracy; the resulting \\(S\\)-parameters are either used directly in frequency-domain simulations or transformed into equivalent lumped-element circuits. Huge simulation-time impact, but valid to very high frequencies (&gt; 100 GHz); usually only suitable for individual circuit blocks.\n\n\n\n\n\n\n\nNoteParasitic Extraction with KLayout-PEX\n\n\n\nOur open-source parasitic extraction tool KLayout-PEX (invoked as kpex) implements several of these extraction levels for KLayout, using different engines (an analytical 2.5D engine, a wrapper around MAGIC, and the FasterCap 3D field solver) that trade off speed against accuracy. Supported PDKs include IHP SG13G2 and SkyWater sky130A. Further information can be found in the online documentation."
+    "text": "4.8 Layout Extraction\nThe layout implementation has a large effect on the performance of the final circuit:\n\nWiring adds delays (\\(R\\), \\(L\\), \\(C\\)) and coupling (\\(k\\), \\(C\\)) to the circuits.\nLayout-dependent effects (LDE), like well proximity, can only be modeled with information about the actual layout of the devices and their surroundings.\nSubstrate effects (like crosstalk) can only be extracted from the actual placement.\n\nConsidering layout effects in simulation is paramount and usually requires iteration between circuit design and layout: circuit design and simulation → layout creation → parasitic extraction → re-simulation → circuit and/or layout refinement → repeat. In the digital flow, wiring delays extracted from the layout are added to the gate-level netlist for timing analysis, and voltage drops in the power network (\\(V_\\mathrm{DD}\\)/\\(V_\\mathrm{SS}\\) droop and ripple) are extracted and considered as additional timing derating. For analog and high-performance circuits, simulation including layout parasitics is mandatory to guarantee the performance and functionality of the fabricated circuit!\n\n4.8.1 How Parasitic Extraction Works\nParasitic extraction builds on LVS: the recognized devices and nets are taken over, and for each net the parasitic elements are calculated from the geometry and a description of the process cross-section (thickness of each metal and dielectric layer, permittivities, sheet resistances, contact and via resistances; compare Figure 40).\n\nResistance follows from Equation 48 for each wire segment, plus the resistance of each contact and via. Since a single contact or via has a resistance of several ohms, arrays of vias are used for low-ohmic connections.\nCapacitance consists of the area (plate) component to the layers above and below, the fringe component from the sidewalls, and the lateral coupling component to neighboring wires on the same layer. As shown in Section 2.6, the coupling capacitance per length does not decrease with scaling; in nm technologies with tall, narrow, closely spaced wires, it is often the dominant part.\n\nThe extraction engines differ in how they solve the field problem. Rule-based (2.5D) extractors decompose the layout into simple configurations and look up the capacitance in tables that were pre-characterized with a field solver; they are fast enough for full chips. 3D field solvers solve the electrostatic problem for the actual geometry; they are accurate but slow, and are used for critical nets or for calibrating the faster engines.\nThe result is a netlist containing the original devices plus the parasitic \\(R\\) and \\(C\\) elements: a SPICE netlist (or DSPF) for analog simulation, or a SPEF file that is back-annotated for static timing analysis in the digital flow (see Section 8.4). To keep the simulation tractable, extractors offer network reduction (merging small resistors, dropping coupling capacitances below a threshold, for example using the TICER algorithm (Sheehan 1999)) and can restrict the extraction to selected nets.\n\n\n4.8.2 Device versus Wiring Parasitics\nThe extractor must avoid counting parasitics twice. The intrinsic capacitances of a MOSFET (see Table 2), including the gate overlap capacitances, are already part of the compact model and must not be extracted again. Instead, the extractor calculates the instance parameters the model needs from the actual geometry: the source and drain areas and perimeters (AS, AD, PS, PD), which set the junction capacitances, and the number of fingers, which sets the gate resistance (see Equation 32). A shared diffusion (see Figure 48 and Figure 49) thus directly shows up as a smaller drain capacitance in the post-layout simulation.\nLayout-dependent effects (LDE) are handled the same way. Modern compact models (BSIM4, PSP, see Section 11.6) provide instance parameters for the mechanical stress caused by shallow-trench isolation, which depends on the distance from the gate to the edges of the active area (SA, SB), and for the well-proximity effect, which depends on the distance to the well edge. If the PDK supports these parameters, the extractor measures the distances in the layout andpasses them to the model. The dummy devices of Figure 50 mitigate exactly these effects, whose impact can only be quantified after extraction.\n\n\n4.8.3 Extraction Levels\nDifferent levels of extraction realism trade off accuracy against simulation speed:\n\nC-decoupled: The parasitic capacitance of each node’s wiring is added as a lumped capacitor to ground. There is almost no impact on simulation speed (no new nodes are introduced), but no crosstalk between nodes is captured. This extraction can be used on fairly large circuits to add a first level of realism.\nC-coupled: Parasitic capacitances to the substrate and between nodes are added; capacitive crosstalk is modeled, but no inductive effects. Moderate impact on simulation speed (more elements in the circuit matrix).\nRC-extracted: Parasitic \\(R\\) and \\(C\\) of the wiring are extracted and added to the netlist, yielding a realistic model of performance and crosstalk without inductive effects. This has a large impact on simulation speed, as many new nodes are introduced; this mode should be used for circuit blocks of moderate complexity.\nRLCK-extracted: Parasitic \\(R\\), \\(C\\), \\(L\\), and \\(k\\) of the wiring are extracted, resulting in a very accurate simulation including the main crosstalk effects—but the circuit network gets much larger, impacting simulation time and convergence.\nEM simulation: Highest accuracy; the resulting \\(S\\)-parameters are either used directly in frequency-domain simulations or transformed into equivalent lumped-element circuits. Huge simulation-time impact, but valid to very high frequencies (&gt; 100 GHz); usually only suitable for individual circuit blocks.\n\nOn-chip inductance matters mainly for long, wide wires with fast edges (clock and supply networks) and for RF circuits; inductors and transmission lines are therefore characterized by EM simulation. For the supply network, the package inductance usually dominates (see Section 5.5). The substrate is a resistive network connecting all devices on the die; substrate extraction is needed to quantify the coupling from noisy digital blocks into sensitive analog blocks and the benefit of guard rings (see Section 10.3).\n\n\n\n\n\n\nNote 4: Example Calculation of the Wire RC Delay\n\n\n\nConsider a minimum-width wire in a thin metal layer with \\(R_\\square = 0.1\\,\\Omega/\\square\\), a width of \\(w = 0.2\\,\\mu\\text{m}\\), and a total capacitance (to ground and to neighbors) of about \\(0.2\\,\\text{fF}/\\mu\\text{m}\\). For a length of \\(l = 100\\,\\mu\\text{m}\\), Equation 48 gives\n\\[\nR = 0.1\\,\\Omega \\cdot \\frac{100\\,\\mu\\text{m}}{0.2\\,\\mu\\text{m}} = 50\\,\\Omega, \\quad C = 100\\,\\mu\\text{m} \\cdot 0.2\\,\\text{fF}/\\mu\\text{m} = 20\\,\\text{fF}\n\\]\nThe Elmore delay (Elmore 1948) of the distributed RC line is \\(RC/2 = 0.5\\,\\text{ps}\\), which is negligible compared to the time the driving gate needs to charge the 20 fF. For \\(l = 1\\,\\text{mm}\\), however, \\(R = 500\\,\\Omega\\) and \\(C = 200\\,\\text{fF}\\), and the wire delay grows quadratically to \\(RC/2 = 50\\,\\text{ps}\\)—comparable to several gate delays. Long connections are therefore routed with wider wires on the thicker upper metal layers, or the architecture is adapted (see Section 2.6).\n\n\n\n\n4.8.4 Post-Layout Verification Practice\nA few practical guidelines help to get the most out of extraction:\n\nEstimate early: add estimated wiring capacitances to critical nodes of the schematic before the layout exists, which avoids surprises at the end (see Section 12.8). Connect a 5 fF capacitor to each critical node as a rough estimate of the parasitic capacitance. (For nm CMOS technology, this is a reasonable order of magnitude.)\nCompare pre- and post-layout results: a large deviation points to the nets that need attention; most extractors report the capacitance per net, which helps to locate them.\nUse interconnect corners: metal and dielectric thicknesses vary in production, so the extraction can be run for typical, minimum, and maximum interconnect parameters, in addition to the device corners (see Section 10.2).\nCheck sensitive nodes for coupling: high-impedance nodes, references, and clock lines are susceptible to capacitive crosstalk; shielding with grounded wires and increased spacing reduce it.\n\n\n\n\n\n\n\nNoteParasitic Extraction with KPEX\n\n\n\nOur open-source parasitic extraction tool KPEX (invoked as kpex) implements several of these extraction levels for KLayout, using different engines (an analytical 2.5D engine, a wrapper around MAGIC, and the FasterCap 3D field solver) that trade off speed against accuracy. Supported PDKs include IHP SG13G2 and SkyWater sky130A. Further information can be found in the online documentation."
   },
   {
     "objectID": "dcic.html#sec-packaging-wafer-prep",
@@ -473,7 +249,7 @@
     "href": "dcic.html#sec-packaging-parasitics",
     "title": "Design of Complex Integrated Circuits",
     "section": "5.5 Package Parasitics",
-    "text": "5.5 Package Parasitics\nThe parasitics associated with the package and the connections to the chip introduce difficulties in high-speed or high-accuracy designs: trace self-inductance, mutual inductance, and capacitance limit the achievable performance. Packaging continues to limit the performance of high-end designs, which is why advanced packages like WLCSP with minimal \\(L\\) and \\(C\\) are used for high-performance ICs. Figure 57 shows the equivalent circuit of a single package connection.\n\n\n\n\n\n\n\n\nFigure 57: Equivalent circuit of a single package connection from the PCB to the on-chip pad: the bond wire and package trace contribute a series inductance and resistance, while the package trace and the bond pad add shunt capacitances. These parasitics limit bandwidth and cause supply bounce (\\(V = L\\,di/dt\\)).\n\n\n\n\n\nSimple approximations for the inductance of common package geometries are given below (higher accuracy requires EM simulation; the underlying transmission-line theory is covered in (Pozar 2011)). For a round wire at height \\(h\\) above a ground plane (wire radius \\(r\\)):\n\\[\nL' \\approx 0.2 \\ln \\left( \\frac{2h}{r} \\right) \\; \\mathrm{nH/mm}\n\\tag{52}\\]\nFor a flat trace of width \\(W\\) at height \\(d\\) above a ground plane, the closed-form microstrip impedance (Pozar 2011) with \\(\\epsilon_\\mathrm{r} = 1\\) gives \\(L' = Z_0/c_0\\):\n\\[\n\\begin{aligned}\nL' &\\approx 0.2 \\ln \\left( \\frac{8d}{W} + \\frac{W}{4d} \\right) \\; \\mathrm{nH/mm} && \\text{for } W/d \\leq 1 \\\\\nL' &\\approx \\frac{1.257}{W/d + 1.393 + 0.667 \\ln (W/d + 1.444)} \\; \\mathrm{nH/mm} && \\text{for } W/d \\geq 1\n\\end{aligned}\n\\tag{53}\\]\nThe mutual inductance of two round wires at distance \\(d\\) and height \\(h\\) above the ground plane:\n\\[\nL_\\mathrm{m}' \\approx 0.1 \\ln \\left[ 1 + \\left( \\frac{2h}{d} \\right)^2 \\right] \\; \\mathrm{nH/mm}\n\\tag{54}\\]\nA typical bond wire has a radius of 12.5 µm and larger, and an inductance of roughly 0.7 to 1 nH/mm, depending on its height above the ground plane.\n\n\n\n\n\n\nNote 4: Example Calculation of the Bond-Wire Inductance\n\n\n\nLet us assume a bond wire with a diameter of 25 µm (i.e., \\(r = 12.5\\,\\mu\\text{m}\\)) and a length of \\(l = 2\\,\\text{mm}\\), running at a height of \\(h = 300\\,\\mu\\text{m}\\) above the ground plane. With Equation 52, the inductance per length is\n\\[\nL' \\approx 0.2 \\ln \\left( \\frac{2 \\cdot 300\\,\\mu\\text{m}}{12.5\\,\\mu\\text{m}} \\right) \\; \\text{nH/mm} = 0.2 \\ln (48) \\; \\text{nH/mm} = 0.77\\,\\text{nH/mm}\n\\]\nand the total inductance of the bond wire is\n\\[\nL = L' \\cdot l = 0.77\\,\\text{nH/mm} \\cdot 2\\,\\text{mm} = 1.55\\,\\text{nH}\n\\]\nNote that the height enters only logarithmically: doubling \\(h\\) to \\(600\\,\\mu\\text{m}\\) increases the inductance by just 18 % to \\(1.83\\,\\text{nH}\\). At a frequency of \\(f = 1\\,\\text{GHz}\\), this bond wire already shows a reactance of\n\\[\nX_L = 2 \\pi f L = 9.7\\,\\Omega\n\\]\nIf this bond wire carries the supply current of a digital block, a current step of \\(\\Delta i = 10\\,\\text{mA}\\) within \\(\\Delta t = 100\\,\\text{ps}\\) causes a supply bounce of\n\\[\nV = L \\frac{\\Delta i}{\\Delta t} = 1.55\\,\\text{nH} \\cdot \\frac{10\\,\\text{mA}}{100\\,\\text{ps}} = 155\\,\\text{mV}\n\\]\nwhich is significant for a core supply voltage of about 1.2 V.\nTo reduce the supply bounce, a second bond wire of the same dimensions is placed in parallel at a distance of \\(d = 300\\,\\mu\\text{m}\\). With Equation 54, the mutual inductance per length is\n\\[\nL_\\mathrm{m}' \\approx 0.1 \\ln \\left[ 1 + \\left( \\frac{2 \\cdot 300\\,\\mu\\text{m}}{300\\,\\mu\\text{m}} \\right)^2 \\right] \\; \\text{nH/mm} = 0.1 \\ln (5) \\; \\text{nH/mm} = 0.16\\,\\text{nH/mm}\n\\]\nresulting in a mutual inductance of \\(L_\\mathrm{m} = L_\\mathrm{m}' \\cdot l = 0.32\\,\\text{nH}\\) between the two bond wires. The magnetic coupling factor is\n\\[\nk = \\frac{L_\\mathrm{m}}{\\sqrt{L_1 L_2}} = \\frac{L_\\mathrm{m}}{L} = \\frac{0.32\\,\\text{nH}}{1.55\\,\\text{nH}} = 0.21\n\\]\nAs both bond wires carry currents in the same direction, the mutual inductance adds to the self-inductance of each wire, and the effective inductance of the parallel connection is\n\\[\nL_\\mathrm{eff} = \\frac{L + L_\\mathrm{m}}{2} = \\frac{L}{2} (1 + k) = 0.94\\,\\text{nH}\n\\]\nInstead of halving the inductance to \\(0.77\\,\\text{nH}\\), the second bond wire reduces it only by 40 %, and the supply bounce for the same current step drops from \\(155\\,\\text{mV}\\) to \\(94\\,\\text{mV}\\). A larger distance between the bond wires reduces \\(k\\) and brings \\(L_\\mathrm{eff}\\) closer to \\(L/2\\). Conversely, if the two bond wires carry unrelated signals, the same coupling causes crosstalk: the current step of \\(10\\,\\text{mA}\\) in \\(100\\,\\text{ps}\\) in one bond wire induces a voltage of \\(L_\\mathrm{m} \\, \\Delta i / \\Delta t = 32\\,\\text{mV}\\) in the other.\n\n\n\n5.5.1 Multiple Pads, Bond Wires, and Pins\nWhere a single connection to the chip would sustain a prohibitively large transient voltage drop (\\(V = L \\, di/dt\\)), multiple pads, bond wires, and package pins are used in parallel: \\(N\\) parallel connections reduce the effective inductance by roughly \\(N\\) (somewhat less due to the mutual coupling between the parallel wires). This is standard practice for power supplies and high-current outputs.\n\n\n5.5.2 Exposed Paddle and Down-Bonds\nSome packages contain a metal plane (the paddle) to which the die is attached with conductive epoxy. Such packages avoid long, narrow traces in the ground connection: the ground pads are “down-bonded” directly to the paddle, minimizing the inductance, and the paddle is soldered to the board ground. Sometimes the paddle has to be plated in the areas where a down-bond lands, adding cost.\n\n\n5.5.3 Mutual Inductance and Crosstalk\nSupply noise and other disturbances can couple through the mutual inductance (and capacitance) of adjacent bond wires and package traces. The design of the pad frame and the position of the bond wires play a critical role in isolating sensitive connections! Two methods reduce the mutual coupling, illustrated in Figure 58:\n\nArrange critical wires perpendicular to each other (mutual inductance requires parallel current paths).\nInterpose \\(V_\\mathrm{SS}\\) or \\(V_\\mathrm{DD}\\) wires between critical bond wires; the return current in the interposed wire partially cancels the coupled flux.\n\nMutual inductance can even be used to advantage: routing a supply and its return current in adjacent, parallel bond wires carrying opposite currents reduces the effective loop inductance.\n\n\n\n\n\n\n\n\nFigure 58: Reducing mutual coupling between bond wires (top view of a chip corner): the noisy output wire couples into the parallel sensitive wire via the mutual inductance \\(M\\) (left); interposing a grounded \\(V_\\mathrm{SS}\\) wire (middle) or arranging the wires perpendicular to each other at a corner (right) strongly reduces the coupling.\n\n\n\n\n\n\n\n5.5.4 Bond Wires as Circuit Elements\nSince a bond wire is a relatively high-\\(Q\\) inductor (inductance ca. 0.7 to 1 nH/mm, low resistivity of Au or Al), some designs use it as a circuit element, e.g., in high-frequency \\(LC\\) oscillators (Craninckx and Steyaert 1995). However, the mechanical tolerances of the bond-wire geometry translate into inductance tolerance, which must be taken into account. More generally, any conducting structure in a package can be used to form inductors, capacitors, or even antennas (e.g., in CSP or laminate packages)."
+    "text": "5.5 Package Parasitics\nThe parasitics associated with the package and the connections to the chip introduce difficulties in high-speed or high-accuracy designs: trace self-inductance, mutual inductance, and capacitance limit the achievable performance. Packaging continues to limit the performance of high-end designs, which is why advanced packages like WLCSP with minimal \\(L\\) and \\(C\\) are used for high-performance ICs. Figure 57 shows the equivalent circuit of a single package connection.\n\n\n\n\n\n\n\n\nFigure 57: Equivalent circuit of a single package connection from the PCB to the on-chip pad: the bond wire and package trace contribute a series inductance and resistance, while the package trace and the bond pad add shunt capacitances. These parasitics limit bandwidth and cause supply bounce (\\(V = L\\,di/dt\\)).\n\n\n\n\n\nSimple approximations for the inductance of common package geometries are given below (higher accuracy requires EM simulation; the underlying transmission-line theory is covered in (Pozar 2011)). For a round wire at height \\(h\\) above a ground plane (wire radius \\(r\\)):\n\\[\nL' \\approx 0.2 \\ln \\left( \\frac{2h}{r} \\right) \\; \\mathrm{nH/mm}\n\\tag{52}\\]\nFor a flat trace of width \\(W\\) at height \\(d\\) above a ground plane, the closed-form microstrip impedance (Pozar 2011) with \\(\\epsilon_\\mathrm{r} = 1\\) gives \\(L' = Z_0/c_0\\):\n\\[\n\\begin{aligned}\nL' &\\approx 0.2 \\ln \\left( \\frac{8d}{W} + \\frac{W}{4d} \\right) \\; \\mathrm{nH/mm} && \\text{for } W/d \\leq 1 \\\\\nL' &\\approx \\frac{1.257}{W/d + 1.393 + 0.667 \\ln (W/d + 1.444)} \\; \\mathrm{nH/mm} && \\text{for } W/d \\geq 1\n\\end{aligned}\n\\tag{53}\\]\nThe mutual inductance of two round wires at distance \\(d\\) and height \\(h\\) above the ground plane:\n\\[\nL_\\mathrm{m}' \\approx 0.1 \\ln \\left[ 1 + \\left( \\frac{2h}{d} \\right)^2 \\right] \\; \\mathrm{nH/mm}\n\\tag{54}\\]\nA typical bond wire has a radius of 12.5 µm and larger, and an inductance of roughly 0.7 to 1 nH/mm, depending on its height above the ground plane.\n\n\n\n\n\n\nNote 5: Example Calculation of the Bond-Wire Inductance\n\n\n\nLet us assume a bond wire with a diameter of 25 µm (i.e., \\(r = 12.5\\,\\mu\\text{m}\\)) and a length of \\(l = 2\\,\\text{mm}\\), running at a height of \\(h = 300\\,\\mu\\text{m}\\) above the ground plane. With Equation 52, the inductance per length is\n\\[\nL' \\approx 0.2 \\ln \\left( \\frac{2 \\cdot 300\\,\\mu\\text{m}}{12.5\\,\\mu\\text{m}} \\right) \\; \\text{nH/mm} = 0.2 \\ln (48) \\; \\text{nH/mm} = 0.77\\,\\text{nH/mm}\n\\]\nand the total inductance of the bond wire is\n\\[\nL = L' \\cdot l = 0.77\\,\\text{nH/mm} \\cdot 2\\,\\text{mm} = 1.55\\,\\text{nH}\n\\]\nNote that the height enters only logarithmically: doubling \\(h\\) to \\(600\\,\\mu\\text{m}\\) increases the inductance by just 18 % to \\(1.83\\,\\text{nH}\\). At a frequency of \\(f = 1\\,\\text{GHz}\\), this bond wire already shows a reactance of\n\\[\nX_L = 2 \\pi f L = 9.7\\,\\Omega\n\\]\nIf this bond wire carries the supply current of a digital block, a current step of \\(\\Delta i = 10\\,\\text{mA}\\) within \\(\\Delta t = 100\\,\\text{ps}\\) causes a supply bounce of\n\\[\nV = L \\frac{\\Delta i}{\\Delta t} = 1.55\\,\\text{nH} \\cdot \\frac{10\\,\\text{mA}}{100\\,\\text{ps}} = 155\\,\\text{mV}\n\\]\nwhich is significant for a core supply voltage of about 1.2 V.\nTo reduce the supply bounce, a second bond wire of the same dimensions is placed in parallel at a distance of \\(d = 300\\,\\mu\\text{m}\\). With Equation 54, the mutual inductance per length is\n\\[\nL_\\mathrm{m}' \\approx 0.1 \\ln \\left[ 1 + \\left( \\frac{2 \\cdot 300\\,\\mu\\text{m}}{300\\,\\mu\\text{m}} \\right)^2 \\right] \\; \\text{nH/mm} = 0.1 \\ln (5) \\; \\text{nH/mm} = 0.16\\,\\text{nH/mm}\n\\]\nresulting in a mutual inductance of \\(L_\\mathrm{m} = L_\\mathrm{m}' \\cdot l = 0.32\\,\\text{nH}\\) between the two bond wires. The magnetic coupling factor is\n\\[\nk = \\frac{L_\\mathrm{m}}{\\sqrt{L_1 L_2}} = \\frac{L_\\mathrm{m}}{L} = \\frac{0.32\\,\\text{nH}}{1.55\\,\\text{nH}} = 0.21\n\\]\nAs both bond wires carry currents in the same direction, the mutual inductance adds to the self-inductance of each wire, and the effective inductance of the parallel connection is\n\\[\nL_\\mathrm{eff} = \\frac{L + L_\\mathrm{m}}{2} = \\frac{L}{2} (1 + k) = 0.94\\,\\text{nH}\n\\]\nInstead of halving the inductance to \\(0.77\\,\\text{nH}\\), the second bond wire reduces it only by 40 %, and the supply bounce for the same current step drops from \\(155\\,\\text{mV}\\) to \\(94\\,\\text{mV}\\). A larger distance between the bond wires reduces \\(k\\) and brings \\(L_\\mathrm{eff}\\) closer to \\(L/2\\). Conversely, if the two bond wires carry unrelated signals, the same coupling causes crosstalk: the current step of \\(10\\,\\text{mA}\\) in \\(100\\,\\text{ps}\\) in one bond wire induces a voltage of \\(L_\\mathrm{m} \\, \\Delta i / \\Delta t = 32\\,\\text{mV}\\) in the other.\n\n\n\n5.5.1 Multiple Pads, Bond Wires, and Pins\nWhere a single connection to the chip would sustain a prohibitively large transient voltage drop (\\(V = L \\, di/dt\\)), multiple pads, bond wires, and package pins are used in parallel: \\(N\\) parallel connections reduce the effective inductance by roughly \\(N\\) (somewhat less due to the mutual coupling between the parallel wires). This is standard practice for power supplies and high-current outputs.\n\n\n5.5.2 Exposed Paddle and Down-Bonds\nSome packages contain a metal plane (the paddle) to which the die is attached with conductive epoxy. Such packages avoid long, narrow traces in the ground connection: the ground pads are “down-bonded” directly to the paddle, minimizing the inductance, and the paddle is soldered to the board ground. Sometimes the paddle has to be plated in the areas where a down-bond lands, adding cost.\n\n\n5.5.3 Mutual Inductance and Crosstalk\nSupply noise and other disturbances can couple through the mutual inductance (and capacitance) of adjacent bond wires and package traces. The design of the pad frame and the position of the bond wires play a critical role in isolating sensitive connections! Two methods reduce the mutual coupling, illustrated in Figure 58:\n\nArrange critical wires perpendicular to each other (mutual inductance requires parallel current paths).\nInterpose \\(V_\\mathrm{SS}\\) or \\(V_\\mathrm{DD}\\) wires between critical bond wires; the return current in the interposed wire partially cancels the coupled flux.\n\nMutual inductance can even be used to advantage: routing a supply and its return current in adjacent, parallel bond wires carrying opposite currents reduces the effective loop inductance.\n\n\n\n\n\n\n\n\nFigure 58: Reducing mutual coupling between bond wires (top view of a chip corner): the noisy output wire couples into the parallel sensitive wire via the mutual inductance \\(M\\) (left); interposing a grounded \\(V_\\mathrm{SS}\\) wire (middle) or arranging the wires perpendicular to each other at a corner (right) strongly reduces the coupling.\n\n\n\n\n\n\n\n5.5.4 Bond Wires as Circuit Elements\nSince a bond wire is a relatively high-\\(Q\\) inductor (inductance ca. 0.7 to 1 nH/mm, low resistivity of Au or Al), some designs use it as a circuit element, e.g., in high-frequency \\(LC\\) oscillators (Craninckx and Steyaert 1995). However, the mechanical tolerances of the bond-wire geometry translate into inductance tolerance, which must be taken into account. More generally, any conducting structure in a package can be used to form inductors, capacitors, or even antennas (e.g., in CSP or laminate packages)."
   },
   {
     "objectID": "dcic.html#sec-packaging-qualification",
@@ -550,7 +326,7 @@
     "href": "dcic.html#sec-economy-example",
     "title": "Design of Complex Integrated Circuits",
     "section": "7.4 An Exemplary Calculation",
-    "text": "7.4 An Exemplary Calculation\n\n\n\n\n\n\nNote 5: IC Cost and Selling Price\n\n\n\nLet us calculate the required selling price for an IC using the following assumptions:\n\n\n\nParameter\nValue\n\n\n\n\nWafer cost \\(W\\) for a \\(d = 200\\,\\text{mm}\\) wafer\n$1500\n\n\nDie size \\(A\\)\n15 mm²\n\n\nYield \\(Y\\)\n95 %\n\n\nTargeted gross margin \\(m\\)\n50 %\n\n\nNRE plus fixed cost \\(F_\\mathrm{tot}\\)\n$5M\n\n\nPackage and test cost\n$0.75\n\n\n\nUsing Equation 62 with \\(d = 196\\,\\text{mm}\\) (2 mm edge exclusion), we get \\(N \\approx 1900\\) dice per wafer, and with Equation 61, the cost per die is\n\\[\nR_\\mathrm{die} = \\frac{\\$1500}{1900 \\cdot 0.95} = \\$0.83\n\\]\nThe total recurring cost per die is (using Equation 60)\n\\[\nR_\\mathrm{tot} = \\$0.83 + \\$0.75 = \\$1.58\n\\]\nThe required selling price is strongly dependent on the number of ICs sold (using Equation 57 and Equation 58):\n\\[\nS_\\mathrm{tot} = \\frac{1}{1 - m} \\left( R_\\mathrm{tot} + \\frac{F_\\mathrm{tot}}{N_\\mathrm{sold}} \\right) = 2 \\left( \\$1.58 + \\frac{\\$5\\,\\text{M}}{N_\\mathrm{sold}} \\right)\n\\]\nThe resulting selling price versus sales volume is plotted in Figure 71: in the left region (low volume), the fixed cost \\(F_\\mathrm{tot}\\) dominates the selling price, whereas for larger volumes the recurring cost \\(R_\\mathrm{tot}\\) becomes crucial.\n\n\n\n\n\n\n\n\nFigure 71: Required selling price versus sales volume for this exemplary IC: at low volumes, the fixed costs dominate; at high volumes, the price approaches twice the recurring cost.\n\n\n\n\n\n\n\nIn the example of Note 5, we can clearly see that at low sales volumes, the fixed costs dominate the selling price, whereas at high sales volumes, the selling price approaches twice the recurring cost. Since a fixed-cost dominated IC product is often simply too expensive, it is crucial to achieve sufficient sales volume to make the product economically viable."
+    "text": "7.4 An Exemplary Calculation\n\n\n\n\n\n\nNote 6: IC Cost and Selling Price\n\n\n\nLet us calculate the required selling price for an IC using the following assumptions:\n\n\n\nParameter\nValue\n\n\n\n\nWafer cost \\(W\\) for a \\(d = 200\\,\\text{mm}\\) wafer\n$1500\n\n\nDie size \\(A\\)\n15 mm²\n\n\nYield \\(Y\\)\n95 %\n\n\nTargeted gross margin \\(m\\)\n50 %\n\n\nNRE plus fixed cost \\(F_\\mathrm{tot}\\)\n$5M\n\n\nPackage and test cost\n$0.75\n\n\n\nUsing Equation 62 with \\(d = 196\\,\\text{mm}\\) (2 mm edge exclusion), we get \\(N \\approx 1900\\) dice per wafer, and with Equation 61, the cost per die is\n\\[\nR_\\mathrm{die} = \\frac{\\$1500}{1900 \\cdot 0.95} = \\$0.83\n\\]\nThe total recurring cost per die is (using Equation 60)\n\\[\nR_\\mathrm{tot} = \\$0.83 + \\$0.75 = \\$1.58\n\\]\nThe required selling price is strongly dependent on the number of ICs sold (using Equation 57 and Equation 58):\n\\[\nS_\\mathrm{tot} = \\frac{1}{1 - m} \\left( R_\\mathrm{tot} + \\frac{F_\\mathrm{tot}}{N_\\mathrm{sold}} \\right) = 2 \\left( \\$1.58 + \\frac{\\$5\\,\\text{M}}{N_\\mathrm{sold}} \\right)\n\\]\nThe resulting selling price versus sales volume is plotted in Figure 71: in the left region (low volume), the fixed cost \\(F_\\mathrm{tot}\\) dominates the selling price, whereas for larger volumes the recurring cost \\(R_\\mathrm{tot}\\) becomes crucial.\n\n\n\n\n\n\n\n\nFigure 71: Required selling price versus sales volume for this exemplary IC: at low volumes, the fixed costs dominate; at high volumes, the price approaches twice the recurring cost.\n\n\n\n\n\n\n\nIn the example of Note 6, we can clearly see that at low sales volumes, the fixed costs dominate the selling price, whereas at high sales volumes, the selling price approaches twice the recurring cost. Since a fixed-cost dominated IC product is often simply too expensive, it is crucial to achieve sufficient sales volume to make the product economically viable."
   },
   {
     "objectID": "dcic.html#sec-methodology-y",
@@ -648,7 +424,7 @@
     "href": "dcic.html#sec-simulation-mna",
     "title": "Design of Complex Integrated Circuits",
     "section": "11.1 Formulating the Circuit Equations",
-    "text": "11.1 Formulating the Circuit Equations\nFor analog circuit simulation, the electrical network has to be formulated as a system of equations that the computer can solve. Most simulators use the modified nodal analysis (MNA) (Ho et al. 1975):Kirchhoff’s current law (KCL) is formulated for \\(N-1\\) nodes, using the node voltages as unknowns (one node serves as the reference or ground node, called node 0). For \\(R\\), \\(L\\), and \\(C\\), their characteristic equations are used:\n\\[\ni_\\mathrm{R} = \\frac{1}{R} ( v_1 - v_2 ), \\qquad\ni_\\mathrm{C} = C \\frac{ d( v_1 - v_2 )}{dt}, \\qquad\n\\frac{di_\\mathrm{L}}{dt} = \\frac{1}{L} (v_1 - v_2)\n\\]\nVoltage sources force a node voltage but contribute an unknown branch current; current sources force a branch current. The same holds for inductors, whose branch current is kept as an unknown so that their differential equation can be expressed.\nEach element contributes only to the few matrix entries belonging to its terminals, so a simulator builds the matrix by adding a fixed pattern (the element stamp) for every element in the netlist. As a node typically connects to only a few elements, the resulting matrices are very sparse.\n\n\n\n\n\n\nNote 6: MNA Example\n\n\n\nLet us perform the modified nodal analysis for the simple circuit in Figure 90. As a first step, the voltage nodes are numbered, and the directions of the branch currents are fixed. The KCL equations are formulated for each node except the reference node (current flowing out counts positive):\nNode \\(v_1\\): \\(i_\\mathrm{a} + i_\\mathrm{b} = 0\\), and node \\(v_2\\): \\(-i_\\mathrm{b} + i_\\mathrm{c} - i_\\mathrm{d} = 0\\).\nNext, the currents are expressed through the element equations. For node \\(v_1\\):\n\\[\ni_\\mathrm{a} + \\frac{v_1 - v_2}{R_1} = 0\n\\]\nand for node \\(v_2\\), using \\(i_\\mathrm{d} = I_\\mathrm{g}\\):\n\\[\n-\\frac{v_1 - v_2}{R_1} + \\frac{v_2}{R_2} - I_\\mathrm{g} = 0\n\\]\nThe current through the voltage source cannot be expressed by node voltages, so we keep it as an additional unknown and add the compensating equation \\(v_1 - V_\\mathrm{g} = 0\\). Finally, everything is put into matrix form:\n\\[\n\\begin{bmatrix}\n\\frac{1}{R_1} & -\\frac{1}{R_1} & 1 \\\\\n-\\frac{1}{R_1} & \\frac{1}{R_1} + \\frac{1}{R_2} & 0 \\\\\n1 & 0 & 0\n\\end{bmatrix}\n\\begin{bmatrix}\nv_1 \\\\ v_2 \\\\ i_\\mathrm{a}\n\\end{bmatrix}\n-\n\\begin{bmatrix}\n0 \\\\ I_\\mathrm{g} \\\\ V_\\mathrm{g}\n\\end{bmatrix}\n= 0\n\\tag{66}\\]\nEquation 66 has the form \\(\\mathbf{G} \\mathbf{x} - \\mathbf{w} = 0\\). Since the entries of \\(\\mathbf{G}\\) are constant in this example, the solution is simply \\(\\mathbf{x} = \\mathbf{G}^{-1} \\mathbf{w}\\). Note that \\(\\mathbf{G}\\) must be invertible (\\(\\det \\mathbf{G} \\neq 0\\)), otherwise no solution can be found—and this is also true inside circuit simulators (a typical cause is a floating node without a DC path to ground, or a loop of ideal voltage sources)! Simulators never compute \\(\\mathbf{G}^{-1}\\) explicitly but solve the system by sparse LU factorization.\n\n\n\n\n\n\n\n\nFigure 90: Example circuit for the modified nodal analysis: a voltage source \\(V_\\mathrm{g}\\), two resistors, and a current source \\(I_\\mathrm{g}\\). The node voltages \\(v_1\\), \\(v_2\\) (with node 0 as reference) and the branch currents \\(i_\\mathrm{a}\\) to \\(i_\\mathrm{d}\\) are annotated.\n\n\n\n\n\n\n\n\n11.1.1 Controlled Sources\nVoltage and current sources can also be controlled elements, like a voltage-controlled current source—such elements are needed, e.g., to model active devices like MOSFETs and BJTs:\n\nThe addition of voltage-controlled elements (VCVS, VCCS) is a straightforward extension of the MNA, as the node voltages are already part of the equation system.\nThe addition of current-controlled elements (CCVS, CCCS) requires sensing a branch current; conceptually, this is achieved by inserting a 0 V voltage source, which introduces an additional unknown branch current into the equation system that can then control the dependent source."
+    "text": "11.1 Formulating the Circuit Equations\nFor analog circuit simulation, the electrical network has to be formulated as a system of equations that the computer can solve. Most simulators use the modified nodal analysis (MNA) (Ho et al. 1975):Kirchhoff’s current law (KCL) is formulated for \\(N-1\\) nodes, using the node voltages as unknowns (one node serves as the reference or ground node, called node 0). For \\(R\\), \\(L\\), and \\(C\\), their characteristic equations are used:\n\\[\ni_\\mathrm{R} = \\frac{1}{R} ( v_1 - v_2 ), \\qquad\ni_\\mathrm{C} = C \\frac{ d( v_1 - v_2 )}{dt}, \\qquad\n\\frac{di_\\mathrm{L}}{dt} = \\frac{1}{L} (v_1 - v_2)\n\\]\nVoltage sources force a node voltage but contribute an unknown branch current; current sources force a branch current. The same holds for inductors, whose branch current is kept as an unknown so that their differential equation can be expressed.\nEach element contributes only to the few matrix entries belonging to its terminals, so a simulator builds the matrix by adding a fixed pattern (the element stamp) for every element in the netlist. As a node typically connects to only a few elements, the resulting matrices are very sparse.\n\n\n\n\n\n\nNote 7: MNA Example\n\n\n\nLet us perform the modified nodal analysis for the simple circuit in Figure 90. As a first step, the voltage nodes are numbered, and the directions of the branch currents are fixed. The KCL equations are formulated for each node except the reference node (current flowing out counts positive):\nNode \\(v_1\\): \\(i_\\mathrm{a} + i_\\mathrm{b} = 0\\), and node \\(v_2\\): \\(-i_\\mathrm{b} + i_\\mathrm{c} - i_\\mathrm{d} = 0\\).\nNext, the currents are expressed through the element equations. For node \\(v_1\\):\n\\[\ni_\\mathrm{a} + \\frac{v_1 - v_2}{R_1} = 0\n\\]\nand for node \\(v_2\\), using \\(i_\\mathrm{d} = I_\\mathrm{g}\\):\n\\[\n-\\frac{v_1 - v_2}{R_1} + \\frac{v_2}{R_2} - I_\\mathrm{g} = 0\n\\]\nThe current through the voltage source cannot be expressed by node voltages, so we keep it as an additional unknown and add the compensating equation \\(v_1 - V_\\mathrm{g} = 0\\). Finally, everything is put into matrix form:\n\\[\n\\begin{bmatrix}\n\\frac{1}{R_1} & -\\frac{1}{R_1} & 1 \\\\\n-\\frac{1}{R_1} & \\frac{1}{R_1} + \\frac{1}{R_2} & 0 \\\\\n1 & 0 & 0\n\\end{bmatrix}\n\\begin{bmatrix}\nv_1 \\\\ v_2 \\\\ i_\\mathrm{a}\n\\end{bmatrix}\n-\n\\begin{bmatrix}\n0 \\\\ I_\\mathrm{g} \\\\ V_\\mathrm{g}\n\\end{bmatrix}\n= 0\n\\tag{66}\\]\nEquation 66 has the form \\(\\mathbf{G} \\mathbf{x} - \\mathbf{w} = 0\\). Since the entries of \\(\\mathbf{G}\\) are constant in this example, the solution is simply \\(\\mathbf{x} = \\mathbf{G}^{-1} \\mathbf{w}\\). Note that \\(\\mathbf{G}\\) must be invertible (\\(\\det \\mathbf{G} \\neq 0\\)), otherwise no solution can be found—and this is also true inside circuit simulators (a typical cause is a floating node without a DC path to ground, or a loop of ideal voltage sources)! Simulators never compute \\(\\mathbf{G}^{-1}\\) explicitly but solve the system by sparse LU factorization.\n\n\n\n\n\n\n\n\nFigure 90: Example circuit for the modified nodal analysis: a voltage source \\(V_\\mathrm{g}\\), two resistors, and a current source \\(I_\\mathrm{g}\\). The node voltages \\(v_1\\), \\(v_2\\) (with node 0 as reference) and the branch currents \\(i_\\mathrm{a}\\) to \\(i_\\mathrm{d}\\) are annotated.\n\n\n\n\n\n\n\n\n11.1.1 Controlled Sources\nVoltage and current sources can also be controlled elements, like a voltage-controlled current source—such elements are needed, e.g., to model active devices like MOSFETs and BJTs:\n\nThe addition of voltage-controlled elements (VCVS, VCCS) is a straightforward extension of the MNA, as the node voltages are already part of the equation system.\nThe addition of current-controlled elements (CCVS, CCCS) requires sensing a branch current; conceptually, this is achieved by inserting a 0 V voltage source, which introduces an additional unknown branch current into the equation system that can then control the dependent source."
   },
   {
     "objectID": "dcic.html#sec-simulation-dc",
@@ -784,6 +560,202 @@
     "text": "Footnotes\n\n\nThe mobility value used here is not fully consistent with the process constant \\(K_\\mathrm{n} = \\mu_\\mathrm{n}C'_\\mathrm{ox}= 280\\,\\mu\\text{A/V}^2\\) in Table 1, which (with \\(C'_\\mathrm{ox}= 17.3\\,\\text{fF/µm}^2\\)) would imply an effective \\(\\mu_\\mathrm{n}\\approx 160\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})\\). The effective mobility depends strongly on the vertical field and thus on bias; such spread between simple hand-calculation parameters is normal and is one more reason to verify all sizing choices by simulation.↩︎"
   },
   {
+    "objectID": "slides/economy.html#sec-economy-price",
+    "href": "slides/economy.html#sec-economy-price",
+    "title": "Economy of Integrated Circuits",
+    "section": "7.1 Selling Price and Total Cost",
+    "text": "7.1 Selling Price and Total Cost\n\nThe manufacturing of ICs is a large-scale business, requiring significant investment in research and development, and usually large volumes are built and sold. It is therefore rewarding to take a look at the economics of integrated circuits."
+  },
+  {
+    "objectID": "slides/economy.html#sec-economy-nre",
+    "href": "slides/economy.html#sec-economy-nre",
+    "title": "Economy of Integrated Circuits",
+    "section": "7.2 Non-Recurring Engineering Cost",
+    "text": "7.2 Non-Recurring Engineering Cost"
+  },
+  {
+    "objectID": "slides/economy.html#sec-economy-recurring",
+    "href": "slides/economy.html#sec-economy-recurring",
+    "title": "Economy of Integrated Circuits",
+    "section": "7.3 Recurring Cost",
+    "text": "7.3 Recurring Cost"
+  },
+  {
+    "objectID": "slides/economy.html#sec-economy-example",
+    "href": "slides/economy.html#sec-economy-example",
+    "title": "Economy of Integrated Circuits",
+    "section": "7.4 An Exemplary Calculation",
+    "text": "7.4 An Exemplary Calculation"
+  },
+  {
+    "objectID": "slides/intro.html#sec-intro-scale",
+    "href": "slides/intro.html#sec-intro-scale",
+    "title": "Introduction",
+    "section": "1.1 How Small Is a Nanometer?",
+    "text": "1.1 How Small Is a Nanometer?"
+  },
+  {
+    "objectID": "slides/intro.html#sec-intro-history",
+    "href": "slides/intro.html#sec-intro-history",
+    "title": "Introduction",
+    "section": "1.2 A Brief History of Semiconductors",
+    "text": "1.2 A Brief History of Semiconductors"
+  },
+  {
+    "objectID": "slides/testing.html#sec-testing-flow",
+    "href": "slides/testing.html#sec-testing-flow",
+    "title": "Testing",
+    "section": "6.1 Post-Silicon Production Flow",
+    "text": "6.1 Post-Silicon Production Flow\n\nIntegrated circuits must be tested for functionality and specification compliance before they are shipped. Defects introduced during manufacturing, as well as parameter variations, are unavoidable—not every IC on a wafer is a good device (the yield is below 100 %). Typical defect causes are doping errors and fluctuations, under- or over-etching, misalignment of layers, and contamination by particles. A comprehensive treatment of IC test is given in (Wang et al. 2006); the related field of hardware security and trust is covered in (Bhunia and Tehranipoor 2018)."
+  },
+  {
+    "objectID": "slides/testing.html#sec-testing-equipment",
+    "href": "slides/testing.html#sec-testing-equipment",
+    "title": "Testing",
+    "section": "6.2 Test Equipment",
+    "text": "6.2 Test Equipment"
+  },
+  {
+    "objectID": "slides/testing.html#sec-testing-challenges",
+    "href": "slides/testing.html#sec-testing-challenges",
+    "title": "Testing",
+    "section": "6.3 Mixed-Signal Testing Challenges",
+    "text": "6.3 Mixed-Signal Testing Challenges\n\nThe DIB is a custom-designed PCB that hosts the package socket (for testing packaged ICs) or connects to the probe card (for wafer testing). It also contains interface circuits that cannot be handled by the tester hardware resources (e.g., special components required by the DUT). Contact to the packaged DUT is made with spring-loaded “pogo pins” in the socket. For wafer probing, different probe-card types are used: cantilever probe cards (needles coming in at an angle), vertical (“buckling-beam” or “cobra”) probe cards, and membrane probe cards for high pin counts and fine pitches.\nHandlers (robotic pick-and-place or gravity-fed) insert the DUT into the test socket on the DIB. After the test, the ICs are sorted into bins (good = pass, bad = fail, possibly multiple pass grades). The handler can also provide a temperature-controlled environment for hot/cold testing in addition to room-temperature testing (the latter is preferred for cost reasons)."
+  },
+  {
+    "objectID": "slides/testing.html#sec-testing-plan",
+    "href": "slides/testing.html#sec-testing-plan",
+    "title": "Testing",
+    "section": "6.4 The Test Plan",
+    "text": "6.4 The Test Plan"
+  },
+  {
+    "objectID": "slides/testing.html#sec-testing-types",
+    "href": "slides/testing.html#sec-testing-types",
+    "title": "Testing",
+    "section": "6.5 Types of Tests",
+    "text": "6.5 Types of Tests"
+  },
+  {
+    "objectID": "slides/testing.html#sec-testing-cpk",
+    "href": "slides/testing.html#sec-testing-cpk",
+    "title": "Testing",
+    "section": "6.6 Process Capability Index",
+    "text": "6.6 Process Capability Index\n\nFor analog test parameters, the variation over production must stay inside the test limits, which are derived from the datasheet limits minus guard bands: the lower specification limit (LSL) and the upper specification limit (USL)."
+  },
+  {
+    "objectID": "slides/mosfet.html#sec-mosfet-nutshell",
+    "href": "slides/mosfet.html#sec-mosfet-nutshell",
+    "title": "The MOSFET",
+    "section": "2.1 MOSFET Operation in a Nutshell",
+    "text": "2.1 MOSFET Operation in a Nutshell\n\nThis chapter on the metal-oxide-semiconductor field-effect transistor (MOSFET) is largely based on (Hu 2010; Razavi 2014; Tsividis and McAndrew 2011), which are also recommended as further reading. In contrast to our Analog Circuit Design course, where we treated the MOSFET essentially as a numerically-characterized black box, we will derive a simple, first-order model of the MOSFET from the physics of the device, and then discuss the most important second-order effects. The goal is to understand the basic operation of the MOSFET and its \\(I\\)/\\(V\\) characteristic, which will be used in later chapters for circuit design."
+  },
+  {
+    "objectID": "slides/mosfet.html#sec-mosfet-iv",
+    "href": "slides/mosfet.html#sec-mosfet-iv",
+    "title": "The MOSFET",
+    "section": "2.2 Basic I/V Characteristic of the MOSFET",
+    "text": "2.2 Basic I/V Characteristic of the MOSFET"
+  },
+  {
+    "objectID": "slides/mosfet.html#sec-mosfet-second-order",
+    "href": "slides/mosfet.html#sec-mosfet-second-order",
+    "title": "The MOSFET",
+    "section": "2.3 Second-Order Effects in the MOSFET",
+    "text": "2.3 Second-Order Effects in the MOSFET\n\nNote that in the CMOS technology shown in Figure 11, the bulk nodes of all the NMOS transistors are tied to the common substrate (\\(V_\\mathrm{SS}\\)), while the bulk nodes of all the PMOS transistors are tied to the \\(n\\)-well (\\(V_\\mathrm{DD}\\)). Since the \\(n\\)-wells are separated from the substrate (and can be separated between different PMOS devices), the bulk nodes of selected PMOS can be tied to different potentials than \\(V_\\mathrm{DD}\\) (e.g., to the source of the PMOS), which is called body biasing. This can be used to adjust the threshold voltage of the PMOS transistors or to avoid the bulk effect (see Section 2.3.1)."
+  },
+  {
+    "objectID": "slides/mosfet.html#sec-mosfet-ac",
+    "href": "slides/mosfet.html#sec-mosfet-ac",
+    "title": "The MOSFET",
+    "section": "2.4 MOSFET AC Operation",
+    "text": "2.4 MOSFET AC Operation"
+  },
+  {
+    "objectID": "slides/mosfet.html#sec-mosfet-ssm",
+    "href": "slides/mosfet.html#sec-mosfet-ssm",
+    "title": "The MOSFET",
+    "section": "2.5 MOSFET Small-Signal Model",
+    "text": "2.5 MOSFET Small-Signal Model"
+  },
+  {
+    "objectID": "slides/mosfet.html#sec-mosfet-scaling",
+    "href": "slides/mosfet.html#sec-mosfet-scaling",
+    "title": "The MOSFET",
+    "section": "2.6 MOSFET Scaling",
+    "text": "2.6 MOSFET Scaling"
+  },
+  {
+    "objectID": "slides/mosfet.html#sec-mosfet-sce",
+    "href": "slides/mosfet.html#sec-mosfet-sce",
+    "title": "The MOSFET",
+    "section": "2.7 MOSFET Short-Channel Effects",
+    "text": "2.7 MOSFET Short-Channel Effects"
+  },
+  {
+    "objectID": "slides/mosfet.html#sec-mosfet-ihp",
+    "href": "slides/mosfet.html#sec-mosfet-ihp",
+    "title": "The MOSFET",
+    "section": "2.8 Simulated Characteristics in IHP SG13",
+    "text": "2.8 Simulated Characteristics in IHP SG13\n\nThe evolution of the FinFET is the nanosheet MOSFET, first introduced at the 3 nm node (and used by all foundries at 2 nm) and shown in Figure 18 (c). One advantage is the even better electrostatic control of the gate over the channel, as the stacked channels are completely wrapped by the gate—hence also called gate-all-around (GAA) MOSFET. In addition, the stacked channels can be either \\(n\\)- or \\(p\\)-type (or mixed), and could even use different materials, like SiGe or GaAs, opening the door to 3D integration."
+  },
+  {
+    "objectID": "slides/mosfet.html#sec-mosfet-sizing",
+    "href": "slides/mosfet.html#sec-mosfet-sizing",
+    "title": "The MOSFET",
+    "section": "2.9 MOSFET Sizing",
+    "text": "2.9 MOSFET Sizing"
+  },
+  {
+    "objectID": "slides/mosfet.html#sec-mosfet-summary",
+    "href": "slides/mosfet.html#sec-mosfet-summary",
+    "title": "The MOSFET",
+    "section": "2.10 Summary",
+    "text": "2.10 Summary"
+  },
+  {
+    "objectID": "slides/mosfet.html#sec-mosfet-si-properties",
+    "href": "slides/mosfet.html#sec-mosfet-si-properties",
+    "title": "The MOSFET",
+    "section": "2.11 Appendix: Silicon Material Properties",
+    "text": "2.11 Appendix: Silicon Material Properties"
+  },
+  {
+    "objectID": "slides/robust.html#sec-robust-circuits",
+    "href": "slides/robust.html#sec-robust-circuits",
+    "title": "Robust Design",
+    "section": "10.1 Robust Circuits and Layouts",
+    "text": "10.1 Robust Circuits and Layouts"
+  },
+  {
+    "objectID": "slides/robust.html#sec-robust-corners",
+    "href": "slides/robust.html#sec-robust-corners",
+    "title": "Robust Design",
+    "section": "10.2 Corner Models",
+    "text": "10.2 Corner Models"
+  },
+  {
+    "objectID": "slides/robust.html#sec-robust-parasitics",
+    "href": "slides/robust.html#sec-robust-parasitics",
+    "title": "Robust Design",
+    "section": "10.3 Include the Parasitics",
+    "text": "10.3 Include the Parasitics"
+  },
+  {
+    "objectID": "slides/robust.html#sec-robust-failure-mode",
+    "href": "slides/robust.html#sec-robust-failure-mode",
+    "title": "Robust Design",
+    "section": "10.4 Failure-Mode Thinking",
+    "text": "10.4 Failure-Mode Thinking"
+  },
+  {
+    "objectID": "slides/robust.html#sec-robust-debug",
+    "href": "slides/robust.html#sec-robust-debug",
+    "title": "Robust Design",
+    "section": "10.5 Debugging of ICs",
+    "text": "10.5 Debugging of ICs"
+  },
+  {
     "objectID": "slides/layout.html#sec-layout-tapeout",
     "href": "slides/layout.html#sec-layout-tapeout",
     "title": "The Layout",
@@ -838,48 +810,6 @@
     "title": "The Layout",
     "section": "4.8 Layout Extraction",
     "text": "4.8 Layout Extraction"
-  },
-  {
-    "objectID": "slides/esd.html#sec-esd-basics",
-    "href": "slides/esd.html#sec-esd-basics",
-    "title": "Electrostatic Discharge and Latch-Up",
-    "section": "9.1 Electrostatic Discharge",
-    "text": "9.1 Electrostatic Discharge\n\nThis chapter covers two reliability hazards that every IC design must handle: electrostatic discharge (ESD), the sudden discharge of statically charged objects into the chip, and latch-up, the unwanted triggering of parasitic bipolar structures in CMOS. The treatment of ESD follows (Amerasekera and Duvvury 2002); overviews of ESD as a reliability concern, including protection structures, and of ESD test methods can be found in (Duvvury and Amerasekera 1993; Ker et al. 2001)."
-  },
-  {
-    "objectID": "slides/esd.html#sec-latchup",
-    "href": "slides/esd.html#sec-latchup",
-    "title": "Electrostatic Discharge and Latch-Up",
-    "section": "9.2 Latch-Up",
-    "text": "9.2 Latch-Up"
-  },
-  {
-    "objectID": "slides/economy.html#sec-economy-price",
-    "href": "slides/economy.html#sec-economy-price",
-    "title": "Economy of Integrated Circuits",
-    "section": "7.1 Selling Price and Total Cost",
-    "text": "7.1 Selling Price and Total Cost\n\nThe manufacturing of ICs is a large-scale business, requiring significant investment in research and development, and usually large volumes are built and sold. It is therefore rewarding to take a look at the economics of integrated circuits."
-  },
-  {
-    "objectID": "slides/economy.html#sec-economy-nre",
-    "href": "slides/economy.html#sec-economy-nre",
-    "title": "Economy of Integrated Circuits",
-    "section": "7.2 Non-Recurring Engineering Cost",
-    "text": "7.2 Non-Recurring Engineering Cost"
-  },
-  {
-    "objectID": "slides/economy.html#sec-economy-recurring",
-    "href": "slides/economy.html#sec-economy-recurring",
-    "title": "Economy of Integrated Circuits",
-    "section": "7.3 Recurring Cost",
-    "text": "7.3 Recurring Cost"
-  },
-  {
-    "objectID": "slides/economy.html#sec-economy-example",
-    "href": "slides/economy.html#sec-economy-example",
-    "title": "Economy of Integrated Circuits",
-    "section": "7.4 An Exemplary Calculation",
-    "text": "7.4 An Exemplary Calculation"
   },
   {
     "objectID": "slides/project.html#sec-project-goals",
@@ -959,6 +889,20 @@
     "text": "12.11 Team and Communication"
   },
   {
+    "objectID": "slides/esd.html#sec-esd-basics",
+    "href": "slides/esd.html#sec-esd-basics",
+    "title": "Electrostatic Discharge and Latch-Up",
+    "section": "9.1 Electrostatic Discharge",
+    "text": "9.1 Electrostatic Discharge\n\nThis chapter covers two reliability hazards that every IC design must handle: electrostatic discharge (ESD), the sudden discharge of statically charged objects into the chip, and latch-up, the unwanted triggering of parasitic bipolar structures in CMOS. The treatment of ESD follows (Amerasekera and Duvvury 2002); overviews of ESD as a reliability concern, including protection structures, and of ESD test methods can be found in (Duvvury and Amerasekera 1993; Ker et al. 2001)."
+  },
+  {
+    "objectID": "slides/esd.html#sec-latchup",
+    "href": "slides/esd.html#sec-latchup",
+    "title": "Electrostatic Discharge and Latch-Up",
+    "section": "9.2 Latch-Up",
+    "text": "9.2 Latch-Up"
+  },
+  {
     "objectID": "slides/technology.html#sec-technology-wafer",
     "href": "slides/technology.html#sec-technology-wafer",
     "title": "IC Technology",
@@ -1029,6 +973,55 @@
     "text": "3.10 Technology Qualification"
   },
   {
+    "objectID": "slides/index.html",
+    "href": "slides/index.html",
+    "title": "Lecture Slides",
+    "section": "",
+    "text": "Slide decks generated from the lecture notes, one per chapter. Press S for speaker notes, C for the chalkboard, and ? for all shortcuts.\n\nIntroduction\nThe MOSFET\nIC Technology\nThe Layout\nIC Packaging\nTesting\nEconomy of Integrated Circuits\nDesign Methodology\nElectrostatic Discharge and Latch-Up\nRobust Design\nSimulation of Integrated Circuits\nProject Management"
+  },
+  {
+    "objectID": "slides/methodology.html#sec-methodology-y",
+    "href": "slides/methodology.html#sec-methodology-y",
+    "title": "Design Methodology",
+    "section": "8.1 The Y-Diagram",
+    "text": "8.1 The Y-Diagram\n\nIn this chapter, basic knowledge of digital and analog circuit design is assumed; we discuss IC-specific design methodology topics which are usually not covered in entry-level courses. A comprehensive treatment of digital VLSI design and its methodology is given in (Weste and Harris 2011). We first introduce a mental model of the design space (the Y-diagram), then survey the available implementation styles and their trade-offs, and finally walk through the concrete design flows—the digital semicustom flow and the analog/mixed-signal custom flow—illustrated throughout with open-source EDA tools."
+  },
+  {
+    "objectID": "slides/methodology.html#sec-methodology-choices",
+    "href": "slides/methodology.html#sec-methodology-choices",
+    "title": "Design Methodology",
+    "section": "8.2 Digital Implementation Choices",
+    "text": "8.2 Digital Implementation Choices"
+  },
+  {
+    "objectID": "slides/methodology.html#sec-methodology-cells",
+    "href": "slides/methodology.html#sec-methodology-cells",
+    "title": "Design Methodology",
+    "section": "8.3 Cell-Based Design",
+    "text": "8.3 Cell-Based Design"
+  },
+  {
+    "objectID": "slides/methodology.html#sec-methodology-flow",
+    "href": "slides/methodology.html#sec-methodology-flow",
+    "title": "Design Methodology",
+    "section": "8.4 The Semicustom Design Flow",
+    "text": "8.4 The Semicustom Design Flow"
+  },
+  {
+    "objectID": "slides/methodology.html#sec-methodology-custom",
+    "href": "slides/methodology.html#sec-methodology-custom",
+    "title": "Design Methodology",
+    "section": "8.5 The Mixed-Signal/Custom Flow",
+    "text": "8.5 The Mixed-Signal/Custom Flow"
+  },
+  {
+    "objectID": "slides/methodology.html#sec-methodology-fpga",
+    "href": "slides/methodology.html#sec-methodology-fpga",
+    "title": "Design Methodology",
+    "section": "8.6 FPGAs",
+    "text": "8.6 FPGAs"
+  },
+  {
     "objectID": "slides/simulation.html#sec-simulation-mna",
     "href": "slides/simulation.html#sec-simulation-mna",
     "title": "Simulation of Integrated Circuits",
@@ -1085,45 +1078,52 @@
     "text": "11.8 Mixed-Signal Simulation"
   },
   {
-    "objectID": "slides/methodology.html#sec-methodology-y",
-    "href": "slides/methodology.html#sec-methodology-y",
-    "title": "Design Methodology",
-    "section": "8.1 The Y-Diagram",
-    "text": "8.1 The Y-Diagram\n\nIn this chapter, basic knowledge of digital and analog circuit design is assumed; we discuss IC-specific design methodology topics which are usually not covered in entry-level courses. A comprehensive treatment of digital VLSI design and its methodology is given in (Weste and Harris 2011). We first introduce a mental model of the design space (the Y-diagram), then survey the available implementation styles and their trade-offs, and finally walk through the concrete design flows—the digital semicustom flow and the analog/mixed-signal custom flow—illustrated throughout with open-source EDA tools."
+    "objectID": "slides/packaging.html#sec-packaging-wafer-prep",
+    "href": "slides/packaging.html#sec-packaging-wafer-prep",
+    "title": "IC Packaging",
+    "section": "5.1 From Wafer to Packaged IC",
+    "text": "5.1 From Wafer to Packaged IC\n\nThe finished wafer is not yet a usable product: the individual dice have to be separated, connected, and protected. This chapter covers the path from the processed wafer to the packaged integrated circuit, the most important package families, thermal design, and the electrical parasitics that packages introduce."
   },
   {
-    "objectID": "slides/methodology.html#sec-methodology-choices",
-    "href": "slides/methodology.html#sec-methodology-choices",
-    "title": "Design Methodology",
-    "section": "8.2 Digital Implementation Choices",
-    "text": "8.2 Digital Implementation Choices"
+    "objectID": "slides/packaging.html#sec-packaging-bonding",
+    "href": "slides/packaging.html#sec-packaging-bonding",
+    "title": "IC Packaging",
+    "section": "5.2 Chip-to-Package Connection",
+    "text": "5.2 Chip-to-Package Connection"
   },
   {
-    "objectID": "slides/methodology.html#sec-methodology-cells",
-    "href": "slides/methodology.html#sec-methodology-cells",
-    "title": "Design Methodology",
-    "section": "8.3 Cell-Based Design",
-    "text": "8.3 Cell-Based Design"
+    "objectID": "slides/packaging.html#sec-packaging-types",
+    "href": "slides/packaging.html#sec-packaging-types",
+    "title": "IC Packaging",
+    "section": "5.3 Package Types",
+    "text": "5.3 Package Types"
   },
   {
-    "objectID": "slides/methodology.html#sec-methodology-flow",
-    "href": "slides/methodology.html#sec-methodology-flow",
-    "title": "Design Methodology",
-    "section": "8.4 The Semicustom Design Flow",
-    "text": "8.4 The Semicustom Design Flow"
+    "objectID": "slides/packaging.html#sec-packaging-thermal",
+    "href": "slides/packaging.html#sec-packaging-thermal",
+    "title": "IC Packaging",
+    "section": "5.4 Thermal Design",
+    "text": "5.4 Thermal Design"
   },
   {
-    "objectID": "slides/methodology.html#sec-methodology-custom",
-    "href": "slides/methodology.html#sec-methodology-custom",
-    "title": "Design Methodology",
-    "section": "8.5 The Mixed-Signal/Custom Flow",
-    "text": "8.5 The Mixed-Signal/Custom Flow"
+    "objectID": "slides/packaging.html#sec-packaging-parasitics",
+    "href": "slides/packaging.html#sec-packaging-parasitics",
+    "title": "IC Packaging",
+    "section": "5.5 Package Parasitics",
+    "text": "5.5 Package Parasitics"
   },
   {
-    "objectID": "slides/methodology.html#sec-methodology-fpga",
-    "href": "slides/methodology.html#sec-methodology-fpga",
-    "title": "Design Methodology",
-    "section": "8.6 FPGAs",
-    "text": "8.6 FPGAs"
+    "objectID": "slides/packaging.html#sec-packaging-qualification",
+    "href": "slides/packaging.html#sec-packaging-qualification",
+    "title": "IC Packaging",
+    "section": "5.6 Package Qualification",
+    "text": "5.6 Package Qualification"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Design of Complex Integrated Circuits",
+    "section": "",
+    "text": "Design of Complex Integrated Circuits\n\n\n\nQuarto Publish\n\n\n(c) 2017-2026 Harald Pretl and co-authors, Department for Integrated Circuits (ICD), Johannes Kepler University, Linz (JKU)\nThis is the material for a graduate-level course on the design of complex integrated circuits, held at JKU under course number 336.048 (“VL Entwurf komplexer integrierter Schaltungen”). Follow this link to access the material.\nThe course covers how integrated circuits are built (MOSFET operation, CMOS technology, layout, packaging, testing, and the economics of chip making) and how they are designed (design methodology, ESD protection, latch-up, robust design techniques, circuit simulation, and project management).\nAll course material is made publicly available and shared under the Apache-2.0 license.\nWe happily accept pull requests to fix typos or add content! If you want to discuss something that is not clear, please open an issue!"
   }
 ]
