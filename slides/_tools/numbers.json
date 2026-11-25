@@ -838,17 +838,22 @@
   },
   "nte-bond-wire-inductance": {
    "chapter": 5,
-   "number": "4",
+   "number": "5",
    "type": "nte"
   },
   "nte-ic-cost": {
    "chapter": 7,
-   "number": "5",
+   "number": "6",
+   "type": "nte"
+  },
+  "nte-layout-wire-rc": {
+   "chapter": 4,
+   "number": "4",
    "type": "nte"
   },
   "nte-mna-example": {
    "chapter": 11,
-   "number": "6",
+   "number": "7",
    "type": "nte"
   },
   "nte-vth-calculation": {
