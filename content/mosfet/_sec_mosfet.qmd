@@ -497,7 +497,7 @@ In most cases, a simplified model is sufficient for hand calculations. Neglectin
 
 Making MOSFETs smaller has benefits for power, performance, and area (PPA). Traditionally, every 2--3 years a scaled (= smaller) CMOS technology node has been introduced. In @fig-technology-trend, the technology nodes are plotted versus their year of first volume production; note the logarithmic axis!
 
-In the beginning, the node name stated the minimum feature size of the given technology, which is usually the minimum gate length ($L_\mathrm{min}$): in a 130 nm technology, $L_\mathrm{min} = 130\,\text{nm}$. This holds well down to about the 90 nm node; from there on the printed gate length is already shorter than the node name (the 65 nm node used a physical gate length of roughly 35 nm), and from the 22/20 nm node onwards the technology name is merely a "label." Since traditionally a scaling factor of $\sqrt{2}$ has been used, the node names reflect this: 350 → 250 → 180 → 130 → 90 → 65 → 45 → 32/28 → 22/20 → 16/14 → 10 → 7 → 5 → 3 → 2 → 1.6 nm.
+In the beginning, the node name stated the minimum feature size of the given technology, which is usually the minimum gate length ($L_\mathrm{min}$): in a 130 nm technology, $L_\mathrm{min} = 130\,\text{nm}$. This holds well down to about the 90 nm node; from there on the printed gate length is already shorter than the node name (the 65 nm node used a physical gate length of roughly 35 nm), and from the 22/20 nm node onwards the technology name is merely a "label." Since traditionally a scaling factor of $\sqrt{2}$ has been used, the node names reflect this: 350 → 250 → 180 → 130 → 90 → 65 → 45 → 32/28 → 22/20 → 16/14 → 10 → 7 → 5 → 3 → 2 → 1.6 → 1.4 → 1.2 nm.
 
 {{< include /content/mosfet/_fig_technology_trend.qmd >}}
 

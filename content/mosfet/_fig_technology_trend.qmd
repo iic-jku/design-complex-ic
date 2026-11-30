@@ -17,7 +17,7 @@ limitations under the License.
 ```{python}
 #| label: fig-technology-trend
 #| echo: false
-#| fig-cap: "CMOS technology scaling trend: minimum feature size (node name) versus year of first volume production, with key technology innovations annotated (data compiled from public sources, e.g., [wikichip.org](https://en.wikichip.org/wiki/technology_node))."
+#| fig-cap: "CMOS technology scaling trend: minimum feature size (node name) versus year of first volume production, with key technology innovations annotated; the 1.6 nm, 1.4 nm, and 1.2 nm points are announced plans (data compiled from public sources, e.g., [wikichip.org](https://en.wikichip.org/wiki/technology_node))."
 
 import numpy as np
 import matplotlib.pyplot as plt
@@ -26,8 +26,9 @@ nodes = [
     (1971, 10000), (1974, 6000), (1977, 3000), (1981, 1500), (1984, 1000),
     (1987, 800), (1990, 600), (1993, 350), (1996, 250), (1999, 180),
     (2001, 130), (2003, 90), (2005, 65), (2007, 45), (2009, 32),
-    (2010, 28), (2012, 22), (2014, 14), (2016, 10), (2018, 7),
-    (2020, 5), (2022, 3), (2025, 2), (2027, 1.6),
+    (2011, 28), (2012, 22), (2014, 14), (2016, 10), (2018, 7),
+    (2020, 5), (2022, 3), (2025, 2), (2027, 1.6), (2028, 1.4),
+    (2029, 1.2),
 ]
 annotations = [
     (1971, 10000, 'silicon gate, PMOS (10 µm)', 'rt'),
@@ -47,7 +48,7 @@ sizes = np.array([n[1] for n in nodes])
 fig, ax = plt.subplots(figsize=(7, 5))
 ax.semilogy(years, sizes, 'o-', color='tab:blue', lw=1.5, ms=4)
 # ideal scaling reference line
-ax.semilogy([1971, 2027], [10000, 1.6], 'r-', lw=1, alpha=0.7)
+ax.semilogy([1971, 2029], [10000, 1.2], 'r-', lw=1, alpha=0.7)
 
 for yr, sz, txt, side in annotations:
     if side == 'r':
