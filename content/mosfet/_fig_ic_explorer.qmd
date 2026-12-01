@@ -80,8 +80,9 @@ body.quarto-dark #icx-root .icx-seg button:focus-visible { outline-color: #adb5b
 .reveal #icx-root i { font-style: italic; }   /* reset by reveal.js */
 .reveal #icx-root input, .reveal #icx-root button { font-size: 16px; }
 .reveal #icx-root .icx-plot svg { min-width: 0; }
-/* the procedure has room to spare beside the plot on a slide */
+/* the procedure has room to spare beside the plot on a slide, and a slightly narrower plot keeps the slide from scrolling */
 .reveal #icx-root .icx-proc { font-size: 1em; row-gap: 0.3em; }
+.reveal #icx-root .icx-grid { grid-template-columns: minmax(0, 48fr) minmax(0, 52fr); }
 </style>
 ```
 
