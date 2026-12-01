@@ -250,7 +250,7 @@ Interactive supply bounce $V = L_\mathrm{eff}\,\Delta i/\Delta t$ of $N$ bond wi
     let s = text(4, 18, `(a) ${alt ? "loop" : "effective"} inductance ${name} (nH)`, "start", "black", FS);
     for (let k = 0; k * ax.step <= ax.hi + 1e-9; k++) {
       const v = k * ax.step;
-      s += line(X0, yv(v), X1, yv(v), GRID) + text(X0 - 7, yv(v) + 4.5, fx(v, dec), "end", "black", FT);
+      s += line(X0, yv(v), X1, yv(v), v === 0 ? "#a6a6a6" : GRID) + text(X0 - 7, yv(v) + 4.5, fx(v, dec), "end", "black", FT);   // zero sits above the frame
     }
     for (let i = 1; i <= NMAX; i++) s += line(xn(i), Y0, xn(i), Y1, GRID) + line(xn(i), Y1, xn(i), Y1 + 4) + text(xn(i), Y1 + 19, String(i), "middle", "black", FT);
     s += text((X0 + X1) / 2, H - 6, `number of wires ${mi("N")}`, "middle", "black", FS);
@@ -325,7 +325,7 @@ Interactive supply bounce $V = L_\mathrm{eff}\,\Delta i/\Delta t$ of $N$ bond wi
   function drawWires(n, sh, cur) {
     const W = 620, H = 196, WY = 116, PY = 166, RW = 7, EQ = 26, BMAX = 62, CX = 350;
     const P = n > 1 ? Math.min(80, 440 / (n - 1)) : 0, xs = Array.from({length: n}, (_, i) => CX + (i - (n - 1) / 2) * P);
-    let s = text(4, 18, `(b) cross-section, share of the current${alt ? " of its group" : ""}`, "start", "black", FS);
+    let s = text(4, 18, `(b) cross-section, share of the ${alt ? "group's " : ""}current`, "start", "black", FS);
     // Key: the supply wires carry the current out of the page (dot), the return wires into it (cross)
     const wire = (x, y, ret, r) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${ret ? ORANGE : BLUE}"/>` + (ret
       ? line(x - 0.5 * r, y - 0.5 * r, x + 0.5 * r, y + 0.5 * r, "white", 1.6) + line(x - 0.5 * r, y + 0.5 * r, x + 0.5 * r, y - 0.5 * r, "white", 1.6)
@@ -359,7 +359,7 @@ Interactive supply bounce $V = L_\mathrm{eff}\,\Delta i/\Delta t$ of $N$ bond wi
       s += `<rect x="${f1(x - 7)}" y="${f1(base - bh[i])}" width="14" height="${f1(bh[i])}" fill="${col}"/>` + text(x, row, `${sh[i]}${U}%`, "middle", col, FT);
       s += wire(x, WY, ret, RW);
     });
-    const aria = `Cross-section of ${n} wires${alt ? ", alternating supply and return" : " in parallel"}, share of the current${alt ? " of its group" : ""} ` +
+    const aria = `Cross-section of ${n} wires${alt ? ", alternating supply and return" : " in parallel"}, share of the ${alt ? "group's " : ""}current ` +
       `from left to right: ${sh.join(", ")} percent.`;
     return svg(W, H, aria, DESC_WIRES, s);
   }
@@ -421,7 +421,7 @@ Interactive supply bounce $V = L_\mathrm{eff}\,\Delta i/\Delta t$ of $N$ bond wi
     root.querySelector(".gbx-readout").innerHTML = readout(m, n, bounce);
     root.querySelector(".gbx-live").textContent = `${n} ${n === 1 ? "wire" : alt ? "wires alternating" : "wires in parallel"}: ${alt ? "loop" : "effective"} inductance ` +
       `${fL(m.Leff)} nH, ${fL(m.ref)} nH ${alt ? "grouped" : "without coupling"}, bounce ${fV(bounce)}, ${share(bounce)} percent of 1.2 V. ` +
-      `Share of the current${alt ? " of its group" : ""} from left to right: ${sh.join(", ")} percent.`;
+      `Share of the ${alt ? "group's " : ""}current from left to right: ${sh.join(", ")} percent.`;
   }
   box.addEventListener("input", update);
   // A released slider or a committed number box ends the hold of the axis
