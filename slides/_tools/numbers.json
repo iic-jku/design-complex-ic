@@ -478,7 +478,7 @@
   },
   "fig-gantt": {
    "chapter": 12,
-   "number": "92",
+   "number": "93",
    "type": "fig"
   },
   "fig-ggnmos": {
@@ -639,6 +639,11 @@
   "fig-nand2-schematic": {
    "chapter": 8,
    "number": "74",
+   "type": "fig"
+  },
+  "fig-newton-raphson-explorer": {
+   "chapter": 11,
+   "number": "91",
    "type": "fig"
   },
   "fig-nmos-clm": {
@@ -813,7 +818,7 @@
   },
   "fig-wbs": {
    "chapter": 12,
-   "number": "91",
+   "number": "92",
    "type": "fig"
   },
   "fig-wdep-phis": {
