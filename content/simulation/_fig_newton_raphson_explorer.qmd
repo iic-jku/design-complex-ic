@@ -49,11 +49,14 @@ limitations under the License.
 #nwr-root .nwr-table { width: 100%; margin: 0.3em 0 0; border-collapse: collapse; font-size: 0.85em; font-variant-numeric: tabular-nums; }
 #nwr-root .nwr-table th, #nwr-root .nwr-table td { padding: 0.1em 0.45em; border-bottom: 1px solid rgba(128, 128, 128, 0.35); text-align: right; white-space: nowrap; }
 #nwr-root .nwr-table th { font-weight: 600; }
-#nwr-root .nwr-table th:last-child, #nwr-root .nwr-table td:last-child { text-align: left; }
+#nwr-root .nwr-table th:nth-child(3), #nwr-root .nwr-table td:nth-child(3) { text-align: left; }
 #nwr-root .nwr-table tr.nwr-now td { background: rgba(128, 128, 128, 0.14); }
 #nwr-root .nwr-readout { font-size: 0.9em; margin: 0.4em 0 0; }
 #nwr-root .nwr-ok { color: #4a7a2c; }
 #nwr-root .nwr-bad { color: #b04a46; }
+/* the gray of the present row takes the status colors below 4.5:1, so they are a little darker there */
+#nwr-root tr.nwr-now .nwr-ok { color: #3f6b24; }
+#nwr-root tr.nwr-now .nwr-bad { color: #a3403c; }
 body.quarto-dark #nwr-root .nwr-ok { color: #93c572; }
 body.quarto-dark #nwr-root .nwr-bad { color: #f08a80; }
 body.quarto-dark #nwr-root .btn:not(.active) { color: #adb5bd; border-color: #adb5bd; }
@@ -67,6 +70,8 @@ body.quarto-dark #nwr-root .btn:not(.active) { color: #adb5bd; border-color: #ad
 @container (max-width: 520px) {
   #nwr-root .nwr-controls { grid-template-columns: minmax(6em, 1fr) 5.5em; }
   #nwr-root .nwr-controls label { grid-column: 1 / -1; }
+  #nwr-root .nwr-table { font-size: 0.75em; }
+  #nwr-root .nwr-table th, #nwr-root .nwr-table td { padding: 0.1em 0.25em; }
 }
 /* Wide container (the slide): the I/V plane on the left, error plot and table on the right */
 @container (min-width: 960px) {
@@ -75,8 +80,6 @@ body.quarto-dark #nwr-root .btn:not(.active) { color: #adb5bd; border-color: #ad
   #nwr-root .nwr-grid { grid-template-columns: minmax(0, 600fr) minmax(0, 560fr); }
   #nwr-root .nwr-a, #nwr-root .nwr-b, #nwr-root .nwr-tbl { max-width: none; }
 }
-/* The legend under the figure is book-only (speaker notes in the deck) */
-.nwr-legend { font-size: 0.9em; }
 .reveal #nwr-root { font-size: 17px; }
 .reveal #nwr-root i { font-style: italic; }   /* reset by reveal.js */
 .reveal #nwr-root .nwr-a svg, .reveal #nwr-root .nwr-b svg { min-width: 0; }
@@ -147,7 +150,8 @@ Interactive Newton-Raphson iteration for a diode in series with a resistor (illu
     return {it, N: it.length - 1, conv: it[it.length - 1].conv};
   }
 
-  // Printing: a thin space before units, a real minus, SI prefixes down to f, powers of ten beyond
+  // Printing: a thin space before units, a real minus, SI prefixes down to a (atto, the smallest currents of the readout), powers of
+  // ten beyond
   const U = "\u2009";
   const num = (x, d) => { const r = Math.round(x * 10 ** d) / 10 ** d; return (r < 0 ? "−" : "") + Math.abs(r).toFixed(d); };
   const fv = v => num(v, 7);
@@ -156,7 +160,7 @@ Interactive Newton-Raphson iteration for a diode in series with a resistor (illu
     const a = Math.abs(x), s = x < 0 ? "−" : "";
     let e = Math.floor(Math.log10(a)), m = +(a / 10 ** e).toPrecision(d);
     if (m >= 10) { m /= 10; e++; }
-    if (e >= -15 && e < 3) { const k = Math.floor(e / 3) * 3; return s + (m * 10 ** (e - k)).toPrecision(d) + U + "fpnµm "[k / 3 + 5].trim() + unit; }
+    if (e >= -18 && e < 3) { const k = Math.floor(e / 3) * 3; return s + (m * 10 ** (e - k)).toPrecision(d) + U + "afpnµm "[k / 3 + 6].trim() + unit; }
     const x10 = String(e).replace("-", "−");
     return s + m.toFixed(d - 1) + "·10" + (svg ? `<tspan dy="-6" font-size="75%">${x10}</tspan><tspan dy="6">\u200b</tspan>` : `<sup>${x10}</sup>`) + U + unit;
   }
@@ -216,7 +220,7 @@ Interactive Newton-Raphson iteration for a diode in series with a resistor (illu
     return ps;
   };
   // Candidates around a marker: right, left, above, below, then the same farther out
-  const around = (x, y, w, r) => [0, 14].flatMap(d => [[x + r + 3 + d, y - r - d, "start", w], [x - r - 3 - d, y - r - d, "end", w], [x + r + 3 + d, y + r + 13 + d, "start", w],
+  const around = (x, y, w, r) => [0, 14, 28].flatMap(d => [[x + r + 3 + d, y - r - d, "start", w], [x - r - 3 - d, y - r - d, "end", w], [x + r + 3 + d, y + r + 13 + d, "start", w],
     [x - r - 3 - d, y + r + 13 + d, "end", w], [x, y - r - 6 - d, "middle", w], [x, y + r + 17 + d, "middle", w], [x + r + 5 + d, y + 5, "start", w], [x - r - 5 - d, y + 5, "end", w]]);
   // Candidates beside a curve (a list of points at most 3 units apart): at fractions of its length, the label box on either side,
   // centered on the normal just far enough to clear the local direction of the curve
@@ -276,6 +280,10 @@ Interactive Newton-Raphson iteration for a diode in series with a resistor (illu
     let aria;
     if (k === 0) {
       aria = `I/V plane before the first iteration: start guess v0 = ${num(it[0].v, 2)} V`;
+      // a dotted line from i = 0 up to the start point on the diode curve, or up to the top of the plot
+      const x0 = X(it[0].v), yTop = Math.max(Y(iD(it[0].v)), A.Y0);
+      c += line(x0, Y(0), x0, yTop, BLUE, 1.4, "2 3");
+      track([[x0, Y(0)], [x0, yTop]], pts);
       touch(it[0].u, sym("v", "0"), 0);
     } else {
       const p = it[k - 1], r = it[k], u = p.u, i0 = iD(u), g = r.g;
@@ -297,8 +305,11 @@ Interactive Newton-Raphson iteration for a diode in series with a resistor (illu
         if (p.lim) {
           const ya = (A.Y1 + Y(0)) / 2, xu = X(u), dir = Math.sign(xu - xp);
           m += line(xp, ya, xu - 6 * dir, ya, RED, 1.8) + head(xu, ya, dir, 0, RED);
+          // its label sits on a long arrow (the halo cuts the line), so the arrow is no obstacle for it, but for every other label
+          const own = pts.slice(), at = f => xp + (xu - xp) * f;
           track([[xp, ya], [xu, ya]], pts);
-          marks.push({pr: 6, s: "pnjlim", col: RED, cands: [[(xp + xu) / 2, ya - 7, "middle", 40], [Math.max(xp, xu) + 8, ya + 5, "start", 40], [Math.min(xp, xu) - 8, ya + 5, "end", 40]]});
+          const on = Math.abs(xu - xp) > 70 ? [0.5, 0.25, 0.75].map(f => [at(f), ya + 5, "middle", 40]) : [];
+          marks.push({pr: 6, s: "pnjlim", col: RED, pts: own, cands: [...on, [at(0.5), ya - 7, "middle", 40], [Math.max(xp, xu) + 8, ya + 5, "start", 40], [Math.min(xp, xu) - 8, ya + 5, "end", 40]]});
         }
       }
       ring(xv, yv, 5, "black", "white", 1.5);
@@ -309,7 +320,7 @@ Interactive Newton-Raphson iteration for a diode in series with a resistor (illu
       {pr: 3, s: "load line", col: ORANGE, cands: beside(lP, 60, [0.75, 0.6, 0.45, 0.88, 0.3, 0.15, 0.95, 0.05, 0.1, 0.2, 0.25, 0.35, 0.4, 0.5, 0.55, 0.65, 0.7, 0.8, 0.85, 0.9])});
     // Labels by priority, a label without a free place is left out
     for (const q of marks.sort((a, b) => a.pr - b.pr)) {
-      const ok = place(q.cands || around(q.x, q.y, q.w, q.r), pts, boxes, fr);
+      const ok = place(q.cands || around(q.x, q.y, q.w, q.r), q.pts || pts, boxes, fr);
       if (ok) lab += text(ok[0], ok[1], q.s, ok[2], q.col || "black", FS, true);
     }
     s += `<defs><clipPath id="nwr-clip"><rect x="${A.X0}" y="${A.Y0}" width="${A.X1 - A.X0}" height="${A.Y1 - A.Y0}"/></clipPath></defs>` +
@@ -354,21 +365,21 @@ Interactive Newton-Raphson iteration for a diode in series with a resistor (illu
     return svg(B.W, B.H, `Error per iteration on a log axis up to iteration ${k}: error ${e.toExponential(1).replace("-", "\u2212")} V`, DESC_B, s);
   }
 
-  // Table of the last six steps, with the two tests of ngspice and the verdict
+  // Table of the last six steps: the verdict next to v_n (so it stays in view on a phone), then the two tests of ngspice
   const ok = (good, t) => `<span class="nwr-${good ? "ok" : "bad"}">${t}</span>`;
   const absD = s => `<span class="nwr-tm">|Δ</span><i>${s}</i><span class="nwr-tm">|</span>`;
   function drawTable() {
     const k = st.k, it = run.it, n0 = Math.max(0, k - 5);
-    let h = `<table class="nwr-table"><thead><tr><th><i>n</i></th><th><i>v</i><sub><i>n</i></sub> (V)</th><th>${absD("v")}</th><th>tolerance</th>` +
-      `<th>${absD("i")}</th><th>tolerance</th><th>converged</th></tr></thead><tbody>`;
+    let h = `<table class="nwr-table" aria-label="The last six iterations with the voltage test and the current test of ngspice"><thead><tr>` +
+      `<th><i>n</i></th><th><i>v</i><sub><i>n</i></sub> (V)</th><th>converged</th><th>${absD("v")}</th><th>tolerance</th><th>${absD("i")}</th><th>tolerance</th></tr></thead><tbody>`;
     for (let n = n0; n < n0 + 6; n++) {
       const r = it[n];
       if (!r || n > k) { h += `<tr><td>\u00a0</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`; continue; }
       h += `<tr${n === k ? ` class="nwr-now"` : ""}><td>${n}</td><td>${fv(r.v)}</td>`;
-      if (!n) { h += `<td></td><td></td><td></td><td></td><td>start</td></tr>`; continue; }
+      if (!n) { h += `<td>start</td><td></td><td></td><td></td><td></td></tr>`; continue; }
       const dV = digits(r.dv, r.tv), dI = digits(r.di, r.ti);
-      h += `<td>${ok(r.okV, si(r.dv, "V", dV))}</td><td>${si(r.tv, "V", dV)}</td><td>${ok(r.okI, si(r.di, "A", dI))}</td><td>${si(r.ti, "A", dI)}</td>` +
-        `<td>${r.conv ? ok(true, "yes") : ok(false, n === 1 ? "no, first" : r.limited ? "no, limited" : "no")}</td></tr>`;
+      h += `<td>${r.conv ? ok(true, "yes") : ok(false, n === 1 ? "no, first" : r.limited ? "no, limited" : "no")}</td>` +
+        `<td>${ok(r.okV, si(r.dv, "V", dV))}</td><td>${si(r.tv, "V", dV)}</td><td>${ok(r.okI, si(r.di, "A", dI))}</td><td>${si(r.ti, "A", dI)}</td></tr>`;
     }
     return h + "</tbody></table>";
   }
@@ -390,7 +401,7 @@ Interactive Newton-Raphson iteration for a diode in series with a resistor (illu
     draw();
   }
   const runText = () => run.conv ? ok(true, `converged after ${run.N} iterations`) :
-    ok(false, `no convergence within <code>itl1</code> = ${ITL1} iterations, ngspice would now try <code>GMIN</code> stepping`);
+    ok(false, `no convergence within ${ITL1} iterations (the limit <code>itl1</code> of ngspice)`);
   function draw() {
     const k = st.k, it = run.it, r = it[k];
     root.querySelector(".nwr-a").innerHTML = drawA();
@@ -438,6 +449,8 @@ Interactive Newton-Raphson iteration for a diode in series with a resistor (illu
   range.addEventListener("change", () => compute(false));
   box.addEventListener("input", () => { const x = parseFloat(box.value); if (Number.isFinite(x)) setV0(x, box, true); });
   box.addEventListener("change", () => { box.value = st.v0.toFixed(2); compute(false); });
+  // a tap on the slider can leave the focus in the box, where no change event follows: normalize it when it loses the focus
+  box.addEventListener("blur", () => { box.value = st.v0.toFixed(2); });
   ctl.addEventListener("click", ev => {
     const b = ev.target.closest("button");
     if (!b) return;
@@ -449,14 +462,14 @@ Interactive Newton-Raphson iteration for a diode in series with a resistor (illu
   const act = {start: () => go(0), back: () => go(st.k - 1), next: () => go(st.k + 1), end: () => go(run.N)};
   steps.addEventListener("click", ev => { const b = ev.target.closest("[data-step]"); if (b) act[b.dataset.step](); });
   // Keys that reveal.js uses stay with the inputs, which handle them, Space and Enter stay with the buttons, and the arrow keys step
-  // through the iterations on a focused step button
+  // through the iterations on any focused button of the figure
   const NAV = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
   root.addEventListener("keydown", ev => {
     if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
     const t = ev.target;
     if (t.tagName === "INPUT" && NAV.includes(ev.key)) ev.stopPropagation();
     else if (t.tagName === "BUTTON" && (ev.key === " " || ev.key === "Enter")) ev.stopPropagation();
-    else if (t.dataset && t.dataset.step && (ev.key === "ArrowLeft" || ev.key === "ArrowRight")) {
+    else if (t.tagName === "BUTTON" && (ev.key === "ArrowLeft" || ev.key === "ArrowRight")) {
       ev.stopPropagation(); ev.preventDefault();
       go(st.k + (ev.key === "ArrowRight" ? 1 : -1));
     }
@@ -467,19 +480,17 @@ Interactive Newton-Raphson iteration for a diode in series with a resistor (illu
 ```
 
 ::: {.content-hidden when-format="revealjs"}
-::: {.nwr-legend}
-The figure solves the node equation of a voltage source $V_\mathrm{s}$ that drives a diode through a resistor $R$, $f(v) = (V_\mathrm{s} - v)/R - I_\mathrm{S} (e^{v/\VT} - 1) = 0$, which is @eq-dc-nonlinear with the diode voltage $v$ as the only unknown. The diode follows the ideal exponential law with the saturation current $I_\mathrm{S}$ (the diode of SPICE with emission coefficient 1 and no series resistance), which this book does not derive, but which has the form of the weak-inversion current in @sec-mosfet-subthreshold. $V_\mathrm{s} = 5\,\text{V}$, $R = 1\,\text{k}\Omega$, and $I_\mathrm{S} = 10\,\text{fA}$ (the default of the ngspice diode model) are illustrative, $\VT = 25.8\,\text{mV}$ is the thermal voltage at 300 K of @sec-mosfet-subthreshold, and the solution is $v^* = 0.6912\,\text{V}$. Iteration $n$ replaces the diode by its companion model at a voltage $u$, the conductance $G_\mathrm{eq} = (I_\mathrm{S}/\VT)\, e^{u/\VT}$ in parallel with the current source $I_\mathrm{eq} = i_\mathrm{D}(u) - G_\mathrm{eq} u$, and the linear circuit gives $v_n$. Without limiting, $u = v_{n-1}$, and this is the Newton step $v_n = v_{n-1} - f(v_{n-1})/f'(v_{n-1})$ of the text.
+The figure solves the node equation of a voltage source $V_\mathrm{s}$ that drives a diode through a resistor $R$, $f(v) = (V_\mathrm{s} - v)/R - I_\mathrm{S} (e^{v/\VT} - 1) = 0$, which is @eq-dc-nonlinear with the diode voltage $v$ as the only unknown. The diode follows the ideal exponential law with the saturation current $I_\mathrm{S}$ (the diode of SPICE with emission coefficient 1 and no series resistance). $V_\mathrm{s} = 5\,\text{V}$, $R = 1\,\text{k}\Omega$, and $I_\mathrm{S} = 10\,\text{fA}$ (the default of the ngspice diode model) are illustrative, $\VT = 25.8\,\text{mV}$ is the thermal voltage at 300 K of @sec-mosfet-subthreshold, and the solution is $v^* = 0.6912\,\text{V}$. Iteration $n$ replaces the diode by its companion model at a voltage $u$, the conductance $G_\mathrm{eq} = (I_\mathrm{S}/\VT)\, e^{u/\VT}$ in parallel with the current source $I_\mathrm{eq} = i_\mathrm{D}(u) - G_\mathrm{eq} u$, and the linear circuit gives $v_n$. Without limiting, $u = v_{n-1}$, and this is the Newton step $v_n = v_{n-1} - f(v_{n-1})/f'(v_{n-1})$ of the text.
 
-The slider sets the start guess $v_0$, the guess that a `.nodeset` provides, the toggle switches the junction limiting on, and the `RELTOL` buttons choose the relative tolerance. Start, Back, Next, and Run to end move through the iterations of the run, and on a focused step button, the arrow keys do the same.
+The slider sets the start guess $v_0$, the guess that a `.nodeset` provides, the toggle switches the junction limiting on, and the `RELTOL` buttons choose the relative tolerance. Start, Back, Next, and Run to end move through the iterations of the run, and on a focused button of the figure, the arrow keys do the same.
 
-Panel (a) shows the diode characteristic $i_\mathrm{D}(v)$ (blue) and the load line $(V_\mathrm{s} - v)/R$ (orange), which cross at $v^*$. The companion model of the present iteration is the tangent to the diode characteristic at $u$ (green, its touch point as a blue ring), and it crosses the load line at the new estimate $v_n$ (black dot, the one before as a circle, older ones in gray). Where the touch point lies far above the plot, an arrow at the top marks where the tangent leaves the plot, and the diode current at $u$ is printed above it. The red arrow below $i = 0$ shows how the limiting moved the diode voltage from $v_{n-1}$ to $u$. The axes fit the whole run, so they stay while you step through it. The readout prints $u$, $i_\mathrm{D}(u)$, $G_\mathrm{eq}$, $I_\mathrm{eq}$, and $v_n$ as computed. After a jump to $V_\mathrm{s}$, the diode current exceeds $10^{70}\,\text{A}$, which double precision still holds (up to about 18 V across the diode).
+Panel (a) shows the diode characteristic $i_\mathrm{D}(v)$ (blue) and the load line $(V_\mathrm{s} - v)/R$ (orange), which cross at $v^*$. The companion model of the present iteration is the tangent to the diode characteristic at $u$ (green, its touch point as a blue ring), and it crosses the load line at the new estimate $v_n$ (black dot, the one before as a circle, older ones in gray). Where the touch point lies far above the plot, an arrow at the top marks where the tangent leaves the plot, and the diode current at $u$ is printed above it. Before the first iteration, a dotted blue line marks $v_0$, with such an arrow where its diode current lies above the plot. The red arrow below $i = 0$ shows how the limiting moved the diode voltage from $v_{n-1}$ to $u$. The readout prints $u$, $i_\mathrm{D}(u)$, $G_\mathrm{eq}$, $I_\mathrm{eq}$, and $v_n$.
 
-Junction limiting follows `DEVpnjlim` of ngspice with $V_\mathrm{crit} = \VT \ln\!\big(\VT/(\sqrt{2}\, I_\mathrm{S})\big) = 0.728\,\text{V}$: when the new voltage lies above $V_\mathrm{crit}$ and more than $2\VT$ above the last diode voltage, the rise $\Delta v$ is cut to $\VT \big(2 + \ln(\Delta v/\VT - 2)\big)$ (from a last diode voltage of 0, the new one becomes $\VT \ln(v/\VT)$), so the diode current rises by the factor $e^2 (\Delta v/\VT - 2)$ instead of $e^{\Delta v/\VT}$.
+Junction limiting follows `DEVpnjlim` of ngspice with $V_\mathrm{crit} = \VT \ln\!\big(\VT/(\sqrt{2}\, I_\mathrm{S})\big) = 0.728\,\text{V}$: when $v_{n-1}$ lies above $V_\mathrm{crit}$ and more than $2\VT$ above the last linearization voltage $u'$, the diode is linearized at $u = u' + \VT \big(2 + \ln((v_{n-1} - u')/\VT - 2)\big)$ instead (at $u = \VT \ln(v_{n-1}/\VT)$ after $u' = 0$), so its current rises by the factor $e^2 \big((v_{n-1} - u')/\VT - 2\big)$ instead of $e^{(v_{n-1} - u')/\VT}$. ngspice always applies this limiting, the off position shows the plain iteration of the text.
 
-Panel (b) shows on a log axis the error $|v_n - v^*|$ (black), which the simulator does not know, the step $|v_n - v_{n-1}|$, which it tests (blue), and the tolerance of the voltage test (dashed). Close to the solution, the error roughly squares from one iteration to the next, $|v_{n} - v^*| \approx |v_{n-1} - v^*|^2/(2\VT)$, which is the quadratic convergence of the text. Errors below $10^{-14}\,\text{V}$ sit on the bottom edge as triangles. The table lists the last six iterations with the two tests of ngspice. The node voltage passes if $|v_n - v_{n-1}| \le \mathtt{RELTOL} \cdot \max(|v_{n-1}|, |v_n|) + \mathtt{VNTOL}$, and the current $i = (V_\mathrm{s} - v)/R$ through the source, an unknown of the MNA, passes if $|i_n - i_{n-1}| \le \mathtt{RELTOL} \cdot \max(|i_{n-1}|, |i_n|) + \mathtt{ABSTOL}$, with `VNTOL` and `ABSTOL` at their defaults. With $\mathtt{RELTOL} = 0.01$, a step of $\VT$ passes the voltage test above about 2.6 V, and it is the current test that keeps the iteration going. As in ngspice, neither the first iteration nor one whose diode voltage was limited counts as converged, and the run stops after $\mathtt{itl1} = 100$ iterations, the default of ngspice for the operating point. ngspice would then try `GMIN` stepping and source stepping.
+Panel (b) shows on a log axis the error $|v_n - v^*|$ (black), which the simulator does not know, the step $|\Delta v| = |v_n - v_{n-1}|$, which it tests (blue), and the tolerance of the voltage test (dashed). Close to the solution, the error roughly squares from one iteration to the next, $|v_{n} - v^*| \approx |v_{n-1} - v^*|^2/(2\VT)$, which is the quadratic convergence of the text. Errors below $10^{-14}\,\text{V}$ sit on the bottom edge as triangles. The table lists the last six iterations with the two tests of ngspice. The node voltage passes if $|\Delta v| \le \mathtt{RELTOL} \cdot \max(|v_{n-1}|, |v_n|) + \mathtt{VNTOL}$, and the current $i = (V_\mathrm{s} - v)/R$ through the source, an unknown of the MNA, passes if $|\Delta i| = |i_n - i_{n-1}| \le \mathtt{RELTOL} \cdot \max(|i_{n-1}|, |i_n|) + \mathtt{ABSTOL}$, with `VNTOL` and `ABSTOL` at their defaults. With $\mathtt{RELTOL} = 0.01$, a step of $\VT$ passes the voltage test above about 2.6 V, and it is the current test that keeps the iteration going. As in ngspice, neither the first iteration nor one whose diode voltage was limited counts as converged, and the run stops after $\mathtt{itl1} = 100$ iterations, the default of ngspice for the operating point.
 
-The figure runs a plain Newton iteration from $v_0$. ngspice holds a node with a `.nodeset` at its value for the first two iterations, and without one, it linearizes the diode at $V_\mathrm{crit}$ in the first iteration, which comes close to a start at $v_0 = 0.73\,\text{V}$ with limiting on. `GMIN` in parallel with the diode is left out, at $10^{-12}\,\text{S}$ it hardly matters here.
-:::
+The figure runs a plain Newton iteration from $v_0$. ngspice holds a node with a `.nodeset` at its value for at least the first two iterations, which for a start up to about $V_\mathrm{crit}$ adds two iterations to the count of the figure with limiting on. Without a `.nodeset`, ngspice linearizes the diode at $V_\mathrm{crit}$ in the first iteration, which comes close to a start at $v_0 = 0.73\,\text{V}$ with limiting on. `GMIN` in parallel with the diode is left out, at $10^{-12}\,\text{S}$ it hardly matters here.
 :::
 :::
 
