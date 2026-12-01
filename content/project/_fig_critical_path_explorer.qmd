@@ -35,7 +35,7 @@ limitations under the License.
 #cpm-root .cpm-gantt { grid-area: gantt; }
 #cpm-root .cpm-plan { grid-area: plan; }
 #cpm-root .cpm-tablebox { grid-area: table; overflow-x: auto; }
-#cpm-root .cpm-net, #cpm-root .cpm-gantt { overflow-x: auto; max-width: 640px; }
+#cpm-root .cpm-net, #cpm-root .cpm-gantt { overflow-x: auto; }
 #cpm-root .cpm-net svg, #cpm-root .cpm-gantt svg { display: block; width: 100%; height: auto; min-width: 520px; }
 #cpm-root svg text { font-family: Arial, Helvetica, sans-serif; }
 #cpm-root p { margin: 0; }
@@ -48,9 +48,17 @@ body.quarto-dark #cpm-root .cpm-btn { border-color: #adb5bd; }
 body.quarto-dark #cpm-root .cpm-btn[aria-pressed="true"] { background: #adb5bd; border-color: #adb5bd; color: #002b36; }
 body.quarto-dark #cpm-root .cpm-btn:focus-visible { outline-color: #93b4e0; }
 #cpm-root .cpm-kicker { font-weight: 600; margin: 0.4em 0 0.15em; }
-/* room for two lines of formulas, so that plan and table do not jump while stepping */
-#cpm-root .cpm-formula { min-height: 3em; line-height: 1.5; }
+#cpm-root .cpm-formula { line-height: 1.5; }
+/* The texts of all steps share one grid cell and only the current one is visible: the box keeps the height of the longest
+   step at any width, so that plan and table do not jump while stepping */
+#cpm-root .cpm-steps { display: grid; }
+#cpm-root .cpm-steps > div { grid-area: 1 / 1; }
+#cpm-root .cpm-steps > div:not(.cpm-now) { visibility: hidden; }
 #cpm-root .cpm-plan label { margin: 0; }
+/* the week box is dimmed while the deadline is off, on the tint in both themes (the dark theme's box is light gray) */
+#cpm-root [data-k="dlOn"][aria-pressed="false"] ~ label, #cpm-root [data-k="dlOn"][aria-pressed="false"] ~ .cpm-num { color: #616161; }
+#cpm-root [data-k="dlOn"][aria-pressed="false"] ~ .cpm-num { background-color: transparent; }
+body.quarto-dark #cpm-root [data-k="dlOn"][aria-pressed="false"] ~ label, body.quarto-dark #cpm-root [data-k="dlOn"][aria-pressed="false"] ~ .cpm-num { color: #8f9aa3; }
 /* Bootstrap's form-control would make every table row as tall as a full-size input */
 #cpm-root .cpm-num { display: inline-block; width: 3.8em; height: auto; min-height: 0; padding: 0.05em 0.3em; font: inherit; line-height: 1.3; }
 #cpm-root .cpm-table { width: 100%; margin: 0; border-collapse: collapse; font-size: 0.95em; }
@@ -75,12 +83,9 @@ body.quarto-dark #cpm-root .cpm-table td.cpm-new { box-shadow: inset 0 0 0 2px #
 }
 @container (min-width: 1000px) {
   #cpm-root .cpm-grid { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); grid-template-areas: "net nav" "net plan" "gantt table"; }
-  #cpm-root .cpm-net, #cpm-root .cpm-gantt { max-width: none; }
   #cpm-root .cpm-table .cpm-desc { display: none; }
 }
-/* The legend under the figure is book-only (speaker notes in the deck) */
-.cpm-legend { font-size: 0.9em; }
-.reveal #cpm-root { font-size: 16px; }
+.reveal #cpm-root { font-size: 18px; }
 .reveal #cpm-root .cpm-grid { gap: 0.4em 1.2em; }
 .reveal #cpm-root .cpm-net svg, .reveal #cpm-root .cpm-gantt svg { min-width: 0; }
 .reveal #cpm-root .cpm-btn { background: white; color: #343a40; }
@@ -139,7 +144,7 @@ Interactive critical path method on the project of @tbl-project-cpm: forward and
   // Forward and backward pass over the network plus an optional extra link [u, v]. The tasks are taken in topological order,
   // alphabetical among the ready ones, which is A to G for the network of the table. Without a deadline the backward pass starts
   // from the project end, with one from the deadline. The critical path is the chain of tasks with the smallest float: zero
-  // without a deadline, negative when the deadline comes before the project end.
+  // without a deadline, negative when the deadline comes before the project end, positive when it comes after.
   function cpm(d, link, dl) {
     const pred = Object.fromEntries(TASKS.map(t => [t.id, [...t.pred]]));
     if (link) pred[link[1]].push(link[0]);
@@ -250,7 +255,7 @@ Interactive critical path method on the project of @tbl-project-cpm: forward and
         [b ? num(p.LS[t]) : "", fin ? num(p.FL[t]) : "", b ? num(p.LF[t]) : ""],
         {hl, stroke: cur ? ORANGE : crit ? RED : "black", sw: cur ? 3 : crit ? 2.4 : 1.2, fcol: crit || p.FL[t] < 0 ? RED : "", fbold: crit});
     }
-    const aria = `Network of the tasks A to G at step ${k + 1} of ${LAST + 1}.` + (fin ? ` Critical path ${p.paths.map(q => q.join(", ")).join(" and ")}.` : "");
+    const aria = `Network of the tasks A to G at step ${k + 1} of ${LAST + 1}.` + (fin ? ` ${pathText(p)}.` : "");
     return svg(NW, NH, aria, DESC_NET, s);
   }
 
@@ -292,9 +297,13 @@ Interactive critical path method on the project of @tbl-project-cpm: forward and
     return svg(GW, GH, aria, DESC_GANTT, s);
   }
 
-  // Formulas of a step: ES, EF, LS, LF in the TeX font as in eq-project-float, the task as an upright subscript
+  // Formulas of a step: the symbols ES, EF, LS, LF and Float in the TeX font as in eq-project-float, the task as an upright
+  // subscript, numbers, operators, max and min in the page font
   const V = (n, t) => `<span class="cpm-tm">${n}</span><sub>${t}</sub>`, M = s => `<span class="cpm-tm">${s}</span>`;
-  const fn = (op, n, ts) => M(op + "(") + ts.map(t => V(n, t)).join(M(", ")) + M(")");
+  const fn = (op, n, ts) => `${op}(` + ts.map(t => V(n, t)).join(", ") + ")";
+  // The critical path is the chain of tasks with the smallest float. With a deadline that float need not be zero, so the text names the rule.
+  const pathText = p => `Critical path${p.paths.length > 1 ? "s" : ""} ` + (st.dlOn ? `(smallest float, ${num(p.minF)}): ` : "") +
+    p.paths.map(q => q.join("–")).join(" and ");
   function stepText(p, k) {
     const s0 = stepOf(k, p), kick = `Step ${k + 1} of ${LAST + 1}: `, t = s0.t;
     if (s0.ph === "start") {
@@ -319,24 +328,26 @@ Interactive critical path method on the project of @tbl-project-cpm: forward and
       return {kick: kick + `backward pass, task ${t}`, html: `${h1}<br>${V("LS", t)} = ${V("LF", t)} ${MINUS} ${d} = ${num(p.LS[t])}`,
         plain: `${p1}. LS of ${t} = ${lf} ${MINUS} ${d} = ${num(p.LS[t])}.`};
     }
-    const f = p.minF, paths = p.paths.map(q => q.join("–")).join(" and ");
-    const verdict = !st.dlOn ? `tapeout in week ${p.end}` : f < 0 ? `the plan misses the deadline in week ${st.dl} by ${weeks(-f)}`
+    const f = p.minF;
+    const verdict = f < 0 ? `the plan misses the deadline in week ${st.dl} by ${weeks(-f)}`
       : f === 0 ? `tapeout in week ${p.end}, on the deadline` : `tapeout in week ${p.end}, ${weeks(f)} before the deadline`;
-    const h2 = `Critical path${p.paths.length > 1 ? "s" : ""} ${paths} with float ${num(f)}: ` + (st.dlOn && f < 0 ? `<span class="cpm-bad">${verdict}</span>` : verdict) + ".";
-    return {kick: kick + "float and critical path", html: `${M(`Float = LS ${MINUS} ES = LF ${MINUS} EF`)}<br>${h2}`, plain: h2.replace(/<[^>]+>/g, "")};
+    const h2 = pathText(p) + (!st.dlOn ? ` with float 0: tapeout in week ${p.end}.` : ", " + (f < 0 ? `<span class="cpm-bad">${verdict}</span>` : verdict) + ".");
+    return {kick: kick + "float and critical path", html: `${M("Float")} = ${M("LS")} ${MINUS} ${M("ES")} = ${M("LF")} ${MINUS} ${M("EF")}<br>${h2}`,
+      plain: h2.replace(/<[^>]+>/g, "")};
   }
 
   // Controls: stepper, plan and the table with one duration box per task
   const btn = (attr, label) => `<button type="button" class="cpm-btn" ${attr}>${label}</button>`;
   root.querySelector(".cpm-nav").innerHTML = `<div class="cpm-buttons" role="group" aria-label="Steps of the critical path method">` +
     btn(`data-go="first"`, "« Start") + btn(`data-go="back"`, "‹ Back") + btn(`data-go="next"`, "Next ›") + btn(`data-go="last"`, "Result »") +
-    `</div><p class="cpm-kicker"></p><p class="cpm-formula"></p>`;
+    `</div><div class="cpm-steps">${`<div><p class="cpm-kicker"></p><p class="cpm-formula"></p></div>`.repeat(LAST + 1)}</div>`;
   root.querySelector(".cpm-plan").innerHTML = btn(`data-k="dlOn" aria-pressed="false"`, "Tapeout deadline") +
     `<label for="cpm-dl">in week</label><input type="number" id="cpm-dl" class="form-control form-control-sm cpm-num" data-k="dl" ` +
-    `min="${DL.lo}" max="${DL.hi}" step="1" value="${st.dl}" aria-label="Tapeout deadline in weeks">` +
+    `min="${DL.lo}" max="${DL.hi}" step="1" value="${st.dl}" aria-label="Week of the tapeout deadline">` +
     btn(`data-k="same" aria-pressed="false"`, "B and C by the same designer") + `<span class="cpm-order"></span>` + btn(`data-k="reset"`, "Reset");
-  root.querySelector(".cpm-tablebox").innerHTML = `<table class="cpm-table"><thead><tr><th>Task</th><th class="cpm-desc">Description</th>` +
-    `<th>Duration</th><th>Predecessors</th><th>ES</th><th>EF</th><th>LS</th><th>LF</th><th>Float</th></tr></thead><tbody>` +
+  const th = (s, c) => `<th scope="col"${c ? ` class="${c}"` : ""}>${s}</th>`;
+  root.querySelector(".cpm-tablebox").innerHTML = `<table class="cpm-table" aria-label="Schedule of the tasks A to G"><thead><tr>` + th("Task") +
+    th("Description", "cpm-desc") + ["Duration", "Predecessors", "ES", "EF", "LS", "LF", "Float"].map(s => th(s)).join("") + `</tr></thead><tbody>` +
     TASKS.map(t => `<tr data-t="${t.id}"><td>${t.id}</td><td class="cpm-desc">${t.desc}</td><td><input type="number" ` +
       `class="form-control form-control-sm cpm-num" data-t="${t.id}" min="${DUR.lo}" max="${DUR.hi}" step="1" value="${t.d}" ` +
       `aria-label="Duration of task ${t.id} in weeks"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`).join("") + `</tbody></table>`;
@@ -359,8 +370,10 @@ Interactive critical path method on the project of @tbl-project-cpm: forward and
       c[8].classList.toggle("cpm-bad", fin && (p.crit.has(t) || p.FL[t] < 0));
     }
     const tx = stepText(p, k);
-    $(".cpm-kicker").textContent = tx.kick;
-    $(".cpm-formula").innerHTML = tx.html;
+    root.querySelectorAll(".cpm-steps > div").forEach((e, i) => {
+      const x = i === k ? tx : stepText(p, i);
+      e.firstChild.textContent = x.kick; e.lastChild.innerHTML = x.html; e.classList.toggle("cpm-now", i === k);
+    });
     const go = {first: k === 0, back: k === 0, next: k === LAST, last: k === LAST};
     for (const b of root.querySelectorAll("[data-go]")) b.setAttribute("aria-disabled", String(go[b.dataset.go]));
     $('[data-k="dlOn"]').setAttribute("aria-pressed", String(st.dlOn));
@@ -410,13 +423,11 @@ Interactive critical path method on the project of @tbl-project-cpm: forward and
 ```
 
 ::: {.content-hidden when-format="revealjs"}
-::: {.cpm-legend}
-The project is the one of @tbl-project-cpm, with the durations of the table as the start values, so that the figure first shows the result of the table. The network on top draws each task as a box (activity on node) with ES, duration, and EF in the top row and LS, float, and LF in the bottom row, as the dashed key box at the bottom left shows. The arrows are the finish-to-start dependencies. The bar chart below has one row per task: a filled bar from ES to EF (the earliest schedule) and below it an outlined bar from LS to LF (the latest schedule), so the float is the shift between the two. The gray dashed line marks the project end once the forward pass has found it. The dotted line marks the tapeout deadline, from then on green when the project ends in time and red when it does not. When the deadline comes before the project end, the latest starts can lie before week 0, and the week axis then reaches into negative weeks. The table repeats the values in the form of @tbl-project-cpm and holds the duration of each task, from 1 to 12 weeks.
+The project is the one of @tbl-project-cpm, with the durations of the table as the start values, so that the figure first shows the result of the table. The network draws each task as a box (activity on node) with ES, duration, and EF in the top row and LS, float, and LF in the bottom row, as the dashed key box at the bottom left shows. The arrows are the finish-to-start dependencies. The bar chart has one row per task: a filled bar from ES to EF (the earliest schedule) and below it an outlined bar from LS to LF (the latest schedule), so the float is the shift between the two. The gray dashed line marks the project end once the forward pass has found it. The dotted line marks the tapeout deadline, from then on green when the project ends in time and red when it does not. When the deadline comes before the project end, the latest starts can lie before week 0, and the week axis then reaches into negative weeks, with a darker vertical line at week 0. The table repeats the values in the form of @tbl-project-cpm and holds the duration of each task, from 1 to 12 weeks.
 
-The stepper walks through the method as the text describes it. The forward pass takes the tasks in an order in which every task comes after its predecessors (A to G, or A, C, B, D, E, F, G when C has to go first), and sets ES to the largest EF of the predecessors (0 for A) and EF $=$ ES $+$ duration. The backward pass takes them in the reverse order and sets LF to the smallest LS of the successors and LS $=$ LF $-$ duration. The last task gets the project end as its LF, or the deadline when one is set, which is the backward scheduling from a shuttle date. Orange marks the task of the step and the predecessor or successor whose value decides, in the network, the chart, and the table. The last step gives the float of each task by @eq-project-float and draws the critical path in red. It consists of the tasks with the smallest float: zero without a deadline, negative when the deadline comes before the project end, and positive when the deadline leaves spare time.
+The stepper walks through the method as the text describes it. The forward pass takes the tasks in an order in which every task comes after its predecessors (A to G, or A, C, B, D, E, F, G when C has to go first), and sets ES to the largest EF of the predecessors (0 for A) and EF $=$ ES $+$ duration. The backward pass takes them in the reverse order and sets LF to the smallest LS of the successors and LS $=$ LF $-$ duration. The last task gets the project end as its LF, or the deadline when one is set, which is the backward scheduling from a shuttle date. Orange marks the task of the step and the predecessor or successor whose value decides, in the network, the chart, and the table. The last step gives the float of each task by @eq-project-float and draws the critical path in red. It consists of the tasks with the smallest float: zero without a deadline, negative when the deadline comes before the project end, and positive when the deadline leaves spare time. With a deadline, the result line names this rule and the smallest float. A float on the critical path is red and bold, the negative float of another task is red but not bold.
 
 "Tapeout deadline" sets the latest finish of G to the week in the box (1 to 80), and typing a week switches it on. "B and C by the same designer" gives up the unlimited resources of the CPM for these two tasks: one of them has to wait for the other, which the network shows as a dashed arrow and the table as an extra predecessor. The figure takes the order that ends the project earlier, B first when both orders end in the same week, and says which one it took. This is the simplest form of resource leveling and goes beyond the CPM of the text. "Reset" returns to the values of @tbl-project-cpm. All values are whole weeks.
-:::
 :::
 :::
 
@@ -424,6 +435,6 @@ The stepper walks through the method as the text describes it. The forward pass 
 ::: {#fig-critical-path-explorer}
 The interactive version of this figure is part of the HTML version of this book: <https://iic-jku.github.io/design-complex-ic/dcic.html#fig-critical-path-explorer>.
 
-Interactive critical path method on the chip project of @tbl-project-cpm, with a stepper through the forward and the backward pass, adjustable durations, a tapeout deadline, and B and C done by one designer.
+Interactive critical path method on the project of @tbl-project-cpm: forward and backward pass step by step, with adjustable durations, a tapeout deadline, and one designer for B and C.
 :::
 :::

@@ -197,10 +197,6 @@ is the time by which a task can slip without delaying the project. Tasks with ze
 
 When the tapeout date is fixed by a shuttle, the schedule is best built **backward** from this date: the latest finish of the last task is the shuttle deadline, and a negative float in the backward pass immediately shows that the plan is not feasible and scope or resources have to be adjusted—*before* the project starts, not two weeks before the tapeout. Keep in mind that the critical path can move during the project, e.g., when the digital branch runs into problems and consumes its float, and that the CPM assumes unlimited resources: if B and C are done by the same designer, they cannot run in parallel.
 
-@fig-critical-path-explorer steps through the forward and the backward pass of @tbl-project-cpm task by task. The durations can be changed, a tapeout deadline starts the backward pass from the shuttle date, where a deadline that comes too early shows up as negative float, and one designer for B and C shows how the critical path moves.
-
-{{< include /content/project/_fig_critical_path_explorer.qmd >}}
-
 ::: {.content-visible when-format="revealjs"}
 ### Critical Path Method
 
@@ -211,6 +207,10 @@ When the tapeout date is fixed by a shuttle, the schedule is best built **backwa
 - **Backward scheduling** from the shuttle date: negative float $\rightarrow$ plan infeasible
 - The critical path can move; CPM assumes unlimited resources
 :::
+
+@fig-critical-path-explorer steps through the forward and the backward pass of @tbl-project-cpm task by task. The durations can be changed. A tapeout deadline starts the backward pass from the shuttle date, and a deadline that comes too early shows up as negative float. One designer for B and C shows how the critical path moves.
+
+{{< include /content/project/_fig_critical_path_explorer.qmd >}}
 
 ## Roles and Responsibilities {#sec-project-raci}
 
