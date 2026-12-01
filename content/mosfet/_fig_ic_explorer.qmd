@@ -37,7 +37,9 @@ limitations under the License.
 #icx-root .icx-box { grid-column: 4; padding: 0.1em 0.3em; font: inherit; width: 100%; box-sizing: border-box; }
 #icx-root .icx-res { grid-column: 2 / -1; padding: 0 0 0.3em; margin-bottom: 0.15em; border-bottom: 1px solid rgba(128, 128, 128, 0.35); }
 #icx-root .icx-nw { white-space: nowrap; }
-/* The number boxes take any value, the arrow keys step through the list of the slider: no spin buttons with a linear step */
+#icx-root .icx-bad { color: #b04a46; }
+body.quarto-dark #icx-root .icx-bad { color: #f08a80; }
+/* The number boxes take any value (step any), the arrow keys step through the list of the slider: no spin buttons */
 #icx-root input[type=number] { -moz-appearance: textfield; appearance: textfield; }
 #icx-root input[type=number]::-webkit-inner-spin-button, #icx-root input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 /* Two buttons choose the quantity given in step 2, the pressed one filled. Own style, as the deck has no Bootstrap. */
@@ -74,8 +76,6 @@ body.quarto-dark #icx-root .icx-seg button:focus-visible { outline-color: #adb5b
   #icx-root .icx-plot { max-width: none; }
 }
 @media (prefers-reduced-motion: reduce) { #icx-root * { transition: none !important; } }
-/* The legend below the caption is book only (speaker notes in the deck) */
-.icx-legend { font-size: 0.9em; }
 .reveal #icx-root { font-size: 17px; }
 .reveal #icx-root i { font-style: italic; }   /* reset by reveal.js */
 .reveal #icx-root input, .reveal #icx-root button { font-size: 16px; }
@@ -120,7 +120,8 @@ Interactive sizing with the inversion coefficient, step by step as in the proced
       vov: 2 * N * VT * Math.log(Math.expm1(Math.sqrt(ic)))};
   }
 
-  // Inputs: a slider over a list of values and a number box that takes any value in range, rounded once by round()
+  // Inputs: a slider over a list of values and a number box that takes any value in range, rounded once by round(). The state
+  // keeps the unrounded value that switching the given quantity carries over, round() applies to what is shown.
   const sig = v => Number(v.toPrecision(3));
   const series = (k0, k1) => {
     const v = [];
@@ -128,15 +129,17 @@ Interactive sizing with the inversion coefficient, step by step as in the proced
     return [...v, sig(10 ** (k1 + 1))];
   };
   const PAR = {
-    ic: {list: series(-2, 1), lo: 0.01, hi: 100, round: sig, step: 0.001, name: "IC", unit: "", aria: "Inversion coefficient IC"},
-    gm: {list: series(-2, 1), lo: 0.01, hi: 100, round: sig, step: 0.001, name: "gm", unit: "mS", aria: "Required transconductance in mS"},
-    id: {list: series(-1, 3), lo: 0.1, hi: 1e4, round: sig, step: 0.01, name: "ID", unit: "µA", aria: "Bias current in µA"},
+    ic: {list: series(-2, 1), lo: 0.01, hi: 100, round: sig, name: "IC", unit: "", aria: "Inversion coefficient IC"},
+    gm: {list: series(-2, 1), lo: 0.01, hi: 100, round: sig, name: "gm", unit: "mS", aria: "Required transconductance in mS"},
+    id: {list: series(-1, 3), lo: 0.1, hi: 1e4, round: sig, name: "ID", unit: "µA", aria: "Bias current in µA"},
     L: {list: [0.13, 0.15, 0.18, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1, 1.2, 1.5, 2, 2.5, 3, 4, 5], lo: LMIN, hi: 5,
-      round: v => Math.round(v * 100) / 100, step: 0.01, name: "L", unit: "µm", aria: "Gate length L in µm"}
+      round: v => Math.round(v * 100) / 100, name: "L", unit: "µm", aria: "Gate length L in µm"}
   };
-  const st = {ic: 1, mode: "gm", q: 2, L: 0.5};
+  // clamped: the unrounded value that switching the given quantity had to clamp to the slider range, else null
+  const st = {ic: 1, mode: "gm", q: 2, L: 0.5, clamped: null};
   const par = k => PAR[k === "q" ? st.mode : k];
-  const clampRound = (k, v) => { const p = par(k); return p.round(Math.min(Math.max(v, p.lo), p.hi)); };
+  const clamp = (k, v) => Math.min(Math.max(v, par(k).lo), par(k).hi);
+  const show = k => String(par(k).round(st[k]));
   const nearest = (k, v) => {
     const l = par(k).list, d = i => Math.abs(Math.log(l[i] / v));
     return l.reduce((b, x, i) => (d(i) < d(b) ? i : b), 0);
@@ -150,16 +153,23 @@ Interactive sizing with the inversion coefficient, step by step as in the proced
   const dec = (k, unit) => { const v = 10 ** k, p = pre(v); return String(Number((v / p[0]).toPrecision(1))) + TH + p[1] + unit; };
   const plain = v => { const r = sig(v); return r >= 1000 ? String(Math.round(r)) : r.toPrecision(3); };
   const area = a => { const r = sig(a); return r < 0.01 ? plain(a * 1e6) + TH + "nm²" : r < 1e4 ? plain(a) + TH + "µm²" : plain(a / 1e6) + TH + "mm²"; };
-  const mV = v => (v * 1e3).toFixed(1).replace("-", MINUS) + TH + "mV";
+  const mV = v => (Math.round(v * 1e4) / 10 || 0).toFixed(1).replace("-", MINUS) + TH + "mV";   // || 0: no "−0.0"
+  // W/L as an integer below 10^5, from there with a power of ten. The span keeps the exponent out of the symbol rules above.
+  const ratio = v => {
+    const r = sig(v), e = Math.floor(Math.log10(r));
+    return r < 1e5 ? plain(r) : `<span>${(r / 10 ** e).toFixed(2)}${TH}×${TH}10<sup>${e}</sup></span>`;
+  };
   const region = ic => (ic < 0.1 ? "weak" : ic > 10 ? "strong" : "moderate");
 
   // HTML symbols: italic in the TeX math font with an upright subscript, upright math in the TeX main font
   const hs = (s, sub) => `<i>${s}</i>` + (sub ? `<sub>${sub}</sub>` : "");
   const tm = s => `<span class="icx-tm">${s}</span>`, nw = s => `<span class="icx-nw">${s}</span>`;
   const HIC = tm("IC"), HG = `${hs("g", "m")}${tm("/")}${hs("I", "D")}`;
+  const given = () => (st.mode === "gm" ? hs("g", "m") : hs("I", "D"));
+  const qValue = v => (st.mode === "gm" ? si(v * 1e-3, "S") : si(v * 1e-6, "A"));
   const proc = root.querySelector(".icx-proc");
   const inputs = k => `<input type="range" class="form-range icx-rng" id="icx-${k}" data-k="${k}" min="0" step="1">` +
-    `<input type="number" class="form-control form-control-sm icx-box" data-k="${k}">`;
+    `<input type="number" class="form-control form-control-sm icx-box" data-k="${k}" step="any">`;
   proc.innerHTML =
     `<span class="icx-n">1</span><label class="icx-lab" for="icx-ic">Inversion coefficient ${HIC}</label>${inputs("ic")}<div class="icx-res"></div>` +
     `<span class="icx-n">2</span><span class="icx-lab"><span class="icx-seg" role="group" aria-label="Quantity given in step 2">` +
@@ -169,16 +179,20 @@ Interactive sizing with the inversion coefficient, step by step as in the proced
     `<span class="icx-n">4</span><label class="icx-lab" for="icx-L">Gate length ${hs("L")} (µm)</label>${inputs("L")}<div class="icx-res"></div>` +
     `<span class="icx-n">5</span><div class="icx-res"></div>`;
   const res = [...proc.querySelectorAll(".icx-res")];
+  // W below L_min, judged on the printed three digits
+  const thin = c => sig(c.w) < LMIN;
   function results(c) {
     const sq = `${tm("√")}${HIC}`, vt = hs("V", "T");
     const other = st.mode === "gm" ? `${hs("I", "D")} = ${hs("g", "m")}${tm("/(")}${HG}${tm(")")} = ${si(c.id, "A")}`
       : `${hs("g", "m")} = ${hs("I", "D")}${tm(" · ")}${HG} = ${si(c.gm, "S")}`;
     return [
       `${region(c.ic)} inversion, ${nw(`${hs("V", "GS")}${tm(" − ")}${hs("V", "th")} = ${tm("2")}${hs("n")}${vt}${tm(" ln(")}${hs("e")}<sup>${sq}</sup>${tm(" − 1)")}`)} ${nw(`= ${mV(c.vov)}`)}`,
-      `${nw(`${HG} = ${tm("(1 − ")}${hs("e")}<sup>${tm("−√")}${HIC}</sup>${tm(")/(")}${hs("n")}${vt}${sq}${tm(")")}`)} ${nw(`= ${plain(c.g)}${TH}V<sup>−1</sup>,`)} ${nw(other)}`,
+      `${nw(`${HG} = ${tm("(1 − ")}${hs("e")}<sup>${tm("−√")}${HIC}</sup>${tm(")/(")}${hs("n")}${vt}${sq}${tm(")")}`)} ${nw(`= ${plain(c.g)}${TH}V<sup>−1</sup>,`)} ${nw(other)}` +
+        (st.clamped === null ? "" : `. Switching held ${given()} at the end of its slider range instead of ${qValue(st.clamped)}, so the design changed.`),
       nw(`${hs("I", "S")} = ${hs("I", "D")}${tm("/")}${HIC} = ${si(c.is, "A")}`),
-      `${nw(`${hs("W")} = ${hs("L")}${hs("I", "S")}${tm("/(2")}${hs("n")}${hs("μ")}${hs("C")}<sup>′</sup><sub>ox</sub>${vt}<sup>2</sup>${tm(")")}`)} ${nw(`= ${si(c.w * 1e-6, "m")},`)} ` +
-        `${nw(`${hs("W")}${tm("/")}${hs("L")} = ${plain(c.wl)},`)} ${nw(`gate area ${hs("W")}${tm(" · ")}${hs("L")} = ${area(c.area)}`)}`,
+      `${nw(`${hs("W")} = ${hs("L")}${hs("I", "S")}${tm("/(2")}${hs("n")}${hs("K", "n")}${vt}<sup>2</sup>${tm(")")}`)} ${nw(`= ${si(c.w * 1e-6, "m")},`)} ` +
+        `${nw(`${hs("W")}${tm("/")}${hs("L")} = ${ratio(c.wl)},`)} ${nw(`gate area ${hs("W")}${tm(" · ")}${hs("L")} = ${area(c.area)}`)}` +
+        (thin(c) ? `. <span class="icx-bad">${hs("W")} is narrower than the minimum feature size of ${LMIN}${TH}µm and cannot be drawn: raise ${given()} or lower ${HIC}.</span>` : ""),
       `${nw(`${hs("f", "T")} = ${tm("3")}${hs("μ")}${vt}${tm("(√(1 + 4")}${HIC}${tm(") − 1)/(4")}${hs("π")}${hs("L")}<sup>2</sup>${tm(")")}`)} ${nw(`= ${si(c.ft, "Hz")},`)} optimistic for short devices`
     ];
   }
@@ -207,7 +221,7 @@ Interactive sizing with the inversion coefficient, step by step as in the proced
   const sup = s => `<tspan dy="-5" font-size="75%">${s}</tspan><tspan dy="5">\u200b</tspan>`;
 
   // Three panels over IC from 0.01 to 100: gm/ID on the fixed axis of fig-ic-tradeoff, f_T and W on decade axes that follow the curves
-  const VW = 600, VH = 478, X0 = 80, X1 = 584, PAN = [{t: 26, b: 136}, {t: 158, b: 298}, {t: 320, b: 430}];
+  const VW = 600, VH = 478, X0 = 88, X1 = 584, PAN = [{t: 26, b: 136}, {t: 158, b: 298}, {t: 320, b: 430}];
   const xs = ic => X0 + (Math.log10(ic) + 2) / 4 * (X1 - X0);
   const ICS = Array.from({length: 161}, (_, i) => 10 ** (-2 + i / 40));
   const yLog = (p, lo, hi) => v => p.b - (Math.log10(v) - lo) / (hi - lo) * (p.b - p.t);
@@ -223,7 +237,7 @@ Interactive sizing with the inversion coefficient, step by step as in the proced
   // Label placer: candidates [preference, x, baseline, anchor] in viewBox units. The first, by preference, whose box stays inside
   // the panel and clear of the obstacle points and the boxes placed so far wins. Widths are estimated, with room for TeX glyphs.
   const est = s => s.replace(/<[^>]+>/g, "").replace(/\u200b/g, "").length * 7.9;
-  const boxOf = (x, b, a, w) => { const x0 = a === "end" ? x - w : a === "middle" ? x - w / 2 : x; return [x0 - 2, b - 13, x0 + w + 2, b + 5]; };
+  const boxOf = (x, b, a, w) => { const x0 = a === "end" ? x - w : a === "middle" ? x - w / 2 : x; return [x0 - 2, b - 15, x0 + w + 2, b + 5]; };
   const hit = (u, v) => u[0] < v[2] && v[0] < u[2] && u[1] < v[3] && v[1] < u[3];
   function place(cands, str, col, p, pts, boxes) {
     const w = est(str), inside = bx => bx[0] >= X0 + 1 && bx[2] <= X1 - 1 && bx[1] >= p.t + 1 && bx[3] <= p.b - 1;
@@ -231,7 +245,11 @@ Interactive sizing with the inversion coefficient, step by step as in the proced
     const ok = cands.find(([, x, b, a]) => {
       const bx = boxOf(x, b, a, w);
       return inside(bx) && !pts.some(q => q[0] > bx[0] && q[0] < bx[2] && q[1] > bx[1] && q[1] < bx[3]) && !boxes.some(o => hit(bx, o));
-    }) || cands.find(([, x, b, a]) => inside(boxOf(x, b, a, w))) || cands[0];
+    }) || cands.filter(([, x, b, a]) => inside(boxOf(x, b, a, w))).map(cd => {
+      // no free place: the one inside the panel with the fewest collisions, a label box counting most
+      const bx = boxOf(cd[1], cd[2], cd[3], w);
+      return [1000 * boxes.filter(o => hit(bx, o)).length + pts.filter(q => q[0] > bx[0] && q[0] < bx[2] && q[1] > bx[1] && q[1] < bx[3]).length, cd];
+    }).sort((u, v) => u[0] - v[0]).map(u => u[1])[0] || cands[0];
     boxes.push(boxOf(ok[1], ok[2], ok[3], w));
     return text(ok[1], ok[2], str, ok[3], col, FS, true);
   }
@@ -245,7 +263,7 @@ Interactive sizing with the inversion coefficient, step by step as in the proced
   };
   // Value labels beside a dot, the nearest places first. They start 8 units beside the dot, so they never cross the marker line.
   const OFFS = [];
-  for (const dx of [8, 24, 48, 80]) for (const dy of [-8, 18, -22, 32, -36, 46, -50]) OFFS.push([dx, dy], [-dx, dy]);
+  for (const dx of [8, 24, 48, 80, 120]) for (const dy of [-8, 18, -22, 32, -36, 46, -50, 60, -64]) OFFS.push([dx, dy], [-dx, dy]);
   OFFS.sort((a, b) => Math.hypot(a[0], a[1] - 4) - Math.hypot(b[0], b[1] - 4));
   const valueCands = (x, y) => OFFS.map(([dx, dy], i) => [i, x + dx, y + dy, dx > 0 ? "start" : "end"]);
   const DESC = "Three panels over the inversion coefficient IC from 0.01 to 100 on a logarithmic axis, with gray bands for weak inversion " +
@@ -279,7 +297,7 @@ Interactive sizing with the inversion coefficient, step by step as in the proced
     };
     decades(PAN[1], ab, yb, "Hz", 0);
     decades(PAN[2], ac, yc, "m", -6);
-    const title = (p, str) => `<text transform="translate(18 ${(p.t + p.b) / 2}) rotate(-90)" text-anchor="middle" font-size="${FS}">${str}</text>`;
+    const title = (p, str) => `<text transform="translate(15 ${(p.t + p.b) / 2}) rotate(-90)" text-anchor="middle" font-size="${FS}">${str}</text>`;
     s += title(PAN[0], `${sym("g", "m")}${mr("/")}${sym("I", "D")} (V${sup("−1")})`) + title(PAN[1], sym("f", "T")) + title(PAN[2], mi("W"));
     PAN.forEach((p, k) => { s += text(4, p.t - 5, `(${"abc"[k]})`, "start"); });
     // Curves, the weak-inversion limit of eq-mosfet-ic-gm, and the f_T curve of L_min for comparison
@@ -325,9 +343,9 @@ Interactive sizing with the inversion coefficient, step by step as in the proced
     r.max = p.list.length - 1;
     r.value = nearest(k, st[k]);
     for (const e of [r, b]) e.setAttribute("aria-label", p.aria);
-    r.setAttribute("aria-valuetext", `${p.name} ${String(st[k])} ${p.unit}`.trim());
-    Object.assign(b, {min: p.lo, max: p.hi, step: p.step});
-    if (!keepBox) b.value = String(st[k]);
+    r.setAttribute("aria-valuetext", `${p.name} ${show(k)} ${p.unit}`.trim());
+    Object.assign(b, {min: p.lo, max: p.hi});
+    if (!keepBox) b.value = show(k);
   }
   function update(hold) {
     const c = calc(st);
@@ -335,28 +353,34 @@ Interactive sizing with the inversion coefficient, step by step as in the proced
     root.querySelector(".icx-plot").innerHTML = draw(c, hold);
     root.querySelector(".icx-live").textContent = `IC ${String(st.ic)}, ${region(c.ic)} inversion: gm/ID ${plain(c.g)} per volt, ` +
       `gm ${si(c.gm, "S")}, ID ${si(c.id, "A")}, IS ${si(c.is, "A")}, W ${si(c.w * 1e-6, "m")} at L ${String(st.L)} µm, ` +
-      `gate area ${area(c.area)}, VGS minus Vth ${mV(c.vov)}, fT ${si(c.ft, "Hz")}.`;
+      `gate area ${area(c.area)}, VGS minus Vth ${mV(c.vov)}, fT ${si(c.ft, "Hz")}.` +
+      (thin(c) ? ` W is narrower than the minimum feature size of ${LMIN} µm and cannot be drawn.` : "") +
+      (st.clamped === null ? "" : ` Switching held ${par("q").name} at the end of its slider range instead of ${qValue(st.clamped)}, so the design changed.`);
   }
   proc.addEventListener("input", ev => {
     const e = ev.target, k = e.dataset.k;
     if (!k) return;
-    if (e.type === "range") { st[k] = par(k).list[+e.value]; sync(k); }
+    if (e.type === "range") st[k] = par(k).list[+e.value];
     else {
       const v = parseFloat(e.value);
       if (!Number.isFinite(v)) return;
-      st[k] = clampRound(k, v);
-      sync(k, true);
+      st[k] = par(k).round(clamp(k, v));
     }
+    st.clamped = null;
+    sync(k, e.type !== "range");
     update(true);
   });
   proc.addEventListener("change", ev => { if (ev.target.dataset.k) { sync(ev.target.dataset.k); update(false); } });
-  // Step 2: the quantity given. Switching keeps the design: the other quantity takes its present value.
+  // Step 2: the quantity given. Switching keeps the design: the other quantity takes its present, unrounded value, unless that
+  // lies outside the range of its slider.
   proc.addEventListener("click", ev => {
     const b = ev.target.closest("button[data-mode]");
     if (!b || b.dataset.mode === st.mode) return;
     const c = calc(st);
     st.mode = b.dataset.mode;
-    st.q = clampRound("q", st.mode === "gm" ? c.gm * 1e3 : c.id * 1e6);
+    const v = st.mode === "gm" ? c.gm * 1e3 : c.id * 1e6;
+    st.q = clamp("q", v);
+    st.clamped = st.q === v ? null : v;
     for (const o of proc.querySelectorAll("button[data-mode]")) o.setAttribute("aria-pressed", String(o === b));
     proc.querySelector(".icx-unit").textContent = par("q").unit;
     sync("q");
@@ -378,6 +402,7 @@ Interactive sizing with the inversion coefficient, step by step as in the proced
       const next = dir > 0 ? l.find(x => x > v * (1 + 1e-9)) : [...l].reverse().find(x => x < v * (1 - 1e-9));
       if (next === undefined) return;
       st[k] = next;
+      st.clamped = null;
       sync(k);
       update(false);
     } else if (ev.key === "Enter" && e.type === "number") { sync(k); update(false); }
@@ -389,13 +414,11 @@ Interactive sizing with the inversion coefficient, step by step as in the proced
 ```
 
 ::: {.content-hidden when-format="revealjs"}
-::: {.icx-legend}
-The rows follow the five steps of the sizing procedure. Step 1 sets $\IC$ from 0.01 to 100, which alone fixes $\VGS - \Vth = 2 n \VT \ln(e^{\sqrt{\IC}} - 1)$, the inverse of @eq-mosfet-ic. In step 2, the two buttons choose whether the required $\gm$ or the bias current $\ID$ is given, and $\gmid$ of @eq-mosfet-ic-gm gives the other one. Switching keeps the present design, as the newly given quantity takes the value it had. Step 3 divides $\ID$ by $\IC$ (@eq-mosfet-ic-id), step 4 sets $L$ from $L_\mathrm{min} = 0.13\,\mu\text{m}$ to $5\,\mu\text{m}$ and solves @eq-mosfet-is for $W$, and step 5 evaluates @eq-mosfet-ic-ft. The sliders step through lists of values, the number boxes take any value in range, and the arrow keys step to the next value of the list.
+The rows follow the five steps of the sizing procedure. Step 1 sets $\IC$ from 0.01 to 100, which alone fixes $\VGS - \Vth = 2 n \VT \ln(e^{\sqrt{\IC}} - 1)$, the inverse of @eq-mosfet-ic. In step 2, the two buttons choose whether the required $\gm$ or the bias current $\ID$ is given, and $\gmid$ of @eq-mosfet-ic-gm gives the other one. Switching keeps the present design as long as the other quantity lies in its slider's range. Step 3 divides $\ID$ by $\IC$ (@eq-mosfet-ic-id), step 4 sets $L$ from $L_\mathrm{min} = 0.13\,\mu\text{m}$ to $5\,\mu\text{m}$ and solves @eq-mosfet-is for $W$, and step 5 evaluates @eq-mosfet-ic-ft.
 
-All steps use $n = 1.3$ and $\VT = 25.8\,\text{mV}$ of @fig-ic-tradeoff. $I_\mathrm{S}$ and $W$ use the process constant $K_\mathrm{n} = \mun \Cox = 280\,\mu\text{A/V}^2$ of @tbl-ihp130-parameters, and $\Ftran$ uses $\mu = 280\,\text{cm}^2/(\text{V}\,\text{s})$ as in @fig-ic-tradeoff, so that the $\Ftran$ curve for $L = 0.13\,\mu\text{m}$ is the one of @fig-ic-tradeoff. As @fig-ic-ihp shows, this $\Ftran$ is an optimistic estimate for short devices, since the model ignores the overlap capacitances and velocity saturation. The model knows no minimum width either, so at a small current in strong inversion $W$ can come out far below any width a process can draw.
+All steps use $n = 1.3$ and $\VT = 25.8\,\text{mV}$ of @fig-ic-tradeoff. $I_\mathrm{S}$ and $W$ use the process constant $K_\mathrm{n} = \mun \Cox = 280\,\mu\text{A/V}^2$ of @tbl-ihp130-parameters, and $\Ftran$ uses $\mu = 280\,\text{cm}^2/(\text{V}\,\text{s})$ as in @fig-ic-tradeoff, so that the $\Ftran$ curve for $L = 0.13\,\mu\text{m}$ is the one of @fig-ic-tradeoff. The two values do not agree, as the chapter's footnote on $\mun$ in the section on velocity saturation notes: with $\mun = K_\mathrm{n}/\Cox \approx 162\,\text{cm}^2/(\text{V}\,\text{s})$, $\Ftran$ would be 1.73 times lower. As @fig-ic-ihp shows, $\Ftran$ is an optimistic estimate for short devices in any case, since the model ignores the overlap capacitances and velocity saturation. The model knows no limits on $W$ either: row 4 marks a width below the minimum feature size of $0.13\,\mu\text{m}$ as not drawable, and weak inversion at a large current costs widths of millimeters to meters.
 
-Panel (a) shows $\gmid$ (blue) with its weak-inversion limit $1/(n \VT)$ (dashed) on the axis of @fig-ic-tradeoff. Panel (b) shows $\Ftran$ for the selected $L$ (red) and, while $L > L_\mathrm{min}$, for $L_\mathrm{min}$ (gray dashed), so the drop with $1/L^2$ is visible. Panel (c) shows $W$ for the given $\gm$ or $\ID$ and the selected $L$ (purple). With $\gm$ given, $W$ rises as $1/\IC$ toward weak inversion, where $\gmid$ no longer grows, and as $1/\sqrt{\IC}$ in strong inversion. With $\ID$ given, it rises as $1/\IC$ throughout. The gray bands mark weak ($\IC < 0.1$) and strong inversion ($\IC > 10$), and the dashed vertical line and the dots mark the selected $\IC$, with the values beside the dots. The decade axes of panels (b) and (c) hold their range while a slider is dragged, widen by a decade when a curve leaves it, and fit the curves again when the slider is released.
-:::
+Panel (a) shows $\gmid$ (blue) with its weak-inversion limit $1/(n \VT)$ (dashed) on the axis of @fig-ic-tradeoff. Panel (b) shows $\Ftran$ for the selected $L$ (red) and, while $L > L_\mathrm{min}$, for $L_\mathrm{min}$ (gray dashed), so the drop with $1/L^2$ is visible. Panel (c) shows $W$ for the given $\gm$ or $\ID$ and the selected $L$ (purple). With $\gm$ given, $W$ rises as $1/\IC$ toward weak inversion, where $\gmid$ no longer grows, and as $1/\sqrt{\IC}$ in strong inversion. With $\ID$ given, it rises as $1/\IC$ throughout. The gray bands mark weak ($\IC < 0.1$) and strong inversion ($\IC > 10$), and the dashed vertical line and the dots mark the selected $\IC$, with the values beside the dots.
 :::
 :::
 
