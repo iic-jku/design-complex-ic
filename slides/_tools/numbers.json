@@ -478,7 +478,7 @@
   },
   "fig-gantt": {
    "chapter": 12,
-   "number": "92",
+   "number": "93",
    "type": "fig"
   },
   "fig-ggnmos": {
@@ -614,6 +614,11 @@
   "fig-mna-circuit": {
    "chapter": 11,
    "number": "90",
+   "type": "fig"
+  },
+  "fig-mna-stamping": {
+   "chapter": 11,
+   "number": "91",
    "type": "fig"
   },
   "fig-moores-law": {
@@ -813,7 +818,7 @@
   },
   "fig-wbs": {
    "chapter": 12,
-   "number": "91",
+   "number": "92",
    "type": "fig"
   },
   "fig-wdep-phis": {
