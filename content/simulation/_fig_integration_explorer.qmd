@@ -303,7 +303,9 @@ Interactive comparison of the integration methods of @tbl-integration at a fixed
   // The range input steps through HS at the even positions, HS[i] at 2i, and the number box takes any step on the 0.01 grid. A typed
   // step between HS[i] and HS[i + 1] puts the thumb on 2i + 1, so that a key gives the next list value above or below it. An odd
   // position gives the list value in the direction of the move, except during a drag (inputs without a change in between) that
-  // holds one of its two neighbours already, so that a wiggle around a list value does not flip it. The thumb settles on change.
+  // holds one of its two neighbours already, so that a wiggle around a list value does not flip it. The first move of a drag still
+  // steps, so that a click on the track next to the thumb does. The thumb settles on change, and on the release of a drag that ends
+  // where it began, which fires no change.
   const range = root.querySelector("#itg-h"), box = root.querySelector("#itg-hn");
   const snap = v => Math.round(Math.min(Math.max(v, LO), HI) * 100) / 100;
   const pos = v => { const i = HS.findIndex(x => Math.abs(x - v) < 1e-9); return i >= 0 ? 2 * i : 2 * HS.filter(x => x < v).length - 1; };
@@ -329,7 +331,9 @@ Interactive comparison of the integration methods of @tbl-integration at a fixed
     else if (!dragging || (h !== lo && h !== hi)) h = p > last ? hi : lo;
     last = p; dragging = true; box.value = h.toFixed(2); draw();
   });
-  range.addEventListener("change", () => { range.value = last = pos(h); dragging = false; });
+  const settle = () => { range.value = last = pos(h); dragging = false; };
+  for (const e of ["change", "pointerup", "pointercancel"]) range.addEventListener(e, settle);
+  range.addEventListener("keydown", () => { dragging = false; });
   box.addEventListener("input", () => {
     const x = parseFloat(box.value);
     if (!Number.isFinite(x)) return;
