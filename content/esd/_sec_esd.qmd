@@ -100,6 +100,10 @@ Beware that a fast $\VDD$ ramp during power-up can falsely trigger such a clamp!
 
 {{< include /content/esd/_fig_rc_clamp.qmd >}}
 
+The RC time constant has to meet two requirements at once: long against the ESD pulse, so that the clamp stays on until the discharge is over, and short against the supply ramp at power-up, so that a normal turn-on does not trigger the clamp. @fig-rc-clamp-explorer lets you try one time constant on both events in a small model of the clamp.
+
+{{< include /content/esd/_fig_rc_clamp_explorer.qmd >}}
+
 ### The Silicon-Controlled Rectifier {#sec-esd-scr}
 
 A [**silicon-controlled rectifier (SCR, thyristor)**](https://en.wikipedia.org/wiki/Silicon_controlled_rectifier) can be formed in standard CMOS by utilizing the available diffusions ($n^+$ and $p^+$) and wells (n-well and p-substrate/p-well), forming a PNPN structure, shown in @fig-scr. The structure contains *two cross-coupled parasitic bipolar transistors* (a vertical PNP and a lateral NPN); if the loop gain of the two transistors satisfies

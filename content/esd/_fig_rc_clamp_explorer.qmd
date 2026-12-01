@@ -1,0 +1,482 @@
+::: {.content-hidden}
+Copyright (C) 2017-2026 Harald Pretl and co-authors (harald.pretl@jku.at)
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+:::
+
+::: {.content-visible when-format="html"}
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<style>
+/* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
+   Without a network they fall back to a serif. */
+@font-face { font-family: "Fig TeX Math"; font-style: italic; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff"); }
+@font-face { font-family: "Fig TeX Main"; font-style: normal; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff"); }
+/* Style and script sit outside the figure div, so that slides/_tools/check_numbers.py finds the figure number close to its label */
+/* a tint behind figure and caption sets the interactive figure apart from the text of the book; a translucent grey suits the light and the dark theme */
+#fig-rc-clamp-explorer { padding: 0.8em 1em 0.2em; border-radius: 0.4em; background: rgba(128, 128, 128, 0.08); }
+/* a slide shows the figure alone, and has no room to spare */
+.reveal #fig-rc-clamp-explorer { padding: 0; background: none; }
+#rcc-root { text-align: left; container-type: inline-size; }
+#rcc-root .rcc-grid { display: grid; gap: 0.6em 1.2em; grid-template-columns: minmax(0, 1fr); grid-template-areas: "controls" "plot" "readout"; }
+#rcc-root .rcc-controls { grid-area: controls; display: grid; grid-template-columns: max-content minmax(7em, 1fr) 5.5em; gap: 0.3em 0.8em; align-items: center; font-size: 0.9em; }
+#rcc-root .rcc-controls label, #rcc-root .rcc-bl { margin: 0; }
+#rcc-root .rcc-controls input[type=number] { padding: 0.1em 0.3em; font: inherit; width: 100%; box-sizing: border-box; }
+#rcc-root .rcc-controls [hidden] { display: none; }
+#rcc-root .rcc-btns { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 0.4em; }
+#rcc-root .rcc-btns button { padding: 0.05em 0.6em; border: 1px solid #6c8ebf; border-radius: 0.3em; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+#rcc-root .rcc-btns button[aria-pressed="true"] { background: #3c5f92; border-color: #3c5f92; color: #fff; }
+#rcc-root .rcc-btns button:focus-visible { outline: 2px solid #6c8ebf; outline-offset: 2px; }
+#rcc-root .rcc-plot { grid-area: plot; overflow-x: auto; width: 100%; max-width: 720px; margin-inline: auto; }
+#rcc-root .rcc-plot svg { min-width: 480px; }
+#rcc-root .rcc-readout { grid-area: readout; font-size: 0.9em; }
+#rcc-root .rcc-readout p { margin: 0 0 0.3em; }
+#rcc-root .rcc-ok { color: #4a7a2c; }
+#rcc-root .rcc-bad { color: #b04a46; }
+body.quarto-dark #rcc-root .rcc-ok { color: #93c572; }
+body.quarto-dark #rcc-root .rcc-bad { color: #f08a80; }
+#rcc-root .rcc-nw { white-space: nowrap; }
+#rcc-root svg text { font-family: Arial, Helvetica, sans-serif; }
+/* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, with an upright subscript */
+/* line-height 0: the TeX woff files declare almost no ascent and descent, so with 1 a symbol or its subscript would push its line apart */
+#rcc-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 0; }
+#rcc-root i + sub, #rcc-root .rcc-tm { font-family: "Fig TeX Main", serif; line-height: 0; }
+#rcc-root .rcc-tm { font-weight: normal; font-size: 1.1em; }
+/* Bootstrap's visually-hidden is missing in the reveal.js deck */
+#rcc-root .rcc-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@container (max-width: 575.98px) {
+  #rcc-root .rcc-controls { grid-template-columns: 1fr 5.5em; }
+  #rcc-root .rcc-controls label, #rcc-root .rcc-bl { grid-column: 1 / -1; margin-top: 0.3em; }
+  #rcc-root .rcc-btns { grid-column: 1 / -1; }
+}
+/* Wide container (the slide): waveforms left, controls and readout right */
+@container (min-width: 960px) {
+  #rcc-root .rcc-grid { grid-template-columns: minmax(0, 660fr) minmax(0, 420fr); grid-template-areas: "plot controls" "plot readout"; grid-template-rows: auto 1fr; align-items: start; }
+  #rcc-root .rcc-plot { max-width: none; }
+  #rcc-root .rcc-controls { grid-template-columns: max-content minmax(5em, 1fr) 5em; }
+}
+/* The legend below the caption is book-only (speaker notes in the deck) */
+.rcc-legend { font-size: 0.9em; }
+.reveal #rcc-root { font-size: 17px; }
+.reveal #rcc-root i { font-style: italic; }   /* reset by reveal.js */
+.reveal #rcc-root .rcc-grid { row-gap: 0.5em; }
+.reveal #rcc-root .rcc-plot svg { min-width: 0; }
+.reveal #rcc-root input, .reveal #rcc-root button { font-size: 16px; }
+.reveal #rcc-root .rcc-readout { font-size: 1em; }
+.reveal #rcc-root .rcc-readout p { margin-bottom: 0.4em; }
+@media (prefers-reduced-motion: reduce) { #rcc-root * { transition: none !important; } }
+</style>
+```
+
+::: {#fig-rc-clamp-explorer}
+
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<div id="rcc-root">
+<div class="rcc-grid">
+<div class="rcc-controls"></div>
+<div class="rcc-plot"></div>
+<div class="rcc-readout"></div>
+</div>
+<p class="rcc-live" aria-live="polite"></p>
+<noscript>This figure needs JavaScript.</noscript>
+</div>
+```
+
+Interactive RC-triggered power clamp of @fig-rc-clamp in a small model with illustrative element values, hit by an HBM discharge (@fig-esd-models) into the unpowered rail or by a power-up ramp of $\VDD$ to 1.2 V.
+:::
+
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<script>
+(() => {
+  // The clamp of fig-rc-clamp. Book values: the HBM network of fig-esd-models, V_DD = 1.2 V and V_th = 0.5 V of
+  // tbl-ihp130-parameters. Illustrative: the rail capacitance C_decoup, the clamp conductance and the inverter gain.
+  const RH = 1.5e3, CH = 100e-12, VDD = 1.2, VTH = 0.5;
+  const CD = 1e-9, RON = 2, GAIN = 10, KC = 1 / (RON * (VDD - VTH));   // F, ohm at V_G = 1.2 V, V/V, S/V
+  const TAUS = [1e-8, 2e-8, 5e-8, 1e-7, 2e-7, 5e-7, 1e-6, 2e-6, 5e-6, 1e-5, 2e-5, 5e-5, 1e-4];
+  const TRS = [1e-6, 2e-6, 5e-6, 1e-5, 2e-5, 5e-5, 1e-4, 2e-4, 5e-4, 1e-3, 2e-3, 5e-3, 1e-2];
+  const TA0 = 1e-10, TA1 = 3e-6, TG = 1e-11, NSTEP = 1500;              // HBM time axis, first grid point, steps
+  const root = document.getElementById("rcc-root");
+
+  // The inverter runs from the rail and switches at V_DD/2 with a gain of 10, so its output never exceeds V_DD
+  const vGate = (v, r) => v > 0 ? v * Math.min(Math.max(0.5 - GAIN * (r / v - 0.5), 0), 1) : 0;
+  // M_ESD as a conductance proportional to its gate overdrive
+  const iClamp = (v, r) => v > 0 ? KC * Math.max(vGate(v, r) - VTH, 0) * v : 0;
+
+  // One backward-Euler step of the HBM case. The HBM capacitor and the RC node are linear in the new rail voltage x, and the
+  // current balance F(x) of the rail rises with x, so bisection finds its only root. Without the clamp the root would be the
+  // upper end of the bracket.
+  function beStep(s, h, tau) {
+    const a = h / (RH * CH), b = h / tau, g = 1 / ((1 + a) * RH);
+    const ch = x => (s[0] + a * x) / (1 + a), rc = x => (s[2] + b * x) / (1 + b);
+    const F = x => CD * (x - s[1]) / h - (ch(x) - x) / RH + iClamp(x, rc(x));
+    let lo = 0, hi = Math.max((CD * s[1] / h + s[0] * g) / (CD / h + g), 0);
+    for (let k = 0; k < 50; k++) { const m = (lo + hi) / 2; if (F(m) > 0) hi = m; else lo = m; }
+    const x = (lo + hi) / 2;
+    return [ch(x), x, rc(x)];
+  }
+  // Conduction intervals [start, end] where V_G > V_th, crossings interpolated linearly
+  function intervals(rows) {
+    const out = [];
+    let start = null;
+    rows.forEach((p, i) => {
+      const on = p.g > VTH;
+      if (on && start === null) start = i ? cross(rows[i - 1], p) : p.t;
+      if (!on && start !== null) { out.push([start, cross(rows[i - 1], p)]); start = null; }
+    });
+    if (start !== null) out.push([start, rows[rows.length - 1].t]);
+    return out;
+  }
+  const cross = (p, q) => p.t + (q.t - p.t) * (VTH - p.g) / (q.g - p.g);
+
+  // (a) HBM discharge into the unpowered rail: state [V_HBM capacitor, V_DD, V_RC] on a logarithmic time grid, backward Euler
+  // with Richardson extrapolation from one step and two half steps (second order and still L-stable)
+  function caseA(vh, tau) {
+    const ts = [0];
+    for (let i = 0; i < NSTEP; i++) ts.push(TG * Math.pow(TA1 / TG, i / (NSTEP - 1)));
+    let s = [vh, 0, 0];
+    const st = [s];
+    for (let i = 1; i < ts.length; i++) {
+      const h = ts[i] - ts[i - 1], s1 = beStep(s, h, tau), s2 = beStep(beStep(s, h / 2, tau), h / 2, tau);
+      s = s2.map((v, k) => 2 * v - s1[k]);
+      st.push(s);
+    }
+    const rows = st.map(([c, v, r], i) => ({t: ts[i], v, r, g: vGate(v, r), src: (c - v) / RH, ic: iClamp(v, r)}));
+    // The peak, refined by a parabola through the largest sample and its neighbors on the logarithmic grid
+    let k = 0;
+    rows.forEach((p, i) => { if (p.v > rows[k].v) k = i; });
+    let vpk = rows[k].v, tpk = rows[k].t;
+    if (k > 1 && k < rows.length - 1) {
+      const [a, b, c] = [rows[k - 1].v, rows[k].v, rows[k + 1].v], d = a - 2 * b + c, x = d < 0 ? 0.5 * (a - c) / d : 0;
+      vpk = b - 0.25 * (a - c) * x;
+      tpk = rows[k].t * Math.pow(rows[k + 1].t / rows[k].t, x);
+    }
+    const ipk = vh / RH, end = st[st.length - 1];
+    // The rail voltage at which the fully-on clamp (V_G = V_DD) carries the peak HBM current
+    const vcl = (VTH + Math.sqrt(VTH * VTH + 4 * ipk / KC)) / 2;
+    // The charge the clamp carried: what left the HBM capacitor minus what sits on C_decoup
+    return {rows, on: intervals(rows), vpk, tpk, vend: end[1], ipk, vcl, qh: CH * vh, qc: CH * (vh - end[0]) - CD * end[1]};
+  }
+
+  // (b) Power-up ramp from an ideal source: V_DD and the RC node in closed form, conduction found on a fine scan and refined
+  function caseB(tr, tau) {
+    const S = VDD / tr, v1 = S * (tr + tau * Math.expm1(-tr / tau));
+    const vd = t => VDD * Math.min(t / tr, 1);
+    const vr = t => t <= tr ? S * (t + tau * Math.expm1(-t / tau)) : VDD - (VDD - v1) * Math.exp(-(t - tr) / tau);
+    const gm = t => vGate(vd(t), vr(t)) - VTH, ic = t => iClamp(vd(t), vr(t));
+    const bis = (a, b) => { const sa = gm(a) > 0; for (let k = 0; k < 60; k++) { const m = (a + b) / 2; if ((gm(m) > 0) === sa) a = m; else b = m; } return (a + b) / 2; };
+    // After the ramp the RC node passes 0.56 V_DD, where V_G falls below V_th, within 0.82 tau
+    const M = 20000, T = tr + 3 * tau, on = [];
+    let start = null, im = 0, km = 0;
+    for (let k = 1; k <= M; k++) {
+      const ta = (k - 1) * T / M, tb = k * T / M, a = gm(ta) > 0, b = gm(tb) > 0;
+      if (b && !a) start = bis(ta, tb);
+      if (a && !b) { on.push([start, bis(ta, tb)]); start = null; }
+      const i = ic(tb);
+      if (i > im) { im = i; km = k; }
+    }
+    // Golden-section refinement of the peak current around the best scan point
+    if (im > 0) {
+      let a = (km - 1) * T / M, b = Math.min(km + 1, M) * T / M;
+      const gr = (Math.sqrt(5) - 1) / 2;
+      for (let k = 0; k < 60; k++) { const c = b - gr * (b - a), d = a + gr * (b - a); if (ic(c) > ic(d)) b = d; else a = c; }
+      im = Math.max(im, ic((a + b) / 2));
+    }
+    const tEnd = on.length ? on[on.length - 1][1] : 0;
+    return {vd, vr, ic, on, ipk: im, tEnd, irush: CD * S, lag: VDD - v1};
+  }
+
+  // Formatting: one rounding to three significant digits for every printed value, engineering prefixes, narrow space before units
+  const U = "\u202f";
+  const r3 = x => Number(x.toPrecision(3));
+  function eng(x, unit, pre) {
+    const [, f, p] = pre.find(([lim, f]) => Math.abs(x) >= lim * f * 0.9995) || pre[pre.length - 1];
+    return r3(x / f).toPrecision(3) + U + p + unit;
+  }
+  // [lower limit of the printed number, factor, prefix]: 0.1 A (V) and up in A (V), smaller values in mA (mV) or µA (µV)
+  const PT = [[1, 1e-3, "m"], [1, 1e-6, "µ"], [1, 1e-9, "n"], [0, 1e-12, "p"]], PA = [[0.1, 1, ""], [0.1, 1e-3, "m"], [0, 1e-6, "µ"]];
+  const fT = t => eng(t, "s", PT), fA = i => eng(i, "A", PA), fV = v => eng(v, "V", PA);
+  const pct = x => (Math.round(x * 1000) / 10).toFixed(1) + U + "%";
+
+  // SVG helpers. Two panels, voltages above currents, share the time axis.
+  const W = 640, H = 386, X0 = 62, X1 = 626, PV = [12, 182], PI = [200, 330], FS = 14, FT = 13;
+  const BLUE = "#3c5f92", ORANGE = "#b35900", PURPLE = "#7b3f98", GREEN = "#2f7d4a", DARK = "#595959", GRID = "#e6e6e6";
+  const f1 = v => v.toFixed(1);
+  const line = (xa, ya, xb, yb, col, w, dash) =>
+    `<line x1="${f1(xa)}" y1="${f1(ya)}" x2="${f1(xb)}" y2="${f1(yb)}" stroke="${col}" stroke-width="${w || 1}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  const poly = (pts, col, w, dash) =>
+    `<polyline points="${pts.map(p => f1(p[0]) + "," + f1(p[1])).join(" ")}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  // The white halo is a separate copy underneath, so it cannot paint over a subscript of the same label
+  const text = (x, y, s, anchor, col, size, halo) => {
+    const a = `x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor || "middle"}" font-size="${size || FS}"`;
+    return (halo ? `<text ${a} fill="none" stroke="white" stroke-width="4" stroke-linejoin="round">${s}</text>` : "") + `<text ${a} fill="${col || "black"}">${s}</text>`;
+  };
+  // Symbols in the TeX fonts of the book's equations (the @font-face rules above), 1.17 times the Arial text around them, which
+  // matches the x-heights. mi: an italic symbol, mr: upright math, sym: a symbol with an upright subscript, back on the baseline.
+  const TI = `font-family="'Fig TeX Math', serif" font-style="italic"`, TM = `font-family="'Fig TeX Main', serif"`;
+  const mi = s => `<tspan ${TI} font-size="117%">${s}</tspan>`, mr = s => `<tspan ${TM} font-size="117%">${s}</tspan>`;
+  const sym = (s, sub) => `${mi(s)}<tspan ${TM} dy="3" font-size="85%">${sub}</tspan><tspan dy="-3">\u200b</tspan>`;
+  // A curve for the label placer: points at most 3 units apart, indexed by column, with the lowest and highest y per column
+  function curve(ps) {
+    const col = [], mn = [], mx = [];
+    const add = (x, y) => { const k = Math.floor(x); (col[k] || (col[k] = [])).push([x, y]); mn[k] = Math.min(mn[k] ?? y, y); mx[k] = Math.max(mx[k] ?? y, y); };
+    ps.forEach((b, i) => {
+      if (!i) return add(b[0], b[1]);
+      const a = ps[i - 1], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 3));
+      for (let k = 1; k <= n; k++) add(a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n);
+    });
+    return {col, mn, mx};
+  }
+  const inBox = (cv, q) => {
+    for (let k = Math.floor(q[0]); k <= q[2]; k++) if (cv.col[k] && cv.col[k].some(p => p[0] > q[0] && p[0] < q[2] && p[1] > q[1] && p[1] < q[3])) return true;
+    return false;
+  };
+  // Nice axis ends and tick steps
+  const niceUp = x => { const e = Math.pow(10, Math.floor(Math.log10(x))); return e * [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find(m => m * e >= x * (1 - 1e-9)); };
+  const tickStep = x => { const e = Math.pow(10, Math.floor(Math.log10(x)) - 1); return [1, 2, 5, 10, 20, 50].map(m => m * e).find(s => x / s <= 6.01); };
+  const tickLab = v => String(Number(v.toPrecision(6)));
+
+  // Label placer. A candidate [cost, x, baseline, width] has a box that allows for the TeX glyphs and the lowered subscripts.
+  // The cheapest wins whose box stays inside the frame, clear of every curve and of the boxes placed so far, with no other curve
+  // within 6 units of it, so that the label sits nearest its own curve. If none passes, the last condition is dropped.
+  const boxOf = (x, b, w) => [x - 2, b - 13, x + w + 2, b + 6];
+  const hit = (u, v) => u[0] < v[2] && v[0] < u[2] && u[1] < v[3] && v[1] < u[3];
+  function place(cands, own, curves, boxes, fr) {
+    cands.sort((u, v) => u[0] - v[0]);
+    const free = (c, strict) => {
+      const q = boxOf(c[1], c[2], c[3]), e = [q[0] - 6, q[1] - 6, q[2] + 6, q[3] + 6];
+      return q[0] >= fr[0] && q[2] <= fr[2] && q[1] >= fr[1] && q[3] <= fr[3] && !boxes.some(o => hit(q, o)) &&
+        curves.every(cv => !inBox(cv, q) && (!strict || cv === own || !inBox(cv, e)));
+    };
+    const ok = cands.find(c => free(c, true)) || cands.find(c => free(c, false)) || cands[0];
+    boxes.push(boxOf(ok[1], ok[2], ok[3]));
+    return ok;
+  }
+  // Candidates above and below a curve, the box clear of the highest or lowest point of the curve under it, the cheapest near
+  // the preferred x (pref) on the preferred side
+  function along(cv, w, pref, below) {
+    const out = [];
+    for (let x = X0 + 4; x <= X1 - w - 4; x += 4) {
+      let lo = Infinity, hi = -Infinity;
+      for (let k = Math.floor(x - 3); k <= x + w + 3; k++) if (cv.mn[k] !== undefined) { lo = Math.min(lo, cv.mn[k]); hi = Math.max(hi, cv.mx[k]); }
+      if (lo === Infinity) continue;
+      const c = Math.abs(x + w / 2 - pref) / 30;
+      out.push([c + (below ? 4 : 0), x, lo - 8, w], [c + (below ? 0 : 4), x, hi + 17, w]);
+    }
+    return out;
+  }
+
+  // Autoscaled axes: held while a slider is dragged, widened when a curve leaves them, re-fit on change and on a scenario switch
+  const ax = {};
+  const axis = (k, need, fit) => {
+    if (fit || !ax[k] || need > ax[k]) ax[k] = niceUp(need * (fit || !ax[k] ? 1.06 : 1.15));
+    return ax[k];
+  };
+
+  const DESC = "Two panels over a shared time axis. The upper panel shows voltages: the rail V_DD, the dotted switching threshold V_DD/2 " +
+    "of the inverter, the RC node V_RC, the inverter output V_G at the gate of the clamp transistor, and the threshold voltage V_th where it fits. " +
+    "The lower panel shows the clamp current and the HBM current or the inrush current. A green band marks where the clamp conducts, " +
+    "a dot the peak rail voltage of the HBM case.";
+
+  function draw(m, s, fit) {
+    const A = s.hbm, tmax = A ? TA1 : axis("bT", Math.max(2 * s.tr, 1.25 * m.tEnd), fit);
+    const lx0 = Math.log10(TA0), lx1 = Math.log10(TA1);
+    const xt = A ? t => X0 + (Math.log10(Math.max(t, TA0)) - lx0) / (lx1 - lx0) * (X1 - X0) : t => X0 + t / tmax * (X1 - X0);
+    // Samples: the integration grid in (a), a uniform grid plus the end of the ramp and the crossings in (b)
+    let rows;
+    if (A) rows = m.rows.filter(p => p.t >= TA0 && p.t <= TA1);
+    else {
+      const ts = Array.from({length: 901}, (_, i) => i * tmax / 900).concat([s.tr], m.on.flat()).filter(t => t <= tmax).sort((a, b) => a - b);
+      rows = ts.map(t => { const v = m.vd(t), r = m.vr(t); return {t, v, r, g: vGate(v, r), src: t < s.tr ? m.irush : 0, ic: m.ic(t)}; });
+      // The inrush current steps to zero at the end of the ramp
+      const k = rows.findIndex(p => p.t >= s.tr);
+      if (k > 0) rows.splice(k, 0, {...rows[k], src: m.irush});
+    }
+    const vmax = axis(A ? "aV" : "bV", Math.max(...rows.map(p => p.v)), fit);
+    const imax = axis(A ? "aI" : "bI", Math.max(...rows.map(p => Math.max(p.src, p.ic))), fit);
+    const yv = v => PV[1] - v / vmax * (PV[1] - PV[0]), yi = i => PI[1] - i / imax * (PI[1] - PI[0]);
+    const [iF, iU] = imax >= 0.1 ? [1, "A"] : imax >= 1e-4 ? [1e3, "mA"] : [1e6, "µA"];
+    let o = `<defs><clipPath id="rcc-clip-v"><rect x="${X0}" y="${PV[0]}" width="${X1 - X0}" height="${PV[1] - PV[0]}"/></clipPath>` +
+      `<clipPath id="rcc-clip-i"><rect x="${X0}" y="${PI[0]}" width="${X1 - X0}" height="${PI[1] - PI[0]}"/></clipPath></defs>`;
+    // Green bands where the clamp conducts
+    for (const [a, b] of m.on) {
+      const xa = Math.max(xt(a), X0), xb = Math.min(xt(b), X1);
+      if (xb > xa) for (const P of [PV, PI]) o += `<rect x="${f1(xa)}" y="${P[0]}" width="${f1(Math.max(xb - xa, 1))}" height="${P[1] - P[0]}" fill="${GREEN}" fill-opacity="0.13"/>`;
+    }
+    // Grid and ticks
+    const sv = tickStep(vmax), si = tickStep(imax * iF);
+    for (let k = 0; k * sv <= vmax * (1 + 1e-9); k++) o += line(X0, yv(k * sv), X1, yv(k * sv), GRID) + text(X0 - 6, yv(k * sv) + 4.5, tickLab(k * sv), "end", "black", FT);
+    for (let k = 0; k * si <= imax * iF * (1 + 1e-9); k++) o += line(X0, yi(k * si / iF), X1, yi(k * si / iF), GRID) + text(X0 - 6, yi(k * si / iF) + 4.5, tickLab(k * si), "end", "black", FT);
+    const xtick = (t, major, lab) => {
+      const x = xt(t);
+      for (const P of [PV, PI]) o += (major ? line(x, P[0], x, P[1], GRID) : "") + line(x, P[1], x, P[1] - (major ? 5 : 3), "black");
+      if (lab !== undefined) o += text(x, PI[1] + 18, lab, "middle", "black", FT);
+    };
+    let tUnit;
+    if (A) {
+      tUnit = "ns";
+      for (let e = -10; e <= -6; e++) for (let d = 1; d <= 9; d++) { const t = d * Math.pow(10, e); if (t >= TA0 && t <= TA1) xtick(t, d === 1, d === 1 ? tickLab(t * 1e9) : undefined); }
+    } else {
+      const [tf, tu] = tmax >= 1e-3 ? [1e3, "ms"] : [1e6, "µs"], st = tickStep(tmax * tf);
+      tUnit = tu;
+      for (let k = 0; k * st <= tmax * tf * (1 + 1e-9); k++) xtick(k * st / tf, true, tickLab(k * st));
+    }
+    const vtext = (y, s) => `<text transform="translate(16 ${y}) rotate(-90)" text-anchor="middle" font-size="${FS}">${s}</text>`;
+    o += vtext((PV[0] + PV[1]) / 2, "voltage (V)") + vtext((PI[0] + PI[1]) / 2, `current (${iU})`);
+    o += text((X0 + X1) / 2, PI[1] + 42, `time ${mi("t")} (${tUnit})`, "middle");
+    // Curves. V_G dashed and narrow on top of V_DD, I_HBM or I_rush dashed on top of I_clamp, so that both show where they coincide.
+    const P = f => rows.map(p => [xt(p.t), f(p)]);
+    const pDD = P(p => yv(p.v)), pH = P(p => yv(p.v / 2)), pRC = P(p => yv(p.r)), pG = P(p => yv(p.g)), pS = P(p => yi(p.src)), pC = P(p => yi(p.ic));
+    const showTh = vmax <= 3;
+    o += `<g clip-path="url(#rcc-clip-v)">` + (showTh ? line(X0, yv(VTH), X1, yv(VTH), DARK, 1, "2 3") : "") +
+      poly(pH, BLUE, 1.4, "1.5 3") + poly(pRC, ORANGE, 2) + poly(pDD, BLUE, 3) + poly(pG, PURPLE, 1.6, "5 4") + `</g>`;
+    o += `<g clip-path="url(#rcc-clip-i)">${poly(pC, GREEN, 3)}${poly(pS, DARK, 1.6, "5 3")}</g>`;
+    for (const Q of [PV, PI]) o += `<rect x="${X0}" y="${Q[0]}" width="${X1 - X0}" height="${Q[1] - Q[0]}" fill="none" stroke="black"/>`;
+    // Labels: the peak dot first, then the voltage curves from the most crowded, then the currents
+    const cDD = curve(pDD), cH = curve(pH), cRC = curve(pRC), cG = curve(pG), cS = curve(pS), cC = curve(pC);
+    const cTh = curve(showTh ? [[X0, yv(VTH)], [X1, yv(VTH)]] : []);
+    const cvV = [cDD, cH, cRC, cG, cTh], cvI = [cS, cC], bV = [], bI = [];
+    const frV = [X0 + 2, PV[0] + 2, X1 - 2, PV[1] - 2], frI = [X0 + 2, PI[0] + 2, X1 - 2, PI[1] - 2];
+    if (A) {
+      const xp = xt(m.tpk), yp = yv(m.vpk), lab = fV(m.vpk), w = 7.8 * lab.length;
+      o += `<circle cx="${f1(xp)}" cy="${f1(yp)}" r="4.5" fill="${BLUE}" stroke="white" stroke-width="1.5"/>`;
+      bV.push([xp - 6, yp - 6, xp + 6, yp + 6]);
+      const c = [[0, xp + 9, yp - 6, w], [1, xp - 9 - w, yp - 6, w], [2, xp + 9, yp + 17, w], [3, xp - 9 - w, yp + 17, w], [4, xp - w / 2, yp - 11, w], [5, xp - w / 2, yp + 22, w]];
+      const l = place(c, cDD, cvV, bV, frV);
+      o += text(l[1], l[2], lab, "start", BLUE, FS, true);
+    }
+    // [curve, label, color, width, preferred x as a fraction of the axis, below preferred]
+    const lab = [
+      [cG, sym("V", "G"), PURPLE, 22, A ? 0.3 : 0.45, false],
+      [cRC, sym("V", "RC"), ORANGE, 30, A ? 0.75 : 0.6, true],
+      [cH, sym("V", "DD") + mr("/2"), BLUE, 46, A ? 0.55 : 0.8, true],
+      [cDD, sym("V", "DD"), BLUE, 30, A ? 0.15 : 0.85, false]];
+    if (showTh) lab.push([cTh, sym("V", "th"), DARK, 24, 0.97, false]);
+    for (const [cv, s_, col, w, pref, below] of lab) {
+      const l = place(along(cv, w, X0 + pref * (X1 - X0), below), cv, cvV, bV, frV);
+      o += text(l[1], l[2], s_, "start", col, FS, true);
+    }
+    for (const [cv, s_, col, w, pref, below] of [[cS, sym("I", A ? "HBM" : "rush"), DARK, A ? 40 : 34, A ? 0.12 : 0.5, false], [cC, sym("I", "clamp"), GREEN, 44, A ? 0.6 : 0.3, A]]) {
+      const l = place(along(cv, w, X0 + pref * (X1 - X0), below), cv, cvI, bI, frI);
+      o += text(l[1], l[2], s_, "start", col, FS, true);
+    }
+    const aria = A ? `HBM discharge of ${s.vh} kV with tau ${fT(s.tau)}: peak rail voltage ${fV(m.vpk)}, the clamp carries ${pct(m.qc / m.qh)} of the HBM charge`
+      : `Power-up ramp of ${fT(s.tr)} with tau ${fT(s.tau)}: ` + (m.on.length ? `the clamp conducts for ${fT(m.tEnd - m.on[0][0])} with up to ${fA(m.ipk)}` : "the clamp stays off");
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria}" style="width: 100%; height: auto; display: block;"><desc>${DESC}</desc>` +
+      `<rect x="0" y="0" width="${W}" height="${H}" fill="white"/>${o}</svg>`;
+  }
+
+  // Verdicts and numbers. The verdict of (a) compares the two printed voltages.
+  function readout(m, s) {
+    const sub = (a, b) => `<i>${a}</i><sub>${b}</sub>`, nw = t => `<span class="rcc-nw">${t}</span>`;
+    if (s.hbm) {
+      const ok = r3(m.vpk) <= r3(m.vcl), tz = m.on[m.on.length - 1][1];
+      // The clamp conducts from the first rise of the rail above V_th, and may still conduct at the end of the plot
+      const on = `from ${nw(fT(m.on[0][0]))} ` + (tz < TA1 ? `to ${nw(fT(tz))}` : `on, still at ${nw(fT(TA1))},`);
+      return {html: `<p class="${ok ? "rcc-ok" : "rcc-bad"}"><b>${ok ? "The clamp holds the rail until the HBM capacitor has discharged." : "The clamp lets go before the HBM capacitor has discharged."}</b></p>` +
+        `<p>Peak rail voltage <b>${nw(fV(m.vpk))}</b>${ok ? ` at ${nw(fT(m.tpk))}` : ""}, ${ok ? "not above" : "above"} ${nw(`${sub("V", "cl")} = ${fV(m.vcl)}`)}, at which the fully-on clamp carries the peak HBM current of ${nw(fA(m.ipk))}.</p>` +
+        `<p>The clamp conducts ${on} and carries ${nw(pct(m.qc / m.qh))} of the ${nw(r3(m.qh * 1e9) + U + "nC")} HBM charge. The rail is left at ${nw(fV(m.vend))}.</p>`,
+        live: `HBM discharge of ${s.vh} kV, tau ${fT(s.tau)}: ${ok ? "the clamp holds the rail" : "the clamp lets go too early"}, peak rail voltage ${fV(m.vpk)}, ` +
+          `clamping voltage at the peak current ${fV(m.vcl)}, the clamp carries ${pct(m.qc / m.qh)} of the HBM charge.`};
+    }
+    const ok = !m.on.length, rush = `${sub("I", "rush")} = ${sub("C", "decoup")}<span class="rcc-tm">·</span><i>d</i>${sub("V", "DD")}<span class="rcc-tm">/</span><i>dt</i>`;
+    return {html: `<p class="${ok ? "rcc-ok" : "rcc-bad"}"><b>${ok ? "The clamp stays off during the ramp." : "The ramp falsely triggers the clamp."}</b></p>` +
+      (ok ? "" : `<p>The clamp conducts from ${nw(fT(m.on[0][0]))} to ${nw(fT(m.tEnd))} (${nw(fT(m.tEnd - m.on[0][0]))}) and draws up to <b>${nw(fA(m.ipk))}</b> from the supply.</p>`) +
+      `<p>The RC node lags the rail by up to ${nw(fV(m.lag))}. Inrush current into ${sub("C", "decoup")}: ${nw(rush)} = ${nw(fA(m.irush))}.</p>`,
+      live: `Power-up ramp of ${fT(s.tr)}, tau ${fT(s.tau)}: ` + (ok ? "the clamp stays off" : `the clamp conducts for ${fT(m.tEnd - m.on[0][0])} with up to ${fA(m.ipk)}`) +
+        `, inrush current ${fA(m.irush)}.`};
+  }
+
+  // Controls: the state holds the values, a range input shows the position (an index into TAUS or TRS for the lists)
+  const st = {hbm: true, vh: 1, tau: 1e-6, tr: 1e-6};
+  const sliders = [
+    {k: "vh", label: `HBM level <i>V</i><sub>HBM</sub> (kV)`, aria: "HBM level in kilovolts", lo: 0.25, hi: 8, step: 0.25, f: 1, sc: true},
+    {k: "tr", label: `Rise time <i>t</i><sub>r</sub> (µs)`, aria: "Rise time of the supply ramp in microseconds", lo: 1, hi: 10000, step: 1, f: 1e6, vals: TRS, sc: false},
+    {k: "tau", label: `RC time constant <i>τ</i> (µs)`, aria: "RC time constant in microseconds", lo: 0.01, hi: 100, step: 0.01, f: 1e6, vals: TAUS}
+  ];
+  // One rounding for slider values, typed values and printed values. The number box shows the value in its unit.
+  const dec = c => (String(c.step).split(".")[1] || "").length;
+  const snap = (c, v) => Number((Math.round(Math.min(Math.max(v, c.lo), c.hi) / c.step) * c.step).toFixed(dec(c))) / c.f;
+  const shown = c => Number((st[c.k] * c.f).toFixed(dec(c)));
+  // A typed value off the list puts the thumb on the list value below it, so a step up gives the next value above. A step down
+  // from such a value gives the one the thumb sits on, so that no key press skips a value or gets stuck at the end.
+  const pos = (c, v) => c.vals ? c.vals.reduce((b, x, i) => x <= v * (1 + 1e-9) ? i : b, 0) : v * c.f;
+  const fromPos = (c, p, v) => !c.vals ? snap(c, p) : p === pos(c, v) - 1 && Math.abs(c.vals[p + 1] - v) > 1e-15 ? c.vals[p + 1] : c.vals[p];
+  const box = root.querySelector(".rcc-controls");
+  const slider = c => `<label for="rcc-${c.k}" data-row="${c.k}">${c.label}</label>` +
+    `<input type="range" class="form-range" id="rcc-${c.k}" data-k="${c.k}" data-row="${c.k}" min="${c.vals ? 0 : c.lo}" max="${c.vals ? c.vals.length - 1 : c.hi}" step="${c.vals ? 1 : c.step}" value="${pos(c, st[c.k])}">` +
+    `<input type="number" class="form-control form-control-sm" data-k="${c.k}" data-row="${c.k}" min="${c.lo}" max="${c.hi}" step="${c.step}" value="${shown(c)}" aria-label="${c.aria}">`;
+  box.innerHTML = `<span class="rcc-bl" id="rcc-sc-l">Event</span><div class="rcc-btns" role="group" aria-labelledby="rcc-sc-l">` +
+    `<button type="button" data-sc="hbm" aria-pressed="true">HBM discharge</button><button type="button" data-sc="ramp" aria-pressed="false">power-up ramp</button></div>` +
+    sliders.map(slider).join("");
+  const ctl = k => sliders.find(c => c.k === k), input = (k, type) => box.querySelector(`input[type=${type}][data-k="${k}"]`);
+  function update(ev) {
+    const src = ev && ev.target, c = src && src.dataset && src.dataset.k && ctl(src.dataset.k);
+    if (c) {
+      if (src.type === "range") st[c.k] = fromPos(c, +src.value, st[c.k]);
+      else if (Number.isFinite(parseFloat(src.value))) st[c.k] = snap(c, parseFloat(src.value));
+      else return;
+      if (src.type === "range") input(c.k, "number").value = shown(c);
+      if (src.type !== "range" || c.vals) input(c.k, "range").value = pos(c, st[c.k]);
+    }
+    for (const c of sliders) {
+      const hide = c.sc !== undefined && c.sc !== st.hbm;
+      for (const e of box.querySelectorAll(`[data-row="${c.k}"]`)) e.hidden = hide;
+      input(c.k, "range").setAttribute("aria-valuetext", c.vals ? fT(st[c.k]) : `${shown(c)} kV`);
+    }
+    for (const b of box.querySelectorAll("button[data-sc]")) b.setAttribute("aria-pressed", String((b.dataset.sc === "hbm") === st.hbm));
+    const m = st.hbm ? caseA(st.vh * 1e3, st.tau) : caseB(st.tr, st.tau), r = readout(m, st);
+    root.querySelector(".rcc-plot").innerHTML = draw(m, st, !ev || ev.type !== "input");
+    root.querySelector(".rcc-readout").innerHTML = r.html;
+    root.querySelector(".rcc-live").textContent = r.live;
+  }
+  box.addEventListener("input", update);
+  box.addEventListener("change", ev => { if (ev.target.type === "number") ev.target.value = shown(ctl(ev.target.dataset.k)); update(ev); });
+  root.addEventListener("click", ev => {
+    const b = ev.target.closest("button[data-sc]");
+    if (!b || (b.dataset.sc === "hbm") === st.hbm) return;
+    st.hbm = b.dataset.sc === "hbm";
+    update();
+  });
+  // The inputs and buttons handle their keys themselves, but in the reveal.js deck these keys must not reach the slide navigation
+  const NAV = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
+  root.addEventListener("keydown", ev => {
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    if ((ev.target.tagName === "INPUT" && (NAV.includes(ev.key) || ev.key === "Enter")) || (ev.target.tagName === "BUTTON" && [" ", "Enter"].includes(ev.key))) ev.stopPropagation();
+  });
+  update();
+})();
+</script>
+```
+
+::: {.content-hidden when-format="revealjs"}
+::: {.rcc-legend}
+The model is the clamp of @fig-rc-clamp between the rails, with $\VSS$ grounded. In the HBM case, the network of @fig-esd-models (100 pF charged to $V_\mathrm{HBM}$ and discharged through 1.5 kΩ) drives $\VDD$ of the unpowered chip. In the power-up case, an ideal source ramps $\VDD$ linearly to 1.2 V in the rise time $t_\mathrm{r}$. All other values are illustrative: the capacitance $C_\mathrm{decoup} = 1\,\text{nF}$ of the rail (decoupling and circuit capacitance), the inverter and the clamp. The RC node follows $\VDD$ with the time constant $\tau = RC$ and draws a negligible current ($C \ll C_\mathrm{decoup}$). The inverter is powered from the rail and switches at half its own supply: its output $V_\mathrm{G}$ equals $\VDD$ for $V_\mathrm{RC} < 0.45\,\VDD$, is zero for $V_\mathrm{RC} > 0.55\,\VDD$, and falls linearly in between, a gain of 10. $M_\mathrm{ESD}$ is a conductance proportional to its gate overdrive, $I_\mathrm{clamp} = (V_\mathrm{G} - \Vth)\,\VDD / (0.7\,\text{V} \cdot 2\,\Omega)$ for $V_\mathrm{G} > \Vth = 0.5\,\text{V}$ (@tbl-ihp130-parameters), which is $2\,\Omega$ at $V_\mathrm{G} = 1.2\,\text{V}$. Since $V_\mathrm{G} \le \VDD$, nothing conducts while $\VDD < \Vth$.
+
+The network of @fig-esd-models has no series inductance, so the HBM current $I_\mathrm{HBM}$ jumps to its peak $V_\mathrm{HBM}/1.5\,\text{k}\Omega$ (0.67 A per kV) at $t = 0$ instead of rising within about 10 ns as in @fig-esd-pulse, and decays with 150 ns while the clamp holds the rail. The on-resistance of the clamp and $C_\mathrm{decoup}$ form a time constant of a few nanoseconds against these 150 ns, a stiff system. The script integrates it with the backward Euler method on a logarithmic time grid from 10 ps to 3 µs (1500 steps), extrapolated from one step and two half steps (Richardson), and solves the implicit current balance of the rail in each step by bisection. Halving the step changes the printed voltages and the charge by less than 0.1 % and the printed times by less than 1 %. The power-up case has closed-form waveforms.
+
+The upper panel shows the rail $\VDD$ (blue, the dot marks its peak in the HBM case), the switching threshold $\VDD/2$ of the inverter (dotted blue), the RC node $V_\mathrm{RC}$ (orange), the inverter output $V_\mathrm{G}$ at the gate of $M_\mathrm{ESD}$ (dashed purple, on top of $\VDD$ where the two coincide), and $\Vth$ (dotted gray) while the axis ends at 3 V or below. The lower panel shows the clamp current (green) and the current of the source (dashed gray), the HBM current or the inrush current $I_\mathrm{rush} = C_\mathrm{decoup} \cdot d\VDD/dt$ of the text. The green band marks where the clamp conducts, $V_\mathrm{G} > \Vth$. The HBM case has a logarithmic time axis from 0.1 ns to 3 µs, the power-up case a linear one that holds the ramp and the conduction.
+
+The clamp holds the rail if the rail never exceeds $V_\mathrm{cl}$, the voltage at which the fully-on clamp ($V_\mathrm{G} = \VDD$) carries the peak HBM current. The charge carried by the clamp is what left the HBM capacitor minus what sits on $C_\mathrm{decoup}$ at 3 µs. Because of the finite gain of the inverter, a clamp whose RC node has caught up does not switch off at once: it stays partly on while the rail rises, and the rail grows roughly as $e^{t/\tau}$ until the clamp is off. In the power-up case, any conduction of the clamp counts as a false trigger. The readout gives its duration and peak current, and the largest lag $\VDD - V_\mathrm{RC}$ of the RC node, reached at the end of the ramp.
+:::
+:::
+:::
+
+::: {.content-hidden when-format="html"}
+::: {#fig-rc-clamp-explorer}
+The interactive version of this figure is part of the HTML version of this book: <https://iic-jku.github.io/design-complex-ic/dcic.html#fig-rc-clamp-explorer>.
+
+Interactive RC-triggered power clamp of @fig-rc-clamp in a small model with illustrative element values, hit by an HBM discharge (@fig-esd-models) into the unpowered rail or by a power-up ramp of $\VDD$ to 1.2 V, with buttons for the event and sliders for the HBM level, the rise time and the RC time constant.
+:::
+:::

@@ -468,17 +468,17 @@
   },
   "fig-esd-symbols": {
    "chapter": 9,
-   "number": "86",
+   "number": "87",
    "type": "fig"
   },
   "fig-fishbone": {
    "chapter": 10,
-   "number": "89",
+   "number": "90",
    "type": "fig"
   },
   "fig-gantt": {
    "chapter": 12,
-   "number": "92",
+   "number": "93",
    "type": "fig"
   },
   "fig-ggnmos": {
@@ -493,7 +493,7 @@
   },
   "fig-guard-rings": {
    "chapter": 9,
-   "number": "88",
+   "number": "89",
    "type": "fig"
   },
   "fig-history-timeline": {
@@ -523,7 +523,7 @@
   },
   "fig-latchup": {
    "chapter": 9,
-   "number": "87",
+   "number": "88",
    "type": "fig"
   },
   "fig-layout-antenna": {
@@ -613,7 +613,7 @@
   },
   "fig-mna-circuit": {
    "chapter": 11,
-   "number": "90",
+   "number": "91",
    "type": "fig"
   },
   "fig-moores-law": {
@@ -751,6 +751,11 @@
    "number": "84",
    "type": "fig"
   },
+  "fig-rc-clamp-explorer": {
+   "chapter": 9,
+   "number": "85",
+   "type": "fig"
+  },
   "fig-repeatability": {
    "chapter": 6,
    "number": "61",
@@ -773,7 +778,7 @@
   },
   "fig-scr": {
    "chapter": 9,
-   "number": "85",
+   "number": "86",
    "type": "fig"
   },
   "fig-semicustom-flow": {
@@ -813,7 +818,7 @@
   },
   "fig-wbs": {
    "chapter": 12,
-   "number": "91",
+   "number": "92",
    "type": "fig"
   },
   "fig-wdep-phis": {
