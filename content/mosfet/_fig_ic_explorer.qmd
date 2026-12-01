@@ -72,7 +72,7 @@ body.quarto-dark #icx-root .icx-seg button:focus-visible { outline-color: #adb5b
 @container (max-width: 299.98px) { #icx-root .icx-nw { white-space: normal; } }
 /* Wide container (the slide): the procedure left, the plot right */
 @container (min-width: 960px) {
-  #icx-root .icx-grid { grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); }
+  #icx-root .icx-grid { grid-template-columns: minmax(0, 48fr) minmax(0, 52fr); }
   #icx-root .icx-plot { max-width: none; }
 }
 @media (prefers-reduced-motion: reduce) { #icx-root * { transition: none !important; } }
@@ -80,9 +80,8 @@ body.quarto-dark #icx-root .icx-seg button:focus-visible { outline-color: #adb5b
 .reveal #icx-root i { font-style: italic; }   /* reset by reveal.js */
 .reveal #icx-root input, .reveal #icx-root button { font-size: 16px; }
 .reveal #icx-root .icx-plot svg { min-width: 0; }
-/* the procedure has room to spare beside the plot on a slide, and a slightly narrower plot keeps the slide from scrolling */
+/* the procedure has room to spare beside the plot on a slide */
 .reveal #icx-root .icx-proc { font-size: 1em; row-gap: 0.3em; }
-.reveal #icx-root .icx-grid { grid-template-columns: minmax(0, 48fr) minmax(0, 52fr); }
 </style>
 ```
 
@@ -193,7 +192,7 @@ Interactive sizing with the inversion coefficient, step by step as in the proced
       nw(`${hs("I", "S")} = ${hs("I", "D")}${tm("/")}${HIC} = ${si(c.is, "A")}`),
       `${nw(`${hs("W")} = ${hs("L")}${hs("I", "S")}${tm("/(2")}${hs("n")}${hs("K", "n")}${vt}<sup>2</sup>${tm(")")}`)} ${nw(`= ${si(c.w * 1e-6, "m")},`)} ` +
         `${nw(`${hs("W")}${tm("/")}${hs("L")} = ${ratio(c.wl)},`)} ${nw(`gate area ${hs("W")}${tm(" · ")}${hs("L")} = ${area(c.area)}`)}` +
-        (thin(c) ? `. <span class="icx-bad">${hs("W")} is narrower than the minimum feature size of ${LMIN}${TH}µm and cannot be drawn: raise ${given()} or lower ${HIC}.</span>` : ""),
+        (thin(c) ? `. <span class="icx-bad">${hs("W")} is narrower than the minimum feature size of ${LMIN}${TH}µm and cannot be drawn: raise ${given()}, lower ${HIC}, or choose a longer ${hs("L")}.</span>` : ""),
       `${nw(`${hs("f", "T")} = ${tm("3")}${hs("μ")}${vt}${tm("(√(1 + 4")}${HIC}${tm(") − 1)/(4")}${hs("π")}${hs("L")}<sup>2</sup>${tm(")")}`)} ${nw(`= ${si(c.ft, "Hz")},`)} optimistic for short devices`
     ];
   }
