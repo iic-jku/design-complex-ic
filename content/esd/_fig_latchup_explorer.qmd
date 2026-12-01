@@ -75,8 +75,6 @@ body.quarto-dark #lup-root .lup-buttons .btn:not(.active) { color: #adb5bd; bord
   #lup-root .lup-schem, #lup-root .lup-plot { max-width: none; }
   #lup-root .lup-schem svg, #lup-root .lup-plot svg { min-width: 0; }
 }
-/* The legend below the caption is book-only (speaker notes in the deck) */
-.lup-legend { font-size: 0.9em; }
 .reveal #lup-root { font-size: 17px; }
 .reveal #lup-root i { font-style: italic; }   /* reset by reveal.js */
 .reveal #lup-root input, .reveal #lup-root button { font-size: 16px; }
@@ -125,7 +123,7 @@ Interactive walk around the feedback loop of the parasitic thyristor of @fig-lat
     {k: "bp", label: `<i>β</i><sub>PNP</sub>`, plain: "Current gain of the PNP", unit: "", vals: BETAS, step: 0.1, d: 1, v: 20},
     {k: "rs", label: `<i>R</i><sub>sub</sub> (Ω)`, plain: "Substrate resistance in ohm", unit: "Ω", vals: RES, step: 1, d: 0, v: 100},
     {k: "rw", label: `<i>R</i><sub>well</sub> (Ω)`, plain: "Well resistance in ohm", unit: "Ω", vals: RES, step: 1, d: 0, v: 100},
-    {k: "it", label: `Trigger <i>I</i><sub>trig</sub> (mA)`, plain: "Trigger current in milliampere", unit: "mA", vals: TRIG, step: 0.001, d: 3, v: 22}
+    {k: "it", label: `Trigger <i>I</i><sub>trig</sub> (mA)`, plain: "Trigger current in milliampere", unit: "mA", vals: TRIG, sig: 3, v: 22}
   ];
   for (const c of controls) { c.lo = c.vals[0]; c.hi = c.vals[c.vals.length - 1]; }
   const ctl = k => controls.find(c => c.k === k);
@@ -133,8 +131,12 @@ Interactive walk around the feedback loop of the parasitic thyristor of @fig-lat
   S.open = false; S.step = 0;
   const NSTEP = 6;
 
-  // One rounding for typed values, slider values and every printed number
-  const snap = (c, v) => +(Math.round(Math.min(Math.max(v, c.lo), c.hi) / c.step) * c.step).toFixed(c.d);
+  // One rounding for typed values, slider values and every printed number. The trigger current has three significant digits,
+  // the grid on which the needed trigger current is printed (rounded up), so that the verdict always agrees with the two numbers.
+  const snap = (c, v) => { v = Math.min(Math.max(v, c.lo), c.hi); return c.sig ? +v.toPrecision(c.sig) : +(Math.round(v / c.step) * c.step).toFixed(c.d); };
+  // the arrow step of the trigger box: one unit in the third digit of the present value
+  const tstep = v => 10 ** (Math.floor(Math.log10(v) + 1e-9) - 2);
+  const mA3 = v => v.toPrecision(3) + U + "mA";
   const U = "\u202f", MINUS = "\u2212";
   const num = (x, d) => (Math.abs(x) < 0.5 * 10 ** -d ? 0 : x).toFixed(d).replace("-", MINUS);
   const PFX = [[1, "A"], [1e-3, "mA"], [1e-6, "µA"], [1e-9, "nA"]];
@@ -148,13 +150,11 @@ Interactive walk around the feedback loop of the parasitic thyristor of @fig-lat
       return v.toFixed(Math.max(0, v >= 10 ** (3 - dg) ? dg - 1 : dg)) + U + u;
     }
   }
-  const uA = I => Math.ceil(I * 1e6 - 1e-7);                      // a needed current on the 1 µA grid of the trigger input
-  const crit = I => uA(I) <= 100000 ? num(uA(I) / 1000, 3) + U + "mA" : amp(I, true);
   // three significant digits, rounded up: the printed holding current decides the verdict against I_lim, which lies on this grid
   const ceil3 = I => { if (I <= 0) return 0; const e = 10 ** (2 - Math.floor(Math.log10(I) + 1e-12)); return Math.ceil(I * e - 1e-9) / e; };
   // "= value" for the text, "< value" below the smallest value printed
-  const isA = I => (I > 0 && I < 1e-9 ? "< " : "= ") + amp(I);
-  const isP = f => f < 1e-4 ? "< 0.01" + U + "%" : "= " + (f >= 0.9995 ? "100" : (f * 100).toPrecision(3)) + U + "%";
+  const isA = I => (I > 0 && I < 1e-9 ? "&lt; " : "= ") + amp(I);
+  const isP = f => f < 1e-4 ? "&lt; 0.01" + U + "%" : "= " + (f >= 0.9995 ? "100" : (f * 100).toPrecision(3)) + U + "%";
 
   // Quasi-static model of the thyristor equivalent circuit (fig-scr b): two exponential BJTs in the forward-active region with
   // constant current gains, R_sub across the base-emitter junction of the NPN, R_well across the one of the PNP, I_trig into the
@@ -179,10 +179,12 @@ Interactive walk around the feedback loop of the parasitic thyristor of @fig-lat
     const m = {G, open, at, ylim, yf, yh, fold, yc, Ic: at(yc).it, Ih: yh === null ? Infinity : at(yh).idd};
     m.holds = fold && yh !== null && ceil3(m.Ih) <= ILIM;
     m.Iapp = s.it / 1000;
-    m.latched = Math.round(s.it * 1000) >= uA(m.Ic);
+    // at the supply limit while the trigger flows, and latched only if the loop gain reached one on the way
+    m.clamped = m.Iapp >= ceil3(m.Ic) * (1 - 1e-9);
+    m.latch = m.clamped && fold;
     m.yLow = I => bis(y => at(y).it >= I, 0, yc);
-    // the state the steps describe: at the applied trigger, or at the trigger point once the trigger exceeds it
-    m.P = m.latched ? at(yc) : at(m.yLow(m.Iapp));
+    // the state the steps describe: at the applied trigger, or at the trigger point (or the limit) once the trigger exceeds it
+    m.P = m.clamped ? at(yc) : at(m.yLow(m.Iapp));
     // every solution: the curve sampled evenly in log I_DD, with the trigger point, holding point and limit inserted
     const ys = [];
     for (let k = 0; k <= 240; k++) { const I = 10 ** (-6.3 + k / 240 * (Math.log10(ILIM) + 6.3)); ys.push(bis(y => at(y).idd >= I, 0, YMAX)); }
@@ -215,7 +217,7 @@ Interactive walk around the feedback loop of the parasitic thyristor of @fig-lat
   const mi = s => `<tspan ${TI} font-size="117%">${s}</tspan>`;
   const sym = (s, sub) => `${mi(s)}<tspan ${TM} dy="3" font-size="85%">${sub}</tspan><tspan dy="-3">\u200b</tspan>`;
   const svg = (w, h, aria, desc, body) =>
-    `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}"><desc>${desc}</desc><rect x="0" y="0" width="${w}" height="${h}" fill="white"/>${body}</svg>`;
+    `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;")}"><desc>${desc}</desc><rect x="0" y="0" width="${w}" height="${h}" fill="white"/>${body}</svg>`;
   const BLUE = "#2f5f9e", RED = "#b04a46", ORANGE = "#b35900", LORANGE = "#dfa25e", GRAY = "#767676", LGRAY = "#b3b3b3", INK = "#333333", GRID = "#e6e6e6";
 
   // ---------- the equivalent circuit, one part per step of the loop ----------
@@ -247,7 +249,7 @@ Interactive walk around the feedback loop of the parasitic thyristor of @fig-lat
     "The parts of the present step of the loop are drawn in orange, the parts of earlier steps in light orange.";
 
   function drawSchem(m) {
-    const st = S.step, live = st === 6 ? (m.latched && m.holds) : true;
+    const st = S.step, live = st === 6 ? m.clamped && m.holds : true;
     // step 6: the trigger is off, the loop stays lit only if the state holds
     const col = p => st === 6 ? (p === 1 ? GRAY : live ? ORANGE : INK) : p === st ? ORANGE : p < st ? LORANGE : INK;
     const wid = p => (st === 6 ? p > 1 && live : p === st) ? 3 : p < st && st < 6 ? 2.4 : 1.6;
@@ -320,11 +322,11 @@ Interactive walk around the feedback loop of the parasitic thyristor of @fig-lat
     const st = S.step, segs = [], low = (I0, I1) => m.stable.filter(s => s.it >= I0 && s.it <= I1).map(pt);
     if (st === 0) return segs;
     const yC = yA(ILIM);
-    if (st < 6 || !m.latched) {
-      const top = st < 5 || !m.latched ? m.P.it : m.Ic;
-      const up = low(0, top).concat([pt(st < 5 || !m.latched ? m.P : m.at(m.yc))]);
+    if (st < 6 || !m.clamped) {
+      const top = st < 5 || !m.clamped ? m.P.it : m.Ic;
+      const up = low(0, top).concat([pt(st < 5 || !m.clamped ? m.P : m.at(m.yc))]);
       segs.push(st === 6 ? up.reverse() : up);
-      if (st >= 5 && m.latched && st < 6) {
+      if (st >= 5 && m.clamped && st < 6) {
         if (m.fold) segs.push([pt(m.at(m.yf)), [xA(m.Ic), yC]]);
         segs.push([[xA(m.Ic), yC], [xA(m.Iapp), yC]]);
       }
@@ -384,21 +386,24 @@ Interactive walk around the feedback loop of the parasitic thyristor of @fig-lat
       }
     }
     // stable, unstable, supply limit
-    const sPts = m.stable.map(pt), uPts = m.unstable.filter(s => s.it > -1e-12).map(pt), yC = yA(ILIM);
-    body += poly(track(sPts, pts), BLUE, 2.4) + poly(track(uPts, pts), BLUE, 2, "6 4") + poly(track([[xA(m.clampFrom), yC], [X1, yC]], pts), RED, 2.4);
+    const sPts = m.stable.map(pt), uPts = m.unstable.filter(s => s.it > -1e-12).map(pt), yC = yA(ILIM), limVis = xA(m.clampFrom) < X1 - 2;
+    body += poly(track(sPts, pts), BLUE, 2.4) + poly(track(uPts, pts), BLUE, 2, "6 4") + (limVis ? poly(track([[xA(m.clampFrom), yC], [X1, yC]], pts), RED, 2.4) : "");
     o += `<g clip-path="url(#lup-clip)">${body}</g>`;
     // markers: trigger point (circle), holding current (diamond), present state (dot)
     const marks = [];
-    if (m.fold && m.Ic > 0) { const [x, y] = pt(m.at(m.yf)); o += `<circle cx="${f1(x)}" cy="${f1(y)}" r="5" fill="white" stroke="${BLUE}" stroke-width="2"/>`; marks.push(["f", x, y]); }
+    let fp = null;
+    if (m.fold && m.Ic > 0) { fp = pt(m.at(m.yf)); o += `<circle cx="${f1(fp[0])}" cy="${f1(fp[1])}" r="5" fill="white" stroke="${BLUE}" stroke-width="2"/>`; marks.push(["f", ...fp]); }
     if (m.holds && m.Ih >= 1e-6) {
       const y = yA(m.Ih);
       o += `<polygon points="${f1(XZ)},${f1(y - 6)} ${f1(XZ + 6)},${f1(y)} ${f1(XZ)},${f1(y + 6)} ${f1(XZ - 6)},${f1(y)}" fill="white" stroke="${BLUE}" stroke-width="2"/>`;
       marks.push(["h", XZ, y]);
     }
-    const st = S.step, after = m.latched && m.holds ? [XZ, yC] : [XZ, Y1];
-    const dot = st === 0 ? [XZ, Y1] : st < 5 ? pt(m.P) : st === 5 ? (m.latched ? [xA(m.Iapp), yC] : pt(m.P)) : after;
+    const st = S.step, after = m.clamped && m.holds ? [XZ, yC] : [XZ, Y1];
+    const dot = st === 0 ? [XZ, Y1] : st < 5 ? pt(m.P) : st === 5 ? (m.clamped ? [xA(m.Iapp), yC] : pt(m.P)) : after;
     dot[1] = Math.min(dot[1], Y1);
     o += `<circle cx="${f1(dot[0])}" cy="${f1(dot[1])}" r="5.5" fill="black" stroke="white" stroke-width="1.5"/>`;
+    // a dot at the trigger point gets the circle as a ring around it
+    if (fp && Math.hypot(fp[0] - dot[0], fp[1] - dot[1]) < 1) o += `<circle cx="${f1(fp[0])}" cy="${f1(fp[1])}" r="8.5" fill="none" stroke="${BLUE}" stroke-width="2"/>`;
     for (const [, x, y] of marks) boxes.push([x - 7, y - 7, x + 7, y + 7]);
     boxes.push([dot[0] - 7, dot[1] - 7, dot[0] + 7, dot[1] + 7]);
     // labels
@@ -408,7 +413,7 @@ Interactive walk around the feedback loop of the parasitic thyristor of @fig-lat
       [4, xj - 5, (Y0 + Y1) / 2, "end", 50], [5, xj + 5, (Y0 + Y1) / 2, "start", 50]], "JESD78", "#666666");
     const lc = [];
     for (let k = 0; k < 8; k++) { const x = X1 - 6 - k * 40; lc.push([k, x, yC - 7, "end", 82], [10 + k, x, yC + 18, "end", 82]); }
-    put(lc, "supply limit", RED);
+    if (limVis) put(lc, "supply limit", RED);
     for (const [k, x, y] of marks) {
       // candidates around the marker, the closer the better
       const w = k === "f" ? 66 : 22, s = k === "f" ? `${sym("A", "loop")} = 1` : sym("I", "h"), c = [];
@@ -421,7 +426,7 @@ Interactive walk around the feedback loop of the parasitic thyristor of @fig-lat
     // curve labels next to the visible part of their branch, preferably at 60 % of its height (stable) or its middle (unstable)
     const vis = arr => arr.filter(s => s.idd > 1.5e-6 && s.it > 1.2e-5).map(pt);
     const vs = vis(m.stable), vu = vis(m.unstable), cs = [], cu = [];
-    vs.forEach(([x, y], i) => { const d = Math.abs(i - 0.6 * vs.length); cs.push([d, x + 9, y + 5, "start", 46], [d + 30, x - 9, y + 5, "end", 46]); });
+    vs.forEach(([x, y], i) => { const d = Math.abs(i - 0.6 * vs.length); for (const k of [0, 1, 2]) cs.push([d + 40 * k, x + 9 + 12 * k, y + 5, "start", 46], [d + 40 * k + 20, x - 9 - 12 * k, y + 5, "end", 46]); });
     vu.forEach(([x, y], i) => { const d = Math.abs(i - 0.5 * vu.length); cu.push([d, x, y - 9, "middle", 62], [d + 30, x, y + 21, "middle", 62], [d + 15, x + 9, y + 5, "start", 62], [d + 45, x - 9, y + 5, "end", 62]); });
     if (cs.length) put(cs, "stable", BLUE, true);
     if (cu.length) put(cu, "unstable", BLUE, true);
@@ -435,15 +440,16 @@ Interactive walk around the feedback loop of the parasitic thyristor of @fig-lat
     "the loop is closed", "the trigger is removed"];
   const sub = (s, b) => `<i>${s}</i><sub>${b}</sub>`, beta = b => sub("β", b), bb = `${beta("NPN")}${U}<span class="lup-tm">·</span>${U}${beta("PNP")}`;
   const A = sub("A", "loop"), Idd = sub("I", "DD"), Ilim = `${sub("I", "lim")} = 200${U}mA`;
-  // the loop gain: one at the trigger point, the exact product without shunts, else rounded down so that it never prints as one
-  const loopA = (m, s) => m.open ? String(m.G) : m.latched && m.fold ? "1.00" : num(Math.floor(s.A * 100 + 1e-9) / 100, 2);
+  // the loop gain with its relation: one at the trigger point, the exact product without shunts, else rounded down so that it
+  // never prints as one
+  const loopA = (m, s) => m.open ? "= " + num(m.G, 2) : m.latch ? "= 1.00" : s.A < 0.01 ? "&lt; 0.01" : "= " + num(Math.floor(s.A * 100 + 1e-9) / 100, 2);
   function stepText(m) {
-    const st = S.step, P = m.P, at = !m.latched ? "" : m.fold ? " at the trigger point" : " at the supply limit";
+    const st = S.step, P = m.P, at = !m.clamped ? "" : m.fold ? " at the trigger point" : " at the supply limit";
     // without shunts and with a loop gain of one or more, the trigger point lies at zero current: the steps print no values
     const zero = m.open && m.fold;
     const T = [
       ["Off", "No trigger current flows, both parasitic transistors are off, and the supply current is zero."],
-      ["Injection", `A trigger current ${sub("I", "trig")} = ${num(S.it, 3)}${U}mA flows into the substrate, for example from a pin driven beyond the supply rails.`],
+      ["Injection", `A trigger current ${sub("I", "trig")} = ${mA3(S.it)} flows into the substrate, for example from a pin driven beyond the supply rails.`],
       ["NPN on", zero ? `Without ${sub("R", "sub")}, all of the current flows into the base of the NPN and forward-biases its base-emitter junction.`
         : m.open ? `Without ${sub("R", "sub")}, all of the current flows into the base of the NPN, and ${sub("V", "BE,NPN")} = ${num(P.x, 3)}${U}V${at}.`
         : `On its way to ${sub("V", "SS")}, the current forward-biases the base-emitter junction of the NPN: ${sub("V", "BE,NPN")} = ${num(P.x, 3)}${U}V${at}. ` +
@@ -461,52 +467,52 @@ Interactive walk around the feedback loop of the parasitic thyristor of @fig-lat
   }
   function closeText(m) {
     const a = loopA(m, m.P);
-    if (!m.latched) return `Loop gain ${A} = ${a}: below one, every extra current comes back smaller, and the loop settles at ${Idd} ${isA(m.P.idd)} (no latch-up).`;
-    if (!m.fold) return `Loop gain ${A} = ${a} stays below one, but the amplified trigger current drives the supply into its limit: ${Idd} = 200${U}mA while the trigger flows.`;
-    if (m.open) return `Loop gain ${A} = ${bb} = ${a} at every current: the currents run away until the supply holds ${Idd} at ${Ilim}.`;
+    if (!m.clamped) return `Loop gain ${A} ${a}: below one, every extra current comes back smaller, and the loop settles at ${Idd} ${isA(m.P.idd)} (no latch-up).`;
+    if (!m.fold) return `Loop gain ${A} ${a} stays below one, so the loop does not regenerate, but the amplified trigger current alone reaches the supply limit: ${Idd} = 200${U}mA while the trigger flows (no latch-up).`;
+    if (m.open) return `Loop gain ${A} = ${bb} ${a} at every current: the currents run away until the supply holds ${Idd} at ${Ilim}.`;
     return `Loop gain ${A} = 1.00 at the trigger point: beyond it, every extra current comes back larger, and the currents run away until the supply holds ${Idd} at ${Ilim}.`;
   }
   function removeText(m) {
-    if (!m.latched) return `${Idd} falls back to zero: the loop gain never reached one (no latch-up).`;
+    if (!m.clamped) return `${Idd} falls back to zero: the loop gain never reached one (no latch-up).`;
+    if (!m.fold) return `${Idd} falls back to zero: below ${sub("I", "lim")}, the loop gain stays below one (no latch-up).`;
     if (m.holds && m.Ih === 0) return `${Idd} stays at ${Ilim}: without shunts, the loop sustains itself at any current (true latch-up). Only switching off the supply ends it.`;
-    if (m.holds) return `${Idd} stays at ${Ilim}: above the holding current ${sub("I", "h")} = ${amp(ceil3(m.Ih), true)}, the loop sustains itself (true latch-up). Only switching off the supply ends it.`;
-    if (m.fold) return `${Idd} falls back to zero: the supply cannot deliver the holding current ${sub("I", "h")} = ${amp(ceil3(m.Ih), true)} (transient latch-up).`;
-    return `${Idd} falls back to zero: below ${sub("I", "lim")}, the loop gain stays below one (transient latch-up).`;
+    if (m.holds) return `${Idd} stays at ${Ilim}: the supply delivers the holding current ${sub("I", "h")} = ${amp(ceil3(m.Ih), true)}, so the loop sustains itself (true latch-up). Only switching off the supply ends it.`;
+    return `${Idd} falls back to zero: the supply cannot deliver the holding current ${sub("I", "h")} = ${amp(ceil3(m.Ih), true)} (transient latch-up).`;
   }
   function verdict(m) {
-    if (!m.latched) return ["no latch-up", "lup-ok"];
+    if (!m.latch) return ["no latch-up", "lup-ok"];
     return m.holds ? ["true latch-up", "lup-bad"] : ["transient latch-up", ""];
   }
   function readout(m) {
-    const jesd = m.Ic > IJESD ? ", above the JESD78 test current of 100" + U + "mA" : "";
+    const need = ceil3(m.Ic), jesd = need > IJESD ? ", above the JESD78 test current of 100" + U + "mA" : "";
     let r1;
-    if (m.fold && m.Ic <= 0) r1 = `Latches with any trigger current, since ${A} = ${bb} = ${m.G} without shunts.`;
-    else if (m.fold) r1 = `Latches at ${sub("I", "trig")} ≥ ${crit(m.Ic)}, where ${A} reaches one at ${Idd} = ${amp(m.at(m.yf).idd)}${jesd}.`;
-    else r1 = `Reaches the supply limit at ${sub("I", "trig")} ≥ ${crit(m.Ic)}${jesd}, with ${A} below one.`;
+    if (m.fold && m.Ic <= 0) r1 = `Latches with any trigger current, since ${A} = ${bb} = ${num(m.G, 2)} without shunts.`;
+    else if (m.fold) r1 = `Latches at ${sub("I", "trig")} ≥ ${amp(need)}, where ${A} reaches one at ${Idd} = ${amp(m.at(m.yf).idd)}${jesd}.`;
+    else r1 = `Reaches the supply limit at ${sub("I", "trig")} ≥ ${amp(need)}${jesd}, with ${A} below one.`;
     const r2 = m.yh === null ? `No holding current: ${A} stays below one at every current.`
       : m.Ih === 0 ? `Holding current ${sub("I", "h")} = 0.`
-      : `Holding current ${sub("I", "h")} = ${amp(ceil3(m.Ih), true)}, ${m.holds ? "below" : "above"} ${Ilim}.`;
+      : `Holding current ${sub("I", "h")} = ${amp(ceil3(m.Ih), true)}, ${m.holds ? (ceil3(m.Ih) < ILIM ? "below" : "not above") : "above"} ${Ilim}.`;
     const [v, cls] = verdict(m);
-    const r3 = `With ${sub("I", "trig")} = ${num(S.it, 3)}${U}mA: <span class="${cls}"><b>${v}</b></span>` +
-      (m.latched ? "." : `, ${Idd} ${isA(m.P.idd)}.`);
+    const r3 = `With ${sub("I", "trig")} = ${mA3(S.it)}: <span class="${cls}"><b>${v}</b></span>` +
+      (m.latch ? "." : m.clamped ? ", the amplified trigger current alone reaches the supply limit." : `, ${Idd} ${isA(m.P.idd)}.`);
     return `<p>${r1} ${r2}</p><p>${r3}</p>`;
   }
-  const readoutPlain = m => readout(m).replace(/<[^>]+>/g, "").replace(/[\u202f\u200b]/g, " ");
+  const readoutPlain = m => readout(m).replace(/<\/p><p>/g, " ").replace(/<\/?[a-z][^>]*>/gi, "").replace(/&lt;/g, "<").replace(/[\u202f\u200b]/g, " ");
 
   // ---------- controls ----------
   const box = root.querySelector(".lup-controls");
-  // index of a value in its list: the largest not above it, so that an arrow key moves on from a typed value
+  // index of a value in its list: the largest not above it
   const pos = (c, v) => Math.max(0, c.vals.findLastIndex(x => x <= v + 1e-9));
+  // the trigger box steps by one unit in the third digit, from 0 so that every three-digit value is a step
   box.innerHTML = controls.map(c =>
     `<label for="lup-${c.k}">${c.label}</label>` +
     `<input type="range" class="form-range" id="lup-${c.k}" data-k="${c.k}" min="0" max="${c.vals.length - 1}" step="1" value="${pos(c, c.v)}">` +
-    `<input type="number" class="form-control form-control-sm" data-k="${c.k}" min="${c.lo}" max="${c.hi}" step="${c.step}" value="${c.v}" aria-label="${c.plain}">`).join("") +
+    `<input type="number" class="form-control form-control-sm" data-k="${c.k}" min="${c.sig ? 0 : c.lo}" max="${c.hi}" step="${c.sig ? tstep(c.v) : c.step}" value="${c.v}" aria-label="${c.plain}">`).join("") +
     `<div class="lup-buttons"><button type="button" class="btn btn-sm btn-outline-secondary lup-back">Back</button>` +
     `<button type="button" class="btn btn-sm btn-outline-secondary lup-next">Next</button>` +
     `<button type="button" class="btn btn-sm btn-outline-secondary lup-open" aria-pressed="false">Remove <i>R</i><sub>sub</sub> and <i>R</i><sub>well</sub></button></div>`;
   const btns = box.querySelector(".lup-buttons");
   const input = (k, type) => box.querySelector(`input[type=${type}][data-k="${k}"]`);
-  const shown = {};
   const back = btns.querySelector(".lup-back"), next = btns.querySelector(".lup-next"), openB = btns.querySelector(".lup-open");
   const schem = root.querySelector(".lup-schem"), plot = root.querySelector(".lup-plot"), stepEl = root.querySelector(".lup-step");
   const readEl = root.querySelector(".lup-readout"), live = root.querySelector(".lup-live");
@@ -514,8 +520,9 @@ Interactive walk around the feedback loop of the parasitic thyristor of @fig-lat
   function render() {
     for (const c of controls) {
       const r = input(c.k, "range");
-      r.value = shown[c.k] = pos(c, S[c.k]);
+      r.value = pos(c, S[c.k]);
       r.setAttribute("aria-valuetext", `${S[c.k]}${c.unit ? " " + c.unit : ""}`);
+      if (c.sig) input(c.k, "number").step = tstep(S[c.k]);
     }
     for (const k of ["rs", "rw"]) for (const t of ["range", "number"]) { const e = input(k, t); e.disabled = S.open; e.classList.toggle("lup-dim", S.open); }
     for (const k of ["rs", "rw"]) box.querySelector(`label[for="lup-${k}"]`).classList.toggle("lup-dim", S.open);
@@ -532,10 +539,7 @@ Interactive walk around the feedback loop of the parasitic thyristor of @fig-lat
     const el = ev.target, c = ctl(el.dataset.k || "");
     if (!c) return;
     if (el.type === "range") {
-      const i = +el.value, prev = shown[c.k], v = S[c.k];
-      // one key step from a value between two list entries goes to the next entry in that direction
-      if (Math.abs(i - prev) === 1 && !c.vals.includes(v)) S[c.k] = i > prev ? c.vals.find(x => x > v) : c.vals.findLast(x => x < v);
-      else S[c.k] = c.vals[i];
+      S[c.k] = c.vals[+el.value];
       input(c.k, "number").value = S[c.k];
     } else {
       const x = parseFloat(el.value);
@@ -558,6 +562,16 @@ Interactive walk around the feedback loop of the parasitic thyristor of @fig-lat
   const NAV = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
   root.addEventListener("keydown", ev => {
     if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    // a slider whose value was typed between two list entries steps from that value, also at the ends of the list
+    const c = ev.target.type === "range" && ctl(ev.target.dataset.k), v = c && S[c.k];
+    if (c && !c.vals.includes(v) && ["ArrowLeft", "ArrowDown", "ArrowRight", "ArrowUp", "Home", "End"].includes(ev.key)) {
+      const L = c.vals, up = ev.key === "ArrowRight" || ev.key === "ArrowUp";
+      S[c.k] = ev.key === "Home" ? L[0] : ev.key === "End" ? L[L.length - 1] : up ? L.find(x => x > v) : L.findLast(x => x < v);
+      input(c.k, "number").value = S[c.k];
+      ev.preventDefault(); ev.stopPropagation();
+      render();
+      return;
+    }
     if (ev.target.tagName === "INPUT" && NAV.includes(ev.key)) ev.stopPropagation();
     else if (ev.target.tagName === "BUTTON" && (ev.key === " " || ev.key === "Enter")) ev.stopPropagation();
   });
@@ -567,15 +581,13 @@ Interactive walk around the feedback loop of the parasitic thyristor of @fig-lat
 ```
 
 ::: {.content-hidden when-format="revealjs"}
-::: {.lup-legend}
-The figure solves the thyristor equivalent circuit of @fig-scr quasi-statically. Each parasitic transistor is an exponential BJT in the forward-active region, $I_\mathrm{C} = I_\mathrm{S} (e^{V_\mathrm{BE}/\VT} - 1)$ with $I_\mathrm{S} = 1\,\text{fA}$ and $\VT = 25.8\,\text{mV}$, with a constant current gain $\beta_\mathrm{NPN}$ or $\beta_\mathrm{PNP}$ and without Early effect, so $\VDD$ does not enter the currents. $R_\mathrm{sub}$ shunts the base-emitter junction of the NPN, $R_\mathrm{well}$ the emitter-base junction of the PNP, and the trigger current $I_\mathrm{trig}$ flows into the substrate. The lab supply delivers at most $I_\mathrm{lim} = 200\,\text{mA}$: when the loop draws more, the supply voltage drops below $\VDD$ until both transistors saturate, and the supply current $I_\mathrm{DD}$ stays at $I_\mathrm{lim}$. The model does not compute this voltage. $I_\mathrm{S}$, $I_\mathrm{lim}$, and the slider ranges are illustrative values. The trigger slider ends at the test current of JESD78.
+The figure solves the thyristor equivalent circuit of @fig-scr quasi-statically. Each parasitic transistor is an exponential BJT in the forward-active region, $I_\mathrm{C} = I_\mathrm{S} (e^{V_\mathrm{BE}/\VT} - 1)$ with $I_\mathrm{S} = 1\,\text{fA}$ and $\VT = 25.8\,\text{mV}$, with a constant current gain $\beta_\mathrm{NPN}$ or $\beta_\mathrm{PNP}$ and without Early effect, so $\VDD$ does not enter the currents. This holds while $\VDD$ exceeds $V_\mathrm{BE,NPN} + V_\mathrm{EB,PNP}$, about $1.4\,\text{V}$ at the trigger point of the default values, as for an I/O supply. $R_\mathrm{sub}$ shunts the base-emitter junction of the NPN, $R_\mathrm{well}$ the emitter-base junction of the PNP, and the trigger current $I_\mathrm{trig}$ flows into the substrate. The lab supply delivers at most $I_\mathrm{lim} = 200\,\text{mA}$: when the loop draws more, the supply voltage drops below $\VDD$ until both transistors saturate, and the supply current $I_\mathrm{DD}$ stays at $I_\mathrm{lim}$. The model computes neither this voltage nor the holding voltage of the latched structure. $I_\mathrm{S}$, $I_\mathrm{lim}$, and the slider ranges are illustrative values. The trigger slider ends at the test current of JESD78.
 
-An extra current into the substrate divides between $R_\mathrm{sub}$ and the base of the NPN, whose small-signal input resistance is $r_{\pi,\mathrm{NPN}} = \beta_\mathrm{NPN} \VT / I_\mathrm{C,NPN}$, from $\gm = I_\mathrm{C}/\VT$ of the BJT. An extra NPN collector current divides in the same way between $R_\mathrm{well}$ and the base of the PNP. Around the loop, the extra current returns multiplied by the loop gain $A_\mathrm{loop} = \beta_\mathrm{NPN} \beta_\mathrm{PNP} \cdot R_\mathrm{sub}/(R_\mathrm{sub} + r_{\pi,\mathrm{NPN}}) \cdot R_\mathrm{well}/(R_\mathrm{well} + r_{\pi,\mathrm{PNP}})$. At small currents, $r_\pi$ is much larger than the shunts, which take almost all of the current, and $A_\mathrm{loop}$ is far below one. It rises with the current, and where it reaches one, the curve of solutions turns back. This trigger point sets the trigger current needed to latch. Smaller shunts, from more and closer well and substrate ties, move it to larger currents. The button *Remove $R_\mathrm{sub}$ and $R_\mathrm{well}$* sets both shunts to infinity. Then both fractions are one and $A_\mathrm{loop} = \beta_\mathrm{NPN} \cdot \beta_\mathrm{PNP}$ at every current, which is @eq-scr-condition, and any trigger current latches the structure for good exactly when $\beta_\mathrm{NPN} \cdot \beta_\mathrm{PNP} \geq 1$.
+An extra current into the substrate divides between $R_\mathrm{sub}$ and the base of the NPN, whose small-signal input resistance is $r_{\pi,\mathrm{NPN}} = \beta_\mathrm{NPN} \VT / I_\mathrm{C,NPN}$, from $\gm = I_\mathrm{C}/\VT$ of the BJT. An extra NPN collector current divides in the same way between $R_\mathrm{well}$ and the base of the PNP. Around the loop, the extra current returns multiplied by the loop gain $A_\mathrm{loop} = \beta_\mathrm{NPN} \beta_\mathrm{PNP} \cdot R_\mathrm{sub}/(R_\mathrm{sub} + r_{\pi,\mathrm{NPN}}) \cdot R_\mathrm{well}/(R_\mathrm{well} + r_{\pi,\mathrm{PNP}})$. At small currents, $r_\pi$ is much larger than the shunts, which take almost all of the current, and $A_\mathrm{loop}$ is far below one. It rises with the current, and where it reaches one, the curve of solutions turns back. This trigger point sets the trigger current needed to latch. Smaller shunts, from more and closer well and substrate ties, move it to larger currents. The button *Remove $R_\mathrm{sub}$ and $R_\mathrm{well}$* sets both shunts to infinity and draws them dashed and gray. Then both fractions are one and $A_\mathrm{loop} = \beta_\mathrm{NPN} \cdot \beta_\mathrm{PNP}$ at every current, which is @eq-scr-condition, and any trigger current latches the structure for good exactly when $\beta_\mathrm{NPN} \cdot \beta_\mathrm{PNP} \geq 1$.
 
-The plot shows every solution of the two node equations against the trigger current: the stable state (solid blue), where $A_\mathrm{loop} < 1$, the unstable state (dashed), where $A_\mathrm{loop} > 1$, and the supply limit (red). The trigger axis is logarithmic from $10\,\text{µA}$ and linear across the axis break down to $I_\mathrm{trig} = 0$ at its left end. The circle marks the trigger point. The diamond marks the holding current $I_\mathrm{h}$, the supply current at which the loop sustains itself without trigger. If $I_\mathrm{h}$ lies below $I_\mathrm{lim}$, the latched state survives the removal of the trigger (true latch-up), else it collapses (transient latch-up). The dotted line marks the $100\,\text{mA}$ test current of JESD78. The orange path follows the trigger current from zero to the slider value and, in step 6, back to zero. The black dot is the state of the present step, drawn on the bottom edge when $I_\mathrm{DD}$ is below $1\,\text{µA}$.
+The plot shows every solution of the two node equations against the trigger current: the stable state (solid blue), where $A_\mathrm{loop} < 1$, the unstable state (dashed), where $A_\mathrm{loop} > 1$, and the supply limit (red). The trigger axis is logarithmic from $10\,\text{µA}$ and linear across the axis break down to $I_\mathrm{trig} = 0$ at its left end. The circle marks the trigger point, and a ring around the black dot when the dot sits on it. The diamond marks the holding current $I_\mathrm{h}$, the supply current at which the loop sustains itself without trigger. If $A_\mathrm{loop}$ reaches one below $I_\mathrm{lim}$ and $I_\mathrm{h}$ does not exceed $I_\mathrm{lim}$, the latched state survives the removal of the trigger (true latch-up). If $I_\mathrm{h}$ exceeds $I_\mathrm{lim}$, it collapses (transient latch-up). If the amplified trigger current reaches $I_\mathrm{lim}$ before $A_\mathrm{loop}$ reaches one, nothing latches, and the supply current falls back with the trigger. The dotted line marks the $100\,\text{mA}$ test current of JESD78. The orange path follows the trigger current from zero to the slider value and, in step 6, back to zero. The black dot is the state of the present step, drawn on the bottom edge when $I_\mathrm{DD}$ is below $1\,\text{µA}$.
 
-*Back* and *Next* walk around the loop. The schematic draws the parts of the present step in orange and those of earlier steps in light orange, and in step 6 it crosses out the trigger source. Steps 2 to 5 print the values at the applied trigger current, or at the trigger point once the trigger current exceeds it. To find all solutions, the page steps the voltage $V_\mathrm{EB,PNP}$ across $R_\mathrm{well}$ and takes $I_\mathrm{C,NPN}$ from the current law at the n-well, $V_\mathrm{BE,NPN}$ from the exponential law of the NPN, and the trigger current from the current law at the substrate. This trigger current has a single maximum at the trigger point, so the solutions for a given trigger current follow by bisection on either side of it.
-:::
+*Back* and *Next* walk around the loop. The schematic draws the parts of the present step in orange and those of earlier steps in light orange, and in step 6 it crosses out the trigger source. The arrowheads on the wires give the direction of the conventional current. The loop arrow $A_\mathrm{loop}$ follows the signal around the loop, from the substrate through the NPN to the n-well and through the PNP back to the substrate, so on the NPN collector wire and on the PNP base wire it runs against the current. Steps 2 to 5 print the values at the applied trigger current. Once the trigger current exceeds the trigger point, they print the values at the trigger point, or at the supply limit where the amplified trigger current reaches it first.
 :::
 :::
 
