@@ -1,0 +1,408 @@
+::: {.content-hidden}
+Copyright (C) 2017-2026 Harald Pretl and co-authors (harald.pretl@jku.at)
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+:::
+
+::: {.content-visible when-format="html"}
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<style>
+/* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
+   Without a network they fall back to a serif. */
+@font-face { font-family: "Fig TeX Math"; font-style: italic; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff"); }
+@font-face { font-family: "Fig TeX Main"; font-style: normal; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff"); }
+/* Style and script sit outside the figure div, so that slides/_tools/check_numbers.py finds the figure number close to its label */
+/* a tint behind figure and caption sets the interactive figure apart from the text of the book; a translucent grey suits the light and the dark theme */
+#fig-ic-explorer { padding: 0.8em 1em 0.2em; border-radius: 0.4em; background: rgba(128, 128, 128, 0.08); }
+/* a slide shows the figure alone, and has no room to spare */
+.reveal #fig-ic-explorer { padding: 0; background: none; }
+#icx-root { text-align: left; container-type: inline-size; }
+#icx-root .icx-grid { display: grid; gap: 0.8em 1.4em; grid-template-columns: minmax(0, 1fr); align-items: start; }
+/* The procedure: step number, label, slider and number box, and below each input the results of its step */
+#icx-root .icx-proc { display: grid; grid-template-columns: 1.4em max-content minmax(7em, 1fr) 5.5em; gap: 0.2em 0.7em; align-items: center; font-size: 0.9em; }
+#icx-root .icx-n { grid-column: 1; font-weight: 600; text-align: center; align-self: start; }
+#icx-root .icx-lab { grid-column: 2; margin: 0; white-space: nowrap; }
+#icx-root .icx-rng { grid-column: 3; }
+#icx-root .icx-box { grid-column: 4; padding: 0.1em 0.3em; font: inherit; width: 100%; box-sizing: border-box; }
+#icx-root .icx-res { grid-column: 2 / -1; padding: 0 0 0.3em; margin-bottom: 0.15em; border-bottom: 1px solid rgba(128, 128, 128, 0.35); }
+#icx-root .icx-nw { white-space: nowrap; }
+/* The number boxes take any value, the arrow keys step through the list of the slider: no spin buttons with a linear step */
+#icx-root input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+#icx-root input[type=number]::-webkit-inner-spin-button, #icx-root input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+/* Two buttons choose the quantity given in step 2, the pressed one filled. Own style, as the deck has no Bootstrap. */
+#icx-root .icx-seg { display: inline-flex; vertical-align: middle; }
+#icx-root .icx-seg button { font: inherit; line-height: 1.3; padding: 0.05em 0.6em; border: 1px solid #6c757d; background: transparent; color: inherit; cursor: pointer; }
+#icx-root .icx-seg button:first-child { border-radius: 0.3em 0 0 0.3em; }
+#icx-root .icx-seg button:last-child { border-radius: 0 0.3em 0.3em 0; border-left: none; }
+#icx-root .icx-seg button[aria-pressed=true] { background: #3c5f92; border-color: #3c5f92; color: white; }
+#icx-root .icx-seg button:focus-visible { outline: 2px solid #3c5f92; outline-offset: 2px; }
+body.quarto-dark #icx-root .icx-seg button { border-color: #adb5bd; }
+body.quarto-dark #icx-root .icx-seg button:focus-visible { outline-color: #adb5bd; }
+#icx-root .icx-plot { overflow-x: auto; width: 100%; max-width: 640px; margin-inline: auto; }
+#icx-root .icx-plot svg { display: block; width: 100%; height: auto; min-width: 460px; }
+#icx-root svg text { font-family: Arial, Helvetica, sans-serif; }
+/* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, with an upright subscript */
+/* line-height 0: the TeX woff files declare almost no ascent and descent, so with 1 a symbol or its subscript would push its line apart */
+#icx-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 0; }
+#icx-root i + sub, #icx-root i + sup, #icx-root sub + sup, #icx-root sup + sub, #icx-root .icx-tm + sub, #icx-root .icx-tm { font-family: "Fig TeX Main", serif; font-weight: normal; line-height: 0; }
+#icx-root .icx-tm { font-size: 1.1em; }
+/* Bootstrap's visually-hidden is missing in the reveal.js deck */
+#icx-root .icx-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@container (max-width: 575.98px) {
+  #icx-root .icx-proc { grid-template-columns: 1.4em minmax(0, 1fr) 5.5em; }
+  #icx-root .icx-lab { grid-column: 2 / -1; white-space: normal; margin-top: 0.2em; }
+  #icx-root .icx-rng { grid-column: 2; }
+  #icx-root .icx-box { grid-column: 3; }
+}
+/* the formulas fit on one line down to a 390 px phone, and may wrap below */
+@container (max-width: 359.98px) { #icx-root .icx-proc { font-size: 0.8em; } }
+@container (max-width: 299.98px) { #icx-root .icx-nw { white-space: normal; } }
+/* Wide container (the slide): the procedure left, the plot right */
+@container (min-width: 960px) {
+  #icx-root .icx-grid { grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); }
+  #icx-root .icx-plot { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) { #icx-root * { transition: none !important; } }
+/* The legend below the caption is book only (speaker notes in the deck) */
+.icx-legend { font-size: 0.9em; }
+.reveal #icx-root { font-size: 17px; }
+.reveal #icx-root i { font-style: italic; }   /* reset by reveal.js */
+.reveal #icx-root input, .reveal #icx-root button { font-size: 16px; }
+.reveal #icx-root .icx-plot svg { min-width: 0; }
+/* the procedure has room to spare beside the plot on a slide */
+.reveal #icx-root .icx-proc { font-size: 1em; row-gap: 0.3em; }
+</style>
+```
+
+::: {#fig-ic-explorer}
+
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<div id="icx-root">
+<div class="icx-grid">
+<div class="icx-proc"></div>
+<div class="icx-plot"></div>
+</div>
+<p class="icx-live" aria-live="polite"></p>
+<noscript>This figure needs JavaScript.</noscript>
+</div>
+```
+
+Interactive sizing with the inversion coefficient, step by step as in the procedure above (@eq-mosfet-is to @eq-mosfet-ic-ft), with (a) $\gmid$, (b) $\Ftran$, and (c) $W$ versus $\IC$, for $n = 1.3$, $\VT = 25.8\,\text{mV}$, $K_\mathrm{n}$ of @tbl-ihp130-parameters, and $\mu$ of @fig-ic-tradeoff.
+:::
+
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<script>
+(() => {
+  const root = document.getElementById("icx-root");
+  // n, V_T and the mobility mu of fig-ic-tradeoff (mu only for f_T, so that panel (b) at L_min is that figure's curve), and the
+  // process constant K_n = mu_n C'_ox of tbl-ihp130-parameters for I_S and W
+  const N = 1.3, VT = 25.8e-3, MU = 280e-4, KN = 280e-6, LMIN = 0.13;
+  const ISQ = KN * 2 * N * VT * VT;                                           // I_S of a square device, eq-mosfet-is
+  const gmid = ic => -Math.expm1(-Math.sqrt(ic)) / (N * VT * Math.sqrt(ic));   // eq-mosfet-ic-gm in 1/V
+  const ftOf = (ic, L) => 3 * MU * VT * (Math.sqrt(1 + 4 * ic) - 1) / (4 * Math.PI * (L * 1e-6) ** 2);   // eq-mosfet-ic-ft, L in µm
+  // The five steps for one IC: gm/ID, the other of gm and ID, I_S, W (µm) and W L (µm²), f_T, and V_GS - V_th from eq-mosfet-ic
+  function calc(s, ic = s.ic) {
+    const g = gmid(ic), id = s.mode === "gm" ? s.q * 1e-3 / g : s.q * 1e-6, is = id / ic, wl = is / ISQ;
+    return {ic, g, id, gm: id * g, is, wl, w: wl * s.L, area: wl * s.L * s.L, ft: ftOf(ic, s.L),
+      vov: 2 * N * VT * Math.log(Math.expm1(Math.sqrt(ic)))};
+  }
+
+  // Inputs: a slider over a list of values and a number box that takes any value in range, rounded once by round()
+  const sig = v => Number(v.toPrecision(3));
+  const series = (k0, k1) => {
+    const v = [];
+    for (let k = k0; k <= k1; k++) for (const m of [1, 1.5, 2, 3, 5, 7]) v.push(sig(m * 10 ** k));
+    return [...v, sig(10 ** (k1 + 1))];
+  };
+  const PAR = {
+    ic: {list: series(-2, 1), lo: 0.01, hi: 100, round: sig, step: 0.001, name: "IC", unit: "", aria: "Inversion coefficient IC"},
+    gm: {list: series(-2, 1), lo: 0.01, hi: 100, round: sig, step: 0.001, name: "gm", unit: "mS", aria: "Required transconductance in mS"},
+    id: {list: series(-1, 3), lo: 0.1, hi: 1e4, round: sig, step: 0.01, name: "ID", unit: "µA", aria: "Bias current in µA"},
+    L: {list: [0.13, 0.15, 0.18, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1, 1.2, 1.5, 2, 2.5, 3, 4, 5], lo: LMIN, hi: 5,
+      round: v => Math.round(v * 100) / 100, step: 0.01, name: "L", unit: "µm", aria: "Gate length L in µm"}
+  };
+  const st = {ic: 1, mode: "gm", q: 2, L: 0.5};
+  const par = k => PAR[k === "q" ? st.mode : k];
+  const clampRound = (k, v) => { const p = par(k); return p.round(Math.min(Math.max(v, p.lo), p.hi)); };
+  const nearest = (k, v) => {
+    const l = par(k).list, d = i => Math.abs(Math.log(l[i] / v));
+    return l.reduce((b, x, i) => (d(i) < d(b) ? i : b), 0);
+  };
+
+  // Printing: three significant digits with an SI prefix, a narrow no-break space before the unit, a real minus sign
+  const TH = "\u202f", MINUS = "−";
+  const PRE = [[1e-9, "n"], [1e-6, "µ"], [1e-3, "m"], [1, ""], [1e3, "k"], [1e6, "M"], [1e9, "G"], [1e12, "T"]];
+  const pre = r => PRE.reduce((p, q) => (Math.abs(r) >= q[0] * 0.9999999 ? q : p), PRE[0]);
+  const si = (v, unit) => { const r = sig(v), p = pre(r); return (r / p[0]).toPrecision(3) + TH + p[1] + unit; };
+  const dec = (k, unit) => { const v = 10 ** k, p = pre(v); return String(Number((v / p[0]).toPrecision(1))) + TH + p[1] + unit; };
+  const plain = v => { const r = sig(v); return r >= 1000 ? String(Math.round(r)) : r.toPrecision(3); };
+  const area = a => { const r = sig(a); return r < 0.01 ? plain(a * 1e6) + TH + "nm²" : r < 1e4 ? plain(a) + TH + "µm²" : plain(a / 1e6) + TH + "mm²"; };
+  const mV = v => (v * 1e3).toFixed(1).replace("-", MINUS) + TH + "mV";
+  const region = ic => (ic < 0.1 ? "weak" : ic > 10 ? "strong" : "moderate");
+
+  // HTML symbols: italic in the TeX math font with an upright subscript, upright math in the TeX main font
+  const hs = (s, sub) => `<i>${s}</i>` + (sub ? `<sub>${sub}</sub>` : "");
+  const tm = s => `<span class="icx-tm">${s}</span>`, nw = s => `<span class="icx-nw">${s}</span>`;
+  const HIC = tm("IC"), HG = `${hs("g", "m")}${tm("/")}${hs("I", "D")}`;
+  const proc = root.querySelector(".icx-proc");
+  const inputs = k => `<input type="range" class="form-range icx-rng" id="icx-${k}" data-k="${k}" min="0" step="1">` +
+    `<input type="number" class="form-control form-control-sm icx-box" data-k="${k}">`;
+  proc.innerHTML =
+    `<span class="icx-n">1</span><label class="icx-lab" for="icx-ic">Inversion coefficient ${HIC}</label>${inputs("ic")}<div class="icx-res"></div>` +
+    `<span class="icx-n">2</span><span class="icx-lab"><span class="icx-seg" role="group" aria-label="Quantity given in step 2">` +
+    `<button type="button" data-mode="gm" aria-pressed="true">${hs("g", "m")}</button><button type="button" data-mode="id" aria-pressed="false">${hs("I", "D")}</button></span> ` +
+    `<label for="icx-q">given (<span class="icx-unit">mS</span>)</label></span>${inputs("q")}<div class="icx-res"></div>` +
+    `<span class="icx-n">3</span><div class="icx-res"></div>` +
+    `<span class="icx-n">4</span><label class="icx-lab" for="icx-L">Gate length ${hs("L")} (µm)</label>${inputs("L")}<div class="icx-res"></div>` +
+    `<span class="icx-n">5</span><div class="icx-res"></div>`;
+  const res = [...proc.querySelectorAll(".icx-res")];
+  function results(c) {
+    const sq = `${tm("√")}${HIC}`, vt = hs("V", "T");
+    const other = st.mode === "gm" ? `${hs("I", "D")} = ${hs("g", "m")}${tm("/(")}${HG}${tm(")")} = ${si(c.id, "A")}`
+      : `${hs("g", "m")} = ${hs("I", "D")}${tm(" · ")}${HG} = ${si(c.gm, "S")}`;
+    return [
+      `${region(c.ic)} inversion, ${nw(`${hs("V", "GS")}${tm(" − ")}${hs("V", "th")} = ${tm("2")}${hs("n")}${vt}${tm(" ln(")}${hs("e")}<sup>${sq}</sup>${tm(" − 1)")}`)} ${nw(`= ${mV(c.vov)}`)}`,
+      `${nw(`${HG} = ${tm("(1 − ")}${hs("e")}<sup>${tm("−√")}${HIC}</sup>${tm(")/(")}${hs("n")}${vt}${sq}${tm(")")}`)} ${nw(`= ${plain(c.g)}${TH}V<sup>−1</sup>,`)} ${nw(other)}`,
+      nw(`${hs("I", "S")} = ${hs("I", "D")}${tm("/")}${HIC} = ${si(c.is, "A")}`),
+      `${nw(`${hs("W")} = ${hs("L")}${hs("I", "S")}${tm("/(2")}${hs("n")}${hs("μ")}${hs("C")}<sup>′</sup><sub>ox</sub>${vt}<sup>2</sup>${tm(")")}`)} ${nw(`= ${si(c.w * 1e-6, "m")},`)} ` +
+        `${nw(`${hs("W")}${tm("/")}${hs("L")} = ${plain(c.wl)},`)} ${nw(`gate area ${hs("W")}${tm(" · ")}${hs("L")} = ${area(c.area)}`)}`,
+      `${nw(`${hs("f", "T")} = ${tm("3")}${hs("μ")}${vt}${tm("(√(1 + 4")}${HIC}${tm(") − 1)/(4")}${hs("π")}${hs("L")}<sup>2</sup>${tm(")")}`)} ${nw(`= ${si(c.ft, "Hz")},`)} optimistic for short devices`
+    ];
+  }
+
+  // SVG helpers
+  const BLUE = "#1f5fa8", RED = "#b5332a", PURPLE = "#6a3d9a", GHOST = "#9a9a9a", GHOSTT = "#666666", DARK = "#595959",
+    GRID = "#dedede", BAND = "#f3f3f3", FS = 14, FT = 13;
+  const f1 = v => v.toFixed(1);
+  const line = (xa, ya, xb, yb, col, w, dash) =>
+    `<line x1="${f1(xa)}" y1="${f1(ya)}" x2="${f1(xb)}" y2="${f1(yb)}" stroke="${col || "black"}" stroke-width="${w || 1}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  const poly = (pts, col, w, dash) =>
+    `<polyline points="${pts.map(p => f1(p[0]) + "," + f1(p[1])).join(" ")}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  const rect = (x, y, w, h, fill, stroke) => `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" fill="${fill}"${stroke ? ` stroke="${stroke}"` : ""}/>`;
+  // The white halo is a separate copy underneath, so it cannot paint over a subscript of the same label
+  const text = (x, y, s, anchor, col, size, halo) => {
+    const a = `x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor || "middle"}" font-size="${size || FS}"`;
+    return (halo ? `<text ${a} fill="none" stroke="white" stroke-width="4" stroke-linejoin="round">${s}</text>` : "") + `<text ${a} fill="${col || "black"}">${s}</text>`;
+  };
+  const dot = (x, y, col) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="4.5" fill="${col}" stroke="white" stroke-width="1.5"/>`;
+  // Symbols in the TeX fonts of the book's equations (the @font-face rules above), 1.17 times the Arial text around them, which
+  // matches the x-heights. mi: an italic symbol, mr: upright math (digits, operators, IC), sym: a symbol with an upright
+  // subscript, back on the baseline afterwards.
+  const TI = `font-family="'Fig TeX Math', serif" font-style="italic"`, TM = `font-family="'Fig TeX Main', serif"`;
+  const mi = s => `<tspan ${TI} font-size="117%">${s}</tspan>`, mr = s => `<tspan ${TM} font-size="117%">${s}</tspan>`;
+  const sym = (s, sub) => `${mi(s)}<tspan ${TM} dy="4" font-size="85%">${sub}</tspan><tspan dy="-4">\u200b</tspan>`;
+  const sup = s => `<tspan dy="-5" font-size="75%">${s}</tspan><tspan dy="5">\u200b</tspan>`;
+
+  // Three panels over IC from 0.01 to 100: gm/ID on the fixed axis of fig-ic-tradeoff, f_T and W on decade axes that follow the curves
+  const VW = 600, VH = 478, X0 = 80, X1 = 584, PAN = [{t: 26, b: 136}, {t: 158, b: 298}, {t: 320, b: 430}];
+  const xs = ic => X0 + (Math.log10(ic) + 2) / 4 * (X1 - X0);
+  const ICS = Array.from({length: 161}, (_, i) => 10 ** (-2 + i / 40));
+  const yLog = (p, lo, hi) => v => p.b - (Math.log10(v) - lo) / (hi - lo) * (p.b - p.t);
+  // While a slider is dragged or a number is typed (hold), an axis keeps its decades and widens by one more decade when a curve
+  // leaves it. A released slider, a committed number box, a key or a button fits it to the curves again.
+  const kept = [null, null];
+  function axis(k, vmin, vmax, hold) {
+    const lo = Math.floor(Math.log10(vmin) - 0.08), hi = Math.ceil(Math.log10(vmax) + 0.08), a = kept[k];
+    if (!hold || !a) kept[k] = {lo, hi};
+    else if (lo < a.lo || hi > a.hi) kept[k] = {lo: lo < a.lo ? lo - 1 : a.lo, hi: hi > a.hi ? hi + 1 : a.hi};
+    return kept[k];
+  }
+  // Label placer: candidates [preference, x, baseline, anchor] in viewBox units. The first, by preference, whose box stays inside
+  // the panel and clear of the obstacle points and the boxes placed so far wins. Widths are estimated, with room for TeX glyphs.
+  const est = s => s.replace(/<[^>]+>/g, "").replace(/\u200b/g, "").length * 7.9;
+  const boxOf = (x, b, a, w) => { const x0 = a === "end" ? x - w : a === "middle" ? x - w / 2 : x; return [x0 - 2, b - 13, x0 + w + 2, b + 5]; };
+  const hit = (u, v) => u[0] < v[2] && v[0] < u[2] && u[1] < v[3] && v[1] < u[3];
+  function place(cands, str, col, p, pts, boxes) {
+    const w = est(str), inside = bx => bx[0] >= X0 + 1 && bx[2] <= X1 - 1 && bx[1] >= p.t + 1 && bx[3] <= p.b - 1;
+    cands.sort((u, v) => u[0] - v[0]);
+    const ok = cands.find(([, x, b, a]) => {
+      const bx = boxOf(x, b, a, w);
+      return inside(bx) && !pts.some(q => q[0] > bx[0] && q[0] < bx[2] && q[1] > bx[1] && q[1] < bx[3]) && !boxes.some(o => hit(bx, o));
+    }) || cands.find(([, x, b, a]) => inside(boxOf(x, b, a, w))) || cands[0];
+    boxes.push(boxOf(ok[1], ok[2], ok[3], w));
+    return text(ok[1], ok[2], str, ok[3], col, FS, true);
+  }
+  // Points along a polyline, at most 3 units apart
+  const track = (ps, out) => {
+    for (let i = 1; i < ps.length; i++) {
+      const [a, b] = [ps[i - 1], ps[i]], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 3));
+      for (let k = 0; k <= n; k++) out.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]);
+    }
+    return ps;
+  };
+  // Value labels beside a dot, the nearest places first. They start 8 units beside the dot, so they never cross the marker line.
+  const OFFS = [];
+  for (const dx of [8, 24, 48, 80]) for (const dy of [-8, 18, -22, 32, -36, 46, -50]) OFFS.push([dx, dy], [-dx, dy]);
+  OFFS.sort((a, b) => Math.hypot(a[0], a[1] - 4) - Math.hypot(b[0], b[1] - 4));
+  const valueCands = (x, y) => OFFS.map(([dx, dy], i) => [i, x + dx, y + dy, dx > 0 ? "start" : "end"]);
+  const DESC = "Three panels over the inversion coefficient IC from 0.01 to 100 on a logarithmic axis, with gray bands for weak inversion " +
+    "below 0.1 and strong inversion above 10: (a) the transconductance efficiency gm/ID with its weak-inversion limit 1/(n VT) as a dashed line, " +
+    "(b) the transit frequency fT for the selected gate length and, in gray, for the minimum length, (c) the gate width W for the given gm or ID " +
+    "and the selected length. A dashed vertical line and dots mark the selected IC, with the values next to the dots.";
+
+  function draw(c, hold) {
+    const x = xs(c.ic), pts = [[], [], []], boxes = [], ghost = st.L > LMIN;
+    const fC = ICS.map(ic => ftOf(ic, st.L)), fG = ICS.map(ic => ftOf(ic, LMIN)), wC = ICS.map(ic => calc(st, ic).w);
+    const ab = axis(0, fC[0], fG.at(-1), hold), ac = axis(1, wC.at(-1), wC[0], hold);
+    const ya = yLog(PAN[0], 0, 2), yb = yLog(PAN[1], ab.lo, ab.hi), yc = yLog(PAN[2], ac.lo, ac.hi);
+    let s = "";
+    for (const p of PAN) s += rect(X0, p.t, xs(0.1) - X0, p.b - p.t, BAND) + rect(xs(10), p.t, X1 - xs(10), p.b - p.t, BAND);
+    s += text((X0 + xs(0.1)) / 2, 17, "weak inversion", "middle", DARK) + text(xs(1), 17, "moderate inversion", "middle", DARK) +
+      text((xs(10) + X1) / 2, 17, "strong inversion", "middle", DARK);
+    ["0.01", "0.1", "1", "10", "100"].forEach((t, i) => {
+      const xx = xs(10 ** (i - 2));
+      for (const p of PAN) s += line(xx, p.t, xx, p.b, GRID);
+      s += line(xx, PAN[2].b, xx, PAN[2].b + 4) + text(xx, PAN[2].b + 20, t, "middle", "black", FT);
+    });
+    s += text((X0 + X1) / 2, VH - 6, `inversion coefficient ${mr("IC")}`);
+    for (const v of [1, 2, 5, 10, 20, 50, 100]) s += line(X0, ya(v), X1, ya(v), GRID) + text(X0 - 6, ya(v) + 4.5, String(v), "end", "black", FT);
+    // Decade grids, labeled at every decade, or at every second one where they lie closer than 18 units
+    const decades = (p, a, y, unit, shift) => {
+      const every = (p.b - p.t) / (a.hi - a.lo) >= 18 ? 1 : 2;
+      for (let k = a.lo; k <= a.hi; k++) {
+        s += line(X0, y(10 ** k), X1, y(10 ** k), GRID);
+        if (k % every === 0) s += text(X0 - 6, y(10 ** k) + 4.5, dec(k + shift, unit), "end", "black", FT);
+      }
+    };
+    decades(PAN[1], ab, yb, "Hz", 0);
+    decades(PAN[2], ac, yc, "m", -6);
+    const title = (p, str) => `<text transform="translate(18 ${(p.t + p.b) / 2}) rotate(-90)" text-anchor="middle" font-size="${FS}">${str}</text>`;
+    s += title(PAN[0], `${sym("g", "m")}${mr("/")}${sym("I", "D")} (V${sup("−1")})`) + title(PAN[1], sym("f", "T")) + title(PAN[2], mi("W"));
+    PAN.forEach((p, k) => { s += text(4, p.t - 5, `(${"abc"[k]})`, "start"); });
+    // Curves, the weak-inversion limit of eq-mosfet-ic-gm, and the f_T curve of L_min for comparison
+    const yLim = ya(1 / (N * VT));
+    s += poly(track([[X0, yLim], [X1, yLim]], pts[0]), DARK, 1.2, "5 4");
+    if (ghost) s += poly(track(ICS.map((ic, i) => [xs(ic), yb(fG[i])]), pts[1]), GHOST, 1.8, "6 4");
+    s += poly(track(ICS.map(ic => [xs(ic), ya(gmid(ic))]), pts[0]), BLUE, 2.4) + poly(track(ICS.map((ic, i) => [xs(ic), yb(fC[i])]), pts[1]), RED, 2.4) +
+      poly(track(ICS.map((ic, i) => [xs(ic), yc(wC[i])]), pts[2]), PURPLE, 2.4);
+    for (const p of PAN) s += rect(X0, p.t, X1 - X0, p.b - p.t, "none", "black");
+    // The selected IC: a dashed line in each panel and a dot on each curve
+    const yd = [ya(c.g), yb(c.ft), yc(c.w)];
+    PAN.forEach((p, k) => {
+      s += line(x, p.t, x, p.b, DARK, 1.2, "4 3");
+      track([[x, p.t], [x, p.b]], pts[k]);
+      boxes.push([x - 6, yd[k] - 6, x + 6, yd[k] + 6]);
+    });
+    s += dot(x, yd[0], BLUE) + dot(x, yd[1], RED) + dot(x, yd[2], PURPLE);
+    // Value labels first, then the labels of the limit line and of the f_T curves
+    s += place(valueCands(x, yd[0]), `${plain(c.g)}${TH}V${sup("−1")}`, BLUE, PAN[0], pts[0], boxes);
+    s += place(valueCands(x, yd[1]), si(c.ft, "Hz"), RED, PAN[1], pts[1], boxes);
+    s += place(valueCands(x, yd[2]), si(c.w * 1e-6, "m"), PURPLE, PAN[2], pts[2], boxes);
+    const lim = [];
+    for (let xx = X1 - 4; xx > xs(0.2); xx -= 6) lim.push([X1 - xx, xx, yLim - 6, "end"], [400 + X1 - xx, xx, yLim + 17, "end"]);
+    s += place(lim, `${mr("1/(")}${mi("n")}${sym("V", "T")}${mr(")")} = ${plain(1 / (N * VT))}${TH}V${sup("−1")}`, DARK, PAN[0], pts[0], boxes);
+    // A rising curve stays clear of a label below right of a point on it and of one above left of it
+    const cur = [], gh = [];
+    for (let i = 8; i <= 150; i += 2) {
+      const xx = xs(ICS[i]), yC = yb(fC[i]), yG = yb(fG[i]);
+      cur.push([Math.abs(i - 110), xx + 5, yC + 18, "start"], [300 + Math.abs(i - 60), xx - 5, yC - 7, "end"]);
+      gh.push([Math.abs(i - 60), xx - 5, yG - 7, "end"], [300 + Math.abs(i - 110), xx + 5, yG + 18, "start"]);
+    }
+    s += place(cur, `${mi("L")} = ${String(st.L)}${TH}µm`, RED, PAN[1], pts[1], boxes);
+    if (ghost) s += place(gh, `${sym("L", "min")} = ${LMIN}${TH}µm`, GHOSTT, PAN[1], pts[1], boxes);
+    const aria = `gm/ID, fT and W against the inversion coefficient. At IC ${String(st.ic)}: gm/ID ${plain(c.g)} per volt, ` +
+      `fT ${si(c.ft, "Hz")}, W ${si(c.w * 1e-6, "m")}.`;
+    return `<svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="${aria}"><desc>${DESC}</desc>${rect(0, 0, VW, VH, "white")}${s}</svg>`;
+  }
+
+  // The range input indexes the list, the number box holds the value of the state
+  const rng = k => proc.querySelector(`input[type=range][data-k="${k}"]`), box = k => proc.querySelector(`input[type=number][data-k="${k}"]`);
+  function sync(k, keepBox) {
+    const p = par(k), r = rng(k), b = box(k);
+    r.max = p.list.length - 1;
+    r.value = nearest(k, st[k]);
+    for (const e of [r, b]) e.setAttribute("aria-label", p.aria);
+    r.setAttribute("aria-valuetext", `${p.name} ${String(st[k])} ${p.unit}`.trim());
+    Object.assign(b, {min: p.lo, max: p.hi, step: p.step});
+    if (!keepBox) b.value = String(st[k]);
+  }
+  function update(hold) {
+    const c = calc(st);
+    results(c).forEach((h, i) => { res[i].innerHTML = h; });
+    root.querySelector(".icx-plot").innerHTML = draw(c, hold);
+    root.querySelector(".icx-live").textContent = `IC ${String(st.ic)}, ${region(c.ic)} inversion: gm/ID ${plain(c.g)} per volt, ` +
+      `gm ${si(c.gm, "S")}, ID ${si(c.id, "A")}, IS ${si(c.is, "A")}, W ${si(c.w * 1e-6, "m")} at L ${String(st.L)} µm, ` +
+      `gate area ${area(c.area)}, VGS minus Vth ${mV(c.vov)}, fT ${si(c.ft, "Hz")}.`;
+  }
+  proc.addEventListener("input", ev => {
+    const e = ev.target, k = e.dataset.k;
+    if (!k) return;
+    if (e.type === "range") { st[k] = par(k).list[+e.value]; sync(k); }
+    else {
+      const v = parseFloat(e.value);
+      if (!Number.isFinite(v)) return;
+      st[k] = clampRound(k, v);
+      sync(k, true);
+    }
+    update(true);
+  });
+  proc.addEventListener("change", ev => { if (ev.target.dataset.k) { sync(ev.target.dataset.k); update(false); } });
+  // Step 2: the quantity given. Switching keeps the design: the other quantity takes its present value.
+  proc.addEventListener("click", ev => {
+    const b = ev.target.closest("button[data-mode]");
+    if (!b || b.dataset.mode === st.mode) return;
+    const c = calc(st);
+    st.mode = b.dataset.mode;
+    st.q = clampRound("q", st.mode === "gm" ? c.gm * 1e3 : c.id * 1e6);
+    for (const o of proc.querySelectorAll("button[data-mode]")) o.setAttribute("aria-pressed", String(o === b));
+    proc.querySelector(".icx-unit").textContent = par("q").unit;
+    sync("q");
+    update(false);
+  });
+  // Arrow keys step from the value of the state to the next value of the list, also after a typed value between two of them.
+  // Keys that reveal.js uses stay with the inputs, and Space and Enter stay with the buttons.
+  const NAV = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " ", "Enter"];
+  root.addEventListener("keydown", ev => {
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    const e = ev.target, k = e.dataset && e.dataset.k;
+    if (e.tagName === "BUTTON" && (ev.key === " " || ev.key === "Enter")) { ev.stopPropagation(); return; }
+    if (e.tagName !== "INPUT" || !k || !NAV.includes(ev.key)) return;
+    ev.stopPropagation();
+    const dir = (e.type === "range" ? {ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1} : {ArrowUp: 1, ArrowDown: -1})[ev.key];
+    if (dir) {
+      ev.preventDefault();
+      const l = par(k).list, v = st[k];
+      const next = dir > 0 ? l.find(x => x > v * (1 + 1e-9)) : [...l].reverse().find(x => x < v * (1 - 1e-9));
+      if (next === undefined) return;
+      st[k] = next;
+      sync(k);
+      update(false);
+    } else if (ev.key === "Enter" && e.type === "number") { sync(k); update(false); }
+  });
+  for (const k of ["ic", "q", "L"]) sync(k);
+  update(false);
+})();
+</script>
+```
+
+::: {.content-hidden when-format="revealjs"}
+::: {.icx-legend}
+The rows follow the five steps of the sizing procedure. Step 1 sets $\IC$ from 0.01 to 100, which alone fixes $\VGS - \Vth = 2 n \VT \ln(e^{\sqrt{\IC}} - 1)$, the inverse of @eq-mosfet-ic. In step 2, the two buttons choose whether the required $\gm$ or the bias current $\ID$ is given, and $\gmid$ of @eq-mosfet-ic-gm gives the other one. Switching keeps the present design, as the newly given quantity takes the value it had. Step 3 divides $\ID$ by $\IC$ (@eq-mosfet-ic-id), step 4 sets $L$ from $L_\mathrm{min} = 0.13\,\mu\text{m}$ to $5\,\mu\text{m}$ and solves @eq-mosfet-is for $W$, and step 5 evaluates @eq-mosfet-ic-ft. The sliders step through lists of values, the number boxes take any value in range, and the arrow keys step to the next value of the list.
+
+All steps use $n = 1.3$ and $\VT = 25.8\,\text{mV}$ of @fig-ic-tradeoff. $I_\mathrm{S}$ and $W$ use the process constant $K_\mathrm{n} = \mun \Cox = 280\,\mu\text{A/V}^2$ of @tbl-ihp130-parameters, and $\Ftran$ uses $\mu = 280\,\text{cm}^2/(\text{V}\,\text{s})$ as in @fig-ic-tradeoff, so that the $\Ftran$ curve for $L = 0.13\,\mu\text{m}$ is the one of @fig-ic-tradeoff. As @fig-ic-ihp shows, this $\Ftran$ is an optimistic estimate for short devices, since the model ignores the overlap capacitances and velocity saturation. The model knows no minimum width either, so at a small current in strong inversion $W$ can come out far below any width a process can draw.
+
+Panel (a) shows $\gmid$ (blue) with its weak-inversion limit $1/(n \VT)$ (dashed) on the axis of @fig-ic-tradeoff. Panel (b) shows $\Ftran$ for the selected $L$ (red) and, while $L > L_\mathrm{min}$, for $L_\mathrm{min}$ (gray dashed), so the drop with $1/L^2$ is visible. Panel (c) shows $W$ for the given $\gm$ or $\ID$ and the selected $L$ (purple). With $\gm$ given, $W$ rises as $1/\IC$ toward weak inversion, where $\gmid$ no longer grows, and as $1/\sqrt{\IC}$ in strong inversion. With $\ID$ given, it rises as $1/\IC$ throughout. The gray bands mark weak ($\IC < 0.1$) and strong inversion ($\IC > 10$), and the dashed vertical line and the dots mark the selected $\IC$, with the values beside the dots. The decade axes of panels (b) and (c) hold their range while a slider is dragged, widen by a decade when a curve leaves it, and fit the curves again when the slider is released.
+:::
+:::
+:::
+
+::: {.content-hidden when-format="html"}
+::: {#fig-ic-explorer}
+The interactive version of this figure is part of the HTML version of this book: <https://iic-jku.github.io/design-complex-ic/dcic.html#fig-ic-explorer>.
+
+Interactive sizing with the inversion coefficient, with sliders for $\IC$, the required $\gm$ or the bias current $\ID$, and $L$, the results of the five steps of the procedure, and $\gmid$, $\Ftran$, and $W$ versus $\IC$.
+:::
+:::
