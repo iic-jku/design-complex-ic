@@ -99,8 +99,6 @@ body.quarto-dark #mna-root .mna-bar .btn:not(.active) { color: #adb5bd; border-c
   /* the explanation names the rows, so a phone drops the row labels and keeps the equation readable */
   #mna-root .mna-rl { display: none; }
 }
-/* the legend below the caption is book only (speaker notes in the deck) */
-.mna-legend { font-size: 0.9em; }
 .reveal #mna-root { font-size: 20px; }
 .reveal #mna-root i { font-style: italic; }
 .reveal #mna-root input, .reveal #mna-root button { font-size: 16px; }
@@ -445,7 +443,6 @@ Interactive assembly of @eq-mna-result for the circuit of @fig-mna-circuit, one 
 ```
 
 ::: {.content-hidden when-format="revealjs"}
-::: {.mna-legend}
 The Next button steps through the elements in the order the example uses them: $R_1$, $R_2$, $I_\mathrm{g}$, then $V_\mathrm{g}$. Each step adds the element's stamp to the matrix $\mathbf{G}$ and the source vector $\mathbf{w}$ of $\mathbf{G}\mathbf{x} - \mathbf{w} = 0$, with $\mathbf{x} = [v_1, v_2, i_\mathrm{a}]$ as in @eq-mna-result. A conductance $1/R$ between nodes $a$ and $b$ adds $+1/R$ at $(a, a)$ and $(b, b)$ and $-1/R$ at $(a, b)$ and $(b, a)$ (row, column). A current source that drives $I$ from node $a$ into node $b$ adds $-I$ to row $a$ and $+I$ to row $b$ of $\mathbf{w}$. A voltage source $V$ with its + terminal at node $a$, its − terminal at node $b$, and its branch current as unknown $k$ adds $+1$ at $(a, k)$ and $(k, a)$, $-1$ at $(b, k)$ and $(k, b)$, and $+V$ to row $k$ of $\mathbf{w}$. Entries for node 0 drop out, as the reference node has no row and no column. After the last element, the matrix equation equals @eq-mna-result.
 
 Back and Reset go one step back and to the empty matrix. The circuit buttons switch to the variants described below and keep the present step. In the schematic, the element of the present step is orange, the elements already stamped are black, and the others gray. In the equation, the entries the step touches have an orange background and their new terms orange text. Zeros are gray, the row labels name the node of each KCL row and the source of each extra row.
@@ -453,7 +450,6 @@ Back and Reset go one step back and to the empty matrix. The circuit buttons swi
 The solve step uses the values set with the sliders, which are illustrative: the example in the text is symbolic. It solves $\mathbf{G}\mathbf{x} = \mathbf{w}$ by Gaussian elimination with partial pivoting, which is the dense form of the LU factorization a simulator uses, and checks the KCL at both nodes with $i_\mathrm{b} = (v_1 - v_2)/R_1$, $i_\mathrm{c} = v_2/R_2$, and $i_\mathrm{d} = I_\mathrm{g}$. All values are rounded to three decimals for display only.
 
 The two other circuits show the causes of a singular $\mathbf{G}$ named in the example. With $C_1$ and $C_2$ in place of $R_1$ and $R_2$, both capacitors are open at dc (see @sec-simulation-dc), node $v_2$ has no dc path, and row 2 and column 2 of $\mathbf{G}$ stay zero. With a second ideal source $V_\mathrm{h}$ in parallel with $V_\mathrm{g}$, the two sources form a loop, the system gains the unknown $i_\mathrm{e}$, and rows 3 and 4 of $\mathbf{G}$ are equal. In both cases $\det \mathbf{G} = 0$. $V_\mathrm{h}$ needs no value, as the matrix is singular for any $V_\mathrm{h}$, and the resistor sliders have no effect in the capacitor case.
-:::
 :::
 :::
 
