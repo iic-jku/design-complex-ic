@@ -56,25 +56,23 @@ limitations under the License.
 body.quarto-dark #itg-root .itg-bad { color: #f08a80; }
 body.quarto-dark #itg-root .itg-tg { border-color: #adb5bd; }
 body.quarto-dark #itg-root .itg-tg:focus-visible { outline-color: #93b5e0; }
-/* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, with an upright subscript */
+/* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, and upright math in the TeX font */
 /* line-height 0: the TeX woff files declare almost no ascent and descent, so with 1 a symbol or its subscript would push its line apart */
 #itg-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 0; }
-#itg-root i + sub, #itg-root .itg-tm { font-family: "Fig TeX Main", serif; line-height: 0; }
-#itg-root .itg-tm { font-weight: normal; font-size: 1.1em; }
+#itg-root .itg-tm { font-family: "Fig TeX Main", serif; font-weight: normal; font-size: 1.1em; line-height: 0; }
 /* Bootstrap's visually-hidden is missing in the reveal.js deck */
 #itg-root .itg-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 @container (max-width: 575.98px) {
   #itg-root .itg-controls { grid-template-columns: 1fr 5.5em; }
   #itg-root .itg-controls label { grid-column: 1 / -1; }
-  #itg-root .itg-tab th, #itg-root .itg-tab td { padding: 0.15em 0.25em; }
+  #itg-root .itg-tab th, #itg-root .itg-tab td { padding: 0.15em 0.25em; white-space: normal; }
+  #itg-root .itg-nw { white-space: nowrap; }
 }
 @container (min-width: 960px) {
   #itg-root .itg-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "a b" "controls table"; align-items: start; }
   #itg-root .itg-panel { max-width: none; }
 }
 @media (prefers-reduced-motion: reduce) { #itg-root * { transition: none !important; } }
-/* the legend below the caption is book only (speaker notes in the deck) */
-.itg-legend { font-size: 0.9em; }
 .reveal #itg-root { font-size: 17px; }
 .reveal #itg-root i { font-style: italic; }
 .reveal #itg-root .itg-grid { row-gap: 0.3em; }
@@ -93,8 +91,8 @@ body.quarto-dark #itg-root .itg-tg:focus-visible { outline-color: #93b5e0; }
 <div class="itg-grid">
 <div class="itg-controls">
 <label for="itg-h">Time step <span class="itg-tm">Δ</span><i>T</i><span class="itg-tm">/</span><i>τ</i></label>
-<input type="range" class="form-range" id="itg-h" min="0" max="13" step="1" value="4">
-<input type="number" class="form-control form-control-sm" id="itg-hn" min="0.05" max="4" step="0.01" value="0.50" aria-label="Time step relative to the time constant">
+<input type="range" class="form-range" id="itg-h" min="0" max="26" step="1" value="6">
+<input type="number" class="form-control form-control-sm" id="itg-hn" min="0.05" max="4" step="0.01" value="0.30" aria-label="Time step relative to the time constant">
 <p class="itg-note">Fixed step (a simulator adapts it), normalized values, <code>Gear2</code> starts with one <code>BE</code> step.</p>
 </div>
 <div class="itg-panel itg-a"></div>
@@ -173,7 +171,7 @@ Interactive comparison of the integration methods of @tbl-integration at a fixed
     for (const m of METHODS) {
       const za = factor(m.k, PANELS.a.lam, h), zb = factor(m.k, PANELS.b.lam, h);
       const pair = Math.abs(za.im) > 1e-9, ga = pair ? cabs(za) : za.re, r = rnd(ga);
-      const va = pair ? "rings" : Math.abs(r) > 1 ? "grows" : Math.abs(r) === 1 ? "no decay" : r < 0 ? "alternates" : "";
+      const va = pair ? "overshoots slightly" : Math.abs(r) > 1 ? "grows" : Math.abs(r) === 1 ? "no decay" : r < 0 ? "rings (alternates)" : "";
       const pb = cabs(zb) ** (2 * Math.PI / h), vb = rnd(pb) > 1 ? "grows" : rnd(pb) < 1 ? "damped" : "";
       out[m.k] = {ga, deg: pair ? Math.abs(Math.atan2(za.im, za.re)) * 180 / Math.PI : null, va, pb, vb};
     }
@@ -279,8 +277,9 @@ Interactive comparison of the integration methods of @tbl-integration at a fixed
       s += line(X1, it.y, X1 + 6, it.p, col, 1) + text(X1 + 9, it.p + 5, (m ? m.name : "exact") + it.off, "start", col, FS, m ? ` ${MONO}` : "");
     }
     const list = METHODS.filter(m => shown[m.k]).map(m => `${m.name} ${key === "a" ? val(ro[m.k].ga) : val(ro[m.k].pb)}`).join(", ");
-    const aria = key === "a" ? `RC step response with a time step of ${num(h, 2)} tau. Error factor per step: ${list}, exact ${val(ro.exact.ga)}.`
-      : `Lossless LC tank with a time step of ${num(h, 2)} tau. Amplitude per period: ${list}, exact 1.000.`;
+    const all = (list ? list + ", " : "") + `exact ${key === "a" ? val(ro.exact.ga) : "1.000"}.`;
+    const aria = key === "a" ? `RC step response with a time step of ${num(h, 2)} tau. Error factor per step: ${all}`
+      : `Lossless LC tank with a time step of ${num(h, 2)} tau. Amplitude ratio per period: ${all}`;
     return `<svg viewBox="0 0 ${W} ${HT}" role="img" aria-label="${aria}"><desc>${DESC[key]}</desc><rect x="0" y="0" width="${W}" height="${HT}" fill="white"/>${s}</svg>`;
   }
 
@@ -291,23 +290,23 @@ Interactive comparison of the integration methods of @tbl-integration at a fixed
   const verdict = v => v ? ` <span${v === "grows" ? ' class="itg-bad"' : ""}>${v}</span>` : "";
   function table(ro) {
     const rows = METHODS.map(m => {
-      const r = ro[m.k], a = val(r.ga) + (r.deg !== null ? ` <span class="itg-tm">∠</span>±${num(r.deg, 0)}°` : "");
+      const r = ro[m.k], a = `<span class="itg-nw">${val(r.ga)}${r.deg !== null ? ` <span class="itg-tm">∠</span>±${num(r.deg, 0)}°` : ""}</span>`;
       return `<tr><td><button type="button" class="itg-tg" data-m="${m.k}" aria-pressed="${shown[m.k]}" aria-label="Show ${m.name}">${swatch(m)}<code>${m.name}</code></button></td>` +
-        `<td>${a}${verdict(r.va)}</td><td>${val(r.pb)}${verdict(r.vb)}</td></tr>`;
+        `<td>${a}${verdict(r.va)}</td><td><span class="itg-nw">${val(r.pb)}</span>${verdict(r.vb)}</td></tr>`;
     }).join("");
     const ex = `<tr><td><span class="itg-sw">${SW}<line x1="-13" y1="0" x2="13" y2="0" stroke="${EXACT}" stroke-width="5" stroke-linecap="round"/></svg>exact</span></td>` +
       `<td>${val(ro.exact.ga)}</td><td>${val(ro.exact.pb)}</td></tr>`;
-    return `<table class="itg-tab"><thead><tr><th>Method</th><th>(a) error factor per step</th><th>(b) amplitude per period</th></tr></thead><tbody>${rows}${ex}</tbody></table>`;
+    return `<table class="itg-tab"><thead><tr><th>Method</th><th>(a) error factor per step</th><th>(b) amplitude ratio per period</th></tr></thead><tbody>${rows}${ex}</tbody></table>`;
   }
 
-  // The range input indexes HS, the number box takes any step on the 0.01 grid. A typed step off the list puts the thumb on the
-  // list value below it, so a step up gives the next value above, and a step down the one the thumb sits on.
+  // The range input steps through HS at the even positions, HS[i] at 2i, and the number box takes any step on the 0.01 grid. A typed
+  // step between HS[i] and HS[i + 1] puts the thumb on 2i + 1, so that a key gives the next list value above or below it. An odd
+  // position reached by a key or a drag gives the list value in the direction of the move, and the thumb settles on change.
   const range = root.querySelector("#itg-h"), box = root.querySelector("#itg-hn");
   const snap = v => Math.round(Math.min(Math.max(v, LO), HI) * 100) / 100;
-  const pos = v => HS.reduce((b, x, i) => x <= v + 1e-9 ? i : b, 0);
-  const fromPos = (p, v) => p === pos(v) - 1 && HS[p + 1] !== v ? HS[p + 1] : HS[p];
+  const pos = v => { const i = HS.findIndex(x => Math.abs(x - v) < 1e-9); return i >= 0 ? 2 * i : 2 * HS.filter(x => x < v).length - 1; };
   const tabEl = root.querySelector(".itg-table"), live = root.querySelector(".itg-live");
-  let h = HS[+range.value];
+  let h = HS[+range.value / 2], last = +range.value;
 
   function draw() {
     const sims = {};
@@ -320,17 +319,18 @@ Interactive comparison of the integration methods of @tbl-integration at a fixed
     range.setAttribute("aria-valuetext", `${num(h, 2)} tau`);
     const say = (f, w) => METHODS.map(m => `${m.name} ${val(ro[m.k][f])}${ro[m.k][w] ? " " + ro[m.k][w] : ""}`).join(", ");
     live.textContent = `Time step ${num(h, 2)} tau. RC error factor per step: ${say("ga", "va")}, exact ${val(ro.exact.ga)}. ` +
-      `Tank amplitude per period: ${say("pb", "vb")}, exact 1.000.`;
+      `Tank amplitude ratio per period: ${say("pb", "vb")}, exact 1.000.`;
   }
   range.addEventListener("input", () => {
-    h = fromPos(+range.value, h);
-    if (+range.value !== pos(h)) range.value = pos(h);
-    box.value = h.toFixed(2); draw();
+    const p = +range.value;
+    h = p % 2 === 0 ? HS[p / 2] : HS[p > last ? (p + 1) / 2 : (p - 1) / 2];
+    last = p; box.value = h.toFixed(2); draw();
   });
+  range.addEventListener("change", () => { range.value = last = pos(h); });
   box.addEventListener("input", () => {
     const x = parseFloat(box.value);
     if (!Number.isFinite(x)) return;
-    h = snap(x); range.value = pos(h); draw();
+    h = snap(x); range.value = last = pos(h); draw();
   });
   box.addEventListener("change", () => { box.value = h.toFixed(2); });
   tabEl.addEventListener("click", ev => {
@@ -351,13 +351,13 @@ Interactive comparison of the integration methods of @tbl-integration at a fixed
 ```
 
 ::: {.content-hidden when-format="revealjs"}
-::: {.itg-legend}
 The slider sets the fixed time step $\Delta T$ relative to the time constant $\tau$, with $\tau = RC$ in panel (a) and $\tau = 1/\omega_0 = \sqrt{LC}$ in panel (b), so that one value serves both circuits ($\Delta T/\tau = \omega_0 \Delta T$ for the tank). All values are normalized: in (a), the source steps from 0 to $V$ at $t = 0$, and in (b), the capacitor starts at $v = V_0$ with no current in the inductor. Each method computes $v(t_{k+1})$ from the earlier time points by setting its approximation of the derivative from @tbl-integration equal to the circuit equation, $\tau\,dv/dt = V - v$ in (a), and $C\,dv/dt = -i$ with $L\,di/dt = v$ in (b). `Gear2` needs $v(t_{k-1})$, so its first step is one `BE` step. The time step stays fixed here, while a simulator adapts it to the local truncation error, as described above.
 
-Each panel shows the exact solution as a gray band, $v/V = 1 - e^{-t/\tau}$ in (a) and $v/V_0 = \cos \omega_0 t$ in (b), and the time points of `FE` (orange circles), `BE` (blue squares), `TR` (green triangles), and `Gear2` (purple diamonds), joined by straight lines as a waveform viewer draws them. The markers appear once the time points lie far enough apart. The dashed lines mark the final value $V$ in (a) and the amplitude $\pm V_0$ in (b), the solid gray line marks zero. A curve that leaves the plot is cut at its edge, and an arrow next to its label marks a curve that ends off scale. The buttons in the table show and hide each method.
+Each panel shows the exact solution as a gray band, $v/V = 1 - e^{-t/\tau}$ in (a) and $v/V_0 = \cos \omega_0 t$ in (b), and the time points of `FE` (orange circles), `BE` (blue squares), `TR` (green triangles), and `Gear2` (purple diamonds), joined by straight lines as a waveform viewer draws them. The markers appear once the time points lie far enough apart. The dashed lines mark the final value $V$ in (a) and the amplitude $\pm V_0$ in (b), the solid gray line marks zero. A curve that leaves the plot is cut at its edge, and an arrow next to its label marks a curve that ends off scale. The buttons in the table show and hide each method, and where the labels at the right edge crowd, as in (a) at small steps, the swatches in the table tell the curves apart.
 
-The table lists the factor by which each method multiplies the error $v - V$ of (a) per step: $1 - \Delta T/\tau$ for `FE`, $1/(1 + \Delta T/\tau)$ for `BE`, and $(1 - \Delta T/2\tau)/(1 + \Delta T/2\tau)$ for `TR`, against $e^{-\Delta T/\tau}$ for the exact solution. A negative factor flips the sign of the error at every step, so the waveform alternates around the final value, and a magnitude above 1 lets the error grow. Since `Gear2` uses two past time points, its error is the sum of two geometric sequences: the table gives the larger of its two factors, with their angle where they form a complex pair, which shows as a slight ringing. For (b), the table lists the ratio of the amplitudes after and before one period $2\pi\tau$ of the exact solution, which is the factor per step of the amplitude (for `Gear2` the larger one) raised to the number of steps per period, $2\pi\tau/\Delta T$. The words next to the numbers name the behavior, in red where the error or the amplitude grows. The figure computes all factors from the same recurrences as the curves. In a stiff circuit, the time step follows the slow signals, so the fast time constants see a large $\Delta T/\tau$, at the right end of the slider, at every step.
-:::
+The table lists the factor by which each method multiplies the error $v - V$ of (a) per step: $1 - \Delta T/\tau$ for `FE`, $1/(1 + \Delta T/\tau)$ for `BE`, and $(1 - \Delta T/2\tau)/(1 + \Delta T/2\tau)$ for `TR`, against $e^{-\Delta T/\tau}$ for the exact solution. A magnitude above 1 lets the error grow. A negative factor flips the sign of the error at every step, so the waveform alternates around the final value: for `TR` above $\Delta T = 2\tau$, this is the artificial ringing that the bullets above warn about. Beyond the end of the slider, the factor of `TR` approaches $-1$, and the ringing decays ever more slowly. Since `Gear2` uses two past time points, its error is the sum of two geometric sequences, and the table gives the larger of its two factors, with their angle where they form a complex pair. Such a pair makes the waveform overshoot the final value slightly, by at most 3 % over the slider range. Near $\Delta T = \tau/2$, the two factors of `Gear2` nearly coincide (both are 0.5 at $\Delta T = \tau/2$), and the larger one alone does not describe the curve, whose error decays more slowly than this factor.
+
+For (b), the table lists the ratio of the amplitudes after and before one period $2\pi\tau$ of the exact solution, which is the factor per step of the amplitude (for `Gear2` the larger one) raised to the number of steps per period, $2\pi\tau/\Delta T$. `FE` lets the amplitude grow at every step, since $|1 + j\omega_0 \Delta T| > 1$ for any step. The `BE` start step costs `Gear2` extra amplitude in the first period, so its curve in (b) loses more there than the table says: the table gives the rate once `Gear2` has started. The words next to the numbers name the behavior, in red where the error or the amplitude grows. The figure computes all factors from the same recurrences as the curves. In a stiff circuit, the time step follows the slow signals, so the fast time constants see a large $\Delta T/\tau$, at the right end of the slider and beyond, at every step.
 :::
 :::
 
