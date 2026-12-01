@@ -34,6 +34,9 @@ limitations under the License.
 #rcc-root .rcc-controls input[type=number] { padding: 0.1em 0.3em; font: inherit; width: 100%; box-sizing: border-box; }
 #rcc-root .rcc-controls [hidden] { display: none; }
 #rcc-root .rcc-btns { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 0.4em; }
+/* the plot keeps a minimum width and scrolls on a phone, which the hint says */
+#rcc-root .rcc-hint { display: none; grid-column: 1 / -1; margin: 0.3em 0 0; font-style: italic; }
+@container (max-width: 519.98px) { #rcc-root .rcc-hint { display: block; } }
 #rcc-root .rcc-btns button { padding: 0.05em 0.6em; border: 1px solid #6c8ebf; border-radius: 0.3em; background: transparent; color: inherit; font: inherit; cursor: pointer; }
 #rcc-root .rcc-btns button[aria-pressed="true"] { background: #3c5f92; border-color: #3c5f92; color: #fff; }
 #rcc-root .rcc-btns button:focus-visible { outline: 2px solid #6c8ebf; outline-offset: 2px; }
@@ -65,8 +68,6 @@ body.quarto-dark #rcc-root .rcc-bad { color: #f08a80; }
   #rcc-root .rcc-plot { max-width: none; }
   #rcc-root .rcc-controls { grid-template-columns: max-content minmax(5em, 1fr) 5em; }
 }
-/* The legend below the caption is book-only (speaker notes in the deck) */
-.rcc-legend { font-size: 0.9em; }
 .reveal #rcc-root { font-size: 17px; }
 .reveal #rcc-root i { font-style: italic; }   /* reset by reveal.js */
 .reveal #rcc-root .rcc-grid { row-gap: 0.5em; }
@@ -126,13 +127,17 @@ Interactive RC-triggered power clamp of @fig-rc-clamp in a small model with illu
     const x = (lo + hi) / 2;
     return [ch(x), x, rc(x)];
   }
-  // Conduction intervals [start, end] where V_G > V_th, crossings interpolated linearly
+  // Conduction intervals [start, end] where V_G > V_th, crossings interpolated linearly. While V_G hovers at V_th, it can dip
+  // below for a step or two: gaps shorter than 3 % of the time (about 3 steps of the grid) are merged.
   function intervals(rows) {
     const out = [];
     let start = null;
     rows.forEach((p, i) => {
       const on = p.g > VTH;
-      if (on && start === null) start = i ? cross(rows[i - 1], p) : p.t;
+      if (on && start === null) {
+        start = i ? cross(rows[i - 1], p) : p.t;
+        if (out.length && start - out[out.length - 1][1] < 0.03 * start) start = out.pop()[0];
+      }
       if (!on && start !== null) { out.push([start, cross(rows[i - 1], p)]); start = null; }
     });
     if (start !== null) out.push([start, rows[rows.length - 1].t]);
@@ -144,7 +149,7 @@ Interactive RC-triggered power clamp of @fig-rc-clamp in a small model with illu
   // with Richardson extrapolation from one step and two half steps (second order and still L-stable)
   function caseA(vh, tau) {
     const ts = [0];
-    for (let i = 0; i < NSTEP; i++) ts.push(TG * Math.pow(TA1 / TG, i / (NSTEP - 1)));
+    for (let i = 0; i < NSTEP; i++) ts.push(i === NSTEP - 1 ? TA1 : TG * Math.pow(TA1 / TG, i / (NSTEP - 1)));
     let s = [vh, 0, 0];
     const st = [s];
     for (let i = 1; i < ts.length; i++) {
@@ -166,7 +171,8 @@ Interactive RC-triggered power clamp of @fig-rc-clamp in a small model with illu
     // The rail voltage at which the fully-on clamp (V_G = V_DD) carries the peak HBM current
     const vcl = (VTH + Math.sqrt(VTH * VTH + 4 * ipk / KC)) / 2;
     // The charge the clamp carried: what left the HBM capacitor minus what sits on C_decoup
-    return {rows, on: intervals(rows), vpk, tpk, vend: end[1], ipk, vcl, qh: CH * vh, qc: CH * (vh - end[0]) - CD * end[1]};
+    return {rows, on: intervals(rows), still: rows[rows.length - 1].g > VTH, vpk, tpk, pkEnd: k === rows.length - 1, vend: end[1], ipk, vcl,
+      qh: CH * vh, qc: CH * (vh - end[0]) - CD * end[1]};
   }
 
   // (b) Power-up ramp from an ideal source: V_DD and the RC node in closed form, conduction found on a fine scan and refined
@@ -176,12 +182,16 @@ Interactive RC-triggered power clamp of @fig-rc-clamp in a small model with illu
     const vr = t => t <= tr ? S * (t + tau * Math.expm1(-t / tau)) : VDD - (VDD - v1) * Math.exp(-(t - tr) / tau);
     const gm = t => vGate(vd(t), vr(t)) - VTH, ic = t => iClamp(vd(t), vr(t));
     const bis = (a, b) => { const sa = gm(a) > 0; for (let k = 0; k < 60; k++) { const m = (a + b) / 2; if ((gm(m) > 0) === sa) a = m; else b = m; } return (a + b) / 2; };
-    // After the ramp the RC node passes 0.56 V_DD, where V_G falls below V_th, within 0.82 tau
+    // After the ramp the RC node passes 0.508 V_DD, where V_G falls below V_th, within 0.71 tau. Gaps of up to 3 scan steps
+    // (V_G hovering at V_th) are merged.
     const M = 20000, T = tr + 3 * tau, on = [];
-    let start = null, im = 0, km = 0;
+    let start = null, im = 0, km = 0, tpk = 0;
     for (let k = 1; k <= M; k++) {
       const ta = (k - 1) * T / M, tb = k * T / M, a = gm(ta) > 0, b = gm(tb) > 0;
-      if (b && !a) start = bis(ta, tb);
+      if (b && !a) {
+        start = bis(ta, tb);
+        if (on.length && start - on[on.length - 1][1] < 3 * T / M) start = on.pop()[0];
+      }
       if (a && !b) { on.push([start, bis(ta, tb)]); start = null; }
       const i = ic(tb);
       if (i > im) { im = i; km = k; }
@@ -191,10 +201,11 @@ Interactive RC-triggered power clamp of @fig-rc-clamp in a small model with illu
       let a = (km - 1) * T / M, b = Math.min(km + 1, M) * T / M;
       const gr = (Math.sqrt(5) - 1) / 2;
       for (let k = 0; k < 60; k++) { const c = b - gr * (b - a), d = a + gr * (b - a); if (ic(c) > ic(d)) b = d; else a = c; }
-      im = Math.max(im, ic((a + b) / 2));
+      tpk = ic((a + b) / 2) > im ? (a + b) / 2 : km * T / M;
+      im = Math.max(im, ic(tpk));
     }
     const tEnd = on.length ? on[on.length - 1][1] : 0;
-    return {vd, vr, ic, on, ipk: im, tEnd, irush: CD * S, lag: VDD - v1};
+    return {vd, vr, ic, on, ipk: im, tpk, tEnd, irush: CD * S, lag: VDD - v1};
   }
 
   // Formatting: one rounding to three significant digits for every printed value, engineering prefixes, narrow space before units
@@ -248,18 +259,20 @@ Interactive RC-triggered power clamp of @fig-rc-clamp in a small model with illu
   const tickLab = v => String(Number(v.toPrecision(6)));
 
   // Label placer. A candidate [cost, x, baseline, width] has a box that allows for the TeX glyphs and the lowered subscripts.
-  // The cheapest wins whose box stays inside the frame, clear of every curve and of the boxes placed so far, with no other curve
-  // within 6 units of it, so that the label sits nearest its own curve. If none passes, the last condition is dropped.
+  // The cheapest wins whose box stays inside the frame, clear of every curve, 14 units beside the labels placed so far (closer,
+  // two labels read as one expression), and with no other curve within 6 units of it, so that the label sits nearest its own
+  // curve. If none passes, the conditions are dropped from the last one on, but the label always stays inside the frame.
   const boxOf = (x, b, w) => [x - 2, b - 13, x + w + 2, b + 6];
   const hit = (u, v) => u[0] < v[2] && v[0] < u[2] && u[1] < v[3] && v[1] < u[3];
   function place(cands, own, curves, boxes, fr) {
     cands.sort((u, v) => u[0] - v[0]);
+    const inside = c => { const q = boxOf(c[1], c[2], c[3]); return q[0] >= fr[0] && q[2] <= fr[2] && q[1] >= fr[1] && q[3] <= fr[3]; };
+    const clear = c => { const q = boxOf(c[1], c[2], c[3]); return !boxes.some(o => hit([q[0] - (o[4] ?? 14), q[1], q[2] + (o[4] ?? 14), q[3]], o)); };
     const free = (c, strict) => {
       const q = boxOf(c[1], c[2], c[3]), e = [q[0] - 6, q[1] - 6, q[2] + 6, q[3] + 6];
-      return q[0] >= fr[0] && q[2] <= fr[2] && q[1] >= fr[1] && q[3] <= fr[3] && !boxes.some(o => hit(q, o)) &&
-        curves.every(cv => !inBox(cv, q) && (!strict || cv === own || !inBox(cv, e)));
+      return inside(c) && clear(c) && curves.every(cv => !inBox(cv, q) && (!strict || cv === own || !inBox(cv, e)));
     };
-    const ok = cands.find(c => free(c, true)) || cands.find(c => free(c, false)) || cands[0];
+    const ok = cands.find(c => free(c, true)) || cands.find(c => free(c, false)) || cands.find(c => inside(c) && clear(c)) || cands.find(inside) || cands[0];
     boxes.push(boxOf(ok[1], ok[2], ok[3]));
     return ok;
   }
@@ -277,10 +290,11 @@ Interactive RC-triggered power clamp of @fig-rc-clamp in a small model with illu
     return out;
   }
 
-  // Autoscaled axes: held while a slider is dragged, widened when a curve leaves them, re-fit on change and on a scenario switch
+  // Autoscaled axes: held while a slider is dragged, widened when a curve leaves them, re-fit on change and on a scenario switch.
+  // The headroom of 15 % leaves room for the label of a peak at the top.
   const ax = {};
   const axis = (k, need, fit) => {
-    if (fit || !ax[k] || need > ax[k]) ax[k] = niceUp(need * (fit || !ax[k] ? 1.06 : 1.15));
+    if (fit || !ax[k] || need > ax[k]) ax[k] = niceUp(need * 1.15);
     return ax[k];
   };
 
@@ -293,18 +307,18 @@ Interactive RC-triggered power clamp of @fig-rc-clamp in a small model with illu
     const A = s.hbm, tmax = A ? TA1 : axis("bT", Math.max(2 * s.tr, 1.25 * m.tEnd), fit);
     const lx0 = Math.log10(TA0), lx1 = Math.log10(TA1);
     const xt = A ? t => X0 + (Math.log10(Math.max(t, TA0)) - lx0) / (lx1 - lx0) * (X1 - X0) : t => X0 + t / tmax * (X1 - X0);
-    // Samples: the integration grid in (a), a uniform grid plus the end of the ramp and the crossings in (b)
+    // Samples: the integration grid in (a), a uniform grid plus the end of the ramp, the crossings and the peak current in (b)
     let rows;
     if (A) rows = m.rows.filter(p => p.t >= TA0 && p.t <= TA1);
     else {
-      const ts = Array.from({length: 901}, (_, i) => i * tmax / 900).concat([s.tr], m.on.flat()).filter(t => t <= tmax).sort((a, b) => a - b);
+      const ts = Array.from({length: 901}, (_, i) => i * tmax / 900).concat([s.tr, m.tpk], m.on.flat()).filter(t => t <= tmax).sort((a, b) => a - b);
       rows = ts.map(t => { const v = m.vd(t), r = m.vr(t); return {t, v, r, g: vGate(v, r), src: t < s.tr ? m.irush : 0, ic: m.ic(t)}; });
       // The inrush current steps to zero at the end of the ramp
       const k = rows.findIndex(p => p.t >= s.tr);
       if (k > 0) rows.splice(k, 0, {...rows[k], src: m.irush});
     }
     const vmax = axis(A ? "aV" : "bV", Math.max(...rows.map(p => p.v)), fit);
-    const imax = axis(A ? "aI" : "bI", Math.max(...rows.map(p => Math.max(p.src, p.ic))), fit);
+    const imax = axis(A ? "aI" : "bI", A ? Math.max(...rows.map(p => Math.max(p.src, p.ic))) : Math.max(m.ipk, m.irush), fit);
     const yv = v => PV[1] - v / vmax * (PV[1] - PV[0]), yi = i => PI[1] - i / imax * (PI[1] - PI[0]);
     const [iF, iU] = imax >= 0.1 ? [1, "A"] : imax >= 1e-4 ? [1e3, "mA"] : [1e6, "µA"];
     let o = `<defs><clipPath id="rcc-clip-v"><rect x="${X0}" y="${PV[0]}" width="${X1 - X0}" height="${PV[1] - PV[0]}"/></clipPath>` +
@@ -335,12 +349,12 @@ Interactive RC-triggered power clamp of @fig-rc-clamp in a small model with illu
     const vtext = (y, s) => `<text transform="translate(16 ${y}) rotate(-90)" text-anchor="middle" font-size="${FS}">${s}</text>`;
     o += vtext((PV[0] + PV[1]) / 2, "voltage (V)") + vtext((PI[0] + PI[1]) / 2, `current (${iU})`);
     o += text((X0 + X1) / 2, PI[1] + 42, `time ${mi("t")} (${tUnit})`, "middle");
-    // Curves. V_G dashed and narrow on top of V_DD, I_HBM or I_rush dashed on top of I_clamp, so that both show where they coincide.
+    // Curves. V_RC thin and V_G dashed on top of V_DD, I_HBM or I_rush dashed on top of I_clamp, so that all show where they coincide.
     const P = f => rows.map(p => [xt(p.t), f(p)]);
     const pDD = P(p => yv(p.v)), pH = P(p => yv(p.v / 2)), pRC = P(p => yv(p.r)), pG = P(p => yv(p.g)), pS = P(p => yi(p.src)), pC = P(p => yi(p.ic));
     const showTh = vmax <= 3;
     o += `<g clip-path="url(#rcc-clip-v)">` + (showTh ? line(X0, yv(VTH), X1, yv(VTH), DARK, 1, "2 3") : "") +
-      poly(pH, BLUE, 1.4, "1.5 3") + poly(pRC, ORANGE, 2) + poly(pDD, BLUE, 3) + poly(pG, PURPLE, 1.6, "5 4") + `</g>`;
+      poly(pH, BLUE, 1.4, "1.5 3") + poly(pDD, BLUE, 3) + poly(pRC, ORANGE, 1.6) + poly(pG, PURPLE, 1.6, "5 4") + `</g>`;
     o += `<g clip-path="url(#rcc-clip-i)">${poly(pC, GREEN, 3)}${poly(pS, DARK, 1.6, "5 3")}</g>`;
     for (const Q of [PV, PI]) o += `<rect x="${X0}" y="${Q[0]}" width="${X1 - X0}" height="${Q[1] - Q[0]}" fill="none" stroke="black"/>`;
     // Labels: the peak dot first, then the voltage curves from the most crowded, then the currents
@@ -351,8 +365,9 @@ Interactive RC-triggered power clamp of @fig-rc-clamp in a small model with illu
     if (A) {
       const xp = xt(m.tpk), yp = yv(m.vpk), lab = fV(m.vpk), w = 7.8 * lab.length;
       o += `<circle cx="${f1(xp)}" cy="${f1(yp)}" r="4.5" fill="${BLUE}" stroke="white" stroke-width="1.5"/>`;
-      bV.push([xp - 6, yp - 6, xp + 6, yp + 6]);
-      const c = [[0, xp + 9, yp - 6, w], [1, xp - 9 - w, yp - 6, w], [2, xp + 9, yp + 17, w], [3, xp - 9 - w, yp + 17, w], [4, xp - w / 2, yp - 11, w], [5, xp - w / 2, yp + 22, w]];
+      bV.push([xp - 6, yp - 6, xp + 6, yp + 6, 0]);   // the dot, which a label may approach closer than another label
+      const c = [[0, xp + 9, yp - 6, w], [1, xp - 9 - w, yp - 6, w], [2, xp + 9, yp + 17, w], [3, xp - 9 - w, yp + 17, w], [4, xp - w / 2, yp - 11, w],
+        [5, xp - w / 2, yp + 22, w], [6, xp - 9 - w, yp + 32, w], [7, xp - 9 - w, yp + 47, w], [8, xp - 9 - w, yp + 62, w]];
       const l = place(c, cDD, cvV, bV, frV);
       o += text(l[1], l[2], lab, "start", BLUE, FS, true);
     }
@@ -362,7 +377,7 @@ Interactive RC-triggered power clamp of @fig-rc-clamp in a small model with illu
       [cRC, sym("V", "RC"), ORANGE, 30, A ? 0.75 : 0.6, true],
       [cH, sym("V", "DD") + mr("/2"), BLUE, 46, A ? 0.55 : 0.8, true],
       [cDD, sym("V", "DD"), BLUE, 30, A ? 0.15 : 0.85, false]];
-    if (showTh) lab.push([cTh, sym("V", "th"), DARK, 24, 0.97, false]);
+    if (showTh) lab.push([cTh, sym("V", "th"), DARK, 24, A ? 0.03 : 0.97, false]);
     for (const [cv, s_, col, w, pref, below] of lab) {
       const l = place(along(cv, w, X0 + pref * (X1 - X0), below), cv, cvV, bV, frV);
       o += text(l[1], l[2], s_, "start", col, FS, true);
@@ -381,27 +396,30 @@ Interactive RC-triggered power clamp of @fig-rc-clamp in a small model with illu
   function readout(m, s) {
     const sub = (a, b) => `<i>${a}</i><sub>${b}</sub>`, nw = t => `<span class="rcc-nw">${t}</span>`;
     if (s.hbm) {
-      const ok = r3(m.vpk) <= r3(m.vcl), tz = m.on[m.on.length - 1][1];
+      const ok = r3(m.vpk) <= r3(m.vcl), cl = sub("V", "cl");
       // The clamp conducts from the first rise of the rail above V_th, and may still conduct at the end of the plot
-      const on = `from ${nw(fT(m.on[0][0]))} ` + (tz < TA1 ? `to ${nw(fT(tz))}` : `on, still at ${nw(fT(TA1))},`);
-      return {html: `<p class="${ok ? "rcc-ok" : "rcc-bad"}"><b>${ok ? "The clamp holds the rail until the HBM capacitor has discharged." : "The clamp lets go before the HBM capacitor has discharged."}</b></p>` +
-        `<p>Peak rail voltage <b>${nw(fV(m.vpk))}</b>${ok ? ` at ${nw(fT(m.tpk))}` : ""}, ${ok ? "not above" : "above"} ${nw(`${sub("V", "cl")} = ${fV(m.vcl)}`)}, at which the fully-on clamp carries the peak HBM current of ${nw(fA(m.ipk))}.</p>` +
-        `<p>The clamp conducts ${on} and carries ${nw(pct(m.qc / m.qh))} of the ${nw(r3(m.qh * 1e9) + U + "nC")} HBM charge. The rail is left at ${nw(fV(m.vend))}.</p>`,
-        live: `HBM discharge of ${s.vh} kV, tau ${fT(s.tau)}: ${ok ? "the clamp holds the rail" : "the clamp lets go too early"}, peak rail voltage ${fV(m.vpk)}, ` +
+      const on = `from ${nw(fT(m.on[0][0]))} ` + (m.still ? "on, still at the end of the plot," : `to ${nw(fT(m.on[m.on.length - 1][1]))}`);
+      return {html: `<p class="${ok ? "rcc-ok" : "rcc-bad"}">` + (ok ? `<b>The clamp stays on long enough:</b> the rail never rises above ${cl}.` :
+          `<b>The clamp lets go too early:</b> the leftover charge lifts the rail above ${cl}.`) + `</p>` +
+        `<p>Peak rail voltage <b>${nw(fV(m.vpk))}</b> ${m.pkEnd ? "at the end of the plot" : `at ${nw(fT(m.tpk))}`}, ${ok ? "not above" : "above"} ${nw(`${cl} = ${fV(m.vcl)}`)}, at which the fully-on clamp carries the peak HBM current of ${nw(fA(m.ipk))}.</p>` +
+        `<p>The clamp conducts ${on} and carries ${nw(pct(m.qc / m.qh))} of the ${nw(r3(m.qh * 1e9) + U + "nC")} HBM charge. The rail ends at ${nw(fV(m.vend))}.</p>`,
+        live: `HBM discharge of ${s.vh} kV, tau ${fT(s.tau)}: ${ok ? "the clamp stays on long enough" : "the clamp lets go too early"}, peak rail voltage ${fV(m.vpk)}, ` +
           `clamping voltage at the peak current ${fV(m.vcl)}, the clamp carries ${pct(m.qc / m.qh)} of the HBM charge.`};
     }
-    const ok = !m.on.length, rush = `${sub("I", "rush")} = ${sub("C", "decoup")}<span class="rcc-tm">·</span><i>d</i>${sub("V", "DD")}<span class="rcc-tm">/</span><i>dt</i>`;
+    // A trigger shorter than 1 % of its end time would print equal or misleading end points, so it shows its duration only
+    const ok = !m.on.length, dur = ok ? 0 : m.tEnd - m.on[0][0], rush = `${sub("I", "rush")} = ${sub("C", "decoup")}<span class="rcc-tm">·</span><i>d</i>${sub("V", "DD")}<span class="rcc-tm">/</span><i>dt</i>`;
     return {html: `<p class="${ok ? "rcc-ok" : "rcc-bad"}"><b>${ok ? "The clamp stays off during the ramp." : "The ramp falsely triggers the clamp."}</b></p>` +
-      (ok ? "" : `<p>The clamp conducts from ${nw(fT(m.on[0][0]))} to ${nw(fT(m.tEnd))} (${nw(fT(m.tEnd - m.on[0][0]))}) and draws up to <b>${nw(fA(m.ipk))}</b> from the supply.</p>`) +
+      (ok ? "" : `<p>The clamp conducts ` + (dur < 0.01 * m.tEnd ? `for ${nw(fT(dur))} around ${nw(fT(m.on[0][0]))}` : `from ${nw(fT(m.on[0][0]))} to ${nw(fT(m.tEnd))} (${nw(fT(dur))})`) +
+        ` and draws up to <b>${nw(fA(m.ipk))}</b> from the supply.</p>`) +
       `<p>The RC node lags the rail by up to ${nw(fV(m.lag))}. Inrush current into ${sub("C", "decoup")}: ${nw(rush)} = ${nw(fA(m.irush))}.</p>`,
-      live: `Power-up ramp of ${fT(s.tr)}, tau ${fT(s.tau)}: ` + (ok ? "the clamp stays off" : `the clamp conducts for ${fT(m.tEnd - m.on[0][0])} with up to ${fA(m.ipk)}`) +
+      live: `Power-up ramp of ${fT(s.tr)}, tau ${fT(s.tau)}: ` + (ok ? "the clamp stays off" : `the clamp conducts for ${fT(dur)} with up to ${fA(m.ipk)}`) +
         `, inrush current ${fA(m.irush)}.`};
   }
 
   // Controls: the state holds the values, a range input shows the position (an index into TAUS or TRS for the lists)
   const st = {hbm: true, vh: 1, tau: 1e-6, tr: 1e-6};
   const sliders = [
-    {k: "vh", label: `HBM level <i>V</i><sub>HBM</sub> (kV)`, aria: "HBM level in kilovolts", lo: 0.25, hi: 8, step: 0.25, f: 1, sc: true},
+    {k: "vh", label: `HBM level <i>V</i><sub>ESD</sub> (kV)`, aria: "HBM level in kilovolts", lo: 0.25, hi: 8, step: 0.25, f: 1, sc: true},
     {k: "tr", label: `Rise time <i>t</i><sub>r</sub> (µs)`, aria: "Rise time of the supply ramp in microseconds", lo: 1, hi: 10000, step: 1, f: 1e6, vals: TRS, sc: false},
     {k: "tau", label: `RC time constant <i>τ</i> (µs)`, aria: "RC time constant in microseconds", lo: 0.01, hi: 100, step: 0.01, f: 1e6, vals: TAUS}
   ];
@@ -419,7 +437,7 @@ Interactive RC-triggered power clamp of @fig-rc-clamp in a small model with illu
     `<input type="number" class="form-control form-control-sm" data-k="${c.k}" data-row="${c.k}" min="${c.lo}" max="${c.hi}" step="${c.step}" value="${shown(c)}" aria-label="${c.aria}">`;
   box.innerHTML = `<span class="rcc-bl" id="rcc-sc-l">Event</span><div class="rcc-btns" role="group" aria-labelledby="rcc-sc-l">` +
     `<button type="button" data-sc="hbm" aria-pressed="true">HBM discharge</button><button type="button" data-sc="ramp" aria-pressed="false">power-up ramp</button></div>` +
-    sliders.map(slider).join("");
+    sliders.map(slider).join("") + `<p class="rcc-hint">Scroll the plot sideways to see the whole time axis.</p>`;
   const ctl = k => sliders.find(c => c.k === k), input = (k, type) => box.querySelector(`input[type=${type}][data-k="${k}"]`);
   function update(ev) {
     const src = ev && ev.target, c = src && src.dataset && src.dataset.k && ctl(src.dataset.k);
@@ -461,15 +479,13 @@ Interactive RC-triggered power clamp of @fig-rc-clamp in a small model with illu
 ```
 
 ::: {.content-hidden when-format="revealjs"}
-::: {.rcc-legend}
-The model is the clamp of @fig-rc-clamp between the rails, with $\VSS$ grounded. In the HBM case, the network of @fig-esd-models (100 pF charged to $V_\mathrm{HBM}$ and discharged through 1.5 kΩ) drives $\VDD$ of the unpowered chip. In the power-up case, an ideal source ramps $\VDD$ linearly to 1.2 V in the rise time $t_\mathrm{r}$. All other values are illustrative: the capacitance $C_\mathrm{decoup} = 1\,\text{nF}$ of the rail (decoupling and circuit capacitance), the inverter and the clamp. The RC node follows $\VDD$ with the time constant $\tau = RC$ and draws a negligible current ($C \ll C_\mathrm{decoup}$). The inverter is powered from the rail and switches at half its own supply: its output $V_\mathrm{G}$ equals $\VDD$ for $V_\mathrm{RC} < 0.45\,\VDD$, is zero for $V_\mathrm{RC} > 0.55\,\VDD$, and falls linearly in between, a gain of 10. $M_\mathrm{ESD}$ is a conductance proportional to its gate overdrive, $I_\mathrm{clamp} = (V_\mathrm{G} - \Vth)\,\VDD / (0.7\,\text{V} \cdot 2\,\Omega)$ for $V_\mathrm{G} > \Vth = 0.5\,\text{V}$ (@tbl-ihp130-parameters), which is $2\,\Omega$ at $V_\mathrm{G} = 1.2\,\text{V}$. Since $V_\mathrm{G} \le \VDD$, nothing conducts while $\VDD < \Vth$.
+The model is the clamp of @fig-rc-clamp between the rails, with $\VSS$ grounded. In the HBM case, the network of @fig-esd-models (100 pF charged to the HBM level $V_\mathrm{ESD}$, discharged through 1.5 kΩ) drives $\VDD$ of the unpowered chip. In the power-up case, an ideal source ramps $\VDD$ linearly to 1.2 V in the rise time $t_\mathrm{r}$. All other values are illustrative: the capacitance $C_\mathrm{decoup} = 1\,\text{nF}$ of the rail, the inverter and the clamp. The RC node follows $\VDD$ with the time constant $\tau = RC$ and draws a negligible current. The inverter is powered from the rail and switches at half its own supply: its output $V_\mathrm{G}$ equals $\VDD$ for $V_\mathrm{RC} < 0.45\,\VDD$, is zero for $V_\mathrm{RC} > 0.55\,\VDD$, and falls linearly in between, a gain of 10. $M_\mathrm{ESD}$ is a conductance proportional to its gate overdrive, $I_\mathrm{clamp} = (V_\mathrm{G} - \Vth)\,\VDD / (0.7\,\text{V} \cdot 2\,\Omega)$ for $V_\mathrm{G} > \Vth = 0.5\,\text{V}$ (@tbl-ihp130-parameters), so nothing conducts while $\VDD < \Vth$. The model has no junction or oxide breakdown, so rail voltages far above the maximum voltage of 1.6 V in @tbl-ihp130-parameters stand for a destroyed chip.
 
-The network of @fig-esd-models has no series inductance, so the HBM current $I_\mathrm{HBM}$ jumps to its peak $V_\mathrm{HBM}/1.5\,\text{k}\Omega$ (0.67 A per kV) at $t = 0$ instead of rising within about 10 ns as in @fig-esd-pulse, and decays with 150 ns while the clamp holds the rail. The on-resistance of the clamp and $C_\mathrm{decoup}$ form a time constant of a few nanoseconds against these 150 ns, a stiff system. The script integrates it with the backward Euler method on a logarithmic time grid from 10 ps to 3 µs (1500 steps), extrapolated from one step and two half steps (Richardson), and solves the implicit current balance of the rail in each step by bisection. Halving the step changes the printed voltages and the charge by less than 0.1 % and the printed times by less than 1 %. The power-up case has closed-form waveforms.
+The network of @fig-esd-models has no series inductance, so the HBM current $I_\mathrm{HBM}$ jumps to $V_\mathrm{ESD}/1.5\,\text{k}\Omega$ (0.67 A per kV) at $t = 0$ instead of rising within about 10 ns as in @fig-esd-pulse. While the clamp holds the rail, it decays with $1.5\,\text{k}\Omega \cdot 100\,\text{pF} = 150\,\text{ns}$, the $\tau$ of @fig-esd-pulse, not the $\tau$ of this figure. The script solves this stiff system with backward Euler, extrapolated from half steps, in 1500 logarithmic steps up to 3 µs. Halving the step changes printed voltages and charges by less than 0.1 % and printed times by less than 1 %.
 
-The upper panel shows the rail $\VDD$ (blue, the dot marks its peak in the HBM case), the switching threshold $\VDD/2$ of the inverter (dotted blue), the RC node $V_\mathrm{RC}$ (orange), the inverter output $V_\mathrm{G}$ at the gate of $M_\mathrm{ESD}$ (dashed purple, on top of $\VDD$ where the two coincide), and $\Vth$ (dotted gray) while the axis ends at 3 V or below. The lower panel shows the clamp current (green) and the current of the source (dashed gray), the HBM current or the inrush current $I_\mathrm{rush} = C_\mathrm{decoup} \cdot d\VDD/dt$ of the text. The green band marks where the clamp conducts, $V_\mathrm{G} > \Vth$. The HBM case has a logarithmic time axis from 0.1 ns to 3 µs, the power-up case a linear one that holds the ramp and the conduction.
+The buttons choose the event, and the sliders set $V_\mathrm{ESD}$ (0.25 to 8 kV), $t_\mathrm{r}$ (1 µs to 10 ms) and $\tau$ (10 ns to 100 µs). The upper panel shows the rail $\VDD$ (blue, the dot marks its peak in the HBM case), the switching threshold $\VDD/2$ of the inverter (dotted blue), the RC node $V_\mathrm{RC}$ (thin orange) and the inverter output $V_\mathrm{G}$ (dashed purple), both drawn on top of $\VDD$, and $\Vth$ (dotted gray) while the axis ends at 3 V or below. The lower panel shows the clamp current (green) and the current of the source (dashed gray): the HBM current, or the inrush current $I_\mathrm{rush} = C_\mathrm{decoup} \cdot d\VDD/dt$ of the text, a flat line near zero when the clamp triggers. The green band marks where the clamp conducts, $V_\mathrm{G} > \Vth$. The HBM case has a logarithmic time axis.
 
-The clamp holds the rail if the rail never exceeds $V_\mathrm{cl}$, the voltage at which the fully-on clamp ($V_\mathrm{G} = \VDD$) carries the peak HBM current. The charge carried by the clamp is what left the HBM capacitor minus what sits on $C_\mathrm{decoup}$ at 3 µs. Because of the finite gain of the inverter, a clamp whose RC node has caught up does not switch off at once: it stays partly on while the rail rises, and the rail grows roughly as $e^{t/\tau}$ until the clamp is off. In the power-up case, any conduction of the clamp counts as a false trigger. The readout gives its duration and peak current, and the largest lag $\VDD - V_\mathrm{RC}$ of the RC node, reached at the end of the ramp.
-:::
+In the HBM case, $V_\mathrm{cl}$ is the rail voltage at which the fully-on clamp ($V_\mathrm{G} = \VDD$) carries the peak HBM current. If the rail never rises above it, the clamp stayed on long enough. Otherwise the clamp let go while the HBM capacitor still held charge, which then lifts the rail. The verdict judges only this timing, not the size of the clamp, so $V_\mathrm{cl}$ is no safe limit. With the finite gain of the inverter, the clamp lets go gradually, and the rail grows roughly as $e^{t/\tau}$ meanwhile. The charge carried by the clamp is what left the HBM capacitor minus what sits on $C_\mathrm{decoup}$ at 3 µs. In the power-up case, any conduction counts as a false trigger, and the lag $\VDD - V_\mathrm{RC}$ is largest at the end of the ramp.
 :::
 :::
 
