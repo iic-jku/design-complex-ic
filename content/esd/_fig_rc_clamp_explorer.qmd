@@ -36,7 +36,7 @@ limitations under the License.
 #rcc-root .rcc-btns { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 0.4em; }
 /* the plot keeps a minimum width and scrolls on a phone, which the hint says */
 #rcc-root .rcc-hint { display: none; grid-column: 1 / -1; margin: 0.3em 0 0; font-style: italic; }
-@container (max-width: 519.98px) { #rcc-root .rcc-hint { display: block; } }
+@container (max-width: 479.98px) { #rcc-root .rcc-hint { display: block; } }
 #rcc-root .rcc-btns button { padding: 0.05em 0.6em; border: 1px solid #6c8ebf; border-radius: 0.3em; background: transparent; color: inherit; font: inherit; cursor: pointer; }
 #rcc-root .rcc-btns button[aria-pressed="true"] { background: #3c5f92; border-color: #3c5f92; color: #fff; }
 #rcc-root .rcc-btns button:focus-visible { outline: 2px solid #6c8ebf; outline-offset: 2px; }
@@ -145,7 +145,7 @@ Interactive RC-triggered power clamp of @fig-rc-clamp in a small model with illu
   }
   const cross = (p, q) => p.t + (q.t - p.t) * (VTH - p.g) / (q.g - p.g);
 
-  // (a) HBM discharge into the unpowered rail: state [V_HBM capacitor, V_DD, V_RC] on a logarithmic time grid, backward Euler
+  // (a) HBM discharge into the unpowered rail: state [V_ESD capacitor, V_DD, V_RC] on a logarithmic time grid, backward Euler
   // with Richardson extrapolation from one step and two half steps (second order and still L-stable)
   function caseA(vh, tau) {
     const ts = [0];
@@ -182,15 +182,14 @@ Interactive RC-triggered power clamp of @fig-rc-clamp in a small model with illu
     const vr = t => t <= tr ? S * (t + tau * Math.expm1(-t / tau)) : VDD - (VDD - v1) * Math.exp(-(t - tr) / tau);
     const gm = t => vGate(vd(t), vr(t)) - VTH, ic = t => iClamp(vd(t), vr(t));
     const bis = (a, b) => { const sa = gm(a) > 0; for (let k = 0; k < 60; k++) { const m = (a + b) / 2; if ((gm(m) > 0) === sa) a = m; else b = m; } return (a + b) / 2; };
-    // After the ramp the RC node passes 0.508 V_DD, where V_G falls below V_th, within 0.71 tau. Gaps of up to 3 scan steps
-    // (V_G hovering at V_th) are merged.
+    // After the ramp the RC node passes 0.508 V_DD, where V_G falls below V_th, within 0.71 tau. V_G crosses V_th at most
+    // twice, since its slope changes sign only once.
     const M = 20000, T = tr + 3 * tau, on = [];
     let start = null, im = 0, km = 0, tpk = 0;
     for (let k = 1; k <= M; k++) {
       const ta = (k - 1) * T / M, tb = k * T / M, a = gm(ta) > 0, b = gm(tb) > 0;
       if (b && !a) {
         start = bis(ta, tb);
-        if (on.length && start - on[on.length - 1][1] < 3 * T / M) start = on.pop()[0];
       }
       if (a && !b) { on.push([start, bis(ta, tb)]); start = null; }
       const i = ic(tb);
@@ -272,7 +271,8 @@ Interactive RC-triggered power clamp of @fig-rc-clamp in a small model with illu
       const q = boxOf(c[1], c[2], c[3]), e = [q[0] - 6, q[1] - 6, q[2] + 6, q[3] + 6];
       return inside(c) && clear(c) && curves.every(cv => !inBox(cv, q) && (!strict || cv === own || !inBox(cv, e)));
     };
-    const ok = cands.find(c => free(c, true)) || cands.find(c => free(c, false)) || cands.find(c => inside(c) && clear(c)) || cands.find(inside) || cands[0];
+    const into = c => [c[0], Math.min(Math.max(c[1], fr[0] + 2), fr[2] - c[3] - 2), Math.min(Math.max(c[2], fr[1] + 13), fr[3] - 6), c[3]];
+    const ok = cands.find(c => free(c, true)) || cands.find(c => free(c, false)) || cands.find(c => inside(c) && clear(c)) || cands.find(inside) || into(cands[0]);
     boxes.push(boxOf(ok[1], ok[2], ok[3]));
     return ok;
   }
@@ -291,10 +291,10 @@ Interactive RC-triggered power clamp of @fig-rc-clamp in a small model with illu
   }
 
   // Autoscaled axes: held while a slider is dragged, widened when a curve leaves them, re-fit on change and on a scenario switch.
-  // The headroom of 15 % leaves room for the label of a peak at the top.
+  // The voltage axes get 15 % headroom for the label of a peak at the top.
   const ax = {};
   const axis = (k, need, fit) => {
-    if (fit || !ax[k] || need > ax[k]) ax[k] = niceUp(need * 1.15);
+    if (fit || !ax[k] || need > ax[k]) ax[k] = niceUp(need * (k.endsWith("V") ? 1.15 : 1));
     return ax[k];
   };
 
@@ -479,7 +479,7 @@ Interactive RC-triggered power clamp of @fig-rc-clamp in a small model with illu
 ```
 
 ::: {.content-hidden when-format="revealjs"}
-The model is the clamp of @fig-rc-clamp between the rails, with $\VSS$ grounded. In the HBM case, the network of @fig-esd-models (100 pF charged to the HBM level $V_\mathrm{ESD}$, discharged through 1.5 kΩ) drives $\VDD$ of the unpowered chip. In the power-up case, an ideal source ramps $\VDD$ linearly to 1.2 V in the rise time $t_\mathrm{r}$. All other values are illustrative: the capacitance $C_\mathrm{decoup} = 1\,\text{nF}$ of the rail, the inverter and the clamp. The RC node follows $\VDD$ with the time constant $\tau = RC$ and draws a negligible current. The inverter is powered from the rail and switches at half its own supply: its output $V_\mathrm{G}$ equals $\VDD$ for $V_\mathrm{RC} < 0.45\,\VDD$, is zero for $V_\mathrm{RC} > 0.55\,\VDD$, and falls linearly in between, a gain of 10. $M_\mathrm{ESD}$ is a conductance proportional to its gate overdrive, $I_\mathrm{clamp} = (V_\mathrm{G} - \Vth)\,\VDD / (0.7\,\text{V} \cdot 2\,\Omega)$ for $V_\mathrm{G} > \Vth = 0.5\,\text{V}$ (@tbl-ihp130-parameters), so nothing conducts while $\VDD < \Vth$. The model has no junction or oxide breakdown, so rail voltages far above the maximum voltage of 1.6 V in @tbl-ihp130-parameters stand for a destroyed chip.
+The model is the clamp of @fig-rc-clamp between the rails, with $\VSS$ grounded. In the HBM case, the network of @fig-esd-models (100 pF charged to the HBM level $V_\mathrm{ESD}$, discharged through 1.5 kΩ) drives $\VDD$ of the unpowered chip. In the power-up case, an ideal source ramps $\VDD$ linearly to 1.2 V in the rise time $t_\mathrm{r}$. All other values are illustrative: the capacitance $C_\mathrm{decoup} = 1\,\text{nF}$ of the rail, the inverter and the clamp. The RC node follows $\VDD$ with the time constant $\tau = RC$ and draws a negligible current. The inverter is powered from the rail and switches at half its own supply: its output $V_\mathrm{G}$ equals $\VDD$ for $V_\mathrm{RC} < 0.45\,\VDD$, is zero for $V_\mathrm{RC} > 0.55\,\VDD$, and falls linearly in between, a gain of 10. $M_\mathrm{ESD}$ is a conductance proportional to its gate overdrive, $I_\mathrm{clamp} = (V_\mathrm{G} - \Vth)\,\VDD / (0.7\,\text{V} \cdot 2\,\Omega)$ for $V_\mathrm{G} > \Vth = 0.5\,\text{V}$ (@tbl-ihp130-parameters), an on-resistance of 2 Ω at $V_\mathrm{G} = 1.2\,\text{V}$, so nothing conducts while $\VDD < \Vth$. The model has no junction or oxide breakdown, so rail voltages far above the maximum voltage of 1.6 V in @tbl-ihp130-parameters stand for a destroyed chip.
 
 The network of @fig-esd-models has no series inductance, so the HBM current $I_\mathrm{HBM}$ jumps to $V_\mathrm{ESD}/1.5\,\text{k}\Omega$ (0.67 A per kV) at $t = 0$ instead of rising within about 10 ns as in @fig-esd-pulse. While the clamp holds the rail, it decays with $1.5\,\text{k}\Omega \cdot 100\,\text{pF} = 150\,\text{ns}$, the $\tau$ of @fig-esd-pulse, not the $\tau$ of this figure. The script solves this stiff system with backward Euler, extrapolated from half steps, in 1500 logarithmic steps up to 3 µs. Halving the step changes printed voltages and charges by less than 0.1 % and printed times by less than 1 %.
 
