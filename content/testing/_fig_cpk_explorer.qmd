@@ -28,20 +28,22 @@ limitations under the License.
 /* a slide shows the figure alone, and has no room to spare */
 .reveal #fig-cpk-explorer { padding: 0; background: none; }
 #cpk-root { text-align: left; container-type: inline-size; }
-#cpk-root .cpk-grid { display: grid; gap: 0.6em 1.2em; grid-template-columns: minmax(0, 1fr); grid-template-areas: "ctrl" "dist" "read" "ppm"; align-items: start; }
-#cpk-root .cpk-ctrl { grid-area: ctrl; }
-#cpk-root .cpk-dist { grid-area: dist; overflow-x: auto; width: 100%; max-width: 600px; margin-inline: auto; }
+/* Two columns, stacked in the book: sliders and presets above the distribution, the sample buttons right above the ppm plot */
+#cpk-root .cpk-grid { display: grid; gap: 0.6em 1.2em; grid-template-columns: minmax(0, 1fr); align-items: start; }
+#cpk-root .cpk-col { display: flex; flex-direction: column; gap: 0.6em; min-width: 0; }
+#cpk-root .cpk-dist { overflow-x: auto; width: 100%; max-width: 600px; margin-inline: auto; }
 #cpk-root .cpk-dist svg { min-width: 460px; }
-#cpk-root .cpk-ppm { grid-area: ppm; overflow-x: auto; width: 100%; max-width: 560px; margin-inline: auto; }
+#cpk-root .cpk-ppm { overflow-x: auto; width: 100%; max-width: 560px; margin-inline: auto; }
 #cpk-root .cpk-ppm svg { min-width: 440px; }
 #cpk-root .cpk-sliders { display: grid; grid-template-columns: max-content minmax(7em, 1fr) 5.5em; gap: 0.25em 0.8em; align-items: center; font-size: 0.9em; }
 #cpk-root .cpk-sliders label { margin: 0; }
 #cpk-root .cpk-sliders input[type=number] { padding: 0.1em 0.3em; font: inherit; width: 100%; box-sizing: border-box; }
-#cpk-root .cpk-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3em 0.5em; margin-top: 0.4em; font-size: 0.9em; }
+#cpk-root .cpk-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3em 0.5em; font-size: 0.9em; }
+#cpk-root .cpk-presets { margin-top: 0.4em; }
 #cpk-root .cpk-buttons button { padding: 0.05em 0.6em; border: 1px solid #6c8ebf; border-radius: 0.3em; background: transparent; color: inherit; font: inherit; cursor: pointer; }
 #cpk-root .cpk-buttons button[aria-pressed="true"] { background: #3c5f92; border-color: #3c5f92; color: #fff; }
 #cpk-root .cpk-buttons button:focus-visible { outline: 2px solid #6c8ebf; outline-offset: 2px; }
-#cpk-root .cpk-read { grid-area: read; display: grid; grid-template-columns: fit-content(45%) minmax(0, 1fr); gap: 0.1em 0.8em; font-size: 0.9em; }
+#cpk-root .cpk-read { display: grid; grid-template-columns: fit-content(45%) minmax(0, 1fr); gap: 0.1em 0.8em; font-size: 0.9em; }
 #cpk-root .cpk-read > span { padding: 0.1em 0; border-bottom: 1px solid rgba(128, 128, 128, 0.35); }
 /* a narrow readout breaks between formulas, never inside one */
 #cpk-root .cpk-nw { white-space: nowrap; }
@@ -70,19 +72,21 @@ body.quarto-dark #cpk-root .cpk-bad { color: #f08a80; }
   #cpk-root .cpk-read > span:nth-child(odd) { border-bottom: none; padding-bottom: 0; }
   #cpk-root .cpk-read > span:nth-child(even) { padding-left: 1em; }
 }
-/* Wide container (the slide): both drawings side by side, the controls under the distribution, the readout under the ppm plot */
+/* Wide container (the slide): the columns side by side, the distribution on top of its column, the readout under the ppm plot */
 @container (min-width: 960px) {
-  #cpk-root .cpk-grid { grid-template-columns: minmax(0, 600fr) minmax(0, 560fr); grid-template-areas: "dist ppm" "ctrl read"; }
+  #cpk-root .cpk-grid { grid-template-columns: minmax(0, 600fr) minmax(0, 560fr); }
+  #cpk-root .cpk-dist { order: -1; }
   #cpk-root .cpk-dist, #cpk-root .cpk-ppm { max-width: none; }
   #cpk-root .cpk-dist svg, #cpk-root .cpk-ppm svg { min-width: 0; }
 }
-/* The legend below the caption is book only (speaker notes in the deck) */
-.cpk-legend { font-size: 0.9em; }
 .reveal #cpk-root { font-size: 18px; }
 .reveal #cpk-root i { font-style: italic; }   /* reset by reveal.js */
 .reveal #cpk-root input, .reveal #cpk-root button { font-size: 16px; }
-.reveal #cpk-root .cpk-grid { row-gap: 0.3em; }
-.reveal #cpk-root .cpk-buttons { margin-top: 0.25em; }
+.reveal #cpk-root .cpk-col { gap: 0.3em; }
+.reveal #cpk-root .cpk-presets { margin-top: 0.25em; }
+/* the readout is the tallest part of the slide */
+.reveal #cpk-root .cpk-read { line-height: 1.15; }
+.reveal #cpk-root .cpk-read > span { padding: 0.05em 0; }
 </style>
 ```
 
@@ -92,10 +96,8 @@ body.quarto-dark #cpk-root .cpk-bad { color: #f08a80; }
 <!--| quarto-html-table-processing: none -->
 <div id="cpk-root">
 <div class="cpk-grid">
-<div class="cpk-ctrl"><div class="cpk-sliders"></div><div class="cpk-buttons cpk-presets"></div><div class="cpk-buttons cpk-sample"></div></div>
-<div class="cpk-dist"></div>
-<div class="cpk-ppm"></div>
-<div class="cpk-read"></div>
+<div class="cpk-col"><div class="cpk-ctrl"><div class="cpk-sliders"></div><div class="cpk-buttons cpk-presets"></div></div><div class="cpk-dist"></div><div class="cpk-buttons cpk-sample"></div></div>
+<div class="cpk-col"><div class="cpk-ppm"></div><div class="cpk-read"></div></div>
 </div>
 <p class="cpk-live" aria-live="polite"></p>
 <noscript>This figure needs JavaScript.</noscript>
@@ -126,11 +128,11 @@ Interactive $C_\mathrm{p}$/$C_\mathrm{pk}$ analysis with the cases of @fig-cpk: 
   const snap = (c, v) => Number((Math.round(Math.min(Math.max(v, c.lo), c.hi) / c.step) * c.step).toFixed(c.d));
   const fx = (v, d) => (Math.abs(v) < 0.5 * Math.pow(10, -d) ? 0 : v).toFixed(d).replace("-", MINUS);
 
-  // erfc(x) with a relative error below 1e-12 for every x (checked against 40-digit values): 1 - erf(x) by its series of
-  // positive terms below 2.5, where erfc(x) > 4e-4 keeps the cancellation small, the continued fraction of erfc above
+  // erfc(x) with a relative error below 2e-13 for every x (checked against 40-digit values): 1 - erf(x) by its series of
+  // positive terms below 2, where erfc(x) > 4e-3 keeps the cancellation small, the continued fraction of erfc above
   function erfc(x) {
     if (x < 0) return 2 - erfc(-x);
-    if (x < 2.5) {
+    if (x < 2) {
       let t = x, s = x;
       for (let n = 1; t > 1e-17 * s; n++) { t *= 2 * x * x / (2 * n + 1); s += t; }
       return 1 - 2 / Math.sqrt(Math.PI) * Math.exp(-x * x) * s;
@@ -143,18 +145,27 @@ Interactive $C_\mathrm{p}$/$C_\mathrm{pk}$ analysis with the cases of @fig-cpk: 
 
   // eq-cp and eq-cpk with the process values, and the parts outside each limit in ppm for a normal distribution
   function proc(p) {
-    const cu = (p.usl - p.mu) / (3 * p.sg), cl = (p.mu - p.lsl) / (3 * p.sg), lo = 1e6 * tail(3 * cl), hi = 1e6 * tail(3 * cu);
+    const cu = (p.usl - p.mu) / (3 * p.sg), cl = (p.mu - p.lsl) / (3 * p.sg);
     const side = Math.abs((p.usl - p.mu) - (p.mu - p.lsl)) < 1e-9 ? "both" : cu < cl ? "USL" : "LSL";
-    return {cp: (p.usl - p.lsl) / (6 * p.sg), cu, cl, cpk: Math.min(cu, cl), lo, hi, tot: lo + hi, side};
+    return {cp: (p.usl - p.lsl) / (6 * p.sg), cu, cl, cpk: Math.min(cu, cl), below: 1e6 * tail(3 * cl), above: 1e6 * tail(3 * cu), side};
   }
-  // Three significant digits, powers of ten below 0.001, digits grouped from 10 000 on
-  function ppm(v, html) {
+  // ppm as printed, a value v with its last digit r: three significant digits, four from 1000 ppm on, each value rounded on its
+  // own (four digits keep the presets adding up, 22 750 + 22 750 = 45 500)
+  function rounded(x) {
+    if (!(x > 0)) return {v: 0, r: 0};
+    const sig = x >= 999.5 ? 4 : 3, v = Number(x.toPrecision(sig));
+    return {v, r: Math.pow(10, Math.floor(Math.log10(v)) - sig + 1)};
+  }
+  const ppms = c => [rounded(c.below), rounded(c.above), rounded(c.below + c.above)];
+  // Powers of ten below 0.01, digits grouped from 10 000 on
+  function ppm({v, r}, html) {
     if (!(v > 0)) return "0";
-    const r = Number(v.toPrecision(3));
-    if (r >= 1e4) return String(Math.round(r)).replace(/\B(?=(\d{3})+$)/g, TH);
-    if (r >= 1e-3) return r >= 1000 ? String(Math.round(r)) : v.toPrecision(3);
-    const [m, e] = r.toExponential(2).split("e");
-    return html ? `${m}${TH}×${TH}10<sup>${e.replace("-", MINUS)}</sup>` : `${m} times 10 to the ${e.replace("-", MINUS)}`;
+    if (v < 0.01) {
+      const e = Math.floor(Math.log10(v) + 1e-9), m = (v / Math.pow(10, e)).toFixed(Math.round(e - Math.log10(r))), x = String(e).replace("-", MINUS);
+      return html ? `${m}${TH}×${TH}10<sup>${x}</sup>` : `${m} times 10 to the ${x}`;
+    }
+    const t = v.toFixed(Math.max(0, Math.round(-Math.log10(r))));
+    return v >= 1e4 ? t.replace(/\B(?=(\d{3})+$)/g, TH) : t;
   }
 
   // Draw k takes its standard normal deviations z from mulberry32 seeded with k, by Box-Muller in pairs, so the same draw
@@ -231,16 +242,14 @@ Interactive $C_\mathrm{p}$/$C_\mathrm{pk}$ analysis with the cases of @fig-cpk: 
     "in orange, and a vertical line at the Cpk of the process.";
 
   function drawDist(p, c) {
-    const W = 600, H = 314, X0 = 36, X1 = 588, Y0 = 50, Y1 = 264, XL = -10, XR = 10;
+    const W = 600, H = 250, X0 = 36, X1 = 588, Y0 = 44, Y1 = 200, XL = -10, XR = 10, YMAX = 1.8;
     const xs = x => X0 + (x - XL) / (XR - XL) * (X1 - X0);
-    // Histogram of the latest draw in units of the peak of the curve, so a large sample follows the curve. Bins of BIN sigma
-    // centered on the mean, the height axis grows in steps when a bar would reach the top.
+    // Histogram of the latest draw in units of the peak of the curve, so a large sample follows the curve, with bins of BIN sigma
+    // centered on the mean. The height axis is fixed, so the curve keeps its height, and the rare taller bar is cut off.
     const h = BIN[last.n], cnt = new Map();
     for (const z of last.z) { const j = Math.round(z / h); cnt.set(j, (cnt.get(j) || 0) + 1); }
     const bars = [...cnt].map(([j, n]) => [j, n * Math.sqrt(2 * Math.PI) / (last.n * h)]);
-    const top = Math.max(...bars.map(b => b[1]));
-    const ymax = [1.3, 1.6, 2, 2.5, 3].find(v => v >= 1.05 * top) || 3;
-    const ys = y => Y1 - y / ymax * (Y1 - Y0);
+    const ys = y => Y1 - y / YMAX * (Y1 - Y0);
     let s = `<defs><clipPath id="cpk-clip-a"><rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}"/></clipPath></defs>`;
     s += text(4, 16, "(a) distribution and sample", "start");
     s += line(W - 300, 11, W - 280, 11, BLUE, 2.2) + text(W - 274, 16, "normal distribution", "start", "black", FT);
@@ -277,7 +286,7 @@ Interactive $C_\mathrm{p}$/$C_\mathrm{pk}$ analysis with the cases of @fig-cpk: 
     s += text(L[0], L[1], `${mr("6")}${mi("σ")}`, "middle", DARK, FS, true);
     s += `<rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}" fill="none" stroke="black"/>`;
     const aria = `Normal distribution with mean ${fx(p.mu, 2)} and standard deviation ${fx(p.sg, 2)} between the limits ${fx(p.lsl, 1)} and ` +
-      `${fx(p.usl, 1)}, ${ppm(c.tot)} ppm outside, with the histogram of a sample of ${last.n} parts.`;
+      `${fx(p.usl, 1)}, ${ppm(ppms(c)[2])} ppm outside, with the histogram of a sample of ${last.n} parts.`;
     return svg(W, H, aria, DESC_DIST, s);
   }
 
@@ -300,10 +309,10 @@ Interactive $C_\mathrm{p}$/$C_\mathrm{pk}$ analysis with the cases of @fig-cpk: 
     const cv = [];
     for (let i = 0; i <= 300; i++) cv.push([xc(i / 100), yl(1e6 * tail(3 * i / 100))]);
     s += `<polyline clip-path="url(#cpk-clip-b)" points="${pts(cv)}" fill="none" stroke="${BLUE}" stroke-width="2.2" stroke-linejoin="round"/>`;
-    // The targets of the text, through both panels
+    // The targets of the text, in both panels
     const boxes = [], obst = [];
     [[1.5, "accepted"], [2, "ideal"]].forEach(([v, name]) => {
-      s += line(xc(v), Y0, xc(v), Y3, GRAY, 1.2, "4 3") + text(xc(v) + 5, Y0 + 15, name, "start", DARK, FT, true);
+      s += line(xc(v), Y0, xc(v), Y1, GRAY, 1.2, "4 3") + line(xc(v), Y2, xc(v), Y3, GRAY, 1.2, "4 3") + text(xc(v) + 5, Y0 + 15, name, "start", DARK, FT, true);
       boxes.push(boxOf(xc(v) + 5, Y0 + 15, "start", name.length * 7.2));
       for (let y = Y0; y <= Y1; y += 3) obst.push([xc(v), y]);
     });
@@ -313,7 +322,7 @@ Interactive $C_\mathrm{p}$/$C_\mathrm{pk}$ analysis with the cases of @fig-cpk: 
       for (let k = 0; k < n; k++) obst.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]);
     }
     // The two limits on the curve, open where they lie beyond the axes, one label for both where they meet
-    const mk =[["LSL", c.cl, c.lo], ["USL", c.cu, c.hi]].map(([name, v, q]) => {
+    const mk = [["LSL", c.cl, c.below], ["USL", c.cu, c.above]].map(([name, v, q]) => {
       const off = v < 0 || v > CMAX || q < 10 ** LBOT;
       return {name, off, x: xc(v), y: Math.min(Math.max(yl(Math.max(q, 1e-300)), Y0), Y1)};
     });
@@ -342,8 +351,9 @@ Interactive $C_\mathrm{p}$/$C_\mathrm{pk}$ analysis with the cases of @fig-cpk: 
     });
     s += `<rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}" fill="none" stroke="black"/>` +
       `<rect x="${X0}" y="${Y2}" width="${X1 - X0}" height="${Y3 - Y2}" fill="none" stroke="black"/>`;
-    const aria = `Parts outside one limit against its term of Cpk: ${ppm(c.lo)} ppm below the LSL at ${fx(c.cl, 2)}, ${ppm(c.hi)} ppm above the USL ` +
-      `at ${fx(c.cu, 2)}. Cpk of the process ${fx(c.cpk, 2)}, ${draws.length} draws.`;
+    const [pb, pa] = ppms(c);
+    const aria = `Parts outside one limit against its term of Cpk: ${ppm(pb)} ppm below the LSL at ${fx(c.cl, 2)}, ${ppm(pa)} ppm above the USL ` +
+      `at ${fx(c.cu, 2)}. Cpk of the process ${fx(c.cpk, 2)}, ${draws.length} ${draws.length === 1 ? "draw" : "draws"}.`;
     return svg(W, H, aria, DESC_PPM, s);
   }
 
@@ -351,7 +361,7 @@ Interactive $C_\mathrm{p}$/$C_\mathrm{pk}$ analysis with the cases of @fig-cpk: 
   const tm = s => `<span class="cpk-tm">${s}</span>`;
   const XBAR = `<i class="cpk-ov">X</i>`, nw = s => `<span class="cpk-nw">${s}</span>`;
   function readout(p, c) {
-    const q = sample(last, p), out = last.z.filter(z => p.mu + p.sg * z < p.lsl || p.mu + p.sg * z > p.usl).length;
+    const q = sample(last, p), [pb, pa, pt] = ppms(c), out = last.z.filter(z => p.mu + p.sg * z < p.lsl || p.mu + p.sg * z > p.usl).length;
     // The verdict compares the printed Cpk with the targets of the text
     const v = Number(fx(c.cpk, 2).replace(MINUS, "-"));
     const verdict = v >= 2 ? `<span class="cpk-ok">ideal, ${hi("C", "pk")} ≥ 2</span>` :
@@ -359,15 +369,15 @@ Interactive $C_\mathrm{p}$/$C_\mathrm{pk}$ analysis with the cases of @fig-cpk: 
     const same = draws.filter(d => d.n === last.n).map(d => sample(d, p).cpk);
     const lo = fx(Math.min(...same), 2), up = fx(Math.max(...same), 2);
     const rows = [
-      [nw(`${hi("C", "p")} = ${tm("(USL − LSL)/6")}${hi("σ")}`), fx(c.cp, 2)],
-      [hi("C", "pk"), `${fx(c.cpk, 2)}, ${c.side === "both" ? "both limits equally close" : `set by the ${c.side}`}`],
-      ["Outside the limits", `${ppm(c.lo, true)}${TH}ppm below the LSL, ${ppm(c.hi, true)}${TH}ppm above the USL, total <b>${ppm(c.tot, true)}${TH}ppm</b>`],
+      [`Process ${nw(`${hi("C", "p")} = ${tm("(USL − LSL)/6")}${hi("σ")}`)}`, fx(c.cp, 2)],
+      [`Process ${hi("C", "pk")}`, `${fx(c.cpk, 2)}, ${c.side === "both" ? "both limits equally close" : `set by the ${c.side}`}`],
+      ["Outside the limits", `${ppm(pb, true)}${TH}ppm below the LSL, ${ppm(pa, true)}${TH}ppm above the USL, total <b>${ppm(pt, true)}${TH}ppm</b>`],
       ["Target", verdict],
       [`Sample of ${last.n} parts, draw ${last.k}`, `${nw(`${XBAR} = ${fx(q.xm, 2)},`)} ${nw(`${hi("σ")} = ${fx(q.sd, 2)},`)} ${nw(`${hi("C", "p")} = ${fx(q.cp, 2)},`)} ` +
         `${nw(`${hi("C", "pk")} = ${fx(q.cpk, 2)},`)} ${out ? `${out} of ${last.n}` : "no"} parts outside`],
       [`${hi("C", "pk")} of ${same.length === 1 ? "1 draw" : `${same.length} draws`} with ${nw(`${hi("N")} = ${last.n}`)}`, same.length === 1 ? lo : `${lo} to ${up}`]
     ];
-    const live = `Cp ${fx(c.cp, 2)}, Cpk ${fx(c.cpk, 2)}, ${c.side === "both" ? "both limits" : `set by the ${c.side}`}, ${ppm(c.tot)} ppm outside the limits. ` +
+    const live = `Cp ${fx(c.cp, 2)}, Cpk ${fx(c.cpk, 2)}, ${c.side === "both" ? "both limits" : `set by the ${c.side}`}, ${ppm(pt)} ppm outside the limits. ` +
       `Sample of ${last.n} parts, draw ${last.k}: mean ${fx(q.xm, 2)}, sigma ${fx(q.sd, 2)}, Cpk ${fx(q.cpk, 2)}.`;
     return [rows.map(([k, w]) => `<span>${k}</span><span>${w}</span>`).join(""), live];
   }
@@ -400,7 +410,7 @@ Interactive $C_\mathrm{p}$/$C_\mathrm{pk}$ analysis with the cases of @fig-cpk: 
     update();
   });
   box.addEventListener("change", ev => { const el = ev.target; if (el.type === "number") el.value = cur[el.dataset.k].toFixed(controls[el.dataset.k].d); });
-  root.querySelector(".cpk-ctrl").addEventListener("click", ev => {
+  root.addEventListener("click", ev => {
     const b = ev.target.closest("button");
     if (!b) return;
     if (b.dataset.preset) {
@@ -431,15 +441,13 @@ Interactive $C_\mathrm{p}$/$C_\mathrm{pk}$ analysis with the cases of @fig-cpk: 
 ```
 
 ::: {.content-hidden when-format="revealjs"}
-::: {.cpk-legend}
-The test parameter is normally distributed with the mean $\mu$ and the standard deviation $\sigma$, in arbitrary units, between the limits at $\pm 6$ of @fig-cpk, and the presets set the three cases of @fig-cpk. For the whole production ($N \to \infty$), $\overline{X}$ becomes $\mu$ and the $\sigma$ of the text becomes the standard deviation of the process, so @eq-cp and @eq-cpk give the $C_\mathrm{p}$ and $C_\mathrm{pk}$ of the process. The fraction of parts outside the limits is not part of the text: the figure computes it as the area of the normal distribution beyond each limit, $Q\left((\mu - \mathrm{LSL})/\sigma\right)$ and $Q\left((\mathrm{USL} - \mu)/\sigma\right)$ with the normal tail $Q(z) = \frac{1}{2} \operatorname{erfc}(z/\sqrt{2})$, in parts per million (ppm). Real distributions often have heavier tails than a normal distribution, so the very small fractions are an extrapolation. The target row compares the printed $C_\mathrm{pk}$ with the values 2 and 1.5 of the text.
+The test parameter is normally distributed with the mean $\mu$ and the standard deviation $\sigma$, in arbitrary units, between the limits at $\pm 6$ of @fig-cpk, and the presets set the three cases of @fig-cpk. For the whole production ($N \to \infty$), $\overline{X}$ becomes $\mu$ and the $\sigma$ of the text becomes the standard deviation of the process, so @eq-cp and @eq-cpk give the $C_\mathrm{p}$ and $C_\mathrm{pk}$ of the process. The fraction of parts outside the limits is not part of the text: the figure computes it as the area of the normal distribution beyond each limit, $Q\left((\mu - \mathrm{LSL})/\sigma\right)$ and $Q\left((\mathrm{USL} - \mu)/\sigma\right)$ with the normal tail $Q(z) = \frac{1}{2} \operatorname{erfc}(z/\sqrt{2})$, in parts per million (ppm). Real distributions often have heavier tails than a normal distribution, so the very small fractions are an extrapolation. Each value is rounded on its own, so the last digit of the total can differ from the sum. The target row compares the printed $C_\mathrm{pk}$ with the values 2 and 1.5 of the text.
 
-Panel (a) shows the distribution (blue), scaled to a peak of 1 as in @fig-cpk, its tails beyond the limits (red), the limits (dashed), and a bar of $6\sigma$ around the mean, the spread that @eq-cp compares with $\mathrm{USL} - \mathrm{LSL}$. The histogram (orange) of the latest sample is scaled so that it would follow the curve for a very large sample, with bins of $\sigma$, $\sigma/2$, and $\sigma/4$ for 30, 100, and 1000 parts. Its height axis grows in steps when a bar would reach the top.
+Panel (a) shows the distribution (blue), scaled to a peak of 1 as in @fig-cpk, its tails beyond the limits (red), the limits (dashed), and a bar of $6\sigma$ around the mean, the spread that @eq-cp compares with $\mathrm{USL} - \mathrm{LSL}$. The histogram of the latest sample (orange, bins of $\sigma$, $\sigma/2$, and $\sigma/4$ for 30, 100, and 1000 parts) is on the scale of the curve, and a rare bar above the frame is cut off.
 
-Panel (b) plots the parts beyond one limit, $10^6\,Q(3C)$, against the term $C$ of @eq-cpk for that limit, $(\mathrm{USL} - \mu)/3\sigma$ or $(\mu - \mathrm{LSL})/3\sigma$. The two dots mark the limits, the left one is $C_\mathrm{pk}$, and an open dot lies beyond the axes. Since the tail falls faster than exponentially, raising $C_\mathrm{pk}$ from 1 to 1.5 and to 2 cuts the parts beyond a limit from 1350 ppm to 3.4 ppm and to 0.001 ppm. The dashed lines mark the targets of the text, $C_\mathrm{pk} > 2$ (ideal) and $C_\mathrm{pk} > 1.5$ (may have to be accepted). The total in the readout adds both limits, so it lies between one and two times the value at $C_\mathrm{pk}$.
+Panel (b) plots the parts beyond one limit, $10^6\,Q(3C)$, against the term $C$ of @eq-cpk for that limit, $(\mathrm{USL} - \mu)/3\sigma$ or $(\mu - \mathrm{LSL})/3\sigma$. The two dots mark the limits, the left one is $C_\mathrm{pk}$, and an open dot lies beyond the axes. Since the tail falls faster than exponentially, raising $C_\mathrm{pk}$ from 1 to 1.5 and to 2 cuts the parts beyond a limit from 1350 ppm to 3.4 ppm and to 0.001 ppm. The dashed lines mark the targets of the text, $C_\mathrm{pk}$ of at least 2 (ideal) and at least 1.5 (may have to be accepted). The total in the readout adds both limits, so it lies between one and two times the value at $C_\mathrm{pk}$.
 
-Draw sample takes $N$ parts from a seeded random number generator, so the same draw number always gives the same parts, shows their histogram in panel (a), and computes $\overline{X}$, $\sigma$ (with $1/N$), $C_\mathrm{p}$, and $C_\mathrm{pk}$ with the formulas of the text. A sample size button draws one sample of that size, and Draw 20 samples draws twenty at once. The rows below panel (b) collect the $C_\mathrm{pk}$ of every draw per sample size (up to the last 100, the latest in orange) around the $C_\mathrm{pk}$ of the process (line), and values beyond the axis sit on its edge. The sample sizes are illustrative. A draw keeps the random deviations of its parts from the mean when a slider moves, so it follows the process. From 30 parts, $C_\mathrm{pk}$ scatters by several tenths around the value of the process, which panel (b) turns into orders of magnitude in ppm, while 1000 parts pin it down to a few hundredths. Counting the parts outside the limits cannot resolve such small fractions either: at $C_\mathrm{pk} = 1.5$, fewer than 0.01 of 1000 parts are expected outside.
-:::
+Draw sample takes $N$ parts from a seeded random number generator, so the same draw number always gives the same parts, shows their histogram in panel (a), and computes $\overline{X}$, $\sigma$ (with $1/N$), $C_\mathrm{p}$, and $C_\mathrm{pk}$ with the formulas of the text. A sample size button draws one sample of that size, and Draw 20 samples draws twenty at once. The rows below panel (b) collect the $C_\mathrm{pk}$ of every draw per sample size (up to the last 100, the latest in orange) around the $C_\mathrm{pk}$ of the process (line), and values beyond the axis sit on its edge. The sample sizes are illustrative. A draw keeps each part's deviation from the mean in units of $\sigma$, so its parts move and spread with the process when a slider moves. From 30 parts, $C_\mathrm{pk}$ scatters by several tenths around the value of the process, which panel (b) turns into orders of magnitude in ppm, while 1000 parts pin it down to within about 0.1. Counting the parts outside the limits cannot resolve such small fractions either: at $C_\mathrm{pk} = 1.5$, fewer than 0.01 of 1000 parts are expected outside.
 :::
 :::
 
