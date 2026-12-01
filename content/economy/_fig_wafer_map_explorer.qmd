@@ -39,8 +39,18 @@ limitations under the License.
 #wfm-root .wfm-sliders { display: grid; grid-template-columns: max-content minmax(8em, 1fr) 5.5em; gap: 0.25em 0.8em; align-items: center; }
 #wfm-root .wfm-sliders label { margin: 0; }
 #wfm-root .wfm-sliders input[type=number] { padding: 0.1em 0.3em; font: inherit; width: 100%; box-sizing: border-box; }
-#wfm-root .wfm-map { grid-area: map; overflow-x: auto; width: 100%; max-width: 660px; margin-inline: auto; }
-#wfm-root .wfm-map svg { display: block; width: 100%; height: auto; min-width: 520px; }
+/* The map is a white panel in both themes: the wafer, and its key right of it or, on a narrow container, below it */
+#wfm-root .wfm-map { grid-area: map; display: flex; align-items: center; gap: 0.5em; width: 100%; max-width: 660px; margin-inline: auto; box-sizing: border-box; padding: 0.3em 0.6em 0.3em 0.3em; background: white; color: black; }
+#wfm-root .wfm-map svg { display: block; flex: 1 1 0; min-width: 0; aspect-ratio: 1; height: auto; }
+#wfm-root .wfm-key { flex: none; display: flex; flex-direction: column; gap: 0.45em; font-size: 0.85em; line-height: 1.25; }
+#wfm-root .wfm-key > div { display: flex; align-items: flex-start; gap: 0.45em; }
+#wfm-root .wfm-sw { flex: none; width: 0.95em; height: 0.95em; margin-top: 0.12em; box-sizing: border-box; }
+#wfm-root .wfm-sw-good { background: #a3cf8c; }
+#wfm-root .wfm-sw-bad { background: #b04a46; }
+#wfm-root .wfm-sw-part { background: white; border: 1px solid #8c8c8c; }
+#wfm-root .wfm-sw-dot { background: radial-gradient(circle, black 0 28%, transparent 32%); }
+#wfm-root .wfm-sw-ring { background: #d1d1d1; border: 1px solid #595959; }
+#wfm-root .wfm-sw-circ { height: 0.6em; border-bottom: 1.5px dashed black; }
 #wfm-root svg text { font-family: Arial, Helvetica, sans-serif; }
 #wfm-root .wfm-readout { grid-area: readout; overflow-x: auto; font-size: 0.9em; }
 #wfm-root .wfm-table { width: 100%; margin: 0; border-collapse: collapse; font-size: 1em; }
@@ -65,17 +75,22 @@ body.quarto-dark #wfm-root .wfm-buttons .btn:not(.active) { color: #adb5bd; bord
   #wfm-root .wfm-sliders { grid-template-columns: 1fr 5.5em; }
   #wfm-root .wfm-sliders label { grid-column: 1 / -1; margin-top: 0.3em; }
   #wfm-root .wfm-table th, #wfm-root .wfm-table td { padding: 0.15em 0.25em; }
+  #wfm-root .wfm-map { flex-direction: column; align-items: stretch; padding: 0.3em; }
+  #wfm-root .wfm-map svg { flex: none; width: 100%; }
+  #wfm-root .wfm-key { display: grid; grid-template-columns: 1fr 1fr; padding: 0 0.3em 0.3em; }
 }
 @container (min-width: 1000px) {
   #wfm-root .wfm-grid { grid-template-columns: minmax(0, 660fr) minmax(0, 560fr); grid-template-rows: auto 1fr; grid-template-areas: "map controls" "map readout"; }
   #wfm-root .wfm-map { max-width: none; }
 }
-/* The legend below the caption is book-only (speaker notes in the deck) */
-.wfm-legend { font-size: 0.9em; }
 .reveal #wfm-root { font-size: 17px; }
 .reveal #wfm-root i { font-style: italic; }   /* reset by reveal.js */
 .reveal #wfm-root input, .reveal #wfm-root button { font-size: 16px; }
 .reveal #wfm-root .wfm-table th, .reveal #wfm-root .wfm-table td { padding: 0.12em 0.4em; }
+.reveal #wfm-root .wfm-key { font-size: 15px; }
+/* a wafer of 490 px leaves the caption room on the slide */
+.reveal #wfm-root .wfm-map { justify-content: center; }
+.reveal #wfm-root .wfm-map svg { flex: 0 1 490px; }
 /* the deck has no Bootstrap: outline buttons, the selected wafer filled */
 .reveal #wfm-root .wfm-buttons .btn { border: 1px solid #6c757d; border-radius: 0.25em; background: white; color: #343a40; cursor: pointer; }
 .reveal #wfm-root .wfm-buttons .btn.active { background: #5f5f5f; border-color: #5f5f5f; color: white; }
@@ -106,17 +121,17 @@ Interactive wafer map with dice of stepping area $A$ and random defects of densi
 (() => {
   const root = document.getElementById("wfm-root");
   const TH = "\u202f";                     // a narrow no-break space before units
-  // Slider lists. The smallest die of 2 mm² gives 34,000 dice on a 300 mm wafer, about 2 px apart on the map: smaller dice could
-  // no longer be told apart. D0 spans the chapter's 0.01 to 1 per cm², W its $500 to $30,000.
+  // Slider lists. The smallest die of 2 mm² gives 34,000 dice on a 300 mm wafer, where a die with a defect still shows red.
+  // D0 spans the chapter's 0.01 to 1 per cm², W its $500 to $30,000.
   const AS = [2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 80, 100, 120, 150, 200, 250, 300, 400];
   const DS = [0.01, 0.015, 0.02, 0.03, 0.05, 0.07, 0.1, 0.15, 0.2, 0.3, 0.5, 0.7, 1];
   const WS = [500, 700, 1000, 1500, 2000, 3000, 5000, 7000, 10000, 15000, 20000, 30000];
   const WAFERS = [150, 200, 300];
-  // Wafer, edge exclusion, A and W of nte-ic-cost. The example assumes Y = 95 %. The illustrative D0 = 0.3 per cm² gives 95.6 %.
+  // Wafer, edge exclusion, A and W of nte-ic-cost. The example assumes Y = 95 %, which the illustrative D0 = 0.343 per cm² gives.
   const controls = [
     {k: "ee", label: "Edge exclusion (mm)", name: "Edge exclusion", unit: "millimeters", lo: 0, hi: 5, step: 0.1, v: 2},
     {k: "A", label: `Die area <i>A</i> (mm²)`, name: "Die area A", unit: "square millimeters", lo: 2, hi: 400, step: 0.1, v: 15, list: AS},
-    {k: "D0", label: `Defect density <i>D</i><sub>0</sub> (cm<sup>−2</sup>)`, name: "Defect density D0", unit: "per square centimeter", lo: 0.01, hi: 1, step: 0.001, v: 0.3, list: DS},
+    {k: "D0", label: `Defect density <i>D</i><sub>0</sub> (cm<sup>−2</sup>)`, name: "Defect density D0", unit: "per square centimeter", lo: 0.01, hi: 1, step: 0.001, v: 0.343, list: DS},
     {k: "W", label: `Wafer cost <i>W</i> ($)`, name: "Wafer cost W", unit: "dollars", lo: 500, hi: 30000, step: 10, v: 1500, list: WS}
   ];
   const state = {D: 200, seed: 1, ...Object.fromEntries(controls.map(c => [c.k, c.v]))};
@@ -135,18 +150,18 @@ Interactive wafer map with dice of stepping area $A$ and random defects of densi
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
   }
-  const fields = new Map();
-  function field(seed) {
-    if (!fields.has(seed)) {
+  let field = {seed: 0, pts: []};             // the field of the current sample
+  function defectField(seed) {
+    if (field.seed !== seed) {
       const rnd = rng(seed), pts = [];
       // exponential gaps on the mean count give a Poisson number of points, each uniform on the disk
       for (let t = -Math.log(1 - rnd()); t <= LF; t -= Math.log(1 - rnd())) {
         const r = RF * Math.sqrt(rnd()), phi = 2 * Math.PI * rnd();
         pts.push([r * Math.cos(phi), r * Math.sin(phi), rnd()]);
       }
-      fields.set(seed, pts);
+      field = {seed, pts};
     }
-    return fields.get(seed);
+    return field.pts;
   }
 
   // Dice on the usable circle of diameter d: square dice of side s = sqrt(A) on a grid with a die corner or a die center on the
@@ -180,7 +195,7 @@ Interactive wafer map with dice of stepping area $A$ and random defects of densi
       if (!best || N > best.N) best = {N, ox, oy, rs};
     }
     const {N, ox, oy, rs} = best;
-    const R = p.D / 2, defects = field(p.seed).filter(q => q[0] * q[0] + q[1] * q[1] <= R * R && q[2] < p.D0);
+    const R = p.D / 2, defects = defectField(p.seed).filter(q => q[0] * q[0] + q[1] * q[1] <= R * R && q[2] < p.D0);
     for (const r of rs) r.bad = new Set();
     let bad = 0;
     for (const [x, y] of defects) {
@@ -201,70 +216,76 @@ Interactive wafer map with dice of stepping area $A$ and random defects of densi
   const usd = v => !Number.isFinite(v) ? "no good die" : "$" + (v >= 100 ? (v >= 9999.5 ? Math.round(v).toLocaleString("en-US") : String(Math.round(v)))
     : v >= 0.0995 ? v.toFixed(2) : v.toPrecision(2));
   const big = v => v >= 9999.5 ? Math.round(v).toLocaleString("en-US") : String(Math.round(v));
+  const eqGood = v => v < 99.95 ? v.toFixed(1) : big(v);   // the equations give a fraction of a die, which matters below 100
 
   // SVG helpers
-  const GOOD = "#a3cf8c", BAD = "#b04a46", RING = "#d1d1d1", USABLE = "#efefef", DARK = "#595959";   // RING: the ring on white
-  const f1 = v => v.toFixed(1);
-  const text = (x, y, s, anchor) => `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor || "start"}" font-size="14" fill="black">${s}</text>`;
-  // Symbols in the TeX fonts of the book's equations (the @font-face rules above), 1.17 times the Arial text around them, which
-  // matches the x-heights
-  const mi = s => `<tspan font-family="'Fig TeX Math', serif" font-style="italic" font-size="117%">${s}</tspan>`;
+  const GOOD = "#a3cf8c", BAD = "#b04a46", USABLE = "#efefef", DARK = "#595959";
+  const f1 = v => v.toFixed(1), f2 = v => v.toFixed(2);
+  const text = (x, y, s, anchor) => `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor || "start"}" font-size="15" fill="black">${s}</text>`;
   const DESC = "A wafer map: the wafer disk with the edge exclusion ring in gray and the usable circle dashed, a grid of square dice on it, " +
     "whole dice without a defect in green, whole dice with at least one defect in red, partial dice at the edge as gray outlines, and the defects as black dots. " +
-    "A key right of the wafer names these classes, the top left corner names the wafer diameter, and a scale bar of 50 mm sits in the bottom left corner.";
-  const VW = 660, VH = 480, CX = 240, CY = 240, RW = 230;   // viewBox, wafer center and radius in the drawing
+    "The top left corner names the wafer diameter, and a scale bar of 50 mm sits in the bottom left corner.";
+  const V = 480, CX = 240, CY = 240, RW = 230;   // viewBox size, wafer center and radius in the drawing
 
   function draw(p, w) {
-    // Partial and bad dice as squares, the good dice of a run as one dashed stroke (dash = die, gap = the visual gap between dice),
-    // which keeps the path short also with 34,000 dice
-    const k = RW / (p.D / 2), pitch = w.s * k, g = Math.min(1, 0.1 * pitch), e = (pitch - g).toFixed(2);
+    // Good dice as one rectangle per run, bad and partial dice as squares. Where a die is large enough to show a gap, the gaps are
+    // one line per row and column boundary over the whole dice (a dash per die repainted slowly with 34,000 dice).
+    const k = RW / (p.D / 2), pitch = w.s * k, g = pitch >= 4 ? Math.min(1, 0.1 * pitch) : 0, P = f2(pitch), e = f2(pitch - g);
     const X = i => CX + (w.ox + i * w.s) * k, Y = j => CY + (w.oy + j * w.s) * k;
-    const box = (i, j) => `M${f1(X(i) + g / 2)} ${f1(Y(j) + g / 2)}h${e}v${e}h-${e}z`;
-    const paths = {partial: "", good: "", bad: ""};
-    const good = (j, a, b) => { if (b >= a) paths.good += `M${f1(X(a) + g / 2)} ${f1(Y(j) + pitch / 2)}h${f1((b - a + 1) * pitch - g)}`; };
+    let part = "", good = "", bad = "", gaps = "", prev = null;
+    const run = (j, a, b) => { if (b >= a) { const L = f2((b - a + 1) * pitch); good += `M${f2(X(a))} ${f2(Y(j))}h${L}v${P}h-${L}z`; } };
+    const col = new Map();                       // column boundary i: first and last row with a whole die beside it
     for (const r of w.rs) {
-      if (r.m) for (let i = r.m[0]; i <= r.m[1]; i++) if (!r.w || i < r.w[0] || i > r.w[1]) paths.partial += box(i, r.j);
-      if (!r.w) continue;
-      let a = r.w[0];
-      for (const i of [...r.bad].sort((u, v) => u - v)) { good(r.j, a, i - 1); paths.bad += box(i, r.j); a = i + 1; }
-      good(r.j, a, r.w[1]);
+      if (r.m) for (let i = r.m[0]; i <= r.m[1]; i++) if (!r.w || i < r.w[0] || i > r.w[1]) part += `M${f2(X(i) + g / 2)} ${f2(Y(r.j) + g / 2)}h${e}v${e}h-${e}z`;
+      if (r.w) {
+        let a = r.w[0];
+        for (const i of [...r.bad].sort((u, v) => u - v)) { run(r.j, a, i - 1); bad += `M${f2(X(i))} ${f2(Y(r.j))}h${P}v${P}h-${P}z`; a = i + 1; }
+        run(r.j, a, r.w[1]);
+      }
+      if (g) {
+        // the row boundary above this row, over the whole dice of this row and the one before
+        const lo = Math.min(r.w ? r.w[0] : Infinity, prev ? prev[0] : Infinity), hi = Math.max(r.w ? r.w[1] : -Infinity, prev ? prev[1] : -Infinity);
+        if (lo <= hi) gaps += `M${f2(X(lo))} ${f2(Y(r.j))}H${f2(X(hi + 1))}`;
+        if (r.w) for (let i = r.w[0]; i <= r.w[1] + 1; i++) { const c = col.get(i); if (c) c[1] = r.j; else col.set(i, [r.j, r.j]); }
+      }
+      prev = r.w;
     }
-    const dots = w.defects.map(([x, y]) => `M${f1(CX + x * k - 1.8)} ${f1(CY + y * k)}a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0`).join("");
-    const L = 50 * k, xk = 494, key = (y, swatch, l1, l2) => swatch(y) + text(xk + 22, y + 12, l1) + (l2 ? text(xk + 22, y + 30, l2) : "");
-    const sq = (fill, stroke) => y => `<rect x="${xk}" y="${y}" width="14" height="14" fill="${fill}"${stroke ? ` stroke="${stroke}" stroke-width="1"` : ""}/>`;
+    for (const [i, c] of col) gaps += `M${f2(X(i))} ${f2(Y(c[0]))}V${f2(Y(c[1] + 1))}`;
+    // A defect dot shrinks with small dice so that the red die around it still shows, and loses its white halo
+    const rd = Math.min(1.8, 0.25 * pitch), R2 = f2(2 * rd), R1 = f2(rd);
+    const dots = w.defects.map(([x, y]) => `M${f2(CX + x * k - rd)} ${f2(CY + y * k)}a${R1} ${R1} 0 1 0 ${R2} 0a${R1} ${R1} 0 1 0 -${R2} 0`).join("");
     // Dice clipped to the wafer, the exclusion ring on top of the partial dice, so it stays visible also under large dice
-    const ru = w.d / 2 * k, circ = r => `M${f1(CX - r)} ${CY}a${f1(r)} ${f1(r)} 0 1 0 ${f1(2 * r)} 0a${f1(r)} ${f1(r)} 0 1 0 ${f1(-2 * r)} 0z`;
-    let s = `<rect x="0" y="0" width="${VW}" height="${VH}" fill="white"/>` +
+    const ru = w.d / 2 * k, circ = r => `M${f2(CX - r)} ${CY}a${f2(r)} ${f2(r)} 0 1 0 ${f2(2 * r)} 0a${f2(r)} ${f2(r)} 0 1 0 ${f2(-2 * r)} 0z`;
+    let s = `<rect x="0" y="0" width="${V}" height="${V}" fill="white"/>` +
       `<clipPath id="wfm-clip"><circle cx="${CX}" cy="${CY}" r="${RW}"/></clipPath><g clip-path="url(#wfm-clip)">` +
       `<circle cx="${CX}" cy="${CY}" r="${RW}" fill="${USABLE}"/>` +
-      `<path d="${paths.partial}" fill="white" stroke="#8c8c8c" stroke-width="0.6"/><path d="${paths.bad}" fill="${BAD}"/>` +
-      `<path d="${paths.good}" fill="none" stroke="${GOOD}" stroke-width="${e}" stroke-dasharray="${(pitch - g).toFixed(4)} ${g.toFixed(4)}"/>` +
+      `<path d="${part}" fill="white" stroke="#8c8c8c" stroke-width="0.6"/><path d="${good}" fill="${GOOD}"/><path d="${bad}" fill="${BAD}"/>` +
+      (g ? `<path class="wfm-gaps" d="${gaps}" fill="none" stroke="${USABLE}" stroke-width="${f2(g)}"/>` : "") +
       `<path d="${circ(RW)}${circ(ru)}" fill="#bdbdbd" fill-opacity="0.7" fill-rule="evenodd"/></g>` +
       `<circle cx="${CX}" cy="${CY}" r="${RW}" fill="none" stroke="${DARK}" stroke-width="1"/>` +
-      `<circle cx="${CX}" cy="${CY}" r="${f1(ru)}" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="5 3"/>` +
-      `<path d="${dots}" fill="black" stroke="white" stroke-width="1" paint-order="stroke"/>`;
+      `<circle cx="${CX}" cy="${CY}" r="${f2(ru)}" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="5 3"/>` +
+      `<path class="wfm-dots" d="${dots}" fill="black"${pitch >= 4 ? ` stroke="white" stroke-width="1" paint-order="stroke"` : ""}/>`;
     // Wafer name top left, a 50 mm scale bar bottom left, both in the free corners of the square around the wafer
     s += text(10, 24, `${p.D}${TH}mm wafer`);
-    s += `<path d="M10 464v8h${f1(L)}v-8" fill="none" stroke="black" stroke-width="1.2"/>` + text(10 + L / 2, 458, `50${TH}mm`, "middle");
-    s += key(140, sq(GOOD), "good die") + key(168, sq(BAD), "die with a defect") + key(196, sq("white", "#8c8c8c"), "partial die,", "not counted") +
-      key(242, y => `<circle cx="${xk + 7}" cy="${y + 7}" r="2.4" fill="black"/>`, "defect") +
-      key(270, sq(RING, DARK), "edge exclusion", `${trim(p.ee)}${TH}mm wide`) +
-      key(316, y => `<line x1="${xk}" y1="${y + 7}" x2="${xk + 14}" y2="${y + 7}" stroke="black" stroke-width="1.2" stroke-dasharray="5 3"/>`,
-        "usable circle", `${mi("d")} = ${trim(w.d)}${TH}mm`);
+    s += `<path d="M10 464v8h${f1(50 * k)}v-8" fill="none" stroke="black" stroke-width="1.2"/>` + text(10 + 25 * k, 457, `50${TH}mm`, "middle");
     const aria = `Map of a ${p.D} mm wafer with ${w.N} whole dice of ${trim(p.A)} square millimeters, ${w.bad} of them with a defect, ` +
       `and ${w.defects.length} defects on the wafer.`;
-    return `<svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="${aria}"><desc>${DESC}</desc>${s}</svg>`;
+    const item = (cl, txt) => `<div><span class="wfm-sw wfm-sw-${cl}"></span><span>${txt}</span></div>`;
+    return `<svg viewBox="0 0 ${V} ${V}" role="img" aria-label="${aria}"><desc>${DESC}</desc>${s}</svg>` +
+      `<div class="wfm-key">${item("good", "good die") + item("bad", "die with a defect") + item("part", "partial die,<br>not counted") + item("dot", "defect") +
+        item("ring", `edge exclusion<br>${trim(p.ee)}${TH}mm wide`) + item("circ", `usable circle<br><i>d</i> = ${trim(w.d)}${TH}mm`)}</div>`;
   }
 
-  function readout(p, w) {
+  function readout(p, w, m) {
     const tm = s => `<span class="wfm-tm">${s}</span>`, dot = tm("\u2009·\u2009");
     const row = (a, b, c, cl) => `<tr><td>${a}</td><td${cl ? ` class="${cl}"` : ""}>${b}</td><td>${c}</td></tr>`;
     return `<table class="wfm-table"><thead><tr><th></th><th>On the map</th><th>By the equations</th></tr></thead><tbody>` +
       row(`Whole dice per wafer <i>N</i>`, big(w.N), big(w.Neq)) +
       row("Defects on the wafer", big(w.defects.length), `mean ${w.mean.toFixed(1)}`) +
       row("Dice with a defect", big(w.bad), "", "wfm-bad") +
-      row(`Yield <i>Y</i>`, pct(w.N ? w.good / w.N : 0), `Murphy ${pct(w.Ym)}<br>Poisson ${pct(w.Yp)}`) +
-      row(`Good dice <span class="wfm-nw"><i>N</i>${dot}<i>Y</i></span>`, big(w.good), big(w.Neq * w.Ym), "wfm-good") +
+      row(`Yield <i>Y</i>`, pct(w.good / w.N), `Murphy ${pct(w.Ym)}<br>Poisson ${pct(w.Yp)}`) +
+      row(`Mean yield over ${m.n} wafer${m.n > 1 ? "s" : ""}`, pct(m.sum / m.n), "") +
+      row(`Good dice <span class="wfm-nw"><i>N</i>${dot}<i>Y</i></span>`, big(w.good), eqGood(w.Neq * w.Ym), "wfm-good") +
       row(`Cost per good die <span class="wfm-nw"><i>W</i>${tm("/(")}<i>N</i>${dot}<i>Y</i>${tm(")")}</span>`, usd(p.W / w.good), usd(p.W / (w.Neq * w.Ym))) +
       `</tbody></table>`;
   }
@@ -285,6 +306,7 @@ Interactive wafer map with dice of stepping area $A$ and random defects of densi
   const nearest = (list, v) => list.reduce((b, x, i) => Math.abs(Math.log(x / v)) < Math.abs(Math.log(list[b] / v)) ? i : b, 0);
   const setRange = c => { input(c.k, "range").value = c.list ? nearest(c.list, state[c.k]) : state[c.k]; };
 
+  let mean = null;
   function update() {
     for (const c of controls) input(c.k, "range").setAttribute("aria-valuetext", `${state[c.k]} ${c.unit}`);
     for (const b of box.querySelectorAll("button[data-d]")) {
@@ -293,12 +315,16 @@ Interactive wafer map with dice of stepping area $A$ and random defects of densi
       b.setAttribute("aria-pressed", String(on));
     }
     box.querySelector(".wfm-seed").textContent = `sample ${state.seed}`;
-    const w = wafer(state);
+    const w = wafer(state), Y = w.good / w.N, key = [state.D, state.ee, state.A, state.D0].join();
+    // The mean of the counted yield adds every new sample and starts again when the wafer, the edge exclusion, A or D0 change
+    if (!mean || mean.key !== key) mean = {key, seed: state.seed, n: 1, sum: Y};
+    else if (mean.seed !== state.seed) mean = {key, seed: state.seed, n: mean.n + 1, sum: mean.sum + Y};
     root.querySelector(".wfm-map").innerHTML = draw(state, w);
-    root.querySelector(".wfm-readout").innerHTML = readout(state, w);
+    root.querySelector(".wfm-readout").innerHTML = readout(state, w, mean);
+    const eqCost = usd(state.W / (w.Neq * w.Ym));
     root.querySelector(".wfm-live").textContent = `${w.N} whole dice, ${big(w.Neq)} by the equation. ${w.defects.length} defects, ${w.bad} dice with a defect. ` +
-      `Yield ${pct(w.N ? w.good / w.N : 0)} counted, ${pct(w.Ym)} by Murphy, ${pct(w.Yp)} Poisson. ` +
-      `Cost per good die ${usd(state.W / w.good)} on the map, ${usd(state.W / (w.Neq * w.Ym))} by the equations.`;
+      `Yield ${pct(Y)} counted, ${pct(w.Ym)} by Murphy, ${pct(w.Yp)} Poisson, mean ${pct(mean.sum / mean.n)} over ${mean.n} wafer${mean.n > 1 ? "s" : ""}. ` +
+      (w.good ? `Cost per good die ${usd(state.W / w.good)} on the map, ${eqCost} by the equations.` : `No good die on the map, cost per good die ${eqCost} by the equations.`);
   }
   // The source element is never rewritten on input, so a typed value stays as typed. The number box is normalized on change.
   box.addEventListener("input", ev => {
@@ -339,15 +365,13 @@ Interactive wafer map with dice of stepping area $A$ and random defects of densi
 ```
 
 ::: {.content-hidden when-format="revealjs"}
-::: {.wfm-legend}
-The map shows the wafer with its edge exclusion ring (gray) and the usable circle of diameter $d$ (dashed), drawn at the same size for every wafer, with a 50 mm scale bar. Square dice of side $\sqrt{A}$ sit on a regular grid: green for a whole die inside the usable circle without a defect, red for a whole die with at least one defect, and gray outlines for partial dice that cross the usable circle and do not count. The thin gaps between the dice only make them visible, as the stepping area $A$ already includes the seal ring and the die's share of the scribe lane. The grid takes the best of four placements, with a die corner or a die center on the wafer center in $x$ and in $y$, whichever fits the most whole dice. @eq-dice-per-wafer approximates exactly this count of whole dice: the area ratio minus the dice lost along the edge. The count is mostly a little higher, by about 1 % at the start values and by more for large dice. The smallest die area is 2 mm², which gives about 34,000 dice on a 300 mm wafer, about 2 px apart on the map: smaller dice could no longer be told apart.
+The map shows the wafer with its edge exclusion ring (gray) and the usable circle of diameter $d$ (dashed), drawn at the same size for every wafer, with a 50 mm scale bar. Square dice of side $\sqrt{A}$ sit on a regular grid: green for a whole die inside the usable circle without a defect, red for a whole die with at least one defect, and gray outlines for partial dice that cross the usable circle and do not count. The thin gaps between the dice only make them visible, as the stepping area $A$ already includes the seal ring and the die's share of the scribe lane. The grid takes the best of four placements, with a die corner or a die center on the wafer center in $x$ and in $y$, whichever fits the most whole dice, and a finer search can fit a few more. @eq-dice-per-wafer approximates this count of whole dice: the area ratio minus the dice lost along the edge. Over the slider range, the count is always a little higher, by about 1 % at the start values and by up to 28 % for the largest dice. The smallest die area is 2 mm², about 34,000 dice on a 300 mm wafer: for such small dice, the map leaves out the gaps and shrinks the defect dots, so that a die with a defect still shows red.
 
-The black dots are random point defects. Their number is Poisson distributed with the mean $D_0$ times the wafer area, their positions are uniform over the wafer, and they come from a seeded random generator, so each sample always gives the same map. New defects draws the next sample, numbered next to the button. A change of the die area or the edge exclusion keeps the defects in place, and a higher $D_0$ adds defects to those already there. A whole die with at least one defect is bad, while defects in the exclusion ring or on partial dice do not count.
+The black dots are random point defects. Their number is Poisson distributed with the mean $D_0$ times the wafer area, their positions are uniform over the wafer, and they come from a seeded random generator, so each sample always gives the same map. New defects draws the next sample, numbered next to the button. A change of the die area or the edge exclusion keeps the defects in place, and a higher $D_0$ adds defects to those already there. A dot is drawn much larger than the defect it marks, and its center decides the die: a whole die with at least one defect is bad, while defects in the exclusion ring or on partial dice do not count.
 
-The counted yield is the share of whole dice without a defect, next to Murphy's model and the Poisson model of @eq-murphy-yield. Uniform random defects follow Poisson statistics by construction: each die of area $A$ stays free of defects with the probability $e^{-A D_0}$, so the counted yield scatters around the Poisson value. Murphy's model assumes that $D_0$ itself spreads over the dice, which gives a higher yield once $A D_0$ is no longer small. The column "On the map" computes the good dice and the cost per good die $W/(N \cdot Y)$ of @eq-die-cost from the counted $N$ and $Y$, the column "By the equations" from $N$ of @eq-dice-per-wafer and Murphy's yield, as @fig-good-die-per-wafer does.
+The counted yield is the share of whole dice without a defect, next to Murphy's model and the Poisson model of @eq-murphy-yield. Uniform random defects follow Poisson statistics: each die of area $A$ stays free of defects with the probability $e^{-A D_0}$, so the counted yield scatters around the Poisson value. Murphy's model assumes that $D_0$ itself spreads over the dice, which gives a higher yield once $A D_0$ is no longer small. One wafer scatters by about $\pm\sqrt{Y (1 - Y)/N}$, so several wafers have to be averaged to tell the two models apart. The row "Mean yield over $n$ wafers" adds every new sample and starts again when the wafer, the edge exclusion, $A$, or $D_0$ change. At the start values, the two models differ by only 0.02 % against a scatter of ±0.5 % for one wafer, while on a 300 mm wafer with $A = 100\,\text{mm}^2$ and $D_0 = 1\,\text{cm}^{-2}$ they differ by 3.2 % against ±1.9 %. The column "On the map" computes the good dice and the cost per good die $W/(N \cdot Y)$ of @eq-die-cost from the counted $N$ and $Y$, the column "By the equations" from $N$ of @eq-dice-per-wafer and Murphy's yield, as @fig-good-die-per-wafer does, with one decimal below 100 good dice.
 
-The buttons select the wafer diameter, and the sliders set the edge exclusion, the die area $A$, the defect density $D_0$ over the chapter's range of 0.01 to 1 cm⁻², and the wafer cost $W$. The sliders for $A$, $D_0$, and $W$ step through lists of values, and the number boxes take any value in their range, rounded to 0.1 mm², 0.001 cm⁻², and \$10. The figure starts at the values of @nte-ic-cost: a 200 mm wafer with 2 mm edge exclusion ($d = 196\,\text{mm}$), $A = 15\,\text{mm}^2$, and $W = \$1500$, for which @eq-dice-per-wafer gives $N \approx 1900$. The example assumes the yield of 95 % rather than computing it from a defect density. The illustrative $D_0 = 0.3\,\text{cm}^{-2}$ gives a Murphy yield of 95.6 %, close to it.
-:::
+The buttons select the wafer diameter, and the sliders set the edge exclusion, the die area $A$, the defect density $D_0$ over the chapter's range of 0.01 to 1 cm⁻², and the wafer cost $W$. The sliders for $A$, $D_0$, and $W$ step through lists of values, and the number boxes take any value in their range, rounded to 0.1 mm², 0.001 cm⁻², and \$10. The figure starts at the values of @nte-ic-cost: a 200 mm wafer with 2 mm edge exclusion ($d = 196\,\text{mm}$), $A = 15\,\text{mm}^2$, and $W = \$1500$, for which @eq-dice-per-wafer gives $N \approx 1900$. The example assumes the yield of 95 % rather than computing it from a defect density, and the illustrative $D_0 = 0.343\,\text{cm}^{-2}$ gives this yield by Murphy's model.
 :::
 :::
 
