@@ -122,6 +122,9 @@ Interactive supply bounce $V = L_\mathrm{eff}\,\Delta i/\Delta t$ of $N$ bond wi
   const fV = v => (v < 0.995 ? `${fx(1000 * v, 0)}${U}µV` : `${fx(v, v < 9.95 ? 1 : 0)}${U}mV`);
   // A share of the core supply in percent, two significant digits below 1 %
   const fP = v => (v < 0.995 ? v.toPrecision(2) : fx(v, 1));
+  // The verdict follows the printed bounce, the share of the core supply the unrounded one, below 100 % without the verdict
+  const isOver = v => v >= 9.95 && Math.round(v) >= VCORE;
+  const share = v => { const t = fP(100 * v / VCORE); return !isOver(v) && Number(t) >= 100 ? "99.9" : t; };
 
   // eq-ind-round-wire and eq-ind-mutual in nH/mm, lengths in µm
   const selfL = h => 0.2 * Math.log(2 * h / R);
@@ -240,7 +243,8 @@ Interactive supply bounce $V = L_\mathrm{eff}\,\Delta i/\Delta t$ of $N$ bond wi
     const W = 620, H = 262, X0 = 58, X1 = 606, Y0 = 34, Y1 = 220;
     const ns = curves.map((c, i) => i).filter(i => curves[i]);
     const ax = fit(Math.max(...ns.map(i => Math.max(curves[i].Leff, curves[i].ref))), hold);
-    const xn = v => X0 + (v - 0.6) / 7.8 * (X1 - X0), yv = v => Y1 - v / ax.hi * (Y1 - Y0);
+    // Zero sits 14 units above the bottom of the frame, which leaves room for a value below a dot near zero
+    const Z = Y1 - 14, xn = v => X0 + (v - 0.6) / 7.8 * (X1 - X0), yv = v => Z - v / ax.hi * (Z - Y0);
     const dec = ax.step < 0.1 ? 2 : ax.step < 1 ? 1 : 0;
     const name = alt ? sym("L", "loop") : sym("L", "eff");
     let s = text(4, 18, `(a) ${alt ? "loop" : "effective"} inductance ${name} (nH)`, "start", "black", FS);
@@ -264,21 +268,41 @@ Interactive supply bounce $V = L_\mathrm{eff}\,\Delta i/\Delta t$ of $N$ bond wi
     s += `<circle cx="${f1(x)}" cy="${f1(ym)}" r="5.5" fill="${BLUE}" stroke="white" stroke-width="1.5"/>`;
     for (const y of [ym, yr]) boxes.push([x - 6, y - 6, x + 6, y + 6]);
     const fr = [X0 + 2, Y0 + 2, X1 - 2, Y1 - 2];
-    // The two values as a pair beside the dashed line, in the vertical order of their dots and at least a line apart
+    // The values: each beside its own dot, the upper one at or above it and the lower one at or below it, on either side of the
+    // dashed line. Only if no such pair is free, a stack beside the line in the order of the dots, kept off the level of the other dot.
     const vals = [[ym, fL(c.Leff), BLUE]].concat(same ? [] : [[yr, fL(c.ref), DARK]]).sort((a, b) => a[0] - b[0]);
-    const b0 = vals.map(v => v[0] + 5);
-    if (b0.length === 2 && b0[1] - b0[0] < 17) { const mid = (b0[0] + b0[1]) / 2; b0[0] = mid - 8.5; b0[1] = mid + 8.5; }
-    let best = null;
-    for (const side of [1, -1]) for (const dx of [9, 24, 44]) for (const dy of [0, -8, 8, -16, 16, -26, 26, -38, 38, -52, 52]) {
-      const bx = vals.map((v, i) => boxOf(x + side * dx, b0[i] + dy, side > 0 ? "start" : "end", 7.6 * (v[1].length + 3)));
-      if (bx.some(q => q[0] < fr[0] || q[2] > fr[2] || q[1] < fr[1] || q[3] > fr[3])) continue;
-      const cost = 1e4 * bx.reduce((t, q) => t + pts.filter(p => p[0] > q[0] && p[0] < q[2] && p[1] > q[1] && p[1] < q[3]).length + boxes.filter(o => hit(q, o)).length, 0) +
-        Math.abs(dy) + dx + (side > 0 ? 0 : 5);
-      if (!best || cost < best.cost) best = {cost, side, dx, dy, bx};
+    const clash = q => pts.filter(p => p[0] > q[0] && p[0] < q[2] && p[1] > q[1] && p[1] < q[3]).length + boxes.filter(o => hit(q, o)).length;
+    const inside = q => q[0] >= fr[0] && q[2] <= fr[2] && q[1] >= fr[1] && q[3] <= fr[3];
+    const cand = (v, i, dys) => {
+      const out = [];
+      for (const side of [1, -1]) for (const dx of [9, 16, 22]) for (const dy of dys) {
+        const b = v[0] + 5 + dy, q = boxOf(x + side * dx, b, side > 0 ? "start" : "end", 7.6 * (v[1].length + 3));
+        if (inside(q) && !clash(q)) out.push({i, side, dx, b, q, cost: Math.abs(dy) + dx + (side > 0 ? 0 : 5)});
+      }
+      return out;
+    };
+    let pick = null;
+    const c0 = cand(vals[0], 0, vals.length > 1 ? [0, -5, -10, -15, -20] : [0, -5, 5, -10, 10, -15, 15, -20, 20]), c1 = vals.length > 1 ? cand(vals[1], 1, [0, 5, 10, 15, 20]) : [null];
+    for (const a of c0) for (const b of c1) {
+      if (b && hit(a.q, b.q)) continue;
+      const cost = a.cost + (b ? b.cost : 0);
+      if (!pick || cost < pick.cost) pick = {cost, list: b ? [a, b] : [a]};
     }
-    best = best || {side: 1, dx: 9, dy: 0, bx: []};
-    boxes.push(...best.bx);
-    vals.forEach((v, i) => { s += text(x + best.side * best.dx, b0[i] + best.dy, `${v[1]}${U}nH`, best.side > 0 ? "start" : "end", v[2], FS, true); });
+    if (!pick) {
+      const b0 = vals.map(v => v[0] + 5);
+      if (b0.length === 2 && b0[1] - b0[0] < 17) { const mid = (b0[0] + b0[1]) / 2; b0[0] = mid - 8.5; b0[1] = mid + 8.5; }
+      for (const side of [1, -1]) for (const dx of [9, 24, 44]) for (const dy of [0, -8, 8, -16, 16, -26, 26, -38, 38, -52, 52]) {
+        const list = vals.map((v, i) => ({i, side, dx, b: b0[i] + dy, q: boxOf(x + side * dx, b0[i] + dy, side > 0 ? "start" : "end", 7.6 * (v[1].length + 3))}));
+        if (list.some(e => !inside(e.q))) continue;
+        const level = list.some(e => vals.length > 1 && Math.abs(e.b - vals[1 - e.i][0] - 5) < 9);
+        const cost = 1e4 * list.reduce((t, e) => t + clash(e.q), 0) + Math.abs(dy) + dx + (side > 0 ? 0 : 5) + (level ? 200 : 0);
+        if (!pick || cost < pick.cost) pick = {cost, list};
+      }
+    }
+    for (const e of pick ? pick.list : []) {
+      boxes.push(e.q);
+      s += text(x + e.side * e.dx, e.b, `${vals[e.i][1]}${U}nH`, e.side > 0 ? "start" : "end", vals[e.i][2], FS, true);
+    }
     // Curve labels along their curves: the upper one above it, the lower one below it
     const along = (cv, w, up, pref) => {
       const c2 = [];
@@ -297,11 +321,11 @@ Interactive supply bounce $V = L_\mathrm{eff}\,\Delta i/\Delta t$ of $N$ bond wi
     return svg(W, H, aria, DESC_PLOT, s);
   }
 
-  // Cross-section, not to scale: the wires on a fixed pitch at a fixed height, bars on top for the share of the current
+  // Cross-section, not to scale: the wires on a fixed pitch at a fixed height, bars on top for the current of each wire
   function drawWires(n, sh, cur) {
     const W = 620, H = 196, WY = 116, PY = 166, RW = 7, EQ = 26, BMAX = 62, CX = 350;
     const P = n > 1 ? Math.min(80, 440 / (n - 1)) : 0, xs = Array.from({length: n}, (_, i) => CX + (i - (n - 1) / 2) * P);
-    let s = text(4, 18, "(b) cross-section, share of the current", "start", "black", FS);
+    let s = text(4, 18, `(b) cross-section, share of the current${alt ? " of its group" : ""}`, "start", "black", FS);
     // Key: the supply wires carry the current out of the page (dot), the return wires into it (cross)
     const wire = (x, y, ret, r) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${ret ? ORANGE : BLUE}"/>` + (ret
       ? line(x - 0.5 * r, y - 0.5 * r, x + 0.5 * r, y + 0.5 * r, "white", 1.6) + line(x - 0.5 * r, y + 0.5 * r, x + 0.5 * r, y - 0.5 * r, "white", 1.6)
@@ -323,19 +347,20 @@ Interactive supply bounce $V = L_\mathrm{eff}\,\Delta i/\Delta t$ of $N$ bond wi
     const base = WY - RW - 4, nd = alt ? Math.ceil(n / 2) : n, nr = n - nd, S = EQ * nd;
     const bh = xs.map((_, i) => Math.min(BMAX, S * Math.abs(cur[i]))), lv = [EQ, nr ? EQ * nd / nr : EQ];
     const row = base - Math.max(lv[0] + 4, (nr > 1 ? lv[1] : 0) + 4, ...bh) - 6;
-    const grpLine = (g, col) => {
-      const gx = xs.filter((_, i) => !alt || i % 2 === g);
+    const one = !alt || nd === nr, grpLine = (g, col) => {
+      const gx = xs.filter((_, i) => one || i % 2 === g);
       return line(gx[0] - 14, base - lv[g], gx[gx.length - 1] + 14, base - lv[g], col, 1.2, "4 3");
     };
     if (nd > 1) s += text(x0 - 18, base - EQ + 4.5, "even split", "end", DARK, FT);
-    if (alt && nr > 1 && nd !== nr) s += grpLine(0, BLUE) + grpLine(1, ORANGE);
-    else if (nd > 1) s += grpLine(0, DARK);
+    if (one) s += nd > 1 ? grpLine(0, DARK) : "";
+    else s += (nd > 1 ? grpLine(0, BLUE) : "") + (nr > 1 ? grpLine(1, ORANGE) : "");
     xs.forEach((x, i) => {
       const ret = alt && i % 2 === 1, col = ret ? ORANGE : BLUE;
       s += `<rect x="${f1(x - 7)}" y="${f1(base - bh[i])}" width="14" height="${f1(bh[i])}" fill="${col}"/>` + text(x, row, `${sh[i]}${U}%`, "middle", col, FT);
       s += wire(x, WY, ret, RW);
     });
-    const aria = `Cross-section of ${n} wires${alt ? ", alternating supply and return" : " in parallel"}, share of the current from left to right: ${sh.join(", ")} percent.`;
+    const aria = `Cross-section of ${n} wires${alt ? ", alternating supply and return" : " in parallel"}, share of the current${alt ? " of its group" : ""} ` +
+      `from left to right: ${sh.join(", ")} percent.`;
     return svg(W, H, aria, DESC_WIRES, s);
   }
   // A dimension line with arrowheads at both ends
@@ -350,8 +375,7 @@ Interactive supply bounce $V = L_\mathrm{eff}\,\Delta i/\Delta t$ of $N$ bond wi
 
   function readout(m, n, bounce) {
     const L = "<i>L</i>", d = `<span class="gbx-tm">Δ</span>`, vss = "<i>V</i><sub>SS</sub>";
-    // The verdict follows the printed bounce, the share of the core supply the unrounded one
-    const perc = 100 * bounce / VCORE, over = bounce >= 9.95 && Math.round(bounce) >= VCORE;
+    const perc = 100 * bounce / VCORE, over = isOver(bounce);
     const meter = `<span class="gbx-meter" aria-hidden="true"><span class="${over ? "gbx-bad" : ""}" style="width: ${f1(Math.min(100, perc))}%"></span></span>`;
     const rows = [
       alt ? ["Return current", `in the ${vss} wires instead of the ground plane`]
@@ -366,7 +390,7 @@ Interactive supply bounce $V = L_\mathrm{eff}\,\Delta i/\Delta t$ of $N$ bond wi
       rows.push(["Alternating against grouped", n === 2 ? "the same for two wires" : `${fx(100 * (1 - m.Leff / m.ref), 0)}${U}% lower`]);
     }
     rows.push([`Bounce ${L}<sub>${alt ? "loop" : "eff"}</sub>${d}<i>i</i><span class="gbx-tm">/</span>${d}<i>t</i>`,
-      `${meter}${fV(bounce)}, ${fP(perc)}${U}% of the 1.2${U}V core supply` +
+      `${meter}${fV(bounce)}, ${share(bounce)}${U}% of the 1.2${U}V core supply` +
       (over ? ` <span class="gbx-bad">(at or above the supply: a collapsed supply cannot deliver the assumed current step)</span>` : "")]);
     return rows.map(([k, v]) => `<span>${k}</span><span>${v}</span>`).join("");
   }
@@ -396,8 +420,8 @@ Interactive supply bounce $V = L_\mathrm{eff}\,\Delta i/\Delta t$ of $N$ bond wi
     root.querySelector(".gbx-wires").innerHTML = drawWires(n, sh, m.cur);
     root.querySelector(".gbx-readout").innerHTML = readout(m, n, bounce);
     root.querySelector(".gbx-live").textContent = `${n} ${n === 1 ? "wire" : alt ? "wires alternating" : "wires in parallel"}: ${alt ? "loop" : "effective"} inductance ` +
-      `${fL(m.Leff)} nH, ${fL(m.ref)} nH ${alt ? "grouped" : "without coupling"}, bounce ${fV(bounce)}, ${fP(100 * bounce / VCORE)} percent of 1.2 V. ` +
-      `Share of the current from left to right: ${sh.join(", ")} percent.`;
+      `${fL(m.Leff)} nH, ${fL(m.ref)} nH ${alt ? "grouped" : "without coupling"}, bounce ${fV(bounce)}, ${share(bounce)} percent of 1.2 V. ` +
+      `Share of the current${alt ? " of its group" : ""} from left to right: ${sh.join(", ")} percent.`;
   }
   box.addEventListener("input", update);
   // A released slider or a committed number box ends the hold of the axis
