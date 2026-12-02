@@ -28,10 +28,11 @@ limitations under the License.
 /* a slide shows the figure alone, and has no room to spare */
 .reveal #fig-drc-explorer { padding: 0; background: none; }
 #drx-root { --drx-ok: #4a7a2c; --drx-bad: #b04a46; --drx-muted: #535d69; --drx-line: rgba(128, 128, 128, 0.4); --drx-code: rgba(128, 128, 128, 0.1);
-  --drx-hl: rgba(253, 216, 53, 0.18); --drx-hlb: #a68500; text-align: left; container-type: inline-size; }
+  --drx-hl: rgba(253, 216, 53, 0.1); --drx-hlb: #a68500; text-align: left; container-type: inline-size; }
 body.quarto-dark #drx-root { --drx-ok: #93c572; --drx-bad: #f08a80; --drx-muted: #a9b3be; --drx-hl: rgba(253, 216, 53, 0.08); --drx-hlb: #d9b800; }
-/* Phone: one column. Book: drawing and controls side by side, then the run. Slide: drawing left, the run and the controls right */
-#drx-root .drx-grid { display: grid; gap: 0.5em 1.2em; grid-template-columns: minmax(0, 1fr); grid-template-areas: "draw" "nav" "code" "rep" "ctl"; align-items: start; }
+/* One column: drawing, controls, run. Book: drawing and controls side by side, then the run. Slide: drawing left, controls and run right.
+   The markup has the same order, so that the tab order follows what the reader sees. */
+#drx-root .drx-grid { display: grid; gap: 0.5em 1.2em; grid-template-columns: minmax(0, 1fr); grid-template-areas: "draw" "ctl" "nav" "code" "rep"; align-items: start; }
 #drx-root .drx-draw { grid-area: draw; overflow-x: auto; }
 #drx-root .drx-draw svg { display: block; width: 100%; max-width: 446px; min-width: 420px; height: auto; }
 #drx-root .drx-nav { grid-area: nav; }
@@ -47,7 +48,7 @@ body.quarto-dark #drx-root { --drx-ok: #93c572; --drx-bad: #f08a80; --drx-muted:
   #drx-root .drx-draw svg { width: 446px; }
 }
 @container (min-width: 1000px) {
-  #drx-root .drx-grid { grid-template-areas: "draw nav" "draw code" "draw rep" "draw ctl"; grid-template-rows: auto auto auto 1fr; }
+  #drx-root .drx-grid { grid-template-areas: "draw ctl" "draw nav" "draw code" "draw rep"; grid-template-rows: auto auto auto 1fr; }
   #drx-root .drx-ctl { grid-template-columns: max-content minmax(4em, 1fr) 4.4em max-content minmax(4em, 1fr) 4.4em; }
   #drx-root .drx-ctl label { grid-column: auto; margin: 0; }
 }
@@ -98,17 +99,17 @@ body.quarto-dark #drx-root .btn:not(.active) { color: #adb5bd; border-color: #ad
 <div id="drx-root">
 <div class="drx-grid">
 <div class="drx-draw"></div>
+<div class="drx-ctl"></div>
 <div class="drx-nav"></div>
 <div class="drx-code"></div>
 <div class="drx-rep"></div>
-<div class="drx-ctl"></div>
 </div>
 <p class="drx-live" aria-live="polite"></p>
 <noscript>This figure needs JavaScript.</noscript>
 </div>
 ```
 
-Interactive DRC run of the run set fragment above, extended by two rules, on the transistors of an inverter. The layout, the layer numbers, and all rule values are made up, like those of the fragment.
+Interactive DRC run of the run set fragment of this section, extended by two rules, on the transistors of an inverter. The layout is illustrative, and the added rules use the values of the corresponding SG13CMOS5L rules.
 :::
 
 ```{=html}
@@ -120,7 +121,9 @@ Interactive DRC run of the run set fragment above, extended by two rules, on the
   const hi = s => `<i>${s}</i>`;
   // The cell in nm, every coordinate on a 5 nm grid (illustrative): width, RX margin to the cell boundary, NMOS and PMOS RX height,
   // NW beyond the cell boundary and above the PMOS RX, BP around the PMOS RX. The PMOS RX sits at y = 0 ... WP, the NMOS moves down.
-  const CW = 1200, M = 80, WN = 400, WP = 700, NWX = 250, NWT = 400, BPE = 80;
+  // KLayout checks the raw shapes of the first layer of a two-layer check. With NWX = 150, each n-well box of two abutted cells ends
+  // at least 0.316 um from the other cell's PMOS gate, so the raw boxes give the same NW.c markers as the merged n-well drawn here.
+  const CW = 1200, M = 80, WN = 400, WP = 700, NWX = 150, NWT = 400, BPE = 80;
   // The sliders in µm with steps of 0.01 µm, the state in nm
   const CTL = [
     {k: "L", label: `Gate length ${hi("L")}`, name: "Gate length L, the PC width", lo: 80, hi: 300, v: 130},
@@ -131,13 +134,14 @@ Interactive DRC run of the run set fragment above, extended by two rules, on the
   const snap = (c, v) => Math.round(Math.min(Math.max(v, c.lo / 1000), c.hi / 1000) * 100) * 10;
   const state = Object.fromEntries(CTL.map(c => [c.k, c.v]));
   state.copy = false;
-  // The fragment's three rules and two added ones. PC.c is written as rx.enclosed(pc), the same check as pc.enclosing(rx).
+  // The fragment's three rules and two added ones with the values of SG13CMOS5L Gat.c and NW.d. PC.c is written as rx.enclosed(pc),
+  // the same check as pc.enclosing(rx).
   const RULES = [
     {id: "PC.a", desc: "Min. PC width 0.13 um", d: 130, kind: "width", a: "pc", on: ["pc"]},
     {id: "RX.b", desc: "Min. RX space 0.21 um", d: 210, kind: "space", a: "rx", on: ["rx"]},
     {id: "NW.c", desc: "Min. NW enclosure of PMOS gate", d: 310, kind: "enclosing", a: "nw", b: "pgate", on: ["nw", "pgate"]},
     {id: "PC.c", desc: "Min. PC extension beyond RX 0.18 um", d: 180, kind: "enclosing", a: "pc", b: "rx", on: ["rx", "pc"]},
-    {id: "NW.d", desc: "Min. NW space to RX 0.43 um", d: 430, kind: "separation", a: "rx", b: "nw", on: ["rx", "nw"]}
+    {id: "NW.d", desc: "Min. NW space to RX 0.31 um", d: 310, kind: "separation", a: "rx", b: "nw", on: ["rx", "nw"]}
   ];
   const STEPS = [
     {name: "input", on: ["rx", "pc", "bp", "nw"]},
@@ -153,9 +157,9 @@ Interactive DRC run of the run set fragment above, extended by two rules, on the
     ['pc.width(0.13.um).output("PC.a", "Min. PC width 0.13 um")', "", 3, true],
     ['rx.space(0.21.um).output("RX.b", "Min. RX space 0.21 um")', "", 4],
     ['nw.enclosing(pgate, 0.31.um).output("NW.c", "Min. NW enclosure of PMOS gate")', "", 5],
-    ["", "# two more rules, made up as well", -1],
+    ["", "# two more rules, values from SG13CMOS5L", -1],
     ['rx.enclosed(pc, 0.18.um).output("PC.c", "Min. PC extension beyond RX 0.18 um")', "", 6],
-    ['rx.separation(nw, 0.43.um).output("NW.d", "Min. NW space to RX 0.43 um")', "", 7]
+    ['rx.separation(nw, 0.31.um).output("NW.d", "Min. NW space to RX 0.31 um")', "", 7]
   ];
 
   // ---------- geometry: layers are lists of rectangles [x0, y0, x1, y1] in nm ----------
@@ -268,7 +272,7 @@ Interactive DRC run of the run set fragment above, extended by two rules, on the
   const MK = "#c2185b", MKT = "#9c1450", DER = "#fdd835", DERS = "#806600", DIM = "#4d4d4d";
   const ctx = document.createElement("canvas").getContext("2d");
   const tw = (s, size) => { ctx.font = `${size}px Arial, Helvetica, sans-serif`; return ctx.measureText(s).width; };
-  // The white halo is a separate copy underneath, so it cannot paint over a neighbouring label
+  // The white halo is a separate copy underneath, so it cannot paint over a neighboring label
   const text = (x, y, s, col, anchor, size, halo) => {
     const a = `x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor || "start"}" font-size="${size || 13}"`;
     return (halo ? `<text ${a} fill="none" stroke="white" stroke-width="3.5" stroke-linejoin="round">${s}</text>` : "") + `<text ${a} fill="${col || "black"}">${s}</text>`;
@@ -305,13 +309,13 @@ Interactive DRC run of the run set fragment above, extended by two rules, on the
   const hit = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
   function place(box, s, size, col, taken) {
     const w = tw(s, size), h = size, cx = (box[0] + box[2]) / 2, cy = (box[1] + box[3]) / 2, c = [];
-    for (const d of [5, 16, 30, 46]) for (const sh of [0, 12, -12, 26, -26, 42, -42, 60, -60]) {
+    for (const d of [5, 16, 30, 46, 64]) for (const sh of [0, 12, -12, 26, -26, 42, -42, 60, -60, 80, -80]) {
       c.push([box[2] + d, cy + 0.35 * h + sh, d + Math.abs(sh)], [box[0] - d - w, cy + 0.35 * h + sh, d + Math.abs(sh)]);
       c.push([cx - w / 2 + 1.5 * sh, box[1] - d, d + Math.abs(sh)], [cx - w / 2 + 1.5 * sh, box[3] + d + 0.75 * h, d + Math.abs(sh)]);
     }
     c.sort((a, b) => a[2] - b[2]);
     for (const [x, y] of c) {
-      const b = [x - 2, y - 0.78 * h, x + w + 2, y + 0.25 * h];
+      const b = [x - 2, y - 0.93 * h - 1.5, x + w + 2, y + 0.22 * h + 1.5];
       if (b[0] < 1 || b[2] > W - 1 || b[1] < PT - 2 || b[3] > LEG - 2 || taken.some(t => hit(t, b))) continue;
       taken.push(b);
       return text(x, y, s, col, "start", size, true);
@@ -352,12 +356,12 @@ Interactive DRC run of the run set fragment above, extended by two rules, on the
     for (let k = 0; k <= n; k++) s += line(X(k * CW), PT - 4, X(k * CW), LEG - 4, "#808080", 1, ` stroke-dasharray="2 3"`);
     ["cell", "copy"].slice(0, n).forEach((t, k) => {
       const x = X((k + 0.5) * CW), w = tw(t, 13);
-      s += text(x, PT - 8, t, "#404040", "middle"); taken.push([x - w / 2 - 2, PT - 21, x + w / 2 + 2, PT - 4]);
+      s += text(x, PT - 8, t, "#404040", "middle"); taken.push([x - w / 2 - 2, PT - 22, x + w / 2 + 2, PT - 3]);
     });
     const yn = -state.e - state.s - WN / 2;
     [["PMOS", WP / 2], ["NMOS", yn]].forEach(([t, y]) => {
       const x = X(n * CW + NWX + 60), w = tw(t, 13);
-      s += text(x, Y(y) + 4.5, t); taken.push([x - 2, Y(y) - 8, x + w + 2, Y(y) + 7]);
+      s += text(x, Y(y) + 4.5, t); taken.push([x - 2, Y(y) - 9.5, x + w + 2, Y(y) + 9]);
     });
     // Derived layers of the Boolean steps: pgate filled, the gates it drops dashed
     const der = st.show || (st.rule === 2 ? "pgate" : null);
@@ -478,16 +482,14 @@ Interactive DRC run of the run set fragment above, extended by two rules, on the
     if (b.dataset.s) go(+b.dataset.s);
     else go(step + (b.classList.contains("drx-next") ? 1 : -1));
   });
-  // Keys that reveal.js uses stay with the inputs, Space and Enter with the buttons, and the arrow keys on the step buttons step
+  // Keys that reveal.js uses never leave the figure from an input or a button. The inputs handle them, Space and Enter press a
+  // button, and on the step buttons the left and right arrows step and Home and End jump. On the other buttons the page keeps them.
+  const KEYS = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " ", "Enter"];
+  const STEPKEY = {ArrowLeft: () => step - 1, ArrowRight: () => step + 1, Home: () => 0, End: () => STEPS.length - 1};
   root.addEventListener("keydown", ev => {
-    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
-    const t = ev.target;
-    if (t.tagName === "INPUT" && ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " ", "Enter"].includes(ev.key)) ev.stopPropagation();
-    else if (t.tagName === "BUTTON" && (ev.key === " " || ev.key === "Enter")) ev.stopPropagation();
-    else if (t.tagName === "BUTTON" && nav.contains(t) && (ev.key === "ArrowLeft" || ev.key === "ArrowRight")) {
-      ev.preventDefault(); ev.stopPropagation();
-      go(step + (ev.key === "ArrowRight" ? 1 : -1));
-    }
+    if (ev.altKey || ev.ctrlKey || ev.metaKey || !["INPUT", "BUTTON"].includes(ev.target.tagName) || !KEYS.includes(ev.key)) return;
+    ev.stopPropagation();
+    if (ev.target.tagName === "BUTTON" && nav.contains(ev.target) && STEPKEY[ev.key]) { ev.preventDefault(); go(STEPKEY[ev.key]()); }
   });
   render();
 })();
@@ -495,11 +497,11 @@ Interactive DRC run of the run set fragment above, extended by two rules, on the
 ```
 
 ::: {.content-hidden when-format="revealjs"}
-The layout shows the NMOS transistor (bottom) and the PMOS transistor (top, inside the `NW`) of an inverter with a common `PC` gate, in the generic layers of @tbl-layers and the colors of @fig-layout-mosfets, but without contacts and metal, which the run set does not read. The dotted vertical lines are the cell boundaries. Like the fragment above, the layout, the layer numbers, and all rule values are made up: `PC.a`, `RX.b`, and `NW.c` are the rules of the fragment, and the endcap rule `PC.c` (the minimum extension of @fig-layout-drc) and the `RX` to `NW` spacing rule `NW.d` (see @sec-layout-drc) are added in the same style. A production run set has hundreds to thousands of rules.
+The layout shows the NMOS transistor (bottom) and the PMOS transistor (top, inside the `NW`) of an inverter with a common `PC` gate, in the generic layers of @tbl-layers and the colors of @fig-layout-mosfets, but without contacts and metal, which the run set does not read. The dotted vertical lines are the cell boundaries. The layout is illustrative. The layer numbers and the rules `PC.a`, `RX.b`, and `NW.c` are those of the fragment above, and the added endcap rule `PC.c` (the minimum extension of @fig-layout-drc) and `RX` to `NW` spacing rule `NW.d` (see @sec-layout-drc) use the values of the SG13CMOS5L rules `Gat.c` and `NW.d`. A production run set has hundreds to thousands of rules.
 
 The steps follow the run set from top to bottom: the input layers, the derived layers `gate` and `pgate` (yellow), computed with Booleans on the merged rectangles of the layers, one check per step, and a report of all checks. In the step of `pgate`, the dashed outlines mark the NMOS channels that the AND with `BP` and `NW` drops. Layers that a step does not read are drawn pale. A check reports each violation as an edge pair, as the marker browser of KLayout does: the parts of two facing edges that are closer than the limit (magenta lines) and the area between them, labeled with the distance in µm, and in the report with the rule name. A clean check draws one of its closest edge pairs as a gray dimension line instead. The report lists for each rule the description from the run set, the smallest distance against the limit, and the number of markers. A real run set reports only the markers. The smallest distance of a clean rule is shown here to see the margin.
 
-Distances are Euclidean, the default of KLayout: between facing parallel edges, the perpendicular distance where they overlap and the distance of the nearest corners where they do not. A marker edge covers the part of an edge that is closer than the limit to the other edge, so it can reach past the end of the other edge, as in `PC.c` and `NW.d`. Width compares two edges of one merged shape with the shape between them, space and separation compare two edges with their outsides facing each other, and enclosure compares an edge of the inner shape with the edge of the outer shape beyond it. Edges at right angles are not compared, and the shapes of a layer are merged before any check.
+Distances are Euclidean, the default of KLayout: between facing parallel edges, the perpendicular distance where they overlap and the distance of the nearest corners where they do not. A marker edge covers the part of an edge that is closer than the limit to the other edge, so it can reach past the end of the other edge, as in `PC.c` and `NW.d`.
 
 The sliders set the gate length $L$ (the `PC` width), the endcap $x$ of `PC` beyond `RX` at both ends, the `NW` enclosure $e$ of the PMOS gate on the side of the NMOS, and the space $s$ from the NMOS `RX` to the `NW`, in µm. They move in steps of 0.01 µm, so that every edge, also of the centered gate, lies on an illustrative manufacturing grid of 0.005 µm. The default layout is DRC clean. The copy button abuts a second copy of the cell, as in a row of standard cells, and every check then also sees the shapes of the neighbor.
 :::
@@ -509,6 +511,6 @@ The sliders set the gate length $L$ (the `PC` width), the endcap $x$ of `PC` bey
 ::: {#fig-drc-explorer}
 The interactive version of this figure is part of the HTML version of this book: <https://iic-jku.github.io/design-complex-ic/dcic.html#fig-drc-explorer>.
 
-Interactive DRC run of the run set fragment above, extended by two rules, on the transistors of an inverter: derived layers, edge-pair markers, a report, and sliders for the drawn dimensions.
+Interactive DRC run of the run set fragment of this section, extended by two rules, on the transistors of an inverter: derived layers, edge-pair markers, a report, and sliders for the drawn dimensions.
 :::
 :::
