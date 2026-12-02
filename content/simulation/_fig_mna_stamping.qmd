@@ -97,7 +97,7 @@ body.quarto-dark #mna-root .mna-bar .btn:not(.active) { color: #adb5bd; border-c
 @container (max-width: 480px) {
   #mna-root .mna-circ { margin-left: 0; }
   #mna-root .mna-controls { grid-template-columns: max-content minmax(3.5em, 1fr) 4.5em; column-gap: 0.5em; }
-  #mna-root .mna-eq { font-size: 0.85em; padding: 0.5em 0.3em; }
+  #mna-root .mna-eq { font-size: min(0.85em, 5cqi); padding: 0.5em 0.3em; }
   #mna-root .mna-c { padding: 0.2em 0.3em; }
   /* the explanation names the rows, so a phone drops the row labels and keeps the equation readable */
   #mna-root .mna-rl { display: none; }
@@ -194,9 +194,8 @@ Interactive assembly of @eq-mna-result for the circuit of @fig-mna-circuit, one 
   // one rounding for slider values, typed values and the number boxes, and one for every printed result
   const snap = (c, v) => Number((Math.round(Math.min(Math.max(v, c.lo), c.hi) / c.step) * c.step).toFixed(1));
   const fx = (v, d) => (Math.abs(v) < 0.5 * 10 ** -d ? 0 : v).toFixed(d).replace("-", MINUS);
-  // Results to 1e-3, half to even, after the float noise below 1e-7 is stripped. Rounded alone with toFixed, exact ties
-  // (3.1875) went both ways, and the printed terms of a KCL line did not add up. Half to even keeps them adding up, as I_g is
-  // a whole number of 0.1 mA.
+  // Results to 1e-3, half to even, after the float noise below 1e-7 is stripped, so that the printed terms of a KCL line
+  // always add up to the printed sum (I_g is a whole number of 0.1 mA).
   const r3 = v => { const n = Math.round(v * 1e7), q = Math.floor(n / 1e4), r = n - q * 1e4; return (r > 5000 || (r === 5000 && q % 2 !== 0) ? q + 1 : q) / 1e3; };
   const f3 = v => fx(r3(v), 3), nw = h => `<span class="mna-nw">${h}</span>`;
 
