@@ -235,6 +235,10 @@ If the time steps are small enough, the approximation of the differential operat
 
 Overall, `Gear2` is a robust choice for most circuits. Note that simulator defaults differ: `ngspice`, for example, uses `TR` by default, and switches to Gear integration with `.options method=gear` (the order is set by `maxord`).
 
+@fig-integration-explorer applies the four methods of @tbl-integration with a fixed time step to an RC circuit and to a lossless LC tank. The interactive figure shows at which step each method becomes unstable or rings on the RC circuit, and how much the oscillation of the tank grows or decays per period, with `FE` growing at any step. A table lists the error factor per step and the amplitude ratio per period.
+
+{{< include /content/simulation/_fig_integration_explorer.qmd >}}
+
 ### Using the Transient Simulation
 
 Depending on the simulation task, the proper integration method should be selected, keeping potential numerical ringing and damping in mind when evaluating results. Some practical notes:

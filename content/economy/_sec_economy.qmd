@@ -108,6 +108,10 @@ The exponential on the right (the Poisson yield model) is a good approximation o
 
 {{< include /content/economy/_fig_good_die_per_wafer.qmd >}}
 
+In @fig-wafer-map-explorer, we can place the dice on a wafer, scatter random defects over it, and compare the counted dice, yield, and cost per good die with @eq-dice-per-wafer, @eq-murphy-yield, and @eq-die-cost.
+
+{{< include /content/economy/_fig_wafer_map_explorer.qmd >}}
+
 ## An Exemplary Calculation {#sec-economy-example}
 
 ::: {#nte-ic-cost .callout-note}
