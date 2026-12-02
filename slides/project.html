@@ -398,14 +398,14 @@ Table&nbsp;15: Typical phases and milestones of an IC project
 <img data-src="project_files/figure-revealjs/fig-wbs-output-1.png" width="662" height="355">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-wbs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;100: Work breakdown structure (WBS): the project is broken down into deliverables, each deliverable into work packages (WP), and each work package into work units.
+Figure&nbsp;101: Work breakdown structure (WBS): the project is broken down into deliverables, each deliverable into work packages (WP), and each work package into work units.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 <aside class="notes">
-<p>To arrive at the individual work packages for the SOW, it is useful to employ a <a href="https://en.wikipedia.org/wiki/Work_breakdown_structure"><strong>work breakdown structure (WBS)</strong></a> to derive the tasks iteratively: the WBS breaks the project down into several deliverables; each deliverable consists of <strong>work packages (WPs)</strong>, and each work package can consist of several work units, as shown in <a href="#/fig-wbs" class="quarto-xref">Figure&nbsp;100</a>.</p>
+<p>To arrive at the individual work packages for the SOW, it is useful to employ a <a href="https://en.wikipedia.org/wiki/Work_breakdown_structure"><strong>work breakdown structure (WBS)</strong></a> to derive the tasks iteratively: the WBS breaks the project down into several deliverables; each deliverable consists of <strong>work packages (WPs)</strong>, and each work package can consist of several work units, as shown in <a href="#/fig-wbs" class="quarto-xref">Figure&nbsp;101</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -539,7 +539,7 @@ t_e = \frac{t_o + 4 t_m + t_p}{6}, \qquad \sigma_t = \frac{t_p - t_o}{6}.
 </ol>
 <aside class="notes">
 <p>A <a href="https://en.wikipedia.org/wiki/Gantt_chart"><strong>Gantt chart</strong></a> is one way to visualize and maintain a project schedule; it is usually updated regularly during the project. The elements of a Gantt chart are:</p>
-<p><a href="#/fig-gantt" class="quarto-xref">Figure&nbsp;101</a> shows an exemplary Gantt chart with task groups, task progress, a milestone, and dependencies.</p>
+<p><a href="#/fig-gantt" class="quarto-xref">Figure&nbsp;102</a> shows an exemplary Gantt chart with task groups, task progress, a milestone, and dependencies.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -562,7 +562,7 @@ t_e = \frac{t_o + 4 t_m + t_p}{6}, \qquad \sigma_t = \frac{t_p - t_o}{6}.
 <img data-src="project_files/figure-revealjs/fig-gantt-output-1.png" width="760" height="336">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gantt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;101: Exemplary Gantt chart of a 16-week project: bars show the task durations, dark fill the completed fraction, the diamond a milestone, and the arrows finish-to-start dependencies.
+Figure&nbsp;102: Exemplary Gantt chart of a 16-week project: bars show the task durations, dark fill the completed fraction, the diamond a milestone, and the arrows finish-to-start dependencies.
 </figcaption>
 </figure>
 </div>
@@ -829,7 +829,7 @@ body.quarto-dark #cpm-root .cpm-table td.cpm-new { box-shadow: inset 0 0 0 2px #
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-critical-path-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;102: Interactive critical path method on the project of <a href="#/tbl-project-cpm" class="quarto-xref">Table&nbsp;16</a>: forward and backward pass step by step, with adjustable durations, a tapeout deadline, and one designer for B and C.
+Figure&nbsp;103: Interactive critical path method on the project of <a href="#/tbl-project-cpm" class="quarto-xref">Table&nbsp;16</a>: forward and backward pass step by step, with adjustable durations, a tapeout deadline, and one designer for B and C.
 </figcaption>
 </figure>
 </div>
@@ -1139,7 +1139,7 @@ Figure&nbsp;102: Interactive critical path method on the project of <a href="#/t
 })();
 </script>
 <aside class="notes">
-<p><a href="#/fig-critical-path-explorer" class="quarto-xref">Figure&nbsp;102</a> steps through the forward and the backward pass of <a href="#/tbl-project-cpm" class="quarto-xref">Table&nbsp;16</a> task by task. The durations can be changed. A tapeout deadline starts the backward pass from the shuttle date, and a deadline that comes too early shows up as negative float. One designer for B and C shows how the critical path moves.</p>
+<p><a href="#/fig-critical-path-explorer" class="quarto-xref">Figure&nbsp;103</a> steps through the forward and the backward pass of <a href="#/tbl-project-cpm" class="quarto-xref">Table&nbsp;16</a> task by task. The durations can be changed. A tapeout deadline starts the backward pass from the shuttle date, and a deadline that comes too early shows up as negative float. One designer for B and C shows how the critical path moves.</p>
 <p>The project is the one of <a href="#/tbl-project-cpm" class="quarto-xref">Table&nbsp;16</a>, with the durations of the table as the start values, so that the figure first shows the result of the table. The network draws each task as a box (activity on node) with ES, duration, and EF in the top row and LS, float, and LF in the bottom row, as the dashed key box at the bottom left shows. The arrows are the finish-to-start dependencies. The bar chart has one row per task: a filled bar from ES to EF (the earliest schedule) and below it an outlined bar from LS to LF (the latest schedule), so the float is the shift between the two. The gray dashed line marks the project end once the forward pass has found it. The dotted line marks the tapeout deadline, from then on green when the project ends in time and red when it does not. When the deadline comes before the project end, the latest starts can lie before week 0, and the week axis then reaches into negative weeks, with a darker vertical line at week 0. The table repeats the values in the form of <a href="#/tbl-project-cpm" class="quarto-xref">Table&nbsp;16</a> and holds the duration of each task, from 1 to 12 weeks.</p>
 <p>The stepper walks through the method as the text describes it. The forward pass takes the tasks in an order in which every task comes after its predecessors (A to G, or A, C, B, D, E, F, G when C has to go first), and sets ES to the largest EF of the predecessors (0 for A) and EF <span class="math inline">\(=\)</span> ES <span class="math inline">\(+\)</span> duration. The backward pass takes them in the reverse order and sets LF to the smallest LS of the successors and LS <span class="math inline">\(=\)</span> LF <span class="math inline">\(-\)</span> duration. The last task gets the project end as its LF, or the deadline when one is set, which is the backward scheduling from a shuttle date. Orange marks the task of the step and the predecessor or successor whose value decides, in the network, the chart, and the table. The last step gives the float of each task by <a href="#/eq-project-float" class="quarto-xref">Equation&nbsp;73</a> and draws the critical path in red. It consists of the tasks with the smallest float: zero without a deadline, negative when the deadline comes before the project end, and positive when the deadline leaves spare time. With a deadline, the result line names this rule and the smallest float. A float on the critical path is red and bold, the negative float of another task is red but not bold.</p>
 <p>“Tapeout deadline” sets the latest finish of G to the week in the box (1 to 80), and typing a week switches it on. “B and C by the same designer” gives up the unlimited resources of the CPM for these two tasks: one of them has to wait for the other, which the network shows as a dashed arrow and the table as an extra predecessor. The figure takes the order that ends the project earlier, B first when both orders end in the same week, and says which one it took. This is the simplest form of resource leveling and goes beyond the CPM of the text. “Reset” returns to the values of <a href="#/tbl-project-cpm" class="quarto-xref">Table&nbsp;16</a>. All values are whole weeks.</p>

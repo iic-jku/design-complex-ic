@@ -195,14 +195,14 @@
 <img data-src="methodology_files/figure-revealjs/fig-y-diagram-output-1.png" width="662" height="502">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-y-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;77: The Y-diagram (after Gajski-Kuhn): a design can be described in the behavioral, structural, and physical domain, on abstraction levels ranging from the system level (outer ring) to the transistor level (center).
+Figure&nbsp;78: The Y-diagram (after Gajski-Kuhn): a design can be described in the behavioral, structural, and physical domain, on abstraction levels ranging from the system level (outer ring) to the transistor level (center).
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 <aside class="notes">
-<p>A useful mental model for IC design is the <a href="https://en.wikipedia.org/wiki/Gajski%E2%80%93Kuhn_chart"><strong>Y-diagram</strong></a> <span class="citation" data-cites="Gajski_Kuhn_1983">(<a href="#/references" role="doc-biblioref" onclick="">Gajski and Kuhn 1983</a>)</span>, shown in <a href="#/fig-y-diagram" class="quarto-xref">Figure&nbsp;77</a>. A design can be described in three domains—<strong>behavioral</strong> (what the circuit does), <strong>structural</strong> (which components it is composed of), and <strong>physical</strong> (how it is arranged geometrically)—each represented by one axis of the “Y”. Orthogonal to the domains are several <strong>levels of abstraction</strong>, drawn as concentric rings: from the system level on the outer rings, through the register-transfer and logic levels, down to the transistor (circuit) level in the center. Any design representation is thus a point on one of the three axes at a given abstraction ring. A <strong>design step</strong> is a transformation between these representations, typically moving from one domain to another and towards lower abstraction (inner rings): for example, <a href="https://en.wikipedia.org/wiki/Logic_synthesis">logic synthesis</a> transforms a behavioral description (RTL) into a structural one (gate-level netlist), and <a href="https://en.wikipedia.org/wiki/Place_and_route">place-and-route</a> transforms the structural netlist into physical layout. Synthesis steps move inward (refining detail), while abstraction or extraction steps move outward.</p>
+<p>A useful mental model for IC design is the <a href="https://en.wikipedia.org/wiki/Gajski%E2%80%93Kuhn_chart"><strong>Y-diagram</strong></a> <span class="citation" data-cites="Gajski_Kuhn_1983">(<a href="#/references" role="doc-biblioref" onclick="">Gajski and Kuhn 1983</a>)</span>, shown in <a href="#/fig-y-diagram" class="quarto-xref">Figure&nbsp;78</a>. A design can be described in three domains—<strong>behavioral</strong> (what the circuit does), <strong>structural</strong> (which components it is composed of), and <strong>physical</strong> (how it is arranged geometrically)—each represented by one axis of the “Y”. Orthogonal to the domains are several <strong>levels of abstraction</strong>, drawn as concentric rings: from the system level on the outer rings, through the register-transfer and logic levels, down to the transistor (circuit) level in the center. Any design representation is thus a point on one of the three axes at a given abstraction ring. A <strong>design step</strong> is a transformation between these representations, typically moving from one domain to another and towards lower abstraction (inner rings): for example, <a href="https://en.wikipedia.org/wiki/Logic_synthesis">logic synthesis</a> transforms a behavioral description (RTL) into a structural one (gate-level netlist), and <a href="https://en.wikipedia.org/wiki/Place_and_route">place-and-route</a> transforms the structural netlist into physical layout. Synthesis steps move inward (refining detail), while abstraction or extraction steps move outward.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -230,14 +230,14 @@ Figure&nbsp;77: The Y-diagram (after Gajski-Kuhn): a design can be described in 
 <img data-src="methodology_files/figure-revealjs/fig-impl-choices-output-1.png" width="758" height="336">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-impl-choices-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;78: Taxonomy of digital circuit implementation approaches: custom design versus semicustom design, the latter split into cell-based (standard cells, macro cells) and array-based (pre-diffused gate arrays, pre-wired FPGAs) styles.
+Figure&nbsp;79: Taxonomy of digital circuit implementation approaches: custom design versus semicustom design, the latter split into cell-based (standard cells, macro cells) and array-based (pre-diffused gate arrays, pre-wired FPGAs) styles.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 <aside class="notes">
-<p><a href="#/fig-impl-choices" class="quarto-xref">Figure&nbsp;78</a> shows the taxonomy of digital circuit implementation approaches, from fully custom design to semicustom cell-based and array-based styles.</p>
+<p><a href="#/fig-impl-choices" class="quarto-xref">Figure&nbsp;79</a> shows the taxonomy of digital circuit implementation approaches, from fully custom design to semicustom cell-based and array-based styles.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -365,7 +365,7 @@ Table&nbsp;13: Energy efficiency versus flexibility of digital design styles
 <aside class="notes">
 <p><strong>Standard-cell libraries (SCLs)</strong> are offered by IP vendors or foundries; a detailed treatment of standard cells and semicustom design is given in <span class="citation" data-cites="Smith_ASIC">(<a href="#/references" role="doc-biblioref" onclick="">Smith 1997</a>)</span>. The following cell types are usually available:</p>
 <p>The logic cells are available in different <strong>drive strengths</strong> to balance chip area versus propagation delay versus power consumption (active as well as leakage). The cells are thoroughly characterized for timing, power consumption, capacitive load, and leakage versus PVTL (process, voltage, temperature, load), and the results are stored in look-up tables used by the EDA tools.</p>
-<p>As an example, <a href="#/fig-nand2-schematic" class="quarto-xref">Figure&nbsp;79</a> shows the transistor-level schematic of a NAND2 standard cell; in the IHP SG13 open PDK, this cell is available in two drive strengths (<a href="https://github.com/IHP-GmbH/IHP-Open-PDK/tree/main/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell"><code>nand2_1</code> and <code>nand2_2</code></a>). Also, various latches and flip-flops are provided, with and without scan-chain support, with optional set and reset, and in different drive strengths (e.g., the scan flip-flop <code>sdfbbp_1</code> with inverted asynchronous set and reset).</p>
+<p>As an example, <a href="#/fig-nand2-schematic" class="quarto-xref">Figure&nbsp;80</a> shows the transistor-level schematic of a NAND2 standard cell; in the IHP SG13 open PDK, this cell is available in two drive strengths (<a href="https://github.com/IHP-GmbH/IHP-Open-PDK/tree/main/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell"><code>nand2_1</code> and <code>nand2_2</code></a>). Also, various latches and flip-flops are provided, with and without scan-chain support, with optional set and reset, and in different drive strengths (e.g., the scan flip-flop <code>sdfbbp_1</code> with inverted asynchronous set and reset).</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -382,7 +382,7 @@ Table&nbsp;13: Energy efficiency versus flexibility of digital design styles
 <h3>Standard Cell Library</h3>
 
 <img data-src="methodology_files/figure-revealjs/fig-nand2-schematic-output-1.svg" class="r-stretch quarto-figure-center" id="fig-nand2-schematic"><p class="caption">
-Figure&nbsp;79: Transistor-level schematic of a NAND2 standard cell: two parallel PMOS pull-up transistors and two stacked NMOS pull-down transistors.
+Figure&nbsp;80: Transistor-level schematic of a NAND2 standard cell: two parallel PMOS pull-up transistors and two stacked NMOS pull-down transistors.
 </p><aside class="notes">
 Transistor-level schematic of a NAND2 standard cell: two parallel PMOS pull-up transistors and two stacked NMOS pull-down transistors. Different drive strengths of the cell simply scale the transistor widths.
 <style type="text/css">
@@ -407,14 +407,14 @@ Transistor-level schematic of a NAND2 standard cell: two parallel PMOS pull-up t
 <img data-src="methodology_files/figure-revealjs/fig-stdcell-layout-output-1.png" width="470" height="427">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-stdcell-layout-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;80: Typical layout organization of a standard cell (shown: an inverter): fixed cell height with horizontal <span class="math inline">\(V_\mathrm{DD}\)</span>/<span class="math inline">\(V_\mathrm{SS}\)</span> rails in <code>M1</code> at top and bottom, the n-well with the PMOS in the upper half, the NMOS in the lower half, a shared vertical poly gate as input, and the output on <code>M1</code>.
+Figure&nbsp;81: Typical layout organization of a standard cell (shown: an inverter): fixed cell height with horizontal <span class="math inline">\(V_\mathrm{DD}\)</span>/<span class="math inline">\(V_\mathrm{SS}\)</span> rails in <code>M1</code> at top and bottom, the n-well with the PMOS in the upper half, the NMOS in the lower half, a shared vertical poly gate as input, and the output on <code>M1</code>.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 <aside class="notes">
-<p><a href="#/fig-stdcell-layout" class="quarto-xref">Figure&nbsp;80</a> shows the typical layout organization of a standard cell: all the cells have a common height, power is distributed on horizontal <span class="math inline">\(V_\mathrm{DD}\)</span>/<span class="math inline">\(V_\mathrm{SS}\)</span> rails at the top and bottom (abutting with the neighbors), the n-well spans the upper half (PMOS devices), and the signal terminals are placed on a routing grid. The height of the cells is fixed to ensure uniformity and ease of placement in rows and is usually given in terms of track height (i.e., the number of routing tracks that fit within the cell height). The width of the cells can vary depending on the complexity and drive strength of the cell, but is based on a grid structure to facilitate routing and alignment with neighboring cells.</p>
+<p><a href="#/fig-stdcell-layout" class="quarto-xref">Figure&nbsp;81</a> shows the typical layout organization of a standard cell: all the cells have a common height, power is distributed on horizontal <span class="math inline">\(V_\mathrm{DD}\)</span>/<span class="math inline">\(V_\mathrm{SS}\)</span> rails at the top and bottom (abutting with the neighbors), the n-well spans the upper half (PMOS devices), and the signal terminals are placed on a routing grid. The height of the cells is fixed to ensure uniformity and ease of placement in rows and is usually given in terms of track height (i.e., the number of routing tracks that fit within the cell height). The width of the cells can vary depending on the complexity and drive strength of the cell, but is based on a grid structure to facilitate routing and alignment with neighboring cells.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -459,14 +459,14 @@ Figure&nbsp;80: Typical layout organization of a standard cell (shown: an invert
 <img data-src="methodology_files/figure-revealjs/fig-semicustom-flow-output-1.png" width="710" height="643">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-semicustom-flow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;81: High-level semicustom design flow: from design capture in an HDL through logic synthesis, floorplanning, placement, and routing to tapeout.
+Figure&nbsp;82: High-level semicustom design flow: from design capture in an HDL through logic synthesis, floorplanning, placement, and routing to tapeout.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 <aside class="notes">
-<p><a href="#/fig-semicustom-flow" class="quarto-xref">Figure&nbsp;81</a> shows the semicustom design flow at a high level: the design is captured in an HDL, synthesized to a gate-level netlist, and physically implemented by floorplanning, placement, and routing (RTL2GDS). Simulation accompanies every step (pre-layout simulation of the HDL and the netlist, post-layout simulation with extracted parasitics), and design iterations loop back to earlier stages when timing, power, or functionality goals are not met. The flow is conventionally divided into a <strong>front-end</strong> part, which turns the behavioral description into a verified gate-level netlist, and a <strong>back-end</strong> part, which turns that netlist into manufacturable layout; both are detailed in the following subsections. Because a decision made late in the flow—such as a routing detour that adds delay—can invalidate an assumption made earlier, reaching <strong>design closure</strong>, where timing, power, area, and signal-integrity constraints are met simultaneously, usually takes several of these iterations.</p>
+<p><a href="#/fig-semicustom-flow" class="quarto-xref">Figure&nbsp;82</a> shows the semicustom design flow at a high level: the design is captured in an HDL, synthesized to a gate-level netlist, and physically implemented by floorplanning, placement, and routing (RTL2GDS). Simulation accompanies every step (pre-layout simulation of the HDL and the netlist, post-layout simulation with extracted parasitics), and design iterations loop back to earlier stages when timing, power, or functionality goals are not met. The flow is conventionally divided into a <strong>front-end</strong> part, which turns the behavioral description into a verified gate-level netlist, and a <strong>back-end</strong> part, which turns that netlist into manufacturable layout; both are detailed in the following subsections. Because a decision made late in the flow—such as a routing detour that adds delay—can invalidate an assumption made earlier, reaching <strong>design closure</strong>, where timing, power, area, and signal-integrity constraints are met simultaneously, usually takes several of these iterations.</p>
 High-level semicustom design flow: from design capture in an HDL through logic synthesis, floorplanning, placement, and routing to tapeout. Pre- and post-layout simulations verify the design; failed checks lead to design iterations back to earlier steps.
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -483,7 +483,7 @@ High-level semicustom design flow: from design capture in an HDL through logic s
 <section id="rtl-synthesis" class="slide level3" data-number="8.4.1">
 <h3><span class="header-section-number">8.4.1</span> RTL Synthesis</h3>
 <aside class="notes">
-<p>The front-end part of the flow transforms the behavioral description into a verified gate-level netlist, as shown in <a href="#/fig-rtl-flow" class="quarto-xref">Figure&nbsp;82</a>. The behavioral description (VHDL, SystemVerilog) is first verified by simulation; after RTL synthesis and library mapping, the resulting netlist is verified again (by simulation or formal equivalence checking), followed by <a href="https://en.wikipedia.org/wiki/Static_timing_analysis">static timing analysis</a>. Test logic (scan chains, see <a href="../dcic.html#sec-testing-types">Section&nbsp;6.5</a>) is inserted, and the netlist is checked once more, together with a power analysis, before it is handed to physical synthesis. The algorithms behind logic synthesis and optimization are covered in depth in <span class="citation" data-cites="DeMicheli_Synthesis">(<a href="#/references" role="doc-biblioref" onclick="">Micheli 1994</a>)</span>. In the open-source flow, the corresponding tools are <code>iverilog</code> or <code>verilator</code> (simulation), <code>eqy</code> (formal equivalence checking), <code>yosys</code> (synthesis), <code>abc</code> (logic optimization and mapping), <code>opensta</code> (timing and power analysis), <code>fault</code> (test insertion), and <code>gtkwave</code> (waveform viewing).</p>
+<p>The front-end part of the flow transforms the behavioral description into a verified gate-level netlist, as shown in <a href="#/fig-rtl-flow" class="quarto-xref">Figure&nbsp;83</a>. The behavioral description (VHDL, SystemVerilog) is first verified by simulation; after RTL synthesis and library mapping, the resulting netlist is verified again (by simulation or formal equivalence checking), followed by <a href="https://en.wikipedia.org/wiki/Static_timing_analysis">static timing analysis</a>. Test logic (scan chains, see <a href="../dcic.html#sec-testing-types">Section&nbsp;6.5</a>) is inserted, and the netlist is checked once more, together with a power analysis, before it is handed to physical synthesis. The algorithms behind logic synthesis and optimization are covered in depth in <span class="citation" data-cites="DeMicheli_Synthesis">(<a href="#/references" role="doc-biblioref" onclick="">Micheli 1994</a>)</span>. In the open-source flow, the corresponding tools are <code>iverilog</code> or <code>verilator</code> (simulation), <code>eqy</code> (formal equivalence checking), <code>yosys</code> (synthesis), <code>abc</code> (logic optimization and mapping), <code>opensta</code> (timing and power analysis), <code>fault</code> (test insertion), and <code>gtkwave</code> (waveform viewing).</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -506,7 +506,7 @@ High-level semicustom design flow: from design capture in an HDL through logic s
 <img data-src="methodology_files/figure-revealjs/fig-rtl-flow-output-1.png" width="754" height="778">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rtl-flow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;82: RTL synthesis flow with open-source tools: the behavioral description is verified by simulation, synthesized and mapped to the standard-cell library, and re-verified; static timing analysis, test-logic insertion, and power analysis complete the front-end before physical synthesis.
+Figure&nbsp;83: RTL synthesis flow with open-source tools: the behavioral description is verified by simulation, synthesized and mapped to the standard-cell library, and re-verified; static timing analysis, test-logic insertion, and power analysis complete the front-end before physical synthesis.
 </figcaption>
 </figure>
 </div>
@@ -529,7 +529,7 @@ RTL synthesis flow with open-source tools: the behavioral description is verifie
 <section id="standard-cell-place-and-route" class="slide level3" data-number="8.4.2">
 <h3><span class="header-section-number">8.4.2</span> Standard-Cell Place and Route</h3>
 <aside class="notes">
-<p>The back-end part of the flow, shown in <a href="#/fig-pnr-flow" class="quarto-xref">Figure&nbsp;83</a>, turns the netlist into manufacturable layout: placement and routing (<code>openroad</code>) use the library and technology descriptions (LEF), producing the design in DEF format; parasitic extraction (<code>openrcx</code>) generates a SPEF file used for accurate post-layout timing analysis (<code>opensta</code>); after noise and reliability checks pass, the final layout database is streamed out as GDSII (<code>klayout</code>, <code>magic</code>) and sent to the manufacturer. The algorithms of physical design—partitioning, floorplanning, placement, routing, and timing closure—are treated comprehensively in <span class="citation" data-cites="Kahng_PhysicalDesign">(<a href="#/references" role="doc-biblioref" onclick="">Kahng et al. 2022</a>)</span>.</p>
+<p>The back-end part of the flow, shown in <a href="#/fig-pnr-flow" class="quarto-xref">Figure&nbsp;84</a>, turns the netlist into manufacturable layout: placement and routing (<code>openroad</code>) use the library and technology descriptions (LEF), producing the design in DEF format; parasitic extraction (<code>openrcx</code>) generates a SPEF file used for accurate post-layout timing analysis (<code>opensta</code>); after noise and reliability checks pass, the final layout database is streamed out as GDSII (<code>klayout</code>, <code>magic</code>) and sent to the manufacturer. The algorithms of physical design—partitioning, floorplanning, placement, routing, and timing closure—are treated comprehensively in <span class="citation" data-cites="Kahng_PhysicalDesign">(<a href="#/references" role="doc-biblioref" onclick="">Kahng et al. 2022</a>)</span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -552,7 +552,7 @@ RTL synthesis flow with open-source tools: the behavioral description is verifie
 <img data-src="methodology_files/figure-revealjs/fig-pnr-flow-output-1.png" width="758" height="643">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pnr-flow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;83: Standard-cell place-and-route flow with open-source tools: placement and routing (openroad) use the library and technology data (LEF); parasitic extraction (openrcx) delivers a SPEF file for post-layout timing analysis (opensta); after timing, noise, and reliability checks pass, the layout is streamed out as GDSII (klayout, magic) and sent to the manufacturer.
+Figure&nbsp;84: Standard-cell place-and-route flow with open-source tools: placement and routing (openroad) use the library and technology data (LEF); parasitic extraction (openrcx) delivers a SPEF file for post-layout timing analysis (opensta); after timing, noise, and reliability checks pass, the layout is streamed out as GDSII (klayout, magic) and sent to the manufacturer.
 </figcaption>
 </figure>
 </div>
@@ -603,14 +603,14 @@ Standard-cell place-and-route flow with open-source tools: placement and routing
 <img data-src="methodology_files/figure-revealjs/fig-custom-flow-output-1.png" width="806" height="605">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-custom-flow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;84: Mixed-signal/custom design flow with open-source tools: the schematic (xschem) is simulated (ngspice), the layout is drawn (klayout, magic) and verified by DRC (klayout, magic), extraction (magic, klayout), and LVS (klayout, netgen); parasitic extraction (magic, klayout-pex) feeds a back-annotated re-simulation, and after reliability checks the block is done.
+Figure&nbsp;85: Mixed-signal/custom design flow with open-source tools: the schematic (xschem) is simulated (ngspice), the layout is drawn (klayout, magic) and verified by DRC (klayout, magic), extraction (magic, klayout), and LVS (klayout, netgen); parasitic extraction (magic, klayout-pex) feeds a back-annotated re-simulation, and after reliability checks the block is done.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 <aside class="notes">
-<p>For analog and mixed-signal designs, the flow is usually schematic-driven, as shown in <a href="#/fig-custom-flow" class="quarto-xref">Figure&nbsp;84</a>: the design is captured as a schematic (<code>xschem</code>) or netlist, checked by electrical rule checks, and simulated (<code>ngspice</code>, <code>vacask</code>). The layout is constructed manually (<code>klayout</code>, <code>magic</code>), verified by DRC (<code>klayout</code> or <code>magic</code>), and compared against the schematic (LVS with <code>klayout</code> or <code>netgen</code>). After LVS passes, parasitic extraction (<code>magic</code> or <code>klayout-pex</code>) delivers a netlist with layout parasitics, which is back-annotated into the schematic and re-simulated; after reliability checks, the block or IC is ready.</p>
+<p>For analog and mixed-signal designs, the flow is usually schematic-driven, as shown in <a href="#/fig-custom-flow" class="quarto-xref">Figure&nbsp;85</a>: the design is captured as a schematic (<code>xschem</code>) or netlist, checked by electrical rule checks, and simulated (<code>ngspice</code>, <code>vacask</code>). The layout is constructed manually (<code>klayout</code>, <code>magic</code>), verified by DRC (<code>klayout</code> or <code>magic</code>), and compared against the schematic (LVS with <code>klayout</code> or <code>netgen</code>). After LVS passes, parasitic extraction (<code>magic</code> or <code>klayout-pex</code>) delivers a netlist with layout parasitics, which is back-annotated into the schematic and re-simulated; after reliability checks, the block or IC is ready.</p>
 Mixed-signal/custom design flow with open-source tools: the schematic (xschem) is simulated (ngspice), the layout is drawn (klayout, magic) and verified by DRC (klayout, magic), extraction (magic, klayout), and LVS (klayout, netgen); parasitic extraction (magic, klayout-pex) feeds a back-annotated re-simulation, and after reliability checks the block is done. Failing checks loop back to the layout or the schematic.
 <style type="text/css">
         span.MJX_Assistive_MathML {
