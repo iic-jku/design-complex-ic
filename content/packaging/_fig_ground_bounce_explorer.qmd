@@ -1,0 +1,472 @@
+::: {.content-hidden}
+Copyright (C) 2017-2026 Harald Pretl and co-authors (harald.pretl@jku.at)
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+:::
+
+::: {.content-visible when-format="html"}
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<style>
+/* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
+   Without a network they fall back to a serif. */
+@font-face { font-family: "Fig TeX Math"; font-style: italic; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff"); }
+@font-face { font-family: "Fig TeX Main"; font-style: normal; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff"); }
+/* Style and script sit outside the figure div, so that slides/_tools/check_numbers.py finds the figure number close to its label */
+/* a tint behind figure and caption sets the interactive figure apart from the text of the book; a translucent grey suits the light and the dark theme */
+#fig-ground-bounce-explorer { padding: 0.8em 1em 0.2em; border-radius: 0.4em; background: rgba(128, 128, 128, 0.08); }
+/* a slide shows the figure alone, and has no room to spare */
+.reveal #fig-ground-bounce-explorer { padding: 0; background: none; }
+#gbx-root { text-align: left; container-type: inline-size; }
+/* One column in the book: controls, plot, cross-section, readout. Two columns on a wide container (the slide). */
+#gbx-root .gbx-grid { display: grid; gap: 0.6em 1.2em; grid-template-columns: minmax(0, 1fr); align-items: start; }
+#gbx-root .gbx-col { display: contents; }
+#gbx-root .gbx-controls { order: 1; display: grid; grid-template-columns: max-content minmax(7em, 1fr) 5.5em; gap: 0.25em 0.8em; align-items: center; font-size: 0.9em; }
+#gbx-root .gbx-controls label { margin: 0; }
+#gbx-root .gbx-controls input[type=number] { padding: 0.1em 0.3em; font: inherit; width: 100%; box-sizing: border-box; }
+#gbx-root .gbx-buttons { order: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4em; font-size: 0.9em; }
+#gbx-root .gbx-buttons button { padding: 0.1em 0.6em; border: 1px solid #6c8ebf; border-radius: 0.3em; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+#gbx-root .gbx-buttons button[aria-pressed="true"] { background: #3c5f92; border-color: #3c5f92; color: #fff; }
+#gbx-root .gbx-buttons button:focus-visible { outline: 2px solid #6c8ebf; outline-offset: 2px; }
+#gbx-root .gbx-plot { order: 3; }
+#gbx-root .gbx-wires { order: 4; }
+#gbx-root .gbx-plot, #gbx-root .gbx-wires { overflow-x: auto; width: 100%; max-width: 640px; margin-inline: auto; }
+#gbx-root .gbx-plot svg, #gbx-root .gbx-wires svg { display: block; width: 100%; height: auto; min-width: 460px; }
+#gbx-root svg text { font-family: Arial, Helvetica, sans-serif; }
+#gbx-root .gbx-readout { order: 5; display: grid; grid-template-columns: fit-content(45%) minmax(0, 1fr); gap: 0.1em 0.8em; font-size: 0.9em; }
+#gbx-root .gbx-readout > span { padding: 0.1em 0; border-bottom: 1px solid rgba(128, 128, 128, 0.35); }
+/* the bounce on a scale up to the 1.2 V core supply */
+#gbx-root .gbx-meter { display: inline-block; width: 7em; height: 0.75em; margin-right: 0.5em; border: 1px solid rgba(128, 128, 128, 0.8); vertical-align: -0.05em; }
+#gbx-root .gbx-meter > span { display: block; height: 100%; background: #3c5f92; }
+#gbx-root .gbx-meter > span.gbx-bad, body.quarto-dark #gbx-root .gbx-meter > span.gbx-bad { background: currentColor; }
+#gbx-root .gbx-bad { color: #b04a46; }
+body.quarto-dark #gbx-root .gbx-meter > span { background: #8fb0e0; }
+body.quarto-dark #gbx-root .gbx-bad { color: #f08a80; }
+/* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, with an upright subscript */
+/* line-height 0: the TeX woff files declare almost no ascent and descent, so with 1 a symbol or its subscript would push its line apart */
+#gbx-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 0; }
+#gbx-root i + sub, #gbx-root .gbx-tm { font-family: "Fig TeX Main", serif; font-weight: normal; line-height: 0; }
+#gbx-root .gbx-tm { font-size: 1.1em; }
+/* Bootstrap's visually-hidden is missing in the reveal.js deck */
+#gbx-root .gbx-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@container (max-width: 575.98px) {
+  #gbx-root .gbx-controls { grid-template-columns: 1fr 5.5em; }
+  #gbx-root .gbx-controls label { grid-column: 1 / -1; margin-top: 0.3em; }
+}
+/* Wide container (the slide): controls and readout left, plot and cross-section right */
+@container (min-width: 960px) {
+  #gbx-root .gbx-grid { grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); }
+  #gbx-root .gbx-col { display: flex; flex-direction: column; gap: 0.6em; min-width: 0; }
+  #gbx-root .gbx-plot, #gbx-root .gbx-wires { max-width: none; }
+}
+.reveal #gbx-root { font-size: 17px; }
+.reveal #gbx-root i { font-style: italic; }   /* reset by reveal.js */
+.reveal #gbx-root input, .reveal #gbx-root button { font-size: 16px; }
+.reveal #gbx-root .gbx-col { gap: 0.3em; }
+.reveal #gbx-root .gbx-plot svg, .reveal #gbx-root .gbx-wires svg { min-width: 0; }
+</style>
+```
+
+::: {#fig-ground-bounce-explorer}
+
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<div id="gbx-root">
+<div class="gbx-grid">
+<div class="gbx-col"><div class="gbx-controls"></div><div class="gbx-buttons"></div><div class="gbx-readout"></div></div>
+<div class="gbx-col"><div class="gbx-plot"></div><div class="gbx-wires"></div></div>
+</div>
+<p class="gbx-live" aria-live="polite"></p>
+<noscript>This figure needs JavaScript.</noscript>
+</div>
+```
+
+Interactive supply bounce $V = L_\mathrm{eff}\,\Delta i/\Delta t$ of $N$ bond wires in a row by @eq-ind-round-wire and @eq-ind-mutual, starting with the two wires of @nte-bond-wire-inductance: (a) inductance against $N$ with its reference, (b) cross-section with the current in each wire.
+:::
+
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<script>
+(() => {
+  const root = document.getElementById("gbx-root");
+  // Wire radius (µm) and core supply (mV) of nte-bond-wire-inductance
+  const R = 12.5, VCORE = 1200, NMAX = 8;
+  const U = "\u202f", MINUS = "\u2212";   // a narrow no-break space before units, a real minus sign
+  const controls = [
+    {k: "n", label: "Number of wires <i>N</i>", name: "Number of wires N", unit: "wires", lo: 1, hi: NMAX, step: 1, v: 2},
+    {k: "d", label: "Spacing <i>d</i> (µm)", name: "Wire spacing d in µm", unit: "µm", lo: 50, hi: 1000, step: 10, v: 300},
+    {k: "l", label: "Length <i>l</i> (mm)", name: "Wire length l in mm", unit: "mm", lo: 0.5, hi: 5, step: 0.1, v: 2},
+    {k: "h", label: "Height above ground <i>h</i> (µm)", name: "Height h above the ground plane in µm", unit: "µm", lo: 100, hi: 1000, step: 10, v: 300},
+    {k: "di", label: `Current step <span class="gbx-tm">Δ</span><i>i</i> (mA)`, name: "Current step delta i in mA", unit: "mA", lo: 1, hi: 50, step: 1, v: 10},
+    {k: "dt", label: `Step time <span class="gbx-tm">Δ</span><i>t</i> (ps)`, name: "Step time delta t in ps", unit: "ps", lo: 10, hi: 1000, step: 10, v: 100}
+  ];
+  const state = Object.fromEntries(controls.map(c => [c.k, c.v]));
+  let alt = false;   // alternating supply and return wires
+  // Alternating needs a supply and a return wire, so N starts at 2 there
+  const lo = c => (c.k === "n" && alt ? 2 : c.lo);
+  // One rounding for slider values, typed values and every value the figure prints
+  const snap = (c, v) => Number((Math.round(Math.min(Math.max(v, lo(c)), c.hi) / c.step) * c.step).toFixed(1));
+  const fx = (v, d) => (Math.abs(v) < 0.5 * Math.pow(10, -d) ? 0 : v).toFixed(d).replace("-", MINUS);
+  const fL = v => fx(v, v < 0.0995 ? 3 : 2);
+  // A bounce in mV, below 1 mV in µV
+  const fV = v => (v < 0.995 ? `${fx(1000 * v, 0)}${U}µV` : `${fx(v, v < 9.95 ? 1 : 0)}${U}mV`);
+  // A share of the core supply in percent, two significant digits below 1 %
+  const fP = v => (v < 0.995 ? v.toPrecision(2) : fx(v, 1));
+  // The verdict follows the printed bounce, the share of the core supply the unrounded one, below 100 % without the verdict
+  const isOver = v => v >= 9.95 && Math.round(v) >= VCORE;
+  const share = v => { const t = fP(100 * v / VCORE); return !isOver(v) && Number(t) >= 100 ? "99.9" : t; };
+
+  // eq-ind-round-wire and eq-ind-mutual in nH/mm, lengths in µm
+  const selfL = h => 0.2 * Math.log(2 * h / R);
+  const mutL = (h, d) => 0.1 * Math.log(1 + (2 * h / d) ** 2);
+  // Gaussian elimination with partial pivoting, for at most eight wires
+  function solve(A, b) {
+    const n = b.length, M = A.map((row, i) => [...row, b[i]]);
+    for (let c = 0; c < n; c++) {
+      let p = c;
+      for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+      [M[c], M[p]] = [M[p], M[c]];
+      for (let r = c + 1; r < n; r++) { const f = M[r][c] / M[c][c]; for (let k = c; k <= n; k++) M[r][k] -= f * M[c][k]; }
+    }
+    const x = Array(n).fill(0);
+    for (let r = n - 1; r >= 0; r--) { let s = M[r][n]; for (let k = r + 1; k < n; k++) s -= M[r][k] * x[k]; x[r] = s / M[r][r]; }
+    return x;
+  }
+  const dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0);
+  // Inductance matrix of n wires in a row (nH): L on the diagonal, the mutual inductance at the distance |i - j| d elsewhere.
+  // Same direction: all wires see the same voltage, di/dt = Linv 1 V, so L_eff = 1 / (1' Linv 1) and the current divides as Linv 1.
+  // Supply and return wires (indicators u and w): the supply wires share one voltage, the return wires another, and the currents add
+  // up to +1 and -1. With a = u' Linv u, b = u' Linv w, c = w' Linv w the supply droop is (b + c)/det and the ground bounce (a + b)/det
+  // per unit dI/dt, det = a c - b^2. Their sum is the loop inductance.
+  function matrix(p, n) {
+    return Array.from({length: n}, (_, i) => Array.from({length: n}, (_, j) => (i === j ? selfL(p.h) : mutL(p.h, Math.abs(i - j) * p.d)) * p.l));
+  }
+  function loop(M, u) {
+    const w = u.map(v => 1 - v), xu = solve(M, u), xw = solve(M, w);
+    const a = dot(u, xu), b = dot(u, xw), c = dot(w, xw), det = a * c - b * b, vd = (b + c) / det, vs = (a + b) / det;
+    return {Leff: vd + vs, cur: xu.map((v, i) => vd * v - vs * xw[i])};
+  }
+  // Mode 1: the wires in parallel against L/N. Mode 2: the alternating row against the same wires grouped, the supply wires
+  // (the first ceil(n/2)) on one side and the return wires on the other.
+  function model(p, n, alt) {
+    const L = selfL(p.h) * p.l, Lm = mutL(p.h, p.d) * p.l, M = matrix(p, n), nd = Math.ceil(n / 2);
+    if (!alt) {
+      const x = solve(M, Array(n).fill(1)), s = x.reduce((a, b) => a + b, 0);
+      return {L, Lm, Leff: 1 / s, ref: L / n, cur: x.map(v => v / s)};
+    }
+    const r = loop(M, M.map((_, i) => (i % 2 === 0 ? 1 : 0)));
+    return {L, Lm, Leff: r.Leff, ref: loop(M, M.map((_, i) => (i < nd ? 1 : 0))).Leff, cur: r.cur};
+  }
+  // Share of each wire in the current of its group in percent (the supply and the return wires each carry the whole step)
+  function shares(cur) {
+    const tot = g => cur.reduce((t, v, i) => t + (alt && i % 2 !== g ? 0 : Math.abs(v)), 0), t = [tot(0), tot(1)];
+    return cur.map((v, i) => fx(100 * Math.abs(v) / t[alt ? i % 2 : 0], 1));
+  }
+
+  // SVG helpers
+  const BLUE = "#3c5f92", ORANGE = "#b35900", DARK = "#595959", GRID = "#e6e6e6", FS = 14, FT = 13;
+  const f1 = v => v.toFixed(1);
+  const line = (xa, ya, xb, yb, col, w, dash) =>
+    `<line x1="${f1(xa)}" y1="${f1(ya)}" x2="${f1(xb)}" y2="${f1(yb)}" stroke="${col || "black"}" stroke-width="${w || 1}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  const poly = (pts, col, w, dash) =>
+    `<polyline points="${pts.map(q => f1(q[0]) + "," + f1(q[1])).join(" ")}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  // The white halo is a separate copy underneath, so it cannot paint over a subscript of the same label
+  const text = (x, y, s, anchor, col, size, halo) => {
+    const a = `x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor || "middle"}" font-size="${size || FS}"`;
+    return (halo ? `<text ${a} fill="none" stroke="white" stroke-width="4" stroke-linejoin="round">${s}</text>` : "") + `<text ${a} fill="${col || "black"}">${s}</text>`;
+  };
+  // Symbols in the TeX fonts of the book's equations (the @font-face rules above), 1.17 times the Arial text around them, which
+  // matches the x-heights. mi: an italic symbol, mr: upright math, sym: a symbol with an upright subscript, back on the baseline.
+  const TI = `font-family="'Fig TeX Math', serif" font-style="italic"`, TM = `font-family="'Fig TeX Main', serif"`;
+  const mi = s => `<tspan ${TI} font-size="117%">${s}</tspan>`, mr = s => `<tspan ${TM} font-size="117%">${s}</tspan>`;
+  const sym = (s, sub) => `${mi(s)}<tspan ${TM} dy="3" font-size="85%">${sub}</tspan><tspan dy="-3">\u200b</tspan>`;
+  const svg = (w, h, aria, desc, body) =>
+    `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}"><desc>${desc}</desc><rect x="0" y="0" width="${w}" height="${h}" fill="white"/>${body}</svg>`;
+  const DESC_PLOT = "The inductance of the connection in nH against the number of wires N from 1 to 8: a solid blue line with dots for the " +
+    "model with all mutual inductances, or for alternating supply and return wires, and a dashed gray line with dots for the same wires " +
+    "without coupling, or grouped. A dashed vertical line and two larger dots mark the selected N, with the values next to the dots.";
+  const DESC_WIRES = "Cross-section of the bond wires in a row at height h above the ground plane, not to scale, with the spacing d between " +
+    "neighbors. Above each wire a bar shows its current, with its share in percent, against a dashed line for an even split. With alternating " +
+    "wires, the supply wires are blue with a dot and the return wires orange with a cross, and each group has its own even-split line.";
+
+  // Label placer: candidates [preference, x, baseline, anchor, width] in viewBox units. Among the candidates whose box stays inside
+  // the frame, the one with the fewest obstacle points and boxes placed so far in it wins, then by preference. Widths allow for
+  // the TeX glyphs.
+  const boxOf = (x, b, a, w) => { const x0 = a === "end" ? x - w : a === "middle" ? x - w / 2 : x; return [x0 - 2, b - 13, x0 + w + 2, b + 5]; };
+  const hit = (u, v) => u[0] < v[2] && v[0] < u[2] && u[1] < v[3] && v[1] < u[3];
+  function place(cands, pts, boxes, fr) {
+    let best = null, bestCost = Infinity;
+    for (const cd of cands) {
+      const bx = boxOf(cd[1], cd[2], cd[3], cd[4]);
+      if (bx[0] < fr[0] || bx[2] > fr[2] || bx[1] < fr[1] || bx[3] > fr[3]) continue;
+      const cost = 1e4 * (pts.filter(p => p[0] > bx[0] && p[0] < bx[2] && p[1] > bx[1] && p[1] < bx[3]).length + boxes.filter(o => hit(bx, o)).length) + cd[0];
+      if (cost < bestCost) { best = cd; bestCost = cost; }
+    }
+    best = best || cands[0];
+    boxes.push(boxOf(best[1], best[2], best[3], best[4]));
+    return best;
+  }
+  // Points along a polyline, at most 3 units apart
+  const track = (ps, out) => {
+    for (let i = 1; i < ps.length; i++) {
+      const [a, b] = [ps[i - 1], ps[i]], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 3));
+      for (let k = 0; k <= n; k++) out.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]);
+    }
+    return ps;
+  };
+
+  // y axis from 0 with at most six steps. While a slider is dragged it keeps its range and only widens, with 50 % headroom, when a
+  // curve leaves it. A released slider, a committed number box or a mode change fits it to the curves again.
+  let axis = null;
+  const nice = v => {
+    const step = [0.05, 0.1, 0.2, 0.5, 1, 2, 5].find(s => Math.ceil(v / s - 1e-9) <= 6) || 10;
+    return {hi: Math.ceil(v / step - 1e-9) * step, step};
+  };
+  function fit(vmax, hold) {
+    const want = 1.06 * vmax;
+    if (!hold || !axis) axis = nice(want);
+    else if (want > axis.hi) axis = nice(1.5 * want);
+    return axis;
+  }
+
+  function drawPlot(curves, n, hold) {
+    const W = 620, H = 262, X0 = 58, X1 = 606, Y0 = 34, Y1 = 220;
+    const ns = curves.map((c, i) => i).filter(i => curves[i]);
+    const ax = fit(Math.max(...ns.map(i => Math.max(curves[i].Leff, curves[i].ref))), hold);
+    // Zero sits 14 units above the bottom of the frame, which leaves room for a value below a dot near zero
+    const Z = Y1 - 14, xn = v => X0 + (v - 0.6) / 7.8 * (X1 - X0), yv = v => Z - v / ax.hi * (Z - Y0);
+    const dec = ax.step < 0.1 ? 2 : ax.step < 1 ? 1 : 0;
+    const name = alt ? sym("L", "loop") : sym("L", "eff");
+    let s = text(4, 18, `(a) ${alt ? "loop" : "effective"} inductance ${name} (nH)`, "start", "black", FS);
+    for (let k = 0; k * ax.step <= ax.hi + 1e-9; k++) {
+      const v = k * ax.step;
+      s += line(X0, yv(v), X1, yv(v), v === 0 ? "#a6a6a6" : GRID) + text(X0 - 7, yv(v) + 4.5, fx(v, dec), "end", "black", FT);   // zero sits above the frame
+    }
+    for (let i = 1; i <= NMAX; i++) s += line(xn(i), Y0, xn(i), Y1, GRID) + line(xn(i), Y1, xn(i), Y1 + 4) + text(xn(i), Y1 + 19, String(i), "middle", "black", FT);
+    s += text((X0 + X1) / 2, H - 6, `number of wires ${mi("N")}`, "middle", "black", FS);
+    s += `<rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}" fill="none" stroke="black"/>`;
+    const pts = [], boxes = [];
+    const cm = ns.map(i => [xn(i), yv(curves[i].Leff)]), cr = ns.map(i => [xn(i), yv(curves[i].ref)]);
+    s += poly(track(cr, pts), DARK, 1.6, "6 4") + poly(track(cm, pts), BLUE, 2.4);
+    for (const [x, y] of cr) { s += `<circle cx="${f1(x)}" cy="${f1(y)}" r="3" fill="${DARK}"/>`; boxes.push([x - 3, y - 3, x + 3, y + 3]); }
+    for (const [x, y] of cm) { s += `<circle cx="${f1(x)}" cy="${f1(y)}" r="3.5" fill="${BLUE}"/>`; boxes.push([x - 3.5, y - 3.5, x + 3.5, y + 3.5]); }
+    // The selected N: a dashed line, larger dots, and the values next to the dots
+    const c = curves[n], x = xn(n), ym = yv(c.Leff), yr = yv(c.ref), same = fL(c.Leff) === fL(c.ref);
+    s += line(x, Y0, x, Y1, DARK, 1.2, "4 3");
+    track([[x, Y0], [x, Y1]], pts);
+    s += `<circle cx="${f1(x)}" cy="${f1(yr)}" r="5" fill="${DARK}" stroke="white" stroke-width="1.5"/>`;
+    s += `<circle cx="${f1(x)}" cy="${f1(ym)}" r="5.5" fill="${BLUE}" stroke="white" stroke-width="1.5"/>`;
+    for (const y of [ym, yr]) boxes.push([x - 6, y - 6, x + 6, y + 6]);
+    const fr = [X0 + 2, Y0 + 2, X1 - 2, Y1 - 2];
+    // The values: each beside its own dot, the upper one at or above it and the lower one at or below it, on either side of the
+    // dashed line. Only if no such pair is free, a stack beside the line in the order of the dots, kept off the level of the other dot.
+    const vals = [[ym, fL(c.Leff), BLUE]].concat(same ? [] : [[yr, fL(c.ref), DARK]]).sort((a, b) => a[0] - b[0]);
+    const clash = q => pts.filter(p => p[0] > q[0] && p[0] < q[2] && p[1] > q[1] && p[1] < q[3]).length + boxes.filter(o => hit(q, o)).length;
+    const inside = q => q[0] >= fr[0] && q[2] <= fr[2] && q[1] >= fr[1] && q[3] <= fr[3];
+    const cand = (v, i, dys) => {
+      const out = [];
+      for (const side of [1, -1]) for (const dx of [9, 16, 22]) for (const dy of dys) {
+        const b = v[0] + 5 + dy, q = boxOf(x + side * dx, b, side > 0 ? "start" : "end", 7.6 * (v[1].length + 3));
+        if (inside(q) && !clash(q)) out.push({i, side, dx, b, q, cost: Math.abs(dy) + dx + (side > 0 ? 0 : 5)});
+      }
+      return out;
+    };
+    let pick = null;
+    const c0 = cand(vals[0], 0, vals.length > 1 ? [0, -5, -10, -15, -20] : [0, -5, 5, -10, 10, -15, 15, -20, 20]), c1 = vals.length > 1 ? cand(vals[1], 1, [0, 5, 10, 15, 20]) : [null];
+    for (const a of c0) for (const b of c1) {
+      if (b && hit(a.q, b.q)) continue;
+      const cost = a.cost + (b ? b.cost : 0);
+      if (!pick || cost < pick.cost) pick = {cost, list: b ? [a, b] : [a]};
+    }
+    if (!pick) {
+      const b0 = vals.map(v => v[0] + 5);
+      if (b0.length === 2 && b0[1] - b0[0] < 17) { const mid = (b0[0] + b0[1]) / 2; b0[0] = mid - 8.5; b0[1] = mid + 8.5; }
+      for (const side of [1, -1]) for (const dx of [9, 24, 44]) for (const dy of [0, -8, 8, -16, 16, -26, 26, -38, 38, -52, 52]) {
+        const list = vals.map((v, i) => ({i, side, dx, b: b0[i] + dy, q: boxOf(x + side * dx, b0[i] + dy, side > 0 ? "start" : "end", 7.6 * (v[1].length + 3))}));
+        if (list.some(e => !inside(e.q))) continue;
+        const level = list.some(e => vals.length > 1 && Math.abs(e.b - vals[1 - e.i][0] - 5) < 9);
+        const cost = 1e4 * list.reduce((t, e) => t + clash(e.q), 0) + Math.abs(dy) + dx + (side > 0 ? 0 : 5) + (level ? 200 : 0);
+        if (!pick || cost < pick.cost) pick = {cost, list};
+      }
+    }
+    for (const e of pick ? pick.list : []) {
+      boxes.push(e.q);
+      s += text(x + e.side * e.dx, e.b, `${vals[e.i][1]}${U}nH`, e.side > 0 ? "start" : "end", vals[e.i][2], FS, true);
+    }
+    // Curve labels along their curves: the upper one above it, the lower one below it
+    const along = (cv, w, up, pref) => {
+      const c2 = [];
+      for (let t = ns[0] + 0.15; t <= NMAX - 0.15; t += 0.05) {
+        const i = Math.floor(t), f = t - i, y = (1 - f) * yv(cv(i)) + f * yv(cv(Math.min(i + 1, NMAX)));
+        [[-9, 21], [-22, 34], [-35, 47]].forEach(([a, b], k) => c2.push([Math.abs(t - pref) + 3 * k, xn(t), y + (up ? a : b), "middle", w],
+          [40 + Math.abs(t - pref) + 3 * k, xn(t), y + (up ? b : a), "middle", w]));
+      }
+      return place(c2, pts, boxes, fr);
+    };
+    const refLab = alt ? "grouped" : `no coupling, ${mi("L")}${mr("/")}${mi("N")}`, wRef = alt ? 58 : 122;
+    const la = along(i => curves[i].Leff, alt ? 72 : 92, !alt, alt ? 6 : 3), lb = along(i => curves[i].ref, wRef, alt, alt ? 3 : 6);
+    s += text(la[1], la[2], alt ? "alternating" : "with coupling", la[3], BLUE, FS, true) + text(lb[1], lb[2], refLab, lb[3], DARK, FS, true);
+    const aria = `${alt ? "Loop" : "Effective"} inductance against the number of wires. At N = ${n}: ${fL(c.Leff)} nH ${alt ? "alternating" : "with coupling"}, ` +
+      `${fL(c.ref)} nH ${alt ? "grouped" : "without coupling"}.`;
+    return svg(W, H, aria, DESC_PLOT, s);
+  }
+
+  // Cross-section, not to scale: the wires on a fixed pitch at a fixed height, bars on top for the current of each wire
+  function drawWires(n, sh, cur) {
+    const W = 620, H = 196, WY = 116, PY = 166, RW = 7, EQ = 26, BMAX = 62, CX = 350;
+    const P = n > 1 ? Math.min(80, 440 / (n - 1)) : 0, xs = Array.from({length: n}, (_, i) => CX + (i - (n - 1) / 2) * P);
+    let s = text(4, 18, `(b) cross-section, share of the ${alt ? "group's " : ""}current`, "start", "black", FS);
+    // Key: the supply wires carry the current out of the page (dot), the return wires into it (cross)
+    const wire = (x, y, ret, r) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${ret ? ORANGE : BLUE}"/>` + (ret
+      ? line(x - 0.5 * r, y - 0.5 * r, x + 0.5 * r, y + 0.5 * r, "white", 1.6) + line(x - 0.5 * r, y + 0.5 * r, x + 0.5 * r, y - 0.5 * r, "white", 1.6)
+      : `<circle cx="${f1(x)}" cy="${f1(y)}" r="${0.3 * r}" fill="white"/>`);
+    if (alt) s += wire(470, 13, false, 6) + text(481, 18, sym("V", "DD"), "start") + wire(545, 13, true, 6) + text(556, 18, sym("V", "SS"), "start");
+    else s += wire(545, 13, false, 6) + text(556, 18, sym("V", "DD"), "start");
+    // Ground plane
+    s += `<rect x="16" y="${PY}" width="588" height="8" fill="#d9d9d9"/>` + line(16, PY, 604, PY, "black", 1.2);
+    s += text(604, PY + 24, alt ? "ground plane, no net current" : "ground plane, return current", "end", DARK, FT);
+    // Height h at the first wire, spacing d between the first two
+    const x0 = xs[0], hx = x0 - 20;
+    s += line(x0 - 24, WY, x0 - RW - 2, WY, DARK, 0.8) + arr(hx, PY - 1, hx, WY + 1) + text(hx - 6, (WY + PY) / 2 + 6, mi("h"), "end");
+    if (n > 1) {
+      const yd = WY + 22;
+      s += line(x0, WY + RW + 2, x0, yd + 4, DARK, 0.8) + line(xs[1], WY + RW + 2, xs[1], yd + 4, DARK, 0.8) + arr(x0 + 1, yd, xs[1] - 1, yd) + text((x0 + xs[1]) / 2, yd + 17, mi("d"));
+    }
+    // Bars by the current of each wire as a share of the step, the even split of the supply group (1/N_D) EQ units high. In mode 2
+    // the return group has its own even-split line, which a group of one wire does not need. The shares sit in one row above.
+    const base = WY - RW - 4, nd = alt ? Math.ceil(n / 2) : n, nr = n - nd, S = EQ * nd;
+    const bh = xs.map((_, i) => Math.min(BMAX, S * Math.abs(cur[i]))), lv = [EQ, nr ? EQ * nd / nr : EQ];
+    const row = base - Math.max(lv[0] + 4, (nr > 1 ? lv[1] : 0) + 4, ...bh) - 6;
+    const one = !alt || nd === nr, grpLine = (g, col) => {
+      const gx = xs.filter((_, i) => one || i % 2 === g);
+      return line(gx[0] - 14, base - lv[g], gx[gx.length - 1] + 14, base - lv[g], col, 1.2, "4 3");
+    };
+    if (nd > 1) s += text(x0 - 18, base - EQ + 4.5, "even split", "end", DARK, FT);
+    if (one) s += nd > 1 ? grpLine(0, DARK) : "";
+    else s += (nd > 1 ? grpLine(0, BLUE) : "") + (nr > 1 ? grpLine(1, ORANGE) : "");
+    xs.forEach((x, i) => {
+      const ret = alt && i % 2 === 1, col = ret ? ORANGE : BLUE;
+      s += `<rect x="${f1(x - 7)}" y="${f1(base - bh[i])}" width="14" height="${f1(bh[i])}" fill="${col}"/>` + text(x, row, `${sh[i]}${U}%`, "middle", col, FT);
+      s += wire(x, WY, ret, RW);
+    });
+    const aria = `Cross-section of ${n} wires${alt ? ", alternating supply and return" : " in parallel"}, share of the ${alt ? "group's " : ""}current ` +
+      `from left to right: ${sh.join(", ")} percent.`;
+    return svg(W, H, aria, DESC_WIRES, s);
+  }
+  // A dimension line with arrowheads at both ends
+  function arr(xa, ya, xb, yb) {
+    const L = Math.hypot(xb - xa, yb - ya), ux = (xb - xa) / L, uy = (yb - ya) / L;
+    const head = (x, y, d) => {
+      const bx = x - d * 6 * ux, by = y - d * 6 * uy;
+      return `<polygon points="${f1(x)},${f1(y)} ${f1(bx - 3 * uy)},${f1(by + 3 * ux)} ${f1(bx + 3 * uy)},${f1(by - 3 * ux)}" fill="${DARK}"/>`;
+    };
+    return line(xa + 5 * ux, ya + 5 * uy, xb - 5 * ux, yb - 5 * uy, DARK, 1) + head(xb, yb, 1) + head(xa, ya, -1);
+  }
+
+  function readout(m, n, bounce) {
+    const L = "<i>L</i>", d = `<span class="gbx-tm">Δ</span>`, vss = "<i>V</i><sub>SS</sub>";
+    const perc = 100 * bounce / VCORE, over = isOver(bounce);
+    const meter = `<span class="gbx-meter" aria-hidden="true"><span class="${over ? "gbx-bad" : ""}" style="width: ${f1(Math.min(100, perc))}%"></span></span>`;
+    const rows = [
+      alt ? ["Return current", `in the ${vss} wires instead of the ground plane`]
+        : ["One wire", `${L}′ = ${fL(m.L / state.l)}${U}nH/mm, ${L} = ${fL(m.L)}${U}nH, bounce ${fV(1000 * m.L * state.di / state.dt)}`],
+      ["Neighbors at <i>d</i>", `${L}<sub>m</sub> = ${fL(m.Lm)}${U}nH, <i>k</i> = ${fx(m.Lm / m.L, 2)}`]
+    ];
+    if (!alt) {
+      rows.push([n === 1 ? "<i>N</i> = 1" : `<i>N</i> = ${n} in parallel`, `${L}<sub>eff</sub> = ${fL(m.Leff)}${U}nH, no coupling ${fL(m.ref)}${U}nH`]);
+      rows.push(["Against one wire", n === 1 ? "the same wire" : `lower by a factor of ${fx(m.L / m.Leff, 2)}, ideal ${n}`]);
+    } else {
+      rows.push([`<i>N</i> = ${n}: ${Math.ceil(n / 2)} supply, ${Math.floor(n / 2)} return`, `${L}<sub>loop</sub> = ${fL(m.Leff)}${U}nH, grouped ${fL(m.ref)}${U}nH`]);
+      rows.push(["Alternating against grouped", n === 2 ? "the same for two wires" : `${fx(100 * (1 - m.Leff / m.ref), 0)}${U}% lower`]);
+    }
+    rows.push([`Bounce ${L}<sub>${alt ? "loop" : "eff"}</sub>${d}<i>i</i><span class="gbx-tm">/</span>${d}<i>t</i>`,
+      `${meter}${fV(bounce)}, ${share(bounce)}${U}% of the 1.2${U}V core supply` +
+      (over ? ` <span class="gbx-bad">(at or above the supply: a collapsed supply cannot deliver the assumed current step)</span>` : "")]);
+    return rows.map(([k, v]) => `<span>${k}</span><span>${v}</span>`).join("");
+  }
+
+  // The range input and the number input of a parameter mirror each other through the state
+  const box = root.querySelector(".gbx-controls"), btns = root.querySelector(".gbx-buttons");
+  box.innerHTML = controls.map(c => {
+    const attr = `data-k="${c.k}" min="${c.lo}" max="${c.hi}" step="${c.step}" value="${c.v}" aria-label="${c.name}"`;
+    return `<label for="gbx-${c.k}">${c.label}</label><input type="range" class="form-range" id="gbx-${c.k}" ${attr}>` +
+      `<input type="number" class="form-control form-control-sm" ${attr}>`;
+  }).join("");
+  btns.innerHTML = `<span id="gbx-mode">Wire currents:</span><span role="group" aria-labelledby="gbx-mode">` +
+    `<button type="button" data-alt="0" aria-pressed="true">same direction</button> ` +
+    `<button type="button" data-alt="1" aria-pressed="false">alternating <i>V</i><sub>DD</sub>, <i>V</i><sub>SS</sub></button></span>`;
+  const input = (k, type) => box.querySelector(`input[type=${type}][data-k="${k}"]`);
+  function update(ev) {
+    const src = ev && ev.target, c = src && src.dataset && controls.find(q => q.k === src.dataset.k);
+    if (c) {
+      if (!Number.isFinite(parseFloat(src.value))) return;
+      state[c.k] = snap(c, parseFloat(src.value));
+      input(c.k, src.type === "range" ? "number" : "range").value = state[c.k];
+    }
+    for (const q of controls) input(q.k, "range").setAttribute("aria-valuetext", `${fx(state[q.k], q.step < 1 ? 1 : 0)} ${state[q.k] === 1 && q.k === "n" ? "wire" : q.unit}`);
+    const n = state.n, curves = Array.from({length: NMAX + 1}, (_, i) => (i >= (alt ? 2 : 1) ? model(state, i, alt) : null));
+    const m = curves[n], sh = shares(m.cur), bounce = 1000 * m.Leff * state.di / state.dt;   // nH mA/ps = V
+    root.querySelector(".gbx-plot").innerHTML = drawPlot(curves, n, !!ev && ev.type === "input");
+    root.querySelector(".gbx-wires").innerHTML = drawWires(n, sh, m.cur);
+    root.querySelector(".gbx-readout").innerHTML = readout(m, n, bounce);
+    root.querySelector(".gbx-live").textContent = `${n} ${n === 1 ? "wire" : alt ? "wires alternating" : "wires in parallel"}: ${alt ? "loop" : "effective"} inductance ` +
+      `${fL(m.Leff)} nH, ${fL(m.ref)} nH ${alt ? "grouped" : "without coupling"}, bounce ${fV(bounce)}, ${share(bounce)} percent of 1.2 V. ` +
+      `Share of the ${alt ? "group's " : ""}current from left to right: ${sh.join(", ")} percent.`;
+  }
+  box.addEventListener("input", update);
+  // A released slider or a committed number box ends the hold of the axis
+  box.addEventListener("change", ev => {
+    if (ev.target.type === "number") ev.target.value = state[ev.target.dataset.k];
+    update();
+  });
+  btns.addEventListener("click", ev => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    alt = b.dataset.alt === "1";
+    for (const o of btns.querySelectorAll("button")) o.setAttribute("aria-pressed", String(o === b));
+    const cn = controls[0];
+    for (const t of ["range", "number"]) input("n", t).min = lo(cn);
+    state.n = snap(cn, state.n);
+    input("n", "range").value = input("n", "number").value = state.n;
+    update();
+  });
+  // Keys that reveal.js uses stay with the inputs, which handle them, and Space and Enter stay with the buttons
+  const NAV = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " ", "Enter"];
+  root.addEventListener("keydown", ev => {
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    if (ev.target.tagName === "INPUT" && NAV.includes(ev.key)) ev.stopPropagation();
+    else if (ev.target.tagName === "BUTTON" && (ev.key === " " || ev.key === "Enter")) ev.stopPropagation();
+  });
+  update();
+})();
+</script>
+```
+
+::: {.content-hidden when-format="revealjs"}
+The sliders set the number $N$ of bond wires in a row, their spacing $d$, length $l$, and height $h$ above the ground plane, and the current step $\Delta i$ within $\Delta t$. The wire radius is fixed at $r = 12.5\,\mu\text{m}$. The figure starts with the two wires of @nte-bond-wire-inductance, and $N = 1$ gives its single wire.
+
+Each wire has the self-inductance $L = L' l$ of @eq-ind-round-wire, and each pair of wires the mutual inductance $L_\mathrm{m}' l$ of @eq-ind-mutual at its distance ($d$, $2d$, and so on). Like these equations, the model assumes straight, parallel wires at the same height and neglects resistance. Real bond wires fan out toward the package, so their spacing grows along the wire. Wires in parallel see the same voltage, so with the inductance matrix $\mathbf{L}$ (self-inductances on the diagonal, mutual inductances elsewhere) the effective inductance is $L_\mathrm{eff} = 1/(\mathbf{1}^\mathrm{T} \mathbf{L}^{-1} \mathbf{1})$, which gives the $(L + L_\mathrm{m})/2$ of @nte-bond-wire-inductance for two wires. The current divides as $\mathbf{L}^{-1} \mathbf{1}$: the edge wires carry more than the middle ones, since a middle wire couples to neighbors on both sides.
+
+Panel (a) shows $L_\mathrm{eff}$ (blue) and $L/N$ without coupling (gray, dashed) for $N$ from 1 to 8, with the selected $N$ marked. Panel (b) is a cross-section, not to scale, with the current out of the page (dot) and a bar for the current of each wire, labeled with its share, against the dashed level of an even split. The readout gives $L'$, $L$, and the bounce of a single wire, $L_\mathrm{m}$ and $k = L_\mathrm{m}/L$ of neighboring wires, $L_\mathrm{eff}$, and the bounce $V = L_\mathrm{eff} \, \Delta i/\Delta t$ against the 1.2 V core supply of @nte-bond-wire-inductance. A bounce of 1.2 V or more is marked, since the collapsed supply could not deliver the assumed current step.
+
+The two modes have different return paths. In the first, the return current flows in the ground plane, which @eq-ind-round-wire includes in $L$. The second button makes every other wire a return wire ($\VSS$, orange, cross: current into the page) between the supply wires ($\VDD$, blue), so the return current flows in the $\VSS$ wires and the ground plane carries no net current. Panel (a) then shows the loop inductance $L_\mathrm{loop}$, whose voltage is the droop of $\VDD$ plus the bounce of $\VSS$, for this alternating row (blue) and for the same wires grouped, with all supply wires on one side and all return wires on the other (gray, dashed). For two wires both are $2 (L - L_\mathrm{m})$. In the alternating row, the opposite currents of neighbors subtract their mutual inductance, the advantage described in the subsection on mutual inductance below, and the edge wires carry less current than their neighbors. The bars share one scale, with an even-split level per group.
+:::
+:::
+
+::: {.content-hidden when-format="html"}
+::: {#fig-ground-bounce-explorer}
+The interactive version of this figure is part of the HTML version of this book: <https://iic-jku.github.io/design-complex-ic/dcic.html#fig-ground-bounce-explorer>.
+
+Interactive supply bounce of $N$ bond wires in a row by @eq-ind-round-wire and @eq-ind-mutual, with sliders for the number of wires, their spacing, length, and height, and the current step, and a switch for alternating supply and return wires.
+:::
+:::
