@@ -478,7 +478,7 @@
   },
   "fig-gantt": {
    "chapter": 12,
-   "number": "92",
+   "number": "93",
    "type": "fig"
   },
   "fig-ggnmos": {
@@ -514,6 +514,11 @@
   "fig-impl-choices": {
    "chapter": 8,
    "number": "73",
+   "type": "fig"
+  },
+  "fig-integration-explorer": {
+   "chapter": 11,
+   "number": "91",
    "type": "fig"
   },
   "fig-jtag": {
@@ -813,7 +818,7 @@
   },
   "fig-wbs": {
    "chapter": 12,
-   "number": "91",
+   "number": "92",
    "type": "fig"
   },
   "fig-wdep-phis": {
