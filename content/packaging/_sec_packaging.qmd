@@ -204,6 +204,10 @@ Instead of halving the inductance to $0.77\,\text{nH}$, the second bond wire red
 
 Where a single connection to the chip would sustain a prohibitively large transient voltage drop ($V = L \, di/dt$), multiple pads, bond wires, and package pins are used in parallel: $N$ parallel connections reduce the effective inductance by roughly $N$ (somewhat less due to the mutual coupling between the parallel wires). This is standard practice for power supplies and high-current outputs.
 
+@fig-ground-bounce-explorer extends @nte-bond-wire-inductance to up to eight bond wires in a row. It computes the effective inductance from the self- and mutual inductances of all wires, shows how the current divides among them, and, with alternating supply and return wires, how the mutual coupling turns into an advantage.
+
+{{< include /content/packaging/_fig_ground_bounce_explorer.qmd >}}
+
 ### Exposed Paddle and Down-Bonds
 
 Some packages contain a metal plane (the paddle) to which the die is attached with conductive epoxy. Such packages avoid long, narrow traces in the ground connection: the ground pads are "**down-bonded**" directly to the paddle, minimizing the inductance, and the paddle is soldered to the board ground. Sometimes the paddle has to be plated in the areas where a down-bond lands, adding cost.

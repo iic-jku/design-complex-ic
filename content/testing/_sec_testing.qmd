@@ -187,4 +187,8 @@ During product qualification, the $C_\mathrm{p}$/$C_\mathrm{pk}$ values are eval
 
 {{< include /content/testing/_fig_cpk.qmd >}}
 
+In @fig-cpk-explorer, the mean, the standard deviation, and the limits can be varied. For a normal distribution, the figure also gives the fraction of parts outside the limits, and it draws random samples of 30 to 1000 parts to show how much $C_\mathrm{pk}$ estimated from a sample scatters around the value of the process.
+
+{{< include /content/testing/_fig_cpk_explorer.qmd >}}
+
 The advantage of using the $C_\mathrm{p}$/$C_\mathrm{pk}$ analysis is that it provides a *quantitative* measure of both the process spread and the centering of the distribution relative to the specification limits. This helps in automatically identifying whether the process is capable of consistently producing parts within the desired specifications and whether any adjustments are needed to improve yield and quality with just two numbers: $C_\mathrm{p}$ and $C_\mathrm{pk}$. Manual inspection of the distribution alone may not reveal subtle misalignments or variations that could impact production quality and can be extremely time consuming and error prone.

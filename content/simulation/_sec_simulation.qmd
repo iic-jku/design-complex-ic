@@ -94,6 +94,10 @@ $$ {#eq-mna-result}
 {{< include /content/simulation/_fig_mna_circuit.qmd >}}
 :::
 
+@fig-mna-stamping builds @eq-mna-result the way a simulator does, one element stamp per step, and then solves it for element values you choose. Two variants of the circuit, one with a floating node and one with a loop of ideal voltage sources, end with a singular $\mathbf{G}$.
+
+{{< include /content/simulation/_fig_mna_stamping.qmd >}}
+
 ### Controlled Sources
 
 Voltage and current sources can also be controlled elements, like a voltage-controlled current source—such elements are needed, e.g., to model active devices like MOSFETs and BJTs:
@@ -151,6 +155,10 @@ A non-converging dc simulation can be a serious issue, which tends to get worse 
 - Floating small resistances are critical for convergence and should be avoided; for probing currents, a 0 V voltage source is a better choice than a small resistor.
 - Very-high-impedance nodes and strong nonlinearities (e.g., in diodes) may cause convergence issues. The simulator automatically places a conductance in parallel with such structures, controlled by the parameter `GMIN` (default $10^{-12}$, i.e., 1 TΩ)—which itself can cause accuracy issues, e.g., in sample-and-hold circuits.
 - Another method to achieve convergence is **source stepping**: slowly ramp the voltage and current sources from zero to their final values, using the result of each step as the starting point for the next (alternatively, `GMIN` stepping can be used).
+
+@fig-newton-raphson-explorer steps through the Newton-Raphson iteration for a diode in series with a resistor. Set the start guess that a `.nodeset` would provide, switch the junction limiting of SPICE on or off, and see how many iterations the convergence test with `RELTOL`, `VNTOL`, and `ABSTOL` needs.
+
+{{< include /content/simulation/_fig_newton_raphson_explorer.qmd >}}
 
 ## AC Simulation {#sec-simulation-ac}
 
@@ -230,6 +238,10 @@ If the time steps are small enough, the approximation of the differential operat
 - `BE`, `TR`, and `Gear2` are stable on stiff circuits, but `BE` shows strong artificial numerical damping (`TR` shows none, `Gear2` weak damping).
 
 Overall, `Gear2` is a robust choice for most circuits. Note that simulator defaults differ: `ngspice`, for example, uses `TR` by default, and switches to Gear integration with `.options method=gear` (the order is set by `maxord`).
+
+@fig-integration-explorer applies the four methods of @tbl-integration with a fixed time step to an RC circuit and to a lossless LC tank. The interactive figure shows at which step each method becomes unstable or rings on the RC circuit, and how much the oscillation of the tank grows or decays per period, with `FE` growing at any step. A table lists the error factor per step and the amplitude ratio per period.
+
+{{< include /content/simulation/_fig_integration_explorer.qmd >}}
 
 ### Using the Transient Simulation
 

@@ -1,0 +1,460 @@
+::: {.content-hidden}
+Copyright (C) 2017-2026 Harald Pretl and co-authors (harald.pretl@jku.at)
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+:::
+
+::: {.content-visible when-format="html"}
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<style>
+/* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
+   Without a network they fall back to a serif. */
+@font-face { font-family: "Fig TeX Math"; font-style: italic; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff"); }
+@font-face { font-family: "Fig TeX Main"; font-style: normal; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff"); }
+/* Style and script sit outside the figure div, so that slides/_tools/check_numbers.py finds the figure number close to its label */
+/* a tint behind figure and caption sets the interactive figure apart from the text of the book; a translucent grey suits the light and the dark theme */
+#fig-cpk-explorer { padding: 0.8em 1em 0.2em; border-radius: 0.4em; background: rgba(128, 128, 128, 0.08); }
+/* a slide shows the figure alone, and has no room to spare */
+.reveal #fig-cpk-explorer { padding: 0; background: none; }
+#cpk-root { text-align: left; container-type: inline-size; }
+/* Two columns, stacked in the book: sliders and presets above the distribution, the sample buttons right above the ppm plot */
+#cpk-root .cpk-grid { display: grid; gap: 0.6em 1.2em; grid-template-columns: minmax(0, 1fr); align-items: start; }
+#cpk-root .cpk-col { display: flex; flex-direction: column; gap: 0.6em; min-width: 0; }
+#cpk-root .cpk-dist { overflow-x: auto; width: 100%; max-width: 600px; margin-inline: auto; }
+#cpk-root .cpk-dist svg { min-width: 460px; }
+#cpk-root .cpk-ppm { overflow-x: auto; width: 100%; max-width: 560px; margin-inline: auto; }
+#cpk-root .cpk-ppm svg { min-width: 440px; }
+#cpk-root .cpk-sliders { display: grid; grid-template-columns: max-content minmax(7em, 1fr) 5.5em; gap: 0.25em 0.8em; align-items: center; font-size: 0.9em; }
+#cpk-root .cpk-sliders label { margin: 0; }
+#cpk-root .cpk-sliders input[type=number] { padding: 0.1em 0.3em; font: inherit; width: 100%; box-sizing: border-box; }
+#cpk-root .cpk-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3em 0.5em; font-size: 0.9em; }
+#cpk-root .cpk-presets { margin-top: 0.4em; }
+#cpk-root .cpk-buttons button { padding: 0.05em 0.6em; border: 1px solid #6c8ebf; border-radius: 0.3em; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+#cpk-root .cpk-buttons button[aria-pressed="true"] { background: #3c5f92; border-color: #3c5f92; color: #fff; }
+#cpk-root .cpk-buttons button:focus-visible { outline: 2px solid #6c8ebf; outline-offset: 2px; }
+#cpk-root .cpk-read { display: grid; grid-template-columns: fit-content(45%) minmax(0, 1fr); gap: 0.1em 0.8em; font-size: 0.9em; }
+#cpk-root .cpk-read > span { padding: 0.1em 0; border-bottom: 1px solid rgba(128, 128, 128, 0.35); }
+/* a narrow readout breaks between formulas, never inside one */
+#cpk-root .cpk-nw { white-space: nowrap; }
+#cpk-root .cpk-ok { color: #4a7a2c; }
+#cpk-root .cpk-bad { color: #b04a46; }
+body.quarto-dark #cpk-root .cpk-ok { color: #93c572; }
+body.quarto-dark #cpk-root .cpk-bad { color: #f08a80; }
+#cpk-root svg text { font-family: Arial, Helvetica, sans-serif; }
+/* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, with an upright subscript */
+/* line-height 0: the TeX woff files declare almost no ascent and descent, so with 1 a symbol or its subscript would push its line apart */
+#cpk-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 0; }
+#cpk-root i + sub, #cpk-root .cpk-tm { font-family: "Fig TeX Main", serif; font-weight: normal; line-height: 0; }
+#cpk-root .cpk-tm { font-size: 1.1em; }
+/* The bar of X-bar is drawn, since the TeX font declares almost no ascent and text-decoration: overline lands on its baseline */
+#cpk-root .cpk-ov { display: inline-block; position: relative; }
+#cpk-root .cpk-ov::after { content: ""; position: absolute; left: 0.2em; right: -0.05em; top: -0.8em; border-top: 0.07em solid currentColor; }
+/* the powers of ten of small ppm values must not push their row apart */
+#cpk-root .cpk-read sup { line-height: 0; }
+/* Bootstrap's visually-hidden is missing in the reveal.js deck */
+#cpk-root .cpk-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@container (max-width: 520px) {
+  #cpk-root .cpk-sliders { grid-template-columns: minmax(6em, 1fr) 5.5em; }
+  #cpk-root .cpk-sliders label { grid-column: 1 / -1; margin-top: 0.3em; }
+  /* each readout label above its value */
+  #cpk-root .cpk-read { grid-template-columns: minmax(0, 1fr); }
+  #cpk-root .cpk-read > span:nth-child(odd) { border-bottom: none; padding-bottom: 0; }
+  #cpk-root .cpk-read > span:nth-child(even) { padding-left: 1em; }
+}
+/* Wide container (the slide): the columns side by side, the distribution on top of its column, the readout under the ppm plot */
+@container (min-width: 960px) {
+  #cpk-root .cpk-grid { grid-template-columns: minmax(0, 600fr) minmax(0, 560fr); }
+  #cpk-root .cpk-dist { order: -1; }
+  #cpk-root .cpk-dist, #cpk-root .cpk-ppm { max-width: none; }
+  #cpk-root .cpk-dist svg, #cpk-root .cpk-ppm svg { min-width: 0; }
+}
+.reveal #cpk-root { font-size: 18px; }
+.reveal #cpk-root i { font-style: italic; }   /* reset by reveal.js */
+.reveal #cpk-root input, .reveal #cpk-root button { font-size: 16px; }
+.reveal #cpk-root .cpk-col { gap: 0.3em; }
+.reveal #cpk-root .cpk-presets { margin-top: 0.25em; }
+/* the readout is the tallest part of the slide */
+.reveal #cpk-root .cpk-read { line-height: 1.15; }
+.reveal #cpk-root .cpk-read > span { padding: 0.05em 0; }
+</style>
+```
+
+::: {#fig-cpk-explorer}
+
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<div id="cpk-root">
+<div class="cpk-grid">
+<div class="cpk-col"><div class="cpk-ctrl"><div class="cpk-sliders"></div><div class="cpk-buttons cpk-presets"></div></div><div class="cpk-dist"></div><div class="cpk-buttons cpk-sample"></div></div>
+<div class="cpk-col"><div class="cpk-ppm"></div><div class="cpk-read"></div></div>
+</div>
+<p class="cpk-live" aria-live="polite"></p>
+<noscript>This figure needs JavaScript.</noscript>
+</div>
+```
+
+Interactive $C_\mathrm{p}$/$C_\mathrm{pk}$ analysis with the cases of @fig-cpk: (a) a normally distributed test parameter and a sample of it, (b) the parts outside one limit against its term of @eq-cpk, and $C_\mathrm{pk}$ of random samples.
+:::
+
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<script>
+(() => {
+  const root = document.getElementById("cpk-root");
+  const TH = "\u202f", MINUS = "\u2212";   // a narrow no-break space before units, a real minus sign
+  // Parameter in arbitrary units, the limits of fig-cpk at -6 and +6 and its cases (a) to (c) as presets
+  const controls = {
+    mu: {label: "Mean <i>μ</i>", name: "Mean", lo: -5, hi: 5, step: 0.05, d: 2},
+    sg: {label: "Standard deviation <i>σ</i>", name: "Standard deviation", lo: 0.5, hi: 4, step: 0.05, d: 2},
+    lsl: {label: "LSL", name: "Lower specification limit", lo: -9, hi: -1, step: 0.1, d: 1},
+    usl: {label: "USL", name: "Upper specification limit", lo: 1, hi: 9, step: 0.1, d: 1}
+  };
+  const PRESETS = {a: ["(a) centered", 0, 1], b: ["(b) off-center", 3, 1], c: ["(c) wide", 0, 3]};
+  // Sample sizes, histogram bins in units of sigma, draws kept per size
+  const SIZES = [30, 100, 1000], BIN = {30: 1, 100: 0.5, 1000: 0.25}, KEEP = 100;
+  const cur = {mu: 0, sg: 1, lsl: -6, usl: 6, n: 30};
+  // One rounding for slider values, typed values and the values the readout prints
+  const snap = (c, v) => Number((Math.round(Math.min(Math.max(v, c.lo), c.hi) / c.step) * c.step).toFixed(c.d));
+  const fx = (v, d) => (Math.abs(v) < 0.5 * Math.pow(10, -d) ? 0 : v).toFixed(d).replace("-", MINUS);
+
+  // erfc(x) with a relative error below 2e-13 for every x (checked against 40-digit values): 1 - erf(x) by its series of
+  // positive terms below 2, where erfc(x) > 4e-3 keeps the cancellation small, the continued fraction of erfc above
+  function erfc(x) {
+    if (x < 0) return 2 - erfc(-x);
+    if (x < 2) {
+      let t = x, s = x;
+      for (let n = 1; t > 1e-17 * s; n++) { t *= 2 * x * x / (2 * n + 1); s += t; }
+      return 1 - 2 / Math.sqrt(Math.PI) * Math.exp(-x * x) * s;
+    }
+    let f = x;
+    for (let k = 60; k >= 1; k--) f = x + k / 2 / f;
+    return Math.exp(-x * x) / Math.sqrt(Math.PI) / f;
+  }
+  const tail = z => 0.5 * erfc(z / Math.SQRT2);   // normal tail Q(z), the fraction beyond z standard deviations
+
+  // eq-cp and eq-cpk with the process values, and the parts outside each limit in ppm for a normal distribution
+  function proc(p) {
+    const cu = (p.usl - p.mu) / (3 * p.sg), cl = (p.mu - p.lsl) / (3 * p.sg);
+    const side = Math.abs((p.usl - p.mu) - (p.mu - p.lsl)) < 1e-9 ? "both" : cu < cl ? "USL" : "LSL";
+    return {cp: (p.usl - p.lsl) / (6 * p.sg), cu, cl, cpk: Math.min(cu, cl), below: 1e6 * tail(3 * cl), above: 1e6 * tail(3 * cu), side};
+  }
+  // ppm as printed, a value v with its last digit r: three significant digits, four from 1000 ppm on, each value rounded on its
+  // own (four digits keep the presets adding up, 22 750 + 22 750 = 45 500)
+  function rounded(x) {
+    if (!(x > 0)) return {v: 0, r: 0};
+    const sig = x >= 999.5 ? 4 : 3, v = Number(x.toPrecision(sig));
+    return {v, r: Math.pow(10, Math.floor(Math.log10(v)) - sig + 1)};
+  }
+  const ppms = c => [rounded(c.below), rounded(c.above), rounded(c.below + c.above)];
+  // Powers of ten below 0.01, digits grouped from 10 000 on
+  function ppm({v, r}, html) {
+    if (!(v > 0)) return "0";
+    if (v < 0.01) {
+      const e = Math.floor(Math.log10(v) + 1e-9), m = (v / Math.pow(10, e)).toFixed(Math.round(e - Math.log10(r))), x = String(e).replace("-", MINUS);
+      return html ? `${m}${TH}×${TH}10<sup>${x}</sup>` : `${m} times 10 to the ${x}`;
+    }
+    const t = v.toFixed(Math.max(0, Math.round(-Math.log10(r))));
+    return v >= 1e4 ? t.replace(/\B(?=(\d{3})+$)/g, TH) : t;
+  }
+
+  // Draw k takes its standard normal deviations z from mulberry32 seeded with k, by Box-Muller in pairs, so the same draw
+  // number always gives the same parts. A part is x = mu + sigma z, so a draw follows the process when a slider moves.
+  function deviations(k, n) {
+    let a = Math.imul(k, 0x9e3779b1) >>> 0;
+    const rnd = () => {
+      let t = a = (a + 0x6d2b79f5) | 0;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    const z = [];
+    while (z.length < n) { const r = Math.sqrt(-2 * Math.log(1 - rnd())), w = 2 * Math.PI * rnd(); z.push(r * Math.cos(w), r * Math.sin(w)); }
+    return z.slice(0, n);
+  }
+  const draws = [];
+  let last = null, next = 1;
+  function draw(count) {
+    for (let i = 0; i < count; i++) {
+      const k = next++, n = cur.n, z = deviations(k, n), m = z.reduce((s, v) => s + v, 0) / n;
+      last = {k, n, z, m, s: Math.sqrt(z.reduce((s, v) => s + (v - m) ** 2, 0) / n)};   // mean and sigma with 1/N as in the text
+      draws.push(last);
+      const same = draws.filter(d => d.n === n);
+      if (same.length > KEEP) draws.splice(draws.indexOf(same[0]), 1);
+    }
+  }
+  // X-bar, sigma, Cp and Cpk of a draw for the current process and limits
+  function sample(d, p) {
+    const xm = p.mu + p.sg * d.m, sd = p.sg * d.s;
+    return {xm, sd, cp: (p.usl - p.lsl) / (6 * sd), cpk: Math.min(p.usl - xm, xm - p.lsl) / (3 * sd)};
+  }
+
+  // SVG helpers
+  const BLUE = "#3c5f92", ORANGE = "#b35900", RED = "#c0504d", DARK = "#595959", GRAY = "#808080", GRID = "#e6e6e6", FS = 14, FT = 13;
+  const f1 = v => v.toFixed(1);
+  const line = (xa, ya, xb, yb, col, w, dash) =>
+    `<line x1="${f1(xa)}" y1="${f1(ya)}" x2="${f1(xb)}" y2="${f1(yb)}" stroke="${col || "black"}" stroke-width="${w || 1}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  const pts = ps => ps.map(q => f1(q[0]) + "," + f1(q[1])).join(" ");
+  // The white halo is a separate copy underneath, so it cannot paint over a subscript of the same label
+  const text = (x, y, s, anchor, col, size, halo) => {
+    const a = `x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor || "middle"}" font-size="${size || FS}"`;
+    return (halo ? `<text ${a} fill="none" stroke="white" stroke-width="4" stroke-linejoin="round">${s}</text>` : "") + `<text ${a} fill="${col || "black"}">${s}</text>`;
+  };
+  // Symbols in the TeX fonts of the book's equations (the @font-face rules above), 1.17 times the Arial text around them, which
+  // matches the x-heights. mi: an italic symbol, mr: upright math (digits, operators, USL, LSL), sym: a symbol with an upright
+  // subscript, back on the baseline afterwards.
+  const TI = `font-family="'Fig TeX Math', serif" font-style="italic"`, TM = `font-family="'Fig TeX Main', serif"`;
+  const mi = s => `<tspan ${TI} font-size="117%">${s}</tspan>`, mr = s => `<tspan ${TM} font-size="117%">${s}</tspan>`;
+  const sym = (s, sub) => `${mi(s)}<tspan ${TM} dy="3" font-size="85%">${sub}</tspan><tspan dy="-3">\u200b</tspan>`;
+  const svg = (w, h, aria, desc, body) =>
+    `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}" style="width: 100%; height: auto; display: block;"><desc>${desc}</desc>` +
+    `<rect x="0" y="0" width="${w}" height="${h}" fill="white"/>${body}</svg>`;
+  // Label placer: the first candidate [x, baseline, anchor, width] whose box stays inside the frame fr and clear of the
+  // obstacle points and of the boxes placed so far wins. If none does, the first one inside the frame and clear of the boxes.
+  const boxOf = (x, b, a, w) => { const x0 = a === "end" ? x - w : a === "middle" ? x - w / 2 : x; return [x0 - 2, b - 12, x0 + w + 2, b + 4]; };
+  const hit = (u, v) => u[0] < v[2] && v[0] < u[2] && u[1] < v[3] && v[1] < u[3];
+  function place(cands, obst, boxes, fr) {
+    const free = (c, strict) => {
+      const q = boxOf(...c);
+      return q[0] >= fr[0] && q[2] <= fr[2] && q[1] >= fr[1] && q[3] <= fr[3] && !boxes.some(o => hit(q, o)) &&
+        !(strict && obst.some(([x, y]) => x > q[0] && x < q[2] && y > q[1] && y < q[3]));
+    };
+    const ok = cands.find(c => free(c, true)) || cands.find(c => free(c, false)) || cands[0];
+    boxes.push(boxOf(...ok));
+    return ok;
+  }
+  const DESC_DIST = "A bell-shaped normal distribution of the test parameter, scaled to a peak of one, over an axis from minus 10 to 10, " +
+    "dashed vertical lines at the lower and upper specification limits, the tails beyond them filled red, a bar of six standard deviations " +
+    "centered on the mean near the bottom, and the histogram of the latest random sample in orange behind the curve.";
+  const DESC_PPM = "Top: the parts outside one limit in ppm on a logarithmic axis from 10 to the 6 down to 10 to the minus 12, a falling curve " +
+    "against the distance from the mean to the limit in units of three standard deviations from 0 to 3, a dot for each of the two limits, and " +
+    "dashed lines at 1.5 and 2. Bottom: three rows for samples of 30, 100 and 1000 parts with a dot at the Cpk of every draw, the latest " +
+    "in orange, and a vertical line at the Cpk of the process.";
+
+  function drawDist(p, c) {
+    const W = 600, H = 250, X0 = 36, X1 = 588, Y0 = 44, Y1 = 200, XL = -10, XR = 10, YMAX = 1.8;
+    const xs = x => X0 + (x - XL) / (XR - XL) * (X1 - X0);
+    // Histogram of the latest draw in units of the peak of the curve, so a large sample follows the curve, with bins of BIN sigma
+    // centered on the mean. The height axis is fixed, so the curve keeps its height, and the rare taller bar is cut off.
+    const h = BIN[last.n], cnt = new Map();
+    for (const z of last.z) { const j = Math.round(z / h); cnt.set(j, (cnt.get(j) || 0) + 1); }
+    const bars = [...cnt].map(([j, n]) => [j, n * Math.sqrt(2 * Math.PI) / (last.n * h)]);
+    const ys = y => Y1 - y / YMAX * (Y1 - Y0);
+    let s = `<defs><clipPath id="cpk-clip-a"><rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}"/></clipPath></defs>`;
+    s += text(4, 16, "(a) distribution and sample", "start");
+    s += line(W - 300, 11, W - 280, 11, BLUE, 2.2) + text(W - 274, 16, "normal distribution", "start", "black", FT);
+    s += `<rect x="${W - 136}" y="5" width="14" height="12" fill="${ORANGE}" fill-opacity="0.25" stroke="${ORANGE}"/>` +
+      text(W - 116, 16, `sample, ${mi("N")} = ${last.n}`, "start", "black", FT);
+    for (let x = XL; x <= XR; x += 2) s += line(xs(x), Y0, xs(x), Y1, GRID) + line(xs(x), Y1, xs(x), Y1 + 4) + text(xs(x), Y1 + 18, fx(x, 0), "middle", "black", FT);
+    s += text((X0 + X1) / 2, Y1 + 42, "test parameter (arbitrary units)");
+    s += `<text transform="translate(20 ${(Y0 + Y1) / 2}) rotate(-90)" text-anchor="middle" font-size="${FT}">relative frequency</text>`;
+    s += `<g clip-path="url(#cpk-clip-a)">`;
+    for (const [j, v] of bars) {
+      const xa = xs(p.mu + p.sg * (j - 0.5) * h), xb = xs(p.mu + p.sg * (j + 0.5) * h);
+      s += `<rect x="${f1(xa)}" y="${f1(ys(v))}" width="${f1(xb - xa)}" height="${f1(Y1 - ys(v))}" fill="${ORANGE}" fill-opacity="0.22" stroke="${ORANGE}"/>`;
+    }
+    const g = x => Math.exp(-((x - p.mu) ** 2) / (2 * p.sg * p.sg));
+    const curve = [];
+    for (let i = 0; i <= 500; i++) curve.push(XL + i * (XR - XL) / 500);
+    const tailPoly = (a, b) => {
+      const xx = [a, ...curve.filter(x => x > a && x < b), b];
+      return `<polygon points="${pts([[xs(a), Y1], ...xx.map(x => [xs(x), ys(g(x))]), [xs(b), Y1]])}" fill="${RED}" fill-opacity="0.45"/>`;
+    };
+    s += tailPoly(XL, p.lsl) + tailPoly(p.usl, XR);
+    s += `<polyline points="${pts(curve.map(x => [xs(x), ys(g(x))]))}" fill="none" stroke="${BLUE}" stroke-width="2.2" stroke-linejoin="round"/>`;
+    // The bar of 6 sigma around the mean, which eq-cp compares with USL - LSL
+    const yb = Y1 - 16, xa = xs(p.mu - 3 * p.sg), xm = xs(p.mu), xb = xs(p.mu + 3 * p.sg);
+    s += line(xa, yb, xb, yb, DARK, 1.6) + [xa, xm, xb].map(x => line(x, yb - 5, x, yb + 5, DARK, 1.6)).join("") + `</g>`;
+    // Limits: dashed lines, the names above the frame
+    const xl = xs(p.lsl), xu = xs(p.usl);
+    s += line(xl, Y0, xl, Y1, "black", 1.2, "6 4") + line(xu, Y0, xu, Y1, "black", 1.2, "6 4");
+    s += text(xl, Y0 - 7, "LSL", "middle", "black", FT) + text(xu, Y0 - 7, "USL", "middle", "black", FT);
+    // The label of the bar above its middle tick, or beside it where a limit line runs through
+    const obst = [];
+    for (let y = Y0; y <= Y1; y += 3) obst.push([xl, y], [xu, y]);
+    const L = place([0, 24, -24, 44, -44].map(dx => [xm + dx, yb - 9, "middle", 22]), obst, [], [X0, Y0, X1, Y1]);
+    s += text(L[0], L[1], `${mr("6")}${mi("σ")}`, "middle", DARK, FS, true);
+    s += `<rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}" fill="none" stroke="black"/>`;
+    const aria = `Normal distribution with mean ${fx(p.mu, 2)} and standard deviation ${fx(p.sg, 2)} between the limits ${fx(p.lsl, 1)} and ` +
+      `${fx(p.usl, 1)}, ${ppm(ppms(c)[2])} ppm outside, with the histogram of a sample of ${last.n} parts.`;
+    return svg(W, H, aria, DESC_DIST, s);
+  }
+
+  function drawPpm(p, c) {
+    const W = 560, H = 328, X0 = 76, X1 = 548, Y0 = 34, Y1 = 178, Y2 = 206, Y3 = 278, CMAX = 3, LTOP = 6, LBOT = -12;
+    const xc = v => X0 + Math.min(Math.max(v, 0), CMAX) / CMAX * (X1 - X0);
+    const yl = v => Y0 + (LTOP - Math.log10(v)) / (LTOP - LBOT) * (Y1 - Y0);
+    let s = `<defs><clipPath id="cpk-clip-b"><rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}"/></clipPath></defs>`;
+    s += text(4, 16, "(b) parts outside one limit (ppm), normal distribution", "start");
+    for (let e = LTOP; e >= LBOT; e -= 3) {
+      s += line(X0, yl(10 ** e), X1, yl(10 ** e), GRID);
+      s += text(X0 - 6, yl(10 ** e) + 4.5, e ? `10<tspan dy="-6" font-size="75%">${String(e).replace("-", MINUS)}</tspan>` : "1", "end", "black", FT);
+    }
+    for (let v = 0; v <= CMAX; v += 0.5) {
+      s += line(xc(v), Y0, xc(v), Y1, GRID) + line(xc(v), Y2, xc(v), Y3, GRID) + line(xc(v), Y3, xc(v), Y3 + 4);
+      s += text(xc(v), Y3 + 18, String(v), "middle", "black", FT);
+    }
+    s += text((X0 + X1) / 2, Y3 + 42, `${mr("(USL − ")}${mi("μ")}${mr(")/3")}${mi("σ")} and ${mr("(")}${mi("μ")}${mr(" − LSL)/3")}${mi("σ")}, the terms of ${sym("C", "pk")}`);
+    // 1e6 Q(3C): the parts beyond a limit at C times 3 sigma from the mean
+    const cv = [];
+    for (let i = 0; i <= 300; i++) cv.push([xc(i / 100), yl(1e6 * tail(3 * i / 100))]);
+    s += `<polyline clip-path="url(#cpk-clip-b)" points="${pts(cv)}" fill="none" stroke="${BLUE}" stroke-width="2.2" stroke-linejoin="round"/>`;
+    // The targets of the text, in both panels
+    const boxes = [], obst = [];
+    [[1.5, "accepted"], [2, "ideal"]].forEach(([v, name]) => {
+      s += line(xc(v), Y0, xc(v), Y1, GRAY, 1.2, "4 3") + line(xc(v), Y2, xc(v), Y3, GRAY, 1.2, "4 3") + text(xc(v) + 5, Y0 + 15, name, "start", DARK, FT, true);
+      boxes.push(boxOf(xc(v) + 5, Y0 + 15, "start", name.length * 7.2));
+      for (let y = Y0; y <= Y1; y += 3) obst.push([xc(v), y]);
+    });
+    // Points along the curve, at most 3 units apart, which the labels keep clear of
+    for (let i = 1; i < cv.length; i++) {
+      const [a, b] = [cv[i - 1], cv[i]], n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 3);
+      for (let k = 0; k < n; k++) obst.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]);
+    }
+    // The two limits on the curve, open where they lie beyond the axes, one label for both where they meet
+    const mk = [["LSL", c.cl, c.below], ["USL", c.cu, c.above]].map(([name, v, q]) => {
+      const off = v < 0 || v > CMAX || q < 10 ** LBOT;
+      return {name, off, x: xc(v), y: Math.min(Math.max(yl(Math.max(q, 1e-300)), Y0), Y1)};
+    });
+    for (const m of mk) {
+      s += `<circle cx="${f1(m.x)}" cy="${f1(m.y)}" r="4.5" fill="${m.off ? "white" : DARK}" stroke="${DARK}" stroke-width="1.6"/>`;
+      boxes.push([m.x - 6, m.y - 6, m.x + 6, m.y + 6]);
+    }
+    const near = Math.hypot(mk[0].x - mk[1].x, mk[0].y - mk[1].y) < 12;
+    const OFFS = [];
+    for (const dx of [8, 20, 36, 56]) for (const dy of [-7, 17, -20, 30, -33, 43, -46, -59]) OFFS.push([dx, dy, "start"], [-dx, dy, "end"]);
+    OFFS.sort((u, v) => Math.hypot(u[0], u[1] - 5) - Math.hypot(v[0], v[1] - 5));
+    for (const m of near ? [{...mk[0], name: "LSL, USL"}] : mk) {
+      const w = m.name.length * 8.5, L = place(OFFS.map(([dx, dy, a]) => [m.x + dx, m.y + dy, a, w]), obst, boxes, [X0, Y0, X1, Y1]);
+      s += text(L[0], L[1], m.name, L[2], DARK, FT, true);
+    }
+    // Samples: one row per size, a dot at the Cpk of every draw, the latest in orange, the Cpk of the process as a line
+    s += text(4, Y2 - 8, `${sym("C", "pk")} of every draw, the latest in orange, and of the process (line)`, "start", "black", FT);
+    const xp = xc(c.cpk);
+    s += line(xp, Y2, xp, Y3, DARK, 1.8);
+    SIZES.forEach((n, r) => {
+      const yr = Y2 + 12 + 24 * r;
+      if (r) s += line(X0, Y2 + 24 * r, X1, Y2 + 24 * r, GRID);
+      s += text(X0 - 6, yr + 4.5, `${mi("N")} = ${n}`, "end", "black", FT);
+      for (const d of draws) if (d.n === n && d !== last) s += `<circle cx="${f1(xc(sample(d, p).cpk))}" cy="${yr}" r="3.5" fill="${BLUE}" fill-opacity="0.4"/>`;
+      if (last.n === n) s += `<circle cx="${f1(xc(sample(last, p).cpk))}" cy="${yr}" r="5" fill="${ORANGE}" stroke="white" stroke-width="1.5"/>`;
+    });
+    s += `<rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}" fill="none" stroke="black"/>` +
+      `<rect x="${X0}" y="${Y2}" width="${X1 - X0}" height="${Y3 - Y2}" fill="none" stroke="black"/>`;
+    const [pb, pa] = ppms(c);
+    const aria = `Parts outside one limit against its term of Cpk: ${ppm(pb)} ppm below the LSL at ${fx(c.cl, 2)}, ${ppm(pa)} ppm above the USL ` +
+      `at ${fx(c.cu, 2)}. Cpk of the process ${fx(c.cpk, 2)}, ${draws.length} ${draws.length === 1 ? "draw" : "draws"}.`;
+    return svg(W, H, aria, DESC_PPM, s);
+  }
+
+  const hi = (s, sub) => `<i>${s}</i>` + (sub ? `<sub>${sub}</sub>` : "");
+  const tm = s => `<span class="cpk-tm">${s}</span>`;
+  const XBAR = `<i class="cpk-ov">X</i>`, nw = s => `<span class="cpk-nw">${s}</span>`;
+  function readout(p, c) {
+    const q = sample(last, p), [pb, pa, pt] = ppms(c), out = last.z.filter(z => p.mu + p.sg * z < p.lsl || p.mu + p.sg * z > p.usl).length;
+    // The verdict compares the printed Cpk with the targets of the text
+    const v = Number(fx(c.cpk, 2).replace(MINUS, "-"));
+    const verdict = v >= 2 ? `<span class="cpk-ok">ideal, ${hi("C", "pk")} ≥ 2</span>` :
+      v >= 1.5 ? `${hi("C", "pk")} ≥ 1.5, which may have to be accepted, below the ideal of 2` : `<span class="cpk-bad">${hi("C", "pk")} below 1.5</span>`;
+    const same = draws.filter(d => d.n === last.n).map(d => sample(d, p).cpk);
+    const lo = fx(Math.min(...same), 2), up = fx(Math.max(...same), 2);
+    const rows = [
+      [`Process ${nw(`${hi("C", "p")} = ${tm("(USL − LSL)/6")}${hi("σ")}`)}`, fx(c.cp, 2)],
+      [`Process ${hi("C", "pk")}`, `${fx(c.cpk, 2)}, ${c.side === "both" ? "both limits equally close" : `set by the ${c.side}`}`],
+      ["Outside the limits", `${ppm(pb, true)}${TH}ppm below the LSL, ${ppm(pa, true)}${TH}ppm above the USL, total <b>${ppm(pt, true)}${TH}ppm</b>`],
+      ["Target", verdict],
+      [`Sample of ${last.n} parts, draw ${last.k}`, `${nw(`${XBAR} = ${fx(q.xm, 2)},`)} ${nw(`${hi("σ")} = ${fx(q.sd, 2)},`)} ${nw(`${hi("C", "p")} = ${fx(q.cp, 2)},`)} ` +
+        `${nw(`${hi("C", "pk")} = ${fx(q.cpk, 2)},`)} ${out ? `${out} of ${last.n}` : "no"} parts outside`],
+      [`${hi("C", "pk")} of ${same.length === 1 ? "1 draw" : `${same.length} draws`} with ${nw(`${hi("N")} = ${last.n}`)}`, same.length === 1 ? lo : `${lo} to ${up}`]
+    ];
+    const live = `Cp ${fx(c.cp, 2)}, Cpk ${fx(c.cpk, 2)}, ${c.side === "both" ? "both limits" : `set by the ${c.side}`}, ${ppm(pt)} ppm outside the limits. ` +
+      `Sample of ${last.n} parts, draw ${last.k}: mean ${fx(q.xm, 2)}, sigma ${fx(q.sd, 2)}, Cpk ${fx(q.cpk, 2)}.`;
+    return [rows.map(([k, w]) => `<span>${k}</span><span>${w}</span>`).join(""), live];
+  }
+
+  // Controls: each range input mirrors its number input through the state
+  const box = root.querySelector(".cpk-sliders"), pre = root.querySelector(".cpk-presets"), smp = root.querySelector(".cpk-sample");
+  box.innerHTML = Object.entries(controls).map(([k, c]) => {
+    const attr = `data-k="${k}" min="${c.lo}" max="${c.hi}" step="${c.step}" value="${cur[k].toFixed(c.d)}"`;
+    return `<label for="cpk-${k}">${c.label}</label><input type="range" class="form-range" id="cpk-${k}" ${attr}>` +
+      `<input type="number" class="form-control form-control-sm" ${attr} aria-label="${c.name}">`;
+  }).join("");
+  pre.innerHTML = `<span>Presets:</span>` + Object.entries(PRESETS).map(([k, [name]]) => `<button type="button" data-preset="${k}">${name}</button>`).join("");
+  smp.innerHTML = `<span role="group" aria-label="Sample size">Sample size ${hi("N")}: ` +
+    SIZES.map(n => `<button type="button" data-n="${n}" aria-pressed="${n === cur.n}">${n}</button>`).join(" ") + `</span>` +
+    `<button type="button" data-count="1">Draw sample</button><button type="button" data-count="20">Draw 20 samples</button>`;
+  const setInputs = () => { for (const el of box.querySelectorAll("input")) el.value = cur[el.dataset.k].toFixed(controls[el.dataset.k].d); };
+  function update() {
+    for (const el of box.querySelectorAll("input[type=range]")) el.setAttribute("aria-valuetext", fx(cur[el.dataset.k], controls[el.dataset.k].d));
+    const c = proc(cur), [rows, live] = readout(cur, c);
+    root.querySelector(".cpk-dist").innerHTML = drawDist(cur, c);
+    root.querySelector(".cpk-ppm").innerHTML = drawPpm(cur, c);
+    root.querySelector(".cpk-read").innerHTML = rows;
+    root.querySelector(".cpk-live").textContent = live;
+  }
+  box.addEventListener("input", ev => {
+    const el = ev.target, k = el.dataset.k, x = parseFloat(el.value);
+    if (!k || !Number.isFinite(x)) return;
+    cur[k] = snap(controls[k], x);
+    for (const o of box.querySelectorAll(`input[data-k="${k}"]`)) if (o !== el) o.value = cur[k].toFixed(controls[k].d);
+    update();
+  });
+  box.addEventListener("change", ev => { const el = ev.target; if (el.type === "number") el.value = cur[el.dataset.k].toFixed(controls[el.dataset.k].d); });
+  root.addEventListener("click", ev => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    if (b.dataset.preset) {
+      const [, mu, sg] = PRESETS[b.dataset.preset];
+      Object.assign(cur, {mu, sg, lsl: -6, usl: 6});
+      setInputs();
+    } else {
+      // A sample size draws one sample of that size at once
+      if (b.dataset.n) {
+        cur.n = +b.dataset.n;
+        for (const o of smp.querySelectorAll("[data-n]")) o.setAttribute("aria-pressed", String(o === b));
+      }
+      draw(+(b.dataset.count || 1));
+    }
+    update();
+  });
+  // Keys that reveal.js uses stay with the inputs, which handle them, and Space and Enter stay with the buttons
+  const NAV = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " ", "Enter"];
+  root.addEventListener("keydown", ev => {
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    if (ev.target.tagName === "INPUT" && NAV.includes(ev.key)) ev.stopPropagation();
+    else if (ev.target.tagName === "BUTTON" && (ev.key === " " || ev.key === "Enter")) ev.stopPropagation();
+  });
+  draw(1);
+  update();
+})();
+</script>
+```
+
+::: {.content-hidden when-format="revealjs"}
+The test parameter is normally distributed with the mean $\mu$ and the standard deviation $\sigma$, in arbitrary units, between the limits at $\pm 6$ of @fig-cpk, and the presets set the three cases of @fig-cpk. For the whole production ($N \to \infty$), $\overline{X}$ becomes $\mu$ and the $\sigma$ of the text becomes the standard deviation of the process, so @eq-cp and @eq-cpk give the $C_\mathrm{p}$ and $C_\mathrm{pk}$ of the process. The fraction of parts outside the limits is not part of the text: the figure computes it as the area of the normal distribution beyond each limit, $Q\left((\mu - \mathrm{LSL})/\sigma\right)$ and $Q\left((\mathrm{USL} - \mu)/\sigma\right)$ with the normal tail $Q(z) = \frac{1}{2} \operatorname{erfc}(z/\sqrt{2})$, in parts per million (ppm). Real distributions often have heavier tails than a normal distribution, so the very small fractions are an extrapolation. Each value is rounded on its own, so the last digit of the total can differ from the sum. The target row compares the printed $C_\mathrm{pk}$ with the values 2 and 1.5 of the text.
+
+Panel (a) shows the distribution (blue), scaled to a peak of 1 as in @fig-cpk, its tails beyond the limits (red), the limits (dashed), and a bar of $6\sigma$ around the mean, the spread that @eq-cp compares with $\mathrm{USL} - \mathrm{LSL}$. The histogram of the latest sample (orange, bins of $\sigma$, $\sigma/2$, and $\sigma/4$ for 30, 100, and 1000 parts) is on the scale of the curve, and a rare bar above the frame is cut off.
+
+Panel (b) plots the parts beyond one limit, $10^6\,Q(3C)$, against the term $C$ of @eq-cpk for that limit, $(\mathrm{USL} - \mu)/3\sigma$ or $(\mu - \mathrm{LSL})/3\sigma$. The two dots mark the limits, the left one is $C_\mathrm{pk}$, and an open dot lies beyond the axes. Since the tail falls faster than exponentially, raising $C_\mathrm{pk}$ from 1 to 1.5 and to 2 cuts the parts beyond a limit from 1350 ppm to 3.4 ppm and to 0.001 ppm. The dashed lines mark the targets of the text, $C_\mathrm{pk}$ of at least 2 (ideal) and at least 1.5 (may have to be accepted). The total in the readout adds both limits, so it lies between one and two times the value at $C_\mathrm{pk}$.
+
+Draw sample takes $N$ parts from a seeded random number generator, so the same draw number always gives the same parts, shows their histogram in panel (a), and computes $\overline{X}$, $\sigma$ (with $1/N$), $C_\mathrm{p}$, and $C_\mathrm{pk}$ with the formulas of the text. A sample size button draws one sample of that size, and Draw 20 samples draws twenty at once. The rows below panel (b) collect the $C_\mathrm{pk}$ of every draw per sample size (up to the last 100, the latest in orange) around the $C_\mathrm{pk}$ of the process (line), and values beyond the axis sit on its edge. The sample sizes are illustrative. A draw keeps each part's deviation from the mean in units of $\sigma$, so its parts move and spread with the process when a slider moves. From 30 parts, $C_\mathrm{pk}$ scatters by several tenths around the value of the process, which panel (b) turns into orders of magnitude in ppm, while 1000 parts pin it down to within about 0.1. Counting the parts outside the limits cannot resolve such small fractions either: at $C_\mathrm{pk} = 1.5$, fewer than 0.01 of 1000 parts are expected outside.
+:::
+:::
+
+::: {.content-hidden when-format="html"}
+::: {#fig-cpk-explorer}
+The interactive version of this figure is part of the HTML version of this book: <https://iic-jku.github.io/design-complex-ic/dcic.html#fig-cpk-explorer>.
+
+Interactive $C_\mathrm{p}$/$C_\mathrm{pk}$ analysis of a normally distributed test parameter with the limits and the cases of @fig-cpk, with sliders for the mean, the standard deviation, and the limits, the parts outside the limits, and $C_\mathrm{pk}$ estimated from random samples of 30, 100, and 1000 parts.
+:::
+:::

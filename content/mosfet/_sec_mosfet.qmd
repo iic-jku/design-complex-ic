@@ -788,6 +788,10 @@ The design procedure using the inversion coefficient is as follows:
 
 Now the most important transistor parameters ($W$, $L$, $\ID$, $\gm$, $\VGS$, and $\Ftran$) are selected and known.
 
+@fig-ic-explorer turns the five steps into a calculator: select $\IC$, give either $\gm$ or $\ID$, and choose $L$, and the figure computes the other quantities with the equations above. Its plots show how $W$ grows toward weak inversion and how $\Ftran$ falls with $1/L^2$.
+
+{{< include /content/mosfet/_fig_ic_explorer.qmd >}}
+
 ## Summary {#sec-mosfet-summary}
 
 The MOSFET is a very versatile device, which can, depending on the bias conditions, work as a:
