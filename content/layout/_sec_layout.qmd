@@ -176,6 +176,10 @@ Gradients across a die can be caused by doping and film-thickness variations (we
 
 {{< include /content/layout/_fig_layout_common_centroid.qmd >}}
 
+In @fig-common-centroid-explorer we can place the two devices in five arrangements on a gradient of selectable magnitude and direction, add a quadratic term, and follow the local parameter of every unit, the centroids of A and B, and the resulting mismatch.
+
+{{< include /content/layout/_fig_common_centroid_explorer.qmd >}}
+
 The same principle applies to capacitors: @fig-layout-cap-matching shows a matched capacitor pair with a ratio of $C_1 = 8 C_2$, realized from identical unit capacitors with a common centroid and surrounded by dummy capacitors. If $C_1$ and $C_2$ are used, e.g., in a switched-capacitor amplifier, the voltage gain can be precisely set to $A_\mathrm{v} = C_1 / C_2 = 8$.
 
 {{< include /content/layout/_fig_layout_cap_matching.qmd >}}
