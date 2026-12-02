@@ -242,9 +242,12 @@ Interactive walk around the feedback loop of the parasitic thyristor of @fig-lat
   const arrows = [[1, 182, YN, 1, 0], [2, XL, 270, 0, 1, true], [2, 265, YN, 1, 0], [3, XR, 150, 0, 1], [3, XR, 100, 0, 1, true], [4, 290, YP, 1, 0], [5, XL, 168, 0, 1]];
   // the loop arrow, counterclockwise as the signal runs: substrate, NPN, n-well, PNP, substrate
   function loopArrow(c) {
-    const cx = 270, cy = 154, r = 16, pts = [];
-    for (let a = 70; a <= 360; a += 10) pts.push([cx + r * Math.cos(a * Math.PI / 180), cy - r * Math.sin(a * Math.PI / 180)]);
-    return poly(pts, c, 2.2) + head(cx + r, cy + 3, 0, -1, c, 8) + text(cx + 22, cy + 5, sym("A", "loop"), "start", c, 14);
+    // the head sits on the circle: tip at 360°, base one head length k back along the arc, pointing along the chord between them
+    const cx = 270, cy = 154, r = 16, k = 8, at = a => [cx + r * Math.cos(a * Math.PI / 180), cy - r * Math.sin(a * Math.PI / 180)];
+    const tip = at(360), base = at(360 - k / r * 180 / Math.PI), pts = [];
+    for (let a = 70; a < 340; a += 10) pts.push(at(a));
+    pts.push(at(340));
+    return poly(pts, c, 2.2) + head(tip[0], tip[1], tip[0] - base[0], tip[1] - base[1], c, k) + text(cx + 22, cy + 5, sym("A", "loop"), "start", c, 14);
   }
   const DESC1 = "Thyristor equivalent circuit between the supply rails: a lab supply with a current limit, the PNP with its emitter at VDD, " +
     "its base at the n-well and its collector at the substrate, the NPN with its collector at the n-well, its base at the substrate and its " +
