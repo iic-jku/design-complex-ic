@@ -373,12 +373,12 @@
   },
   "fig-ac-parametric": {
    "chapter": 6,
-   "number": "67",
+   "number": "68",
    "type": "fig"
   },
   "fig-ate": {
    "chapter": 6,
-   "number": "59",
+   "number": "60",
    "type": "fig"
   },
   "fig-band-diagram": {
@@ -398,22 +398,22 @@
   },
   "fig-continuity": {
    "chapter": 6,
-   "number": "62",
+   "number": "63",
    "type": "fig"
   },
   "fig-cost-example": {
    "chapter": 7,
-   "number": "71",
+   "number": "72",
    "type": "fig"
   },
   "fig-cpk": {
    "chapter": 6,
-   "number": "68",
+   "number": "69",
    "type": "fig"
   },
   "fig-custom-flow": {
    "chapter": 8,
-   "number": "79",
+   "number": "80",
    "type": "fig"
   },
   "fig-cvd-sputter": {
@@ -438,7 +438,7 @@
   },
   "fig-die-per-wafer": {
    "chapter": 7,
-   "number": "69",
+   "number": "70",
    "type": "fig"
   },
   "fig-doping-process": {
@@ -453,27 +453,27 @@
   },
   "fig-esd-io-protection": {
    "chapter": 9,
-   "number": "82",
+   "number": "83",
    "type": "fig"
   },
   "fig-esd-models": {
    "chapter": 9,
-   "number": "80",
+   "number": "81",
    "type": "fig"
   },
   "fig-esd-pulse": {
    "chapter": 9,
-   "number": "81",
+   "number": "82",
    "type": "fig"
   },
   "fig-esd-symbols": {
    "chapter": 9,
-   "number": "86",
+   "number": "87",
    "type": "fig"
   },
   "fig-fishbone": {
    "chapter": 10,
-   "number": "89",
+   "number": "90",
    "type": "fig"
   },
   "fig-gantt": {
@@ -483,17 +483,22 @@
   },
   "fig-ggnmos": {
    "chapter": 9,
-   "number": "83",
+   "number": "84",
    "type": "fig"
   },
   "fig-good-die-per-wafer": {
    "chapter": 7,
-   "number": "70",
+   "number": "71",
+   "type": "fig"
+  },
+  "fig-ground-bounce-explorer": {
+   "chapter": 5,
+   "number": "58",
    "type": "fig"
   },
   "fig-guard-rings": {
    "chapter": 9,
-   "number": "88",
+   "number": "89",
    "type": "fig"
   },
   "fig-history-timeline": {
@@ -513,7 +518,7 @@
   },
   "fig-impl-choices": {
    "chapter": 8,
-   "number": "73",
+   "number": "74",
    "type": "fig"
   },
   "fig-integration-explorer": {
@@ -523,12 +528,12 @@
   },
   "fig-jtag": {
    "chapter": 6,
-   "number": "64",
+   "number": "65",
    "type": "fig"
   },
   "fig-latchup": {
    "chapter": 9,
-   "number": "87",
+   "number": "88",
    "type": "fig"
   },
   "fig-layout-antenna": {
@@ -608,7 +613,7 @@
   },
   "fig-measurement-errors": {
    "chapter": 6,
-   "number": "60",
+   "number": "61",
    "type": "fig"
   },
   "fig-metal-stack": {
@@ -618,7 +623,7 @@
   },
   "fig-mna-circuit": {
    "chapter": 11,
-   "number": "90",
+   "number": "91",
    "type": "fig"
   },
   "fig-moores-law": {
@@ -638,12 +643,12 @@
   },
   "fig-mutual-inductance": {
    "chapter": 5,
-   "number": "58",
+   "number": "59",
    "type": "fig"
   },
   "fig-nand2-schematic": {
    "chapter": 8,
-   "number": "74",
+   "number": "75",
    "type": "fig"
   },
   "fig-nmos-clm": {
@@ -713,7 +718,7 @@
   },
   "fig-pnr-flow": {
    "chapter": 8,
-   "number": "78",
+   "number": "79",
    "type": "fig"
   },
   "fig-process-backend": {
@@ -748,17 +753,17 @@
   },
   "fig-ram-bist": {
    "chapter": 6,
-   "number": "63",
+   "number": "64",
    "type": "fig"
   },
   "fig-rc-clamp": {
    "chapter": 9,
-   "number": "84",
+   "number": "85",
    "type": "fig"
   },
   "fig-repeatability": {
    "chapter": 6,
-   "number": "61",
+   "number": "62",
    "type": "fig"
   },
   "fig-resistivity": {
@@ -768,32 +773,32 @@
   },
   "fig-rtl-flow": {
    "chapter": 8,
-   "number": "77",
+   "number": "78",
    "type": "fig"
   },
   "fig-scan-path": {
    "chapter": 6,
-   "number": "66",
+   "number": "67",
    "type": "fig"
   },
   "fig-scr": {
    "chapter": 9,
-   "number": "85",
+   "number": "86",
    "type": "fig"
   },
   "fig-semicustom-flow": {
    "chapter": 8,
-   "number": "76",
+   "number": "77",
    "type": "fig"
   },
   "fig-stdcell-layout": {
    "chapter": 8,
-   "number": "75",
+   "number": "76",
    "type": "fig"
   },
   "fig-stuck-at": {
    "chapter": 6,
-   "number": "65",
+   "number": "66",
    "type": "fig"
   },
   "fig-supply-trend": {
@@ -833,7 +838,7 @@
   },
   "fig-y-diagram": {
    "chapter": 8,
-   "number": "72",
+   "number": "73",
    "type": "fig"
   },
   "nte-body-effect": {
