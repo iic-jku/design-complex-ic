@@ -423,7 +423,7 @@
   },
   "fig-critical-path-explorer": {
    "chapter": 12,
-   "number": "103",
+   "number": "104",
    "type": "fig"
   },
   "fig-custom-flow": {
@@ -488,17 +488,17 @@
   },
   "fig-esd-symbols": {
    "chapter": 9,
-   "number": "92",
+   "number": "93",
    "type": "fig"
   },
   "fig-fishbone": {
    "chapter": 10,
-   "number": "96",
+   "number": "97",
    "type": "fig"
   },
   "fig-gantt": {
    "chapter": 12,
-   "number": "102",
+   "number": "103",
    "type": "fig"
   },
   "fig-ggnmos": {
@@ -518,7 +518,7 @@
   },
   "fig-guard-rings": {
    "chapter": 9,
-   "number": "95",
+   "number": "96",
    "type": "fig"
   },
   "fig-history-timeline": {
@@ -548,7 +548,7 @@
   },
   "fig-integration-explorer": {
    "chapter": 11,
-   "number": "100",
+   "number": "101",
    "type": "fig"
   },
   "fig-jtag": {
@@ -558,12 +558,12 @@
   },
   "fig-latchup": {
    "chapter": 9,
-   "number": "93",
+   "number": "94",
    "type": "fig"
   },
   "fig-latchup-explorer": {
    "chapter": 9,
-   "number": "94",
+   "number": "95",
    "type": "fig"
   },
   "fig-layout-antenna": {
@@ -653,12 +653,12 @@
   },
   "fig-mna-circuit": {
    "chapter": 11,
-   "number": "97",
+   "number": "98",
    "type": "fig"
   },
   "fig-mna-stamping": {
    "chapter": 11,
-   "number": "98",
+   "number": "99",
    "type": "fig"
   },
   "fig-moores-law": {
@@ -688,7 +688,7 @@
   },
   "fig-newton-raphson-explorer": {
    "chapter": 11,
-   "number": "99",
+   "number": "100",
    "type": "fig"
   },
   "fig-nmos-clm": {
@@ -801,6 +801,11 @@
    "number": "90",
    "type": "fig"
   },
+  "fig-rc-clamp-explorer": {
+   "chapter": 9,
+   "number": "91",
+   "type": "fig"
+  },
   "fig-repeatability": {
    "chapter": 6,
    "number": "65",
@@ -823,7 +828,7 @@
   },
   "fig-scr": {
    "chapter": 9,
-   "number": "91",
+   "number": "92",
    "type": "fig"
   },
   "fig-semicustom-flow": {
@@ -868,7 +873,7 @@
   },
   "fig-wbs": {
    "chapter": 12,
-   "number": "101",
+   "number": "102",
    "type": "fig"
   },
   "fig-wdep-phis": {
