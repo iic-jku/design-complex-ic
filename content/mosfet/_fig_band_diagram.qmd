@@ -14,6 +14,432 @@ See the License for the specific language governing permissions and
 limitations under the License.
 :::
 
+::: {.content-visible when-format="html"}
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<style>
+/* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
+   Without a network they fall back to a serif. */
+@font-face { font-family: "Fig TeX Math"; font-style: italic; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff"); }
+@font-face { font-family: "Fig TeX Main"; font-style: normal; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff"); }
+/* Style and script sit outside the figure div, so that slides/_tools/check_numbers.py finds the figure number close to its label */
+/* a tint behind figure and caption sets the interactive figure apart from the text of the book; a translucent grey suits the light and the dark theme */
+#fig-band-diagram { padding: 0.8em 1em 0.2em; border-radius: 0.4em; background: rgba(128, 128, 128, 0.08); }
+/* a slide shows the figure alone, and has no room to spare */
+.reveal #fig-band-diagram { padding: 0; background: none; }
+#bdx-root { text-align: left; container-type: inline-size; }
+#bdx-root .bdx-grid { display: grid; gap: 0.8em 1.4em; grid-template-columns: minmax(0, 1fr); align-items: start; }
+/* The controls: label, then buttons or slider and number box */
+#bdx-root .bdx-ctl { display: grid; grid-template-columns: max-content minmax(7em, 1fr) 6em; gap: 0.35em 0.7em; align-items: center; font-size: 0.9em; }
+#bdx-root .bdx-lab { grid-column: 1; margin: 0; white-space: nowrap; }
+#bdx-root .bdx-wide { grid-column: 2 / -1; }
+#bdx-root .bdx-rng { grid-column: 2; }
+#bdx-root .bdx-box { grid-column: 3; padding: 0.1em 0.3em; font: inherit; width: 100%; box-sizing: border-box; }
+#bdx-root .bdx-res { font-size: 0.9em; margin-top: 0.6em; }
+#bdx-root .bdx-res p { margin: 0 0 0.25em; padding-bottom: 0.25em; border-bottom: 1px solid rgba(128, 128, 128, 0.35); }
+#bdx-root .bdx-nw { white-space: nowrap; }
+/* The number boxes take any value (step any): no spin buttons */
+#bdx-root input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+#bdx-root input[type=number]::-webkit-inner-spin-button, #bdx-root input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+/* Button groups, the pressed one filled, and the preset buttons. Own style, as the deck has no Bootstrap. */
+#bdx-root .bdx-seg { display: inline-flex; flex-wrap: wrap; vertical-align: middle; }
+#bdx-root .bdx-seg button { font: inherit; line-height: 1.3; padding: 0.05em 0.6em; border: 1px solid #6c757d; background: transparent; color: inherit; cursor: pointer; }
+#bdx-root .bdx-seg button + button { border-left: none; }
+#bdx-root .bdx-seg button:first-child { border-radius: 0.3em 0 0 0.3em; }
+#bdx-root .bdx-seg button:last-child { border-radius: 0 0.3em 0.3em 0; }
+#bdx-root .bdx-seg button[aria-pressed=true] { background: #3c5f92; border-color: #3c5f92; color: white; }
+#bdx-root .bdx-pre { display: inline-flex; flex-wrap: wrap; gap: 0.3em; }
+#bdx-root .bdx-pre button { font: inherit; line-height: 1.3; padding: 0.05em 0.6em; border: 1px solid #6c757d; border-radius: 0.3em; background: transparent; color: inherit; cursor: pointer; }
+#bdx-root button:focus-visible { outline: 2px solid #3c5f92; outline-offset: 2px; }
+body.quarto-dark #bdx-root .bdx-seg button, body.quarto-dark #bdx-root .bdx-pre button { border-color: #adb5bd; }
+body.quarto-dark #bdx-root button:focus-visible { outline-color: #adb5bd; }
+#bdx-root .bdx-plot { overflow-x: auto; width: 100%; max-width: 640px; margin-inline: auto; }
+#bdx-root .bdx-plot svg { display: block; width: 100%; height: auto; min-width: 460px; }
+#bdx-root svg text { font-family: Arial, Helvetica, sans-serif; }
+/* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, with an upright subscript */
+/* line-height 0: the TeX woff files declare almost no ascent and descent, so with 1 a symbol or its subscript would push its line apart */
+#bdx-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 0; }
+#bdx-root i + sub, #bdx-root i + sup, #bdx-root .bdx-tm + sub, #bdx-root .bdx-tm { font-family: "Fig TeX Main", serif; font-weight: normal; line-height: 0; }
+#bdx-root .bdx-tm { font-size: 1.1em; }
+/* Bootstrap's visually-hidden is missing in the reveal.js deck */
+#bdx-root .bdx-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@container (max-width: 575.98px) {
+  #bdx-root .bdx-ctl { grid-template-columns: minmax(0, 1fr) 6em; }
+  #bdx-root .bdx-lab { grid-column: 1 / -1; white-space: normal; margin-top: 0.2em; }
+  #bdx-root .bdx-wide { grid-column: 1 / -1; }
+  #bdx-root .bdx-rng { grid-column: 1; }
+  #bdx-root .bdx-box { grid-column: 2; }
+}
+@container (max-width: 359.98px) { #bdx-root .bdx-ctl, #bdx-root .bdx-res { font-size: 0.8em; } }
+/* Wide container (the slide): the controls left, the plot right */
+@container (min-width: 960px) {
+  #bdx-root .bdx-grid { grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); }
+  #bdx-root .bdx-plot { max-width: none; }
+}
+.reveal #bdx-root { font-size: 17px; }
+.reveal #bdx-root i { font-style: italic; }   /* reset by reveal.js */
+.reveal #bdx-root input, .reveal #bdx-root button { font-size: 16px; }
+/* the three panels are taller than wide: on a slide their height, not the column width, limits them */
+.reveal #bdx-root .bdx-plot svg { min-width: 0; width: auto; max-width: 100%; max-height: 590px; margin-inline: auto; }
+</style>
+```
+
+::: {#fig-band-diagram}
+
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<div id="bdx-root">
+<div class="bdx-grid">
+<div><div class="bdx-ctl"></div><div class="bdx-res"></div></div>
+<div class="bdx-plot"></div>
+</div>
+<p class="bdx-live" aria-live="polite"></p>
+<noscript>This figure needs JavaScript.</noscript>
+</div>
+```
+
+Interactive energy-band diagram of the MOS structure for an NMOS ($p$-substrate) or a PMOS ($n$-substrate): (a) the bands from the gate through the oxide into the silicon at the selected gate voltage $V_\mathrm{G}$, (b) the surface potential $\PhiS$ versus $V_\mathrm{G}$, and (c) the charges per area in the gate and in the silicon. Gate material, doping and oxide thickness can be chosen; the defaults are the values of @nte-vth-calculation.
+:::
+
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<script>
+(() => {
+  const root = document.getElementById("bdx-root");
+  // Silicon at 300 K: q, eps_si (F/cm), n_i (cm^-3), kT/q (V), band gap (eV), eps_ox (F/cm)
+  const Q = 1.602e-19, EPS = 11.9 * 8.854e-14, NI = 1e10, KT = 0.02585, EG = 1.12, EPSOX = 3.9 * 8.854e-14;
+  // Gate materials: the Fermi level of the neutral gate relative to midgap of silicon (eV). Poly-Si is degenerate, so its
+  // Fermi level sits at the band edge; the metal is a midgap one (e.g., TiN).
+  const GATES = {np: {pos: EG / 2, name: "n⁺ poly"}, pp: {pos: -EG / 2, name: "p⁺ poly"}, mg: {pos: 0, name: "midgap metal"}};
+
+  // The device in the mirrored frame: all equations are written for a p-substrate (NMOS), with u = s * Phi_S and
+  // v = s * V_G, s = +1 for NMOS and -1 for PMOS. Exact charge-sheet solution of Poisson's equation at the surface.
+  function device(st) {
+    const s = st.type === "n" ? 1 : -1, N = st.dop, cox = EPSOX / (st.tox * 1e-7);
+    const phib = KT * Math.log(N / NI), R = (NI / N) ** 2, A = Math.sqrt(2 * EPS * KT * Q * N);
+    const efb = -s * phib, vfb = efb - GATES[st.gate].pos, vfbm = s * vfb;
+    const F = u => { const b = u / KT; return Math.sqrt(Math.max(0, Math.exp(-b) + b - 1 + R * (Math.expm1(b) - b))); };
+    const Fd = u => { const b = u / KT; return Math.sqrt(Math.max(0, Math.exp(-b) + b - 1)); };   // the dopant part
+    const vOf = u => vfbm + u + Math.sign(u) * A * F(u) / cox;
+    const solve = v => { let lo = -0.9, hi = 1.8; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (vOf(m) < v) lo = m; else hi = m; } return (lo + hi) / 2; };
+    const vth = s * vOf(2 * phib);
+    const wOf = u => (u > 0 ? Math.sqrt(2 * EPS * u / (Q * N)) * 1e7 : 0);   // depletion width in nm
+    const span = Math.min(8, Math.max(2, Math.ceil(Math.max(Math.abs(vfb), Math.abs(vth)) + 0.8)));
+    // depth axis of panel (a): 1.7 times the depletion width at threshold, rounded up to a nice value
+    const wmax = wOf(2 * phib), nice = v => { const e = 10 ** Math.floor(Math.log10(v)); return [1, 1.5, 2, 3, 4, 5, 6, 8, 10].find(m => m * e >= v) * e; };
+    const dmax = nice(1.7 * wmax);
+    // Phi_S(V_G) over the slider range, the depletion approximation of fig-wdep-phis, and the largest charge for panel (c)
+    const VGS = Array.from({length: 201}, (_, i) => -span + i * span / 100);
+    const us = VGS.map(vg => solve(s * vg));
+    const a = Q * N / (2 * EPS), b = Q * N / cox;
+    const dep = VGS.map(vg => {
+      const v = s * vg - vfbm;
+      if (v < 0) return null;
+      const w = Math.min((-b + Math.sqrt(b * b + 4 * a * v)) / (2 * a), Math.sqrt(2 * EPS * 2 * phib / (Q * N)));
+      return Math.min(a * w * w, 2 * phib);
+    });
+    const qmax = Math.max(...us.map(u => A * F(u)));
+    return {s, N, cox, phib, R, A, efb, vfb, vfbm, vth, F, Fd, solve, wOf, span, dmax, VGS, us, dep, qmax,
+      ld: Math.sqrt(EPS * KT / (Q * N)) * 1e7};
+  }
+
+  // The state at one gate voltage. Charges in C/cm^2 with their real signs.
+  function calc(d, vg) {
+    const u = d.solve(d.s * vg), psi = d.s * u, qs = -Math.sign(u) * d.A * d.F(u);
+    const qdep = u > 0 ? -d.A * d.Fd(u) : 0, qcar = qs - qdep;   // qcar: inversion (u > 0) or accumulation (u < 0) charge
+    return {u, psi, wd: d.wOf(u), vox: vg - d.vfb - psi, qg: -d.s * qs, qdep: d.s * qdep, qcar: d.s * qcar,
+      nmin: d.R * d.N * Math.exp(u / KT), nmaj: d.N * Math.exp(-u / KT)};
+  }
+  function region(d, c, vg) {
+    if (Math.abs(vg - d.vfb) < 0.005) return "flatband";
+    if (Math.abs(vg - d.vth) < 0.005) return "threshold";
+    return c.u < 0 ? "accumulation" : c.u < d.phib ? "depletion" : c.u < 2 * d.phib ? "weak inversion" : "strong inversion";
+  }
+
+  // Printing: a real minus sign and a narrow no-break space before the unit
+  const TH = " ", MINUS = "−";
+  const fix = (v, n) => { const r = Number(v.toFixed(n)); return (r === 0 ? 0 : r).toFixed(n).replace("-", MINUS); };
+  const volt = v => fix(v, 2) + TH + "V";
+  const expo = v => { const e = Math.floor(Math.log10(v) + 1e-9), m = v / 10 ** e; return [m, e]; };
+  const sciH = v => { const [m, e] = expo(v); return `${m.toFixed(1)}${TH}×${TH}10<sup>${String(e).replace("-", MINUS)}</sup>`; };
+  const sciT = v => { const [m, e] = expo(v); return `${m.toFixed(1)} times 10 to the ${e}`; };
+  const fC = q => { const v = Math.abs(q) * 1e7; return (q < 0 ? MINUS : q > 0 ? "+" : "") + (v === 0 ? "0" : v >= 1 ? v.toFixed(1) : v >= 0.01 ? v.toFixed(2) : "<" + TH + "0.01"); };
+  const nm = v => (v >= 100 ? v.toFixed(0) : v.toFixed(1)) + TH + "nm";
+
+  // HTML symbols: italic in the TeX math font with an upright subscript, upright math in the TeX main font
+  const hs = (s, sub) => `<i>${s}</i>` + (sub ? `<sub>${sub}</sub>` : "");
+  const tm = s => `<span class="bdx-tm">${s}</span>`, nw = s => `<span class="bdx-nw">${s}</span>`;
+  const HPS = `${tm("Φ")}<sub>S</sub>`, HPB = `${tm("Φ")}<sub>B</sub>`, HFB = `${tm("Φ")}<sub>fb</sub>`, HVG = hs("V", "G");
+
+  // Inputs: the doping and t_ox sliders step through a list, the V_G slider is continuous
+  const DOP = [];
+  for (let k = 15; k < 19; k++) for (const m of [1, 2, 3, 5]) DOP.push(m * 10 ** k);
+  DOP.push(1e19);
+  const TOX = [1, 1.5, 2, 2.5, 3, 4, 5, 7, 10];
+  const st = {type: "n", gate: "np", dop: 3e18, tox: 2, vg: 0};
+  let d = device(st);
+  st.vg = Math.round(d.vth * 100) / 100;
+
+  const ctl = root.querySelector(".bdx-ctl"), resEl = root.querySelector(".bdx-res");
+  const seg = (k, opts, aria) => `<span class="bdx-seg" role="group" aria-label="${aria}">` +
+    opts.map(([v, t]) => `<button type="button" data-${k}="${v}" aria-pressed="${st[k] === v}">${t}</button>`).join("") + "</span>";
+  ctl.innerHTML =
+    `<span class="bdx-lab">Device</span><span class="bdx-wide">${seg("type", [["n", "NMOS"], ["p", "PMOS"]], "Device type")}</span>` +
+    `<span class="bdx-lab">Gate</span><span class="bdx-wide">${seg("gate", Object.entries(GATES).map(([k, g]) => [k, g.name]), "Gate material")}</span>` +
+    `<label class="bdx-lab" for="bdx-dop">Doping <span class="bdx-nsym"></span> (cm<sup>−3</sup>)</label>` +
+    `<input type="range" class="form-range bdx-rng" id="bdx-dop" data-k="dop" min="0" max="${DOP.length - 1}" step="1" aria-label="Substrate doping per cubic centimeter">` +
+    `<input type="number" class="form-control form-control-sm bdx-box" data-k="dop" step="any" min="1e15" max="1e19" aria-label="Substrate doping per cubic centimeter">` +
+    `<label class="bdx-lab" for="bdx-tox">Oxide ${hs("t", "ox")} (nm)</label>` +
+    `<input type="range" class="form-range bdx-rng" id="bdx-tox" data-k="tox" min="0" max="${TOX.length - 1}" step="1" aria-label="Oxide thickness in nm">` +
+    `<input type="number" class="form-control form-control-sm bdx-box" data-k="tox" step="any" min="1" max="10" aria-label="Oxide thickness in nm">` +
+    `<label class="bdx-lab" for="bdx-vg">Gate voltage ${HVG} (V)</label>` +
+    `<input type="range" class="form-range bdx-rng" id="bdx-vg" data-k="vg" step="0.01" aria-label="Gate voltage in V">` +
+    `<input type="number" class="form-control form-control-sm bdx-box" data-k="vg" step="any" aria-label="Gate voltage in V">` +
+    `<span class="bdx-lab">Set ${HVG} to</span><span class="bdx-wide bdx-pre">` +
+    `<button type="button" data-pre="fb">flatband ${HFB}</button><button type="button" data-pre="th">threshold ${hs("V", "th")}</button>` +
+    `<button type="button" data-pre="zero">0${TH}V</button></span>`;
+  const rng = k => ctl.querySelector(`input[type=range][data-k="${k}"]`), box = k => ctl.querySelector(`input[type=number][data-k="${k}"]`);
+  const nearest = (l, v) => l.reduce((b, x, i) => (Math.abs(Math.log(x / v)) < Math.abs(Math.log(l[b] / v)) ? i : b), 0);
+  const dopShow = v => { const [m, e] = expo(v); return `${Number(m.toPrecision(2))}e${e}`; };
+
+  function results(c, reg) {
+    const nsym = d.s > 0 ? hs("N", "a") : hs("N", "d"), min = d.s > 0 ? "n" : "p", maj = d.s > 0 ? "p" : "n";
+    const car = c.u > 0 ? `${hs("Q", "inv")}′` : `${hs("Q", "acc")}′`;
+    const eox = Math.abs(c.vox) / (st.tox * 1e-7) / 1e6;
+    return [
+      `<b>${reg[0].toUpperCase() + reg.slice(1)}</b>: ${nw(`${HPS} = ${volt(c.psi)} = ${fix(c.psi / d.phib, 2)}${TH}${HPB}`)}, ` +
+        (c.u > 0 ? nw(`${hs("W", "dep")} = ${nm(c.wd)}`) : c.u < 0 ? `accumulation layer of about ${nw(`${hs("L", "D")} = ${nm(d.ld)}`)}` : "no depletion region"),
+      `${nw(`${hs("V", "ox")} = ${HVG}${tm(" − ")}${HFB}${tm(" − ")}${HPS} = ${volt(c.vox)}`)}, ${nw(`field ${hs("E", "ox")} = ${eox.toFixed(1)}${TH}MV/cm`)}` +
+        (eox > 10 ? " (beyond the breakdown field of about 10 MV/cm)" : ""),
+      `At the surface ${nw(`${hs(min, "s")} = ${sciH(c.nmin)}${TH}cm<sup>−3</sup>`)} and ${nw(`${hs(maj, "s")} = ${sciH(c.nmaj)}${TH}cm<sup>−3</sup>`)}`,
+      `Charges in fC/µm²: ${nw(`gate ${hs("Q", "G")}′ = ${fC(c.qg)}`)}, ${nw(`depletion ${hs("Q", "dep")}′ = ${fC(c.qdep)}`)}, ${nw(`${car} = ${fC(c.qcar)}`)}`,
+      `${nw(`${nsym} = ${sciH(d.N)}${TH}cm<sup>−3</sup>:`)} ${nw(`${HPB} = ${volt(d.phib)},`)} ${nw(`${hs("C", "ox")}′ = ${(d.cox * 1e7).toFixed(1)}${TH}fF/µm²,`)} ` +
+        `${nw(`${HFB} = ${volt(d.vfb)},`)} ${nw(`${hs("V", "th")} = ${volt(d.vth)}`)}`
+    ].map(h => `<p>${h}</p>`).join("");
+  }
+
+  // SVG helpers
+  const BLUE = "#1f5fa8", ORANGE = "#d9822b", RED = "#b5332a", GREEN = "#2e7d32", PURPLE = "#6a3d9a", DARK = "#595959",
+    GRID = "#dedede", BAND = "#f3f3f3", FS = 14, FT = 13;
+  const f1 = v => v.toFixed(1);
+  const line = (xa, ya, xb, yb, col, w, dash, extra) =>
+    `<line x1="${f1(xa)}" y1="${f1(ya)}" x2="${f1(xb)}" y2="${f1(yb)}" stroke="${col || "black"}" stroke-width="${w || 1}"${dash ? ` stroke-dasharray="${dash}"` : ""}${extra || ""}/>`;
+  const poly = (pts, col, w, dash) =>
+    `<polyline points="${pts.map(p => f1(p[0]) + "," + f1(p[1])).join(" ")}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  const area = (pts, col, op) => `<polygon points="${pts.map(p => f1(p[0]) + "," + f1(p[1])).join(" ")}" fill="${col}" fill-opacity="${op.toFixed(2)}"/>`;
+  const rect = (x, y, w, h, fill, stroke) => `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(Math.max(0, w))}" height="${f1(Math.max(0, h))}" fill="${fill}"${stroke ? ` stroke="${stroke}"` : ""}/>`;
+  const text = (x, y, s, anchor, col, size, halo) => {
+    const a = `x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor || "middle"}" font-size="${size || FS}"`;
+    return (halo ? `<text ${a} fill="none" stroke="white" stroke-width="4" stroke-linejoin="round">${s}</text>` : "") + `<text ${a} fill="${col || "black"}">${s}</text>`;
+  };
+  const dot = (x, y, col) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="4.5" fill="${col}" stroke="white" stroke-width="1.5"/>`;
+  const TI = `font-family="'Fig TeX Math', serif" font-style="italic"`, TM = `font-family="'Fig TeX Main', serif"`;
+  const mi = s => `<tspan ${TI} font-size="117%">${s}</tspan>`, mr = s => `<tspan ${TM} font-size="117%">${s}</tspan>`;
+  const sym = (s, sub) => `${mi(s)}<tspan ${TM} dy="4" font-size="85%">${sub}</tspan><tspan dy="-4">​</tspan>`;
+  const msub = (s, sub) => `${mr(s)}<tspan ${TM} dy="4" font-size="85%">${sub}</tspan><tspan dy="-4">​</tspan>`;
+  const arrow = (x, ya, yb, col) => Math.abs(yb - ya) < 8 ? "" :
+    line(x, ya, x, yb, col, 1.3, "", ` marker-end="url(#bdx-ah-${col === GREEN ? "g" : "k"})"`);
+
+  // Layout: (a) bands over the depth, full width; (b) Phi_S(V_G) and (c) the charges below
+  const VW = 600, VH = 650;
+  const A = {t: 44, b: 318}, GX0 = 62, GX1 = 128, OX1 = 152, SX1 = 546;   // gate, oxide and silicon in px; oxide drawn schematically
+  const B = {t: 400, b: 606, x0: 62, x1: 392}, C = {t: 400, b: 606, x0: 448, x1: 594};
+  const DESC = "Three panels. (a) Energy-band diagram from the gate through the oxide into the silicon: conduction band Ec, valence band Ev, " +
+    "intrinsic level Ei and Fermi level EF, the gate Fermi level shifted by q VG, the depletion region shaded, and electrons and holes at the surface " +
+    "shaded with an opacity that follows their density. (b) Surface potential PhiS versus VG from the exact charge-sheet model, with the " +
+    "depletion approximation dashed, the flatband voltage and the threshold voltage as vertical lines, and a dot at the selected VG. " +
+    "(c) Charge per area in the gate and in the silicon, split into depletion and carrier charge.";
+
+  function draw(c, reg) {
+    const s = d.s, lo = s > 0 ? -2.6 : -1.8, hi = s > 0 ? 1.8 : 2.6;
+    const ey = E => A.b - (E - lo) / (hi - lo) * (A.b - A.t);
+    const xd = x => OX1 + x / d.dmax * (SX1 - OX1);
+    const uAt = x => (c.u > 0 ? (x < c.wd ? c.u * (1 - x / c.wd) ** 2 : 0) : c.u * Math.exp(-x / d.ld));
+    const XS = Array.from({length: 241}, (_, i) => i * d.dmax / 240);
+    const band = (off, x) => off - s * uAt(x);   // electron energy of a level that sits at off in the bulk
+    let g = `<defs><clipPath id="bdx-clip"><rect x="${GX0}" y="${A.t}" width="${SX1 - GX0}" height="${A.b - A.t}"/></clipPath>` +
+      ["k", "g"].map(k => `<marker id="bdx-ah-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">` +
+        `<path d="M0,0 L10,5 L0,10 z" fill="${k === "g" ? GREEN : "black"}"/></marker>`).join("") + "</defs>";
+    // (a) title, regions and axis
+    g += text(4, A.t - 8, "(a)", "start") + text((GX0 + SX1) / 2, 18, `${st.type === "n" ? "NMOS" : "PMOS"}, ${GATES[st.gate].name} gate: ${reg}`, "middle", "black", FS);
+    let a = rect(GX0, A.t, GX1 - GX0, A.b - A.t, "#e8e8e8") + rect(GX1, A.t, OX1 - GX1, A.b - A.t, "#c7dff2");
+    if (c.u > 0) a += rect(OX1, A.t, xd(Math.min(c.wd, d.dmax)) - OX1, A.b - A.t, "rgba(106,61,154,0.10)");
+    for (let E = Math.ceil(lo); E <= Math.floor(hi); E++) {
+      g += line(GX0 - 4, ey(E), GX0, ey(E)) + text(GX0 - 7, ey(E) + 4.5, String(E).replace("-", MINUS), "end", "black", FT);
+      a += line(OX1, ey(E), SX1, ey(E), GRID);
+    }
+    g += `<text transform="translate(16 ${(A.t + A.b) / 2}) rotate(-90)" text-anchor="middle" font-size="${FS}">energy (eV)</text>`;
+    // carriers at the surface: minority carriers (inversion) and majority carriers (accumulation) in the well of their band
+    const fill = (off, dir, op, col) => {
+      const s0 = band(off, 0), bulk = band(off, d.dmax), cap = s0 + dir * Math.min(0.15, Math.abs(bulk - s0));
+      const xs = XS.filter(x => dir * (band(off, x) - cap) <= 0);
+      if (xs.length < 2 || op <= 0.02) return "";
+      return area([...xs.map(x => [xd(x), ey(band(off, x))]), [xd(xs.at(-1)), ey(cap)], [OX1, ey(cap)]], col, op);
+    };
+    const minCol = s > 0 ? BLUE : ORANGE, majCol = s > 0 ? ORANGE : BLUE;
+    const minBand = s > 0 ? EG / 2 : -EG / 2, majBand = -minBand;
+    if (c.u > 0) a += fill(minBand, s, Math.min(1, Math.max(0, (Math.log10(c.nmin / d.N) + 3) / 3)) * 0.75, minCol);
+    if (c.u < 0) a += fill(majBand, -s, Math.min(1, Math.max(0, Math.log10(c.nmaj / d.N) / 1.5)) * 0.75, majCol);
+    // bands in the silicon
+    a += poly(XS.map(x => [xd(x), ey(band(0, x))]), DARK, 1, "7 3 2 3");
+    a += poly(XS.map(x => [xd(x), ey(band(EG / 2, x))]), "black", 2) + poly(XS.map(x => [xd(x), ey(band(-EG / 2, x))]), "black", 2);
+    a += line(OX1, ey(d.efb), SX1, ey(d.efb), RED, 1.6, "6 4");
+    // gate: its Fermi level is shifted by -q V_G against the Fermi level of the bulk; drawn at the edge when off the axis
+    const efg = d.efb - st.vg, yg = Math.min(A.b - 2, Math.max(A.t + 2, ey(efg))), off = yg !== ey(efg);
+    a += line(GX0, ey(d.efb), OX1, ey(d.efb), "#9a9a9a", 1, "2 3");
+    if (!off) a += line(GX0, yg, GX1, yg, "black", 2) + line(GX0, yg, GX1, yg, RED, 1.6, "6 4");
+    g += `<g clip-path="url(#bdx-clip)">${a}</g>`;
+    if (off) g += text(GX0 + 4, yg + (yg < (A.b + A.t) / 2 ? 16 : -6), `${msub("E", "F")} ${efg > hi ? "↑" : "↓"} ${fix(efg, 1)}`, "start", RED, FT, true);
+    g += arrow(GX0 + 18, ey(d.efb), yg, GREEN);
+    if (Math.abs(ey(d.efb) - yg) >= 8) g += text(GX0 + 24, (ey(d.efb) + yg) / 2 + 5, `${mi("q")}${sym("V", "G")}`, "start", GREEN, FT, true);
+    // q Phi_S: the bending of the bands between the bulk and the surface
+    const xa = OX1 + 0.8 * (SX1 - OX1), yi = ey(-c.psi);
+    if (Math.abs(yi - ey(0)) >= 8) {
+      g += line(OX1, yi, xa, yi, "#9a9a9a", 1, "2 3") + arrow(xa, ey(0), yi, "black");
+      g += text(xa + 6, (ey(0) + yi) / 2 + 5, `${mi("q")}${msub("Φ", "S")}`, "start", "black", FT, true);
+    }
+    // labels: materials on top, band names at the right edge, depletion width at the bottom
+    // the gate material in the half of the gate away from its Fermi level
+    g += text((GX0 + GX1) / 2, yg < (A.t + A.b) / 2 ? A.b - 8 : A.t + 16, st.gate === "mg" ? "metal" : GATES[st.gate].name.replace(" poly", "-poly"), "middle", "black", FT, true);
+    g += `<text transform="translate(${(GX1 + OX1) / 2 + 4} ${A.t + 8}) rotate(90)" text-anchor="start" font-size="${FT}">oxide</text>`;
+    g += text(SX1 - 4, A.t + 16, `${s > 0 ? "p" : "n"}-Si`, "end", "black", FT, true);
+    g += rect(OX1 + 8, A.t + 6, 10, 10, BLUE) + text(OX1 + 22, A.t + 15, "electrons", "start", "black", FT, true) +
+      rect(OX1 + 94, A.t + 6, 10, 10, ORANGE) + text(OX1 + 108, A.t + 15, "holes", "start", "black", FT, true);
+    const up = s > 0 ? {c: 1, i: 1, f: 1, v: 0} : {c: 1, i: 0, f: 0, v: 0};
+    const lab = (E, str, u, col) => text(SX1 + 4, ey(E) + (u ? -4 : 14), str, "start", col || "black", FT);
+    g += lab(EG / 2, sym("E", "c"), up.c) + lab(0, sym("E", "i"), up.i, DARK) + lab(d.efb, sym("E", "F"), up.f, RED) + lab(-EG / 2, sym("E", "v"), up.v);
+    if (c.u > 0 && c.wd < d.dmax) {
+      const xw = xd(c.wd), yw = A.b - 10;
+      g += line(OX1 + 1, yw, xw - 1, yw, PURPLE, 1.2, "", ` marker-start="url(#bdx-ah-k)" marker-end="url(#bdx-ah-k)"`);
+      g += text(xw + 5, yw + 5, sym("W", "dep"), "start", PURPLE, FT, true);
+    }
+    g += rect(GX0, A.t, SX1 - GX0, A.b - A.t, "none", "black");
+    // depth axis of the silicon
+    const step = d.dmax / 4;
+    for (let k = 0; k <= 4; k++) {
+      const x = xd(k * step), v = k * step;
+      g += line(x, A.b, x, A.b + 4) + text(x, A.b + 18, v >= 1000 ? (v / 1000).toPrecision(2) + TH + "µm" : Number(v.toPrecision(3)) + (k === 4 ? TH + "nm" : ""), "middle", "black", FT);
+    }
+    g += text((OX1 + SX1) / 2, A.b + 36, `depth ${mi("x")} in the silicon`, "middle", "black", FS);
+    g += text((GX0 + OX1) / 2, A.b + 18, `${mi("t")}<tspan ${TM} dy="4" font-size="85%">ox</tspan><tspan dy="-4">​</tspan> = ${st.tox}${TH}nm`, "middle", DARK, FT);
+
+    // (b) Phi_S versus V_G
+    const plo = s > 0 ? -0.4 : -1.3, phi = s > 0 ? 1.3 : 0.4;
+    const bx = v => B.x0 + (v + d.span) / (2 * d.span) * (B.x1 - B.x0), by = p => B.b - (p - plo) / (phi - plo) * (B.b - B.t);
+    const xf = bx(d.vfb), xt = bx(d.vth), cl = x => Math.min(B.x1, Math.max(B.x0, x));
+    const acc = s > 0 ? [B.x0, cl(xf)] : [cl(xf), B.x1], inv = s > 0 ? [cl(xt), B.x1] : [B.x0, cl(xt)];
+    g += rect(acc[0], B.t, acc[1] - acc[0], B.b - B.t, BAND) + rect(inv[0], B.t, inv[1] - inv[0], B.b - B.t, "#e8eef7");
+    const rl = (r, t) => (r[1] - r[0] > 70 ? text((r[0] + r[1]) / 2, B.t - 6, t, "middle", DARK, FT) : "");
+    const dp = s > 0 ? [cl(xf), cl(xt)] : [cl(xt), cl(xf)];
+    g += text(4, B.t - 8, "(b)", "start") + rl(acc, "accumulation") + rl(dp, "depletion") + rl(inv, "inversion");
+    const tstep = d.span <= 2 ? 1 : d.span <= 4 ? 2 : 4;
+    for (let v = -d.span; v <= d.span + 1e-9; v += tstep) g += line(bx(v), B.t, bx(v), B.b, GRID) + line(bx(v), B.b, bx(v), B.b + 4) +
+      text(bx(v), B.b + 18, String(Math.round(v)).replace("-", MINUS), "middle", "black", FT);
+    for (let p = Math.ceil(plo * 2) / 2; p <= phi + 1e-9; p += 0.5) g += line(B.x0, by(p), B.x1, by(p), GRID) + text(B.x0 - 7, by(p) + 4.5, fix(p, 1), "end", "black", FT);
+    g += text((B.x0 + B.x1) / 2, B.b + 36, `gate voltage ${sym("V", "G")} (V)`, "middle", "black", FS);
+    g += `<text transform="translate(16 ${(B.t + B.b) / 2}) rotate(-90)" text-anchor="middle" font-size="${FS}">${msub("Φ", "S")} (V)</text>`;
+    const y2 = by(2 * s * d.phib);
+    g += line(B.x0, y2, B.x1, y2, DARK, 1, "2 3") + text(s > 0 ? B.x0 + 4 : B.x1 - 4, y2 + (s > 0 ? -5 : 15), `${s > 0 ? "" : MINUS}${mr("2")}${msub("Φ", "B")}`, s > 0 ? "start" : "end", DARK, FT, true);
+    for (const [x, t] of [[xf, msub("Φ", "fb")], [xt, sym("V", "th")]]) if (x >= B.x0 && x <= B.x1)
+      g += line(x, B.t, x, B.b, DARK, 1, "5 4") + text(x + 4, s > 0 ? B.b - 6 : B.t + 16, t, "start", DARK, FT, true);
+    g += poly(d.VGS.map((v, i) => (d.dep[i] === null ? null : [bx(v), by(s * d.dep[i])])).filter(Boolean), "#8a8a8a", 1.6, "6 4");
+    g += poly(d.VGS.map((v, i) => [bx(v), by(s * d.us[i])]), BLUE, 2.4);
+    const xg = bx(st.vg), yp = by(c.psi);
+    g += line(xg, B.t, xg, B.b, DARK, 1.2, "4 3") + dot(xg, yp, BLUE);
+    const vt = `${volt(c.psi)}`, w = vt.length * 7.5, left = xg - 8 - w > B.x0 && yp - 22 > B.t;
+    g += left ? text(xg - 8, yp - 8, vt, "end", BLUE, FT, true) : text(xg + 8, yp + 18, vt, "start", BLUE, FT, true);
+    g += rect(B.x0, B.t, B.x1 - B.x0, B.b - B.t, "none", "black");
+
+    // (c) charges per area: gate, and silicon split into depletion and carriers
+    const cy0 = (C.t + C.b) / 2, cs = (C.b - C.t) / 2 * 0.86 / (d.qmax || 1), bw = 36;
+    const gx = C.x0 + 34, sx = C.x1 - 40;
+    g += text(C.x0 - 24, C.t - 8, "(c)", "start") + text((C.x0 + C.x1) / 2 + 8, C.t - 8, "charge (fC/µm²)", "middle", DARK, FT);
+    g += rect(C.x0, C.t, C.x1 - C.x0, C.b - C.t, "white", "black") + line(C.x0, cy0, C.x1, cy0, DARK, 1);
+    const bar = (x, q0, q1, col) => rect(x - bw / 2, cy0 - Math.max(q0, q1) * cs, bw, Math.abs(q1 - q0) * cs, col);
+    g += bar(gx, 0, c.qg, "#7a7a7a") + bar(sx, 0, c.qdep, PURPLE) + bar(sx, c.qdep, c.qdep + c.qcar, c.u > 0 ? minCol : majCol);
+    const vlab = (x, q, col) => text(x, cy0 - q * cs + (q >= 0 ? -6 : 16), fC(q), "middle", col, FT, true);
+    g += vlab(gx, c.qg, "black") + vlab(sx, c.qdep + c.qcar, "black");
+    g += text(gx, C.b + 18, "gate", "middle", "black", FT) + text(sx, C.b + 18, "silicon", "middle", "black", FT);
+    const inl = (q0, q1, t) => (Math.abs(q1 - q0) * cs > 18 ? text(sx, cy0 - (q0 + q1) / 2 * cs + 5, t, "middle", "white", 12) : "");
+    g += inl(0, c.qdep, "dep") + inl(c.qdep, c.qdep + c.qcar, c.u > 0 ? "inv" : "acc");
+    const aria = `${st.type === "n" ? "NMOS" : "PMOS"} band diagram at VG ${volt(st.vg)}: ${reg}, surface potential ${volt(c.psi)}.`;
+    return `<svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="${aria}"><desc>${DESC}</desc>${rect(0, 0, VW, VH, "white")}${g}</svg>`;
+  }
+
+  function sync(keep) {
+    const r = rng("vg"), b = box("vg");
+    Object.assign(r, {min: -d.span, max: d.span});
+    r.value = st.vg;
+    r.setAttribute("aria-valuetext", volt(st.vg));
+    Object.assign(b, {min: -d.span, max: d.span});
+    rng("dop").value = nearest(DOP, st.dop);
+    rng("dop").setAttribute("aria-valuetext", `${sciT(st.dop)} per cubic centimeter`);
+    rng("tox").value = nearest(TOX, st.tox);
+    for (const [k, f] of [["vg", v => String(v)], ["dop", dopShow], ["tox", v => String(v)]]) if (keep !== k) box(k).value = f(st[k]);
+    ctl.querySelector(".bdx-nsym").innerHTML = st.type === "n" ? hs("N", "a") : hs("N", "d");
+    for (const k of ["type", "gate"]) for (const o of ctl.querySelectorAll(`button[data-${k}]`)) o.setAttribute("aria-pressed", String(o.dataset[k] === st[k]));
+  }
+  function update(keep) {
+    const c = calc(d, st.vg), reg = region(d, c, st.vg);
+    sync(keep);
+    resEl.innerHTML = results(c, reg);
+    root.querySelector(".bdx-plot").innerHTML = draw(c, reg);
+    root.querySelector(".bdx-live").textContent = `${st.type === "n" ? "NMOS" : "PMOS"}, ${GATES[st.gate].name} gate, VG ${volt(st.vg)}: ${reg}, ` +
+      `surface potential ${volt(c.psi)}, oxide voltage ${volt(c.vox)}, flatband voltage ${volt(d.vfb)}, threshold voltage ${volt(d.vth)}.`;
+  }
+  const rebuild = () => { d = device(st); st.vg = Math.min(d.span, Math.max(-d.span, st.vg)); };
+
+  ctl.addEventListener("input", ev => {
+    const e = ev.target, k = e.dataset.k;
+    if (!k) return;
+    if (e.type === "range") st[k] = k === "vg" ? Number(e.value) : (k === "dop" ? DOP : TOX)[+e.value];
+    else {
+      const v = parseFloat(e.value);
+      if (!Number.isFinite(v)) return;
+      st[k] = k === "vg" ? Math.round(Math.min(d.span, Math.max(-d.span, v)) * 100) / 100
+        : k === "dop" ? Math.min(1e19, Math.max(1e15, v)) : Math.min(10, Math.max(1, v));
+    }
+    if (k !== "vg") rebuild();
+    update(e.type === "range" ? null : k);
+  });
+  ctl.addEventListener("change", ev => { if (ev.target.dataset.k) update(); });
+  ctl.addEventListener("click", ev => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    if (b.dataset.type) {
+      if (b.dataset.type === st.type) return;
+      // the conventional gate for the device, and the voltage mirrored, so that the device stays in its state
+      st.type = b.dataset.type;
+      st.gate = st.type === "n" ? "np" : "pp";
+      st.vg = -st.vg;
+      rebuild();
+    } else if (b.dataset.gate) { st.gate = b.dataset.gate; rebuild(); }
+    else if (b.dataset.pre) st.vg = Math.round({fb: d.vfb, th: d.vth, zero: 0}[b.dataset.pre] * 100) / 100;
+    else return;
+    update();
+  });
+  // In the reveal.js deck the keys of the inputs and buttons must not reach the slide navigation
+  const NAV = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
+  root.addEventListener("keydown", ev => {
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    if ((ev.target.tagName === "INPUT" && (NAV.includes(ev.key) || ev.key === "Enter")) || (ev.target.tagName === "BUTTON" && [" ", "Enter"].includes(ev.key))) ev.stopPropagation();
+    if (ev.target.tagName === "INPUT" && ev.target.type === "number" && ev.key === "Enter") update();
+  });
+  update();
+})();
+</script>
+```
+
+::: {.content-hidden when-format="revealjs"}
+The buttons choose the device, an NMOS with a $p$-substrate (doping $\Na$) or a PMOS with an $n$-substrate (doping $N_\mathrm{d}$), and the gate material: $n^+$-polysilicon, $p^+$-polysilicon, or a midgap metal whose Fermi level sits at the middle of the silicon band gap. Switching the device selects its conventional gate ($n^+$-poly for the NMOS, $p^+$-poly for the PMOS) and mirrors $V_\mathrm{G}$, so the device stays in the same state. The sliders set the doping ($10^{15}$ to $10^{19}\,\text{cm}^{-3}$), the oxide thickness $\tox$ (1 to 10 nm), and $V_\mathrm{G}$; the slider of $V_\mathrm{G}$ widens its range when $\Phifb$ or $\Vth$ lies outside $\pm 2\,\text{V}$. The preset buttons set $V_\mathrm{G}$ to $\Phifb$ and $\Vth$, the two cases of the static version of this figure.
+
+The model is the MOS capacitor at $T = 300\,\text{K}$ with $n_\mathrm{i} = 10^{10}\,\text{cm}^{-3}$ and a band gap of 1.12 eV. The surface potential $\PhiS$ follows from the gate voltage with the exact charge-sheet solution of Poisson's equation, $V_\mathrm{G} = \Phifb + \PhiS - Q'_\mathrm{S}/\Cox$, which holds in accumulation, depletion and inversion. Unlike the depletion approximation of @fig-wdep-phis (dashed in panel b), $\PhiS$ does not stop at $2\PhiB$, but rises slowly beyond it, by a few $kT/q$ per decade of inversion charge. $\Vth$ is the gate voltage at $\PhiS = 2\PhiB$. The shape of the bands is drawn with the depletion approximation (parabolic over $\Wdep$) and, in accumulation, as an exponential over the Debye length $L_\mathrm{D}$; the gate and the oxide are drawn to no scale.
+
+Panel (a) shows the conduction and valence band edges $E_\mathrm{c}$ and $E_\mathrm{v}$ (black), the intrinsic level $E_\mathrm{i}$ (dash-dotted) and the Fermi level $E_\mathrm{F}$ (red dashed), with energies relative to $E_\mathrm{i}$ in the bulk. The gate Fermi level is shifted by $-q V_\mathrm{G}$ against $E_\mathrm{F}$ of the bulk (green arrow), and the band bending is $q \PhiS$ (black arrow). The purple shading marks the depletion region, and the blue and orange shadings mark electrons and holes at the surface, with an opacity that grows with their density: an inversion layer appears once the minority carriers at the surface approach the doping level, accumulation once the majority carriers exceed it. Panel (b) shows $\PhiS(V_\mathrm{G})$ with the regions of operation, and panel (c) the charges per area: the gate charge balances the depletion charge and the carrier charge in the silicon. The readout lists the oxide voltage $V_\mathrm{ox}$ and field, the carrier densities at the surface, and the charges.
+:::
+:::
+
+::: {.content-hidden when-format="html"}
 ```{python}
 #| label: fig-band-diagram
 #| echo: false
@@ -102,3 +528,4 @@ axs[1].text(x_bb + 0.06, -1.5 * phib, '$2\\Phi_\\mathrm{B}$', fontsize=9)
 plt.tight_layout()
 plt.show()
 ```
+:::
