@@ -121,7 +121,7 @@ $$
 \PhiB = \frac{k T}{q} \ln \frac{\Na}{n_\mathrm{i}}.
 $$ {#eq-mosfet-phib}
 
-@fig-band-diagram illustrates the flatband and the threshold condition in terms of the energy bands of the MOS structure.
+@fig-band-diagram illustrates the flatband and the threshold condition in terms of the energy bands of the MOS structure; in the HTML version of this book, the figure is interactive and shows the bands of an NMOS or a PMOS for any gate voltage, from accumulation through depletion to inversion.
 
 {{< include /content/mosfet/_fig_band_diagram.qmd >}}
 
