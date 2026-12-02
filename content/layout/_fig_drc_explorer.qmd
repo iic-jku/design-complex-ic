@@ -482,12 +482,14 @@ Interactive DRC run of the run set fragment of this section, extended by two rul
     if (b.dataset.s) go(+b.dataset.s);
     else go(step + (b.classList.contains("drx-next") ? 1 : -1));
   });
-  // Keys that reveal.js uses never leave the figure from an input or a button. The inputs handle them, Space and Enter press a
-  // button, and on the step buttons the left and right arrows step and Home and End jump. On the other buttons the page keeps them.
+  // Keys that reveal.js uses never leave the figure from an input, which handles them. On a button only Space and Enter (press),
+  // the left and right arrows (step on the step buttons) and Home and End stay in the figure, so a clicker's page keys still work.
   const KEYS = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " ", "Enter"];
+  const BTNKEYS = ["ArrowLeft", "ArrowRight", "Home", "End", " ", "Enter"];
   const STEPKEY = {ArrowLeft: () => step - 1, ArrowRight: () => step + 1, Home: () => 0, End: () => STEPS.length - 1};
   root.addEventListener("keydown", ev => {
-    if (ev.altKey || ev.ctrlKey || ev.metaKey || !["INPUT", "BUTTON"].includes(ev.target.tagName) || !KEYS.includes(ev.key)) return;
+    const t = ev.target.tagName;
+    if (ev.altKey || ev.ctrlKey || ev.metaKey || !(t === "INPUT" ? KEYS : t === "BUTTON" ? BTNKEYS : []).includes(ev.key)) return;
     ev.stopPropagation();
     if (ev.target.tagName === "BUTTON" && nav.contains(ev.target) && STEPKEY[ev.key]) { ev.preventDefault(); go(STEPKEY[ev.key]()); }
   });
