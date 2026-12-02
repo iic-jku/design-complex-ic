@@ -413,7 +413,7 @@
   },
   "fig-critical-path-explorer": {
    "chapter": 12,
-   "number": "100",
+   "number": "101",
    "type": "fig"
   },
   "fig-custom-flow": {
@@ -488,7 +488,7 @@
   },
   "fig-gantt": {
    "chapter": 12,
-   "number": "99",
+   "number": "100",
    "type": "fig"
   },
   "fig-ggnmos": {
@@ -538,7 +538,7 @@
   },
   "fig-integration-explorer": {
    "chapter": 11,
-   "number": "97",
+   "number": "98",
    "type": "fig"
   },
   "fig-jtag": {
@@ -674,6 +674,11 @@
   "fig-nand2-schematic": {
    "chapter": 8,
    "number": "78",
+   "type": "fig"
+  },
+  "fig-newton-raphson-explorer": {
+   "chapter": 11,
+   "number": "97",
    "type": "fig"
   },
   "fig-nmos-clm": {
@@ -853,7 +858,7 @@
   },
   "fig-wbs": {
    "chapter": 12,
-   "number": "98",
+   "number": "99",
    "type": "fig"
   },
   "fig-wdep-phis": {

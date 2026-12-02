@@ -156,6 +156,10 @@ A non-converging dc simulation can be a serious issue, which tends to get worse 
 - Very-high-impedance nodes and strong nonlinearities (e.g., in diodes) may cause convergence issues. The simulator automatically places a conductance in parallel with such structures, controlled by the parameter `GMIN` (default $10^{-12}$, i.e., 1 TΩ)—which itself can cause accuracy issues, e.g., in sample-and-hold circuits.
 - Another method to achieve convergence is **source stepping**: slowly ramp the voltage and current sources from zero to their final values, using the result of each step as the starting point for the next (alternatively, `GMIN` stepping can be used).
 
+@fig-newton-raphson-explorer steps through the Newton-Raphson iteration for a diode in series with a resistor. Set the start guess that a `.nodeset` would provide, switch the junction limiting of SPICE on or off, and see how many iterations the convergence test with `RELTOL`, `VNTOL`, and `ABSTOL` needs.
+
+{{< include /content/simulation/_fig_newton_raphson_explorer.qmd >}}
+
 ## AC Simulation {#sec-simulation-ac}
 
 For the small-signal ac simulation (`.ac` in SPICE), the large-signal operating point is first calculated using the dc simulation. The circuit is then **linearized** around this operating point (the nonlinear elements are replaced by their small-signal conductances, which are the entries of the Jacobian from @eq-newton-raphson), and the complex impedances of $L$ and $C$ are incorporated in a phasor analysis. The frequency is swept from $f_\mathrm{min}$ to $f_\mathrm{max}$, and for each frequency the complex linear matrix equations of the form
