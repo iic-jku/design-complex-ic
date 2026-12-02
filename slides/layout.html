@@ -416,7 +416,7 @@ Table&nbsp;8: Generic layer definition used in this text
 <li>An <span class="math inline">\(n^+\)</span> well contact is created by drawing plain <code>RX</code> located inside <code>NW</code>.</li>
 </ul>
 <aside class="notes">
-<p><a href="#/fig-layout-mosfets" class="quarto-xref">Figure&nbsp;41</a> shows the layout (mask top view) of an NMOS and a PMOS transistor. The following observations can be made:</p>
+<p><a href="#/fig-layout-mosfets" class="quarto-xref">Figure&nbsp;42</a> shows the layout (mask top view) of an NMOS and a PMOS transistor. The following observations can be made:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -447,7 +447,7 @@ Table&nbsp;8: Generic layer definition used in this text
 <img data-src="layout_files/figure-revealjs/fig-layout-mosfets-output-1.png" width="758" height="340">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-layout-mosfets-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;41: Layout (mask top view) of an NMOS (left) and a PMOS transistor (right).
+Figure&nbsp;42: Layout (mask top view) of an NMOS (left) and a PMOS transistor (right).
 </figcaption>
 </figure>
 </div>
@@ -473,7 +473,7 @@ Layout (mask top view) of an NMOS (left) and a PMOS transistor (right). The tran
 R = \rho \frac{L}{t \cdot W} = R_\square \frac{L}{W}
 \tag{48}\]</span></span></p>
 <aside class="notes">
-<p>The polysilicon resistor (<a href="#/fig-layout-poly-resistor" class="quarto-xref">Figure&nbsp;42</a>) uses the gate material (<code>PC</code>) as a resistive device. Since the gate poly is normally covered by silicide to lower its resistance, the silicide is suppressed with an <code>OP</code> shape; the intersection of <code>OP</code> with <code>PC</code> precisely defines the <span class="math inline">\(L\)</span> and <span class="math inline">\(W\)</span> of the resistor. Note that the existence of <code>OP</code> is a process option and might not be available in every technology. The gate polysilicon can be either <span class="math inline">\(p\)</span>- or <span class="math inline">\(n\)</span>-type; <span class="math inline">\(p\)</span>-type poly resistors are often preferred, as they offer a lower temperature coefficient (thus the <code>PC</code> is marked with <code>BP</code>).</p>
+<p>The polysilicon resistor (<a href="#/fig-layout-poly-resistor" class="quarto-xref">Figure&nbsp;43</a>) uses the gate material (<code>PC</code>) as a resistive device. Since the gate poly is normally covered by silicide to lower its resistance, the silicide is suppressed with an <code>OP</code> shape; the intersection of <code>OP</code> with <code>PC</code> precisely defines the <span class="math inline">\(L\)</span> and <span class="math inline">\(W\)</span> of the resistor. Note that the existence of <code>OP</code> is a process option and might not be available in every technology. The gate polysilicon can be either <span class="math inline">\(p\)</span>- or <span class="math inline">\(n\)</span>-type; <span class="math inline">\(p\)</span>-type poly resistors are often preferred, as they offer a lower temperature coefficient (thus the <code>PC</code> is marked with <code>BP</code>).</p>
 <p>The resistance value of the polysilicon resistor is given by (<span class="math inline">\(R_\square\)</span> is the sheet resistance in Ω/<span class="math inline">\(\square\)</span>)</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -497,7 +497,7 @@ R = \rho \frac{L}{t \cdot W} = R_\square \frac{L}{W}
 <img data-src="layout_files/figure-revealjs/fig-layout-poly-resistor-output-1.png" width="662" height="232">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-layout-poly-resistor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;42: Layout of a polysilicon resistor: the silicide on the <code>PC</code> strip is blocked by the <code>OP</code> shape, whose intersection with <code>PC</code> defines the resistor body of length <span class="math inline">\(L\)</span> and width <span class="math inline">\(W\)</span>; the <code>BP</code> marker selects <span class="math inline">\(p\)</span>-type poly.
+Figure&nbsp;43: Layout of a polysilicon resistor: the silicide on the <code>PC</code> strip is blocked by the <code>OP</code> shape, whose intersection with <code>PC</code> defines the resistor body of length <span class="math inline">\(L\)</span> and width <span class="math inline">\(W\)</span>; the <code>BP</code> marker selects <span class="math inline">\(p\)</span>-type poly.
 </figcaption>
 </figure>
 </div>
@@ -521,7 +521,7 @@ Layout of a polysilicon resistor: the silicide on the <code>PC</code> strip is b
 <h3><span class="header-section-number">4.3.3</span> Diffusion Resistor</h3>
 <aside class="notes">
 <p>Note that modern FinFET technologies might not support traditional planar polysilicon resistors, as the gate material is used to form the fins rather than a continuous sheet. In this case, often a metal resistor implemented in the back-end layers is used as an alternative.</p>
-<p>Diffusion resistors (<a href="#/fig-layout-diff-resistor" class="quarto-xref">Figure&nbsp;43</a>) use source/drain diffusions or wells (with or without silicide) and are available in basically all silicon technologies, but they are usually inferior to polysilicon resistors: they have larger tolerances and a relatively high voltage coefficient, which can cause nonlinearity, and the nonlinear parasitic junction capacitance to the substrate can be critical as well. In older technology nodes (&gt; 0.25 µm), the matching of diffusion resistors was better than that of poly resistors. One clear advantage of diffusion resistors is reduced self-heating, as the resistor body is embedded in the silicon substrate, whereas poly resistors are isolated from the substrate by SiO<sub>2</sub>. So resistor with increased power dissipation can benefit from this property.</p>
+<p>Diffusion resistors (<a href="#/fig-layout-diff-resistor" class="quarto-xref">Figure&nbsp;44</a>) use source/drain diffusions or wells (with or without silicide) and are available in basically all silicon technologies, but they are usually inferior to polysilicon resistors: they have larger tolerances and a relatively high voltage coefficient, which can cause nonlinearity, and the nonlinear parasitic junction capacitance to the substrate can be critical as well. In older technology nodes (&gt; 0.25 µm), the matching of diffusion resistors was better than that of poly resistors. One clear advantage of diffusion resistors is reduced self-heating, as the resistor body is embedded in the silicon substrate, whereas poly resistors are isolated from the substrate by SiO<sub>2</sub>. So resistor with increased power dissipation can benefit from this property.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -544,7 +544,7 @@ Layout of a polysilicon resistor: the silicide on the <code>PC</code> strip is b
 <img data-src="layout_files/figure-revealjs/fig-layout-diff-resistor-output-1.png" width="662" height="227">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-layout-diff-resistor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;43: Layout of a diffusion (n-well) resistor: the resistive body is the <code>NW</code> strip, contacted at both ends by <span class="math inline">\(n^+\)</span> diffusions (<code>RX</code>); the <code>OP</code> shape blocks the silicide over the body.
+Figure&nbsp;44: Layout of a diffusion (n-well) resistor: the resistive body is the <code>NW</code> strip, contacted at both ends by <span class="math inline">\(n^+\)</span> diffusions (<code>RX</code>); the <code>OP</code> shape blocks the silicide over the body.
 </figcaption>
 </figure>
 </div>
@@ -633,7 +633,7 @@ Table&nbsp;9: Resistor types available in IHP SG13
 <section id="capacitors" class="slide level3" data-number="4.3.4">
 <h3><span class="header-section-number">4.3.4</span> Capacitors</h3>
 <aside class="notes">
-<p>Linear capacitors can be implemented using the metal stack, either as <strong>vertical sandwich capacitors</strong> (parallel plates on adjacent metal layers) or as <strong>finger capacitors</strong> (exploiting the lateral coupling between interdigitated fingers on the same layers); both are shown in <a href="#/fig-layout-mom-cap" class="quarto-xref">Figure&nbsp;44</a>. Depending on the design rules, the vertical or the lateral coupling capacitance might be more area-effective; such metal-oxide-metal (MOM) capacitors come for free in any technology. Due to the very tight lateral pitch in nm CMOS technologies, finger capacitors are often preferred for capacitor implementation (when a linear capacitor is required).</p>
+<p>Linear capacitors can be implemented using the metal stack, either as <strong>vertical sandwich capacitors</strong> (parallel plates on adjacent metal layers) or as <strong>finger capacitors</strong> (exploiting the lateral coupling between interdigitated fingers on the same layers); both are shown in <a href="#/fig-layout-mom-cap" class="quarto-xref">Figure&nbsp;45</a>. Depending on the design rules, the vertical or the lateral coupling capacitance might be more area-effective; such metal-oxide-metal (MOM) capacitors come for free in any technology. Due to the very tight lateral pitch in nm CMOS technologies, finger capacitors are often preferred for capacitor implementation (when a linear capacitor is required).</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -656,7 +656,7 @@ Table&nbsp;9: Resistor types available in IHP SG13
 <img data-src="layout_files/figure-revealjs/fig-layout-mom-cap-output-1.png" width="758" height="322">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-layout-mom-cap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;44: Metal-oxide-metal (MOM) capacitors: (a) vertical sandwich capacitor (cross section) using the plate capacitance between stacked metal layers, with alternating layers connected to the two terminals by via stacks; (b) finger capacitor (top view) using the lateral coupling capacitance between interdigitated fingers drawn in a single metal layer.
+Figure&nbsp;45: Metal-oxide-metal (MOM) capacitors: (a) vertical sandwich capacitor (cross section) using the plate capacitance between stacked metal layers, with alternating layers connected to the two terminals by via stacks; (b) finger capacitor (top view) using the lateral coupling capacitance between interdigitated fingers drawn in a single metal layer.
 </figcaption>
 </figure>
 </div>
@@ -714,7 +714,7 @@ Figure&nbsp;44: Metal-oxide-metal (MOM) capacitors: (a) vertical sandwich capaci
 <section id="bipolar-junction-transistors" class="slide level3" data-number="4.3.6">
 <h3><span class="header-section-number">4.3.6</span> Bipolar Junction Transistors</h3>
 <aside class="notes">
-<p>High-performance BJTs are available in bipolar and BiCMOS technologies, but at increased wafer cost compared to pure CMOS. In standard CMOS, a parasitic <strong>vertical substrate PNP</strong> can be implemented (<a href="#/fig-layout-vpnp" class="quarto-xref">Figure&nbsp;45</a>): the <span class="math inline">\(p^+\)</span> diffusion in the n-well forms the emitter, the n-well the base, and the common <span class="math inline">\(p\)</span>-substrate the collector. The performance is limited (<span class="math inline">\(\beta \approx 1 \ldots 10\)</span>), and the collector is tied to the substrate potential. Such a structure is mainly used in bandgap reference circuits where collector and base are shorted to <span class="math inline">\(V_\mathrm{SS}\)</span> (ground), and the foundry usually supplies a fixed layout template that shall not be modified.</p>
+<p>High-performance BJTs are available in bipolar and BiCMOS technologies, but at increased wafer cost compared to pure CMOS. In standard CMOS, a parasitic <strong>vertical substrate PNP</strong> can be implemented (<a href="#/fig-layout-vpnp" class="quarto-xref">Figure&nbsp;46</a>): the <span class="math inline">\(p^+\)</span> diffusion in the n-well forms the emitter, the n-well the base, and the common <span class="math inline">\(p\)</span>-substrate the collector. The performance is limited (<span class="math inline">\(\beta \approx 1 \ldots 10\)</span>), and the collector is tied to the substrate potential. Such a structure is mainly used in bandgap reference circuits where collector and base are shorted to <span class="math inline">\(V_\mathrm{SS}\)</span> (ground), and the foundry usually supplies a fixed layout template that shall not be modified.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -737,7 +737,7 @@ Figure&nbsp;44: Metal-oxide-metal (MOM) capacitors: (a) vertical sandwich capaci
 <img data-src="layout_files/figure-revealjs/fig-layout-vpnp-output-1.png" width="662" height="273">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-layout-vpnp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;45: Cross section of the vertical substrate PNP available in any CMOS technology: the <span class="math inline">\(p^+\)</span> diffusion in the n-well is the emitter, the n-well is the base, and the common <span class="math inline">\(p\)</span>-substrate is the collector (contacted at the surface and tied to <span class="math inline">\(V_\mathrm{SS}\)</span>).
+Figure&nbsp;46: Cross section of the vertical substrate PNP available in any CMOS technology: the <span class="math inline">\(p^+\)</span> diffusion in the n-well is the emitter, the n-well is the base, and the common <span class="math inline">\(p\)</span>-substrate is the collector (contacted at the surface and tied to <span class="math inline">\(V_\mathrm{SS}\)</span>).
 </figcaption>
 </figure>
 </div>
@@ -776,7 +776,7 @@ Figure&nbsp;45: Cross section of the vertical substrate PNP available in any CMO
 <li>Consider the relatively large spacing rule between <code>RX</code> and <code>NW</code>: it pays off to <strong>group PMOS and NMOS transistors</strong> together, respectively!</li>
 </ul>
 <aside class="notes">
-<p>The four basic geometric rule types—minimum width, minimum spacing, minimum enclosure, and minimum extension—are illustrated in <a href="#/fig-layout-drc" class="quarto-xref">Figure&nbsp;46</a>.</p>
+<p>The four basic geometric rule types—minimum width, minimum spacing, minimum enclosure, and minimum extension—are illustrated in <a href="#/fig-layout-drc" class="quarto-xref">Figure&nbsp;47</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -799,7 +799,7 @@ Figure&nbsp;45: Cross section of the vertical substrate PNP available in any CMO
 <img data-src="layout_files/figure-revealjs/fig-layout-drc-output-1.png" width="271" height="1142">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-layout-drc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;46: The four basic geometric design-rule types: (a) minimum width of a shape, (b) minimum spacing between shapes, (c) minimum enclosure of one shape by another (e.g., <code>RX</code> in <code>NW</code>), and (d) minimum extension of one shape beyond another (e.g., the poly endcap over <code>RX</code>).
+Figure&nbsp;47: The four basic geometric design-rule types: (a) minimum width of a shape, (b) minimum spacing between shapes, (c) minimum enclosure of one shape by another (e.g., <code>RX</code> in <code>NW</code>), and (d) minimum extension of one shape beyond another (e.g., the poly endcap over <code>RX</code>).
 </figcaption>
 </figure>
 </div>
@@ -825,7 +825,7 @@ Figure&nbsp;46: The four basic geometric design-rule types: (a) minimum width of
 <section id="antenna-rules" class="slide level3" data-number="4.4.2">
 <h3><span class="header-section-number">4.4.2</span> Antenna Rules</h3>
 <aside class="notes">
-<p>If a metal interconnect with a large area is tied to the small gate of a MOSFET, the metal area acts as an “antenna” during plasma etching: it collects ions and can rise to a high potential, and the gate oxide may break down! The remedies, shown in <a href="#/fig-layout-antenna" class="quarto-xref">Figure&nbsp;47</a>, are either a <strong>discontinuity</strong> in the charge-collecting metal (routing briefly through a higher metal layer, which is patterned only after the lower layer has been etched) or an <strong>antenna diode</strong> connected to the gate node (the processing is done at high temperatures, where the diode is quite conductive in either polarity, harmlessly draining the collected charge).</p>
+<p>If a metal interconnect with a large area is tied to the small gate of a MOSFET, the metal area acts as an “antenna” during plasma etching: it collects ions and can rise to a high potential, and the gate oxide may break down! The remedies, shown in <a href="#/fig-layout-antenna" class="quarto-xref">Figure&nbsp;48</a>, are either a <strong>discontinuity</strong> in the charge-collecting metal (routing briefly through a higher metal layer, which is patterned only after the lower layer has been etched) or an <strong>antenna diode</strong> connected to the gate node (the processing is done at high temperatures, where the diode is quite conductive in either polarity, harmlessly draining the collected charge).</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -848,7 +848,7 @@ Figure&nbsp;46: The four basic geometric design-rule types: (a) minimum width of
 <img data-src="layout_files/figure-revealjs/fig-layout-antenna-output-1.png" width="436" height="585">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-layout-antenna-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;47: The antenna effect and its fixes (cross sections): (a) a long <code>M1</code> wire connected to a gate collects charge during plasma etching and can destroy the gate oxide; (b) breaking the <code>M1</code> wire and bridging with <code>M2</code> limits the charge collected while <code>M1</code> is etched; (c) an antenna diode drains the collected charge harmlessly into the substrate.
+Figure&nbsp;48: The antenna effect and its fixes (cross sections): (a) a long <code>M1</code> wire connected to a gate collects charge during plasma etching and can destroy the gate oxide; (b) breaking the <code>M1</code> wire and bridging with <code>M2</code> limits the charge collected while <code>M1</code> is etched; (c) an antenna diode drains the collected charge harmlessly into the substrate.
 </figcaption>
 </figure>
 </div>
@@ -876,7 +876,7 @@ Figure&nbsp;47: The antenna effect and its fixes (cross sections): (a) a long <c
 <h3><span class="header-section-number">4.5.1</span> Multi-Finger Transistors</h3>
 <aside class="notes">
 <p>Analog circuits, unlike digital ICs, do not primarily aim to maximize density, but demand the minimization of effects such as crosstalk, mismatch, and noise. Useful techniques are multi-finger transistors, matching and symmetry, and careful floor planning; further treatments of analog layout can be found in <span class="citation" data-cites="Razavi_AnalogCMOS Allen_Holberg">(<a href="#/references" role="doc-biblioref" onclick="">Razavi 2017</a>; <a href="#/references" role="doc-biblioref" onclick="">Allen and Holberg 2012</a>)</span>, and an exemplary analog IC design employing these techniques is described in <span class="citation" data-cites="Schmickl_2020">(<a href="#/references" role="doc-biblioref" onclick="">Schmickl et al. 2020</a>)</span>.</p>
-<p>A transistor with a large <span class="math inline">\(W\)</span> should be split into multiple parallel devices (“fingers”) to make the layout structure compact, as shown in <a href="#/fig-layout-multifinger" class="quarto-xref">Figure&nbsp;48</a>. This splitting also reduces the gate resistance (see <a href="../dcic.html#eq-mosfet-gate-res-fingers">Equation&nbsp;32</a>; for RF, keep the resistance of each gate finger below <span class="math inline">\(1/g_\mathrm{m}\)</span>) and can lower the junction capacitance at the drain or source, since neighboring fingers share their diffusion regions.</p>
+<p>A transistor with a large <span class="math inline">\(W\)</span> should be split into multiple parallel devices (“fingers”) to make the layout structure compact, as shown in <a href="#/fig-layout-multifinger" class="quarto-xref">Figure&nbsp;49</a>. This splitting also reduces the gate resistance (see <a href="../dcic.html#eq-mosfet-gate-res-fingers">Equation&nbsp;32</a>; for RF, keep the resistance of each gate finger below <span class="math inline">\(1/g_\mathrm{m}\)</span>) and can lower the junction capacitance at the drain or source, since neighboring fingers share their diffusion regions.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -899,7 +899,7 @@ Figure&nbsp;47: The antenna effect and its fixes (cross sections): (a) a long <c
 <img data-src="layout_files/figure-revealjs/fig-layout-multifinger-output-1.png" width="615" height="393">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-layout-multifinger-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;48: Multi-finger transistor: instead of a single device with a very large width (left), the transistor is split into four parallel fingers (right), which share their source/drain diffusions.
+Figure&nbsp;49: Multi-finger transistor: instead of a single device with a very large width (left), the transistor is split into four parallel fingers (right), which share their source/drain diffusions.
 </figcaption>
 </figure>
 </div>
@@ -929,14 +929,14 @@ Multi-finger transistor: instead of a single device with a very large width (lef
 <img data-src="layout_files/figure-revealjs/fig-layout-merged-diffusion-output-1.png" width="499" height="317">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-layout-merged-diffusion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;49: Merged diffusion in a series connection of two equally sized MOSFETs (e.g., a cascode): the drain of <span class="math inline">\(M_1\)</span> and the source of <span class="math inline">\(M_2\)</span> share the same diffusion region, which can be kept minimal because it carries no contacts—saving area and junction capacitance.
+Figure&nbsp;50: Merged diffusion in a series connection of two equally sized MOSFETs (e.g., a cascode): the drain of <span class="math inline">\(M_1\)</span> and the source of <span class="math inline">\(M_2\)</span> share the same diffusion region, which can be kept minimal because it carries no contacts—saving area and junction capacitance.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 <aside class="notes">
-<p>The layout of a cascode circuit (or any series connection of MOSFETs, e.g., in NAND/NOR gates) can be simplified if the stacked devices have equal widths: the drain of the bottom device and the source of the top device can then <strong>share the same diffusion region</strong>, which is small because it needs no contacts, as shown in <a href="#/fig-layout-merged-diffusion" class="quarto-xref">Figure&nbsp;49</a>.</p>
+<p>The layout of a cascode circuit (or any series connection of MOSFETs, e.g., in NAND/NOR gates) can be simplified if the stacked devices have equal widths: the drain of the bottom device and the source of the top device can then <strong>share the same diffusion region</strong>, which is small because it needs no contacts, as shown in <a href="#/fig-layout-merged-diffusion" class="quarto-xref">Figure&nbsp;50</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -972,8 +972,8 @@ Figure&nbsp;49: Merged diffusion in a series connection of two equally sized MOS
 <section class="slide level3 unnumbered">
 <h3>Matching</h3>
 <ul>
-<li>The devices are <strong>surrounded by similar structures</strong>; to achieve this for edge devices, spend <strong>dummy elements</strong> (see <a href="#/fig-layout-dummies" class="quarto-xref">Figure&nbsp;50</a>).</li>
-<li>To combat process gradients, place the matched devices on the symmetry line of the gradient (if known), or use <strong>common-centroid</strong> arrangements (see <a href="#/fig-layout-common-centroid" class="quarto-xref">Figure&nbsp;52</a>).</li>
+<li>The devices are <strong>surrounded by similar structures</strong>; to achieve this for edge devices, spend <strong>dummy elements</strong> (see <a href="#/fig-layout-dummies" class="quarto-xref">Figure&nbsp;51</a>).</li>
+<li>To combat process gradients, place the matched devices on the symmetry line of the gradient (if known), or use <strong>common-centroid</strong> arrangements (see <a href="#/fig-layout-common-centroid" class="quarto-xref">Figure&nbsp;53</a>).</li>
 <li>For ac symmetry, consider the wiring of <span class="math inline">\(R\)</span> and <span class="math inline">\(C\)</span>, and make the <strong>wiring parasitics</strong> as symmetrical as possible.</li>
 </ul>
 </section>
@@ -993,7 +993,7 @@ Figure&nbsp;49: Merged diffusion in a series connection of two equally sized MOS
 <img data-src="layout_files/figure-revealjs/fig-layout-dummies-output-1.png" width="682" height="374">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-layout-dummies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;50: Dummy fingers for matching: the two matched transistors <span class="math inline">\(M_1\)</span> and <span class="math inline">\(M_2\)</span> are surrounded by unused dummy gate fingers, so that every active finger sees identical neighbors; this equalizes etch loading and STI stress.
+Figure&nbsp;51: Dummy fingers for matching: the two matched transistors <span class="math inline">\(M_1\)</span> and <span class="math inline">\(M_2\)</span> are surrounded by unused dummy gate fingers, so that every active finger sees identical neighbors; this equalizes etch loading and STI stress.
 </figcaption>
 </figure>
 </div>
@@ -1023,14 +1023,14 @@ Dummy fingers for matching: the two matched transistors <span class="math inline
 <img data-src="layout_files/figure-revealjs/fig-layout-matched-resistors-output-1.png" width="688" height="470">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-layout-matched-resistors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;51: Array of four matched unit resistors <span class="math inline">\(R_1 \ldots R_4\)</span>: all strips have identical width and length, the same orientation, and the same pitch, and the silicide block <code>OP</code> runs across the whole array so that every resistor body sees the same edge.
+Figure&nbsp;52: Array of four matched unit resistors <span class="math inline">\(R_1 \ldots R_4\)</span>: all strips have identical width and length, the same orientation, and the same pitch, and the silicide block <code>OP</code> runs across the whole array so that every resistor body sees the same edge.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 <aside class="notes">
-<p>The same reasoning applies to passive devices. <a href="#/fig-layout-matched-resistors" class="quarto-xref">Figure&nbsp;51</a> shows an array of four matched unit resistors: identical width and length, identical orientation, and a constant pitch, so that <span class="math inline">\(R_1\)</span> and <span class="math inline">\(R_4\)</span> at the edges see the same surroundings as <span class="math inline">\(R_2\)</span> and <span class="math inline">\(R_3\)</span> in the middle. Note that the dummy strips are not left floating, but are shorted and tied to ground to keep them at a defined potential.</p>
+<p>The same reasoning applies to passive devices. <a href="#/fig-layout-matched-resistors" class="quarto-xref">Figure&nbsp;52</a> shows an array of four matched unit resistors: identical width and length, identical orientation, and a constant pitch, so that <span class="math inline">\(R_1\)</span> and <span class="math inline">\(R_4\)</span> at the edges see the same surroundings as <span class="math inline">\(R_2\)</span> and <span class="math inline">\(R_3\)</span> in the middle. Note that the dummy strips are not left floating, but are shorted and tied to ground to keep them at a defined potential.</p>
 Array of four matched unit resistors <span class="math inline">\(R_1 \ldots R_4\)</span>: all strips have identical width and length, the same orientation, and the same pitch, and the silicide block <code>OP</code> runs across the whole array so that every resistor body sees the same edge. A dummy strip at each end gives the outer resistors the same neighborhood as the inner ones. The dummies are shorted by metal and tied to ground, so they sit at a defined potential instead of floating.
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1054,14 +1054,14 @@ Array of four matched unit resistors <span class="math inline">\(R_1 \ldots R_4\
 <img data-src="layout_files/figure-revealjs/fig-layout-common-centroid-output-1.png" width="578" height="604">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-layout-common-centroid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;52: Common-centroid arrangements of two matched devices A and B, each split into two halves: (a) cross-coupled 2×2 arrangement and (b) linear ABBA arrangement.
+Figure&nbsp;53: Common-centroid arrangements of two matched devices A and B, each split into two halves: (a) cross-coupled 2×2 arrangement and (b) linear ABBA arrangement.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 <aside class="notes">
-<p>Gradients across a die can be caused by doping and film-thickness variations (well approximated by a linear gradient for devices in proximity), by temperature gradients originating from areas with large power dissipation, and by mechanical stress from packaging or metallization (avoid low-level metal routing over sensitive devices). A common-centroid arrangement cancels linear gradients to first order, as shown in <a href="#/fig-layout-common-centroid" class="quarto-xref">Figure&nbsp;52</a>: each component is decomposed into two or more parts that are placed diagonally opposite each other, so that all component centroids coincide.</p>
+<p>Gradients across a die can be caused by doping and film-thickness variations (well approximated by a linear gradient for devices in proximity), by temperature gradients originating from areas with large power dissipation, and by mechanical stress from packaging or metallization (avoid low-level metal routing over sensitive devices). A common-centroid arrangement cancels linear gradients to first order, as shown in <a href="#/fig-layout-common-centroid" class="quarto-xref">Figure&nbsp;53</a>: each component is decomposed into two or more parts that are placed diagonally opposite each other, so that all component centroids coincide.</p>
 Common-centroid arrangements of two matched devices A and B, each split into two halves: (a) cross-coupled 2×2 arrangement and (b) linear ABBA arrangement. In both cases, the centroids of A and B coincide, so a linear process gradient (illustrated by the color wedge) affects both devices equally.
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1085,14 +1085,14 @@ Common-centroid arrangements of two matched devices A and B, each split into two
 <img data-src="layout_files/figure-revealjs/fig-layout-cap-matching-output-1.png" width="470" height="470">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-layout-cap-matching-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;53: Precisely matched capacitor pair with <span class="math inline">\(C_1 = 8 C_2\)</span>, built from identical unit capacitors: the single <span class="math inline">\(C_2\)</span> unit sits at the common centroid of the eight <span class="math inline">\(C_1\)</span> units, and a ring of grounded dummy capacitors (D) ensures that every active unit sees identical surroundings.
+Figure&nbsp;54: Precisely matched capacitor pair with <span class="math inline">\(C_1 = 8 C_2\)</span>, built from identical unit capacitors: the single <span class="math inline">\(C_2\)</span> unit sits at the common centroid of the eight <span class="math inline">\(C_1\)</span> units, and a ring of grounded dummy capacitors (D) ensures that every active unit sees identical surroundings.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 <aside class="notes">
-<p>The same principle applies to capacitors: <a href="#/fig-layout-cap-matching" class="quarto-xref">Figure&nbsp;53</a> shows a matched capacitor pair with a ratio of <span class="math inline">\(C_1 = 8 C_2\)</span>, realized from identical unit capacitors with a common centroid and surrounded by dummy capacitors. If <span class="math inline">\(C_1\)</span> and <span class="math inline">\(C_2\)</span> are used, e.g., in a switched-capacitor amplifier, the voltage gain can be precisely set to <span class="math inline">\(A_\mathrm{v} = C_1 / C_2 = 8\)</span>.</p>
+<p>The same principle applies to capacitors: <a href="#/fig-layout-cap-matching" class="quarto-xref">Figure&nbsp;54</a> shows a matched capacitor pair with a ratio of <span class="math inline">\(C_1 = 8 C_2\)</span>, realized from identical unit capacitors with a common centroid and surrounded by dummy capacitors. If <span class="math inline">\(C_1\)</span> and <span class="math inline">\(C_2\)</span> are used, e.g., in a switched-capacitor amplifier, the voltage gain can be precisely set to <span class="math inline">\(A_\mathrm{v} = C_1 / C_2 = 8\)</span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1180,7 +1180,7 @@ Figure&nbsp;53: Precisely matched capacitor pair with <span class="math inline">
 <li><strong>LVS (layout versus schematic):</strong> a netlist extracted from the layout data is compared against the schematic netlist, checking connectivity of signals and power as well as device sizes (<span class="math inline">\(W\)</span> and <span class="math inline">\(L\)</span> of transistors, dimensions of <span class="math inline">\(R\)</span> and <span class="math inline">\(C\)</span>). Usually, all flagged errors must be corrected.</li>
 </ul>
 <aside class="notes">
-<p>Before tapeout, the layout must pass a set of automated checks. Three of them form the core of every verification flow (see <a href="../dcic.html#fig-custom-flow">Figure&nbsp;79</a> and <a href="../dcic.html#fig-pnr-flow">Figure&nbsp;78</a>):</p>
+<p>Before tapeout, the layout must pass a set of automated checks. Three of them form the core of every verification flow (see <a href="../dcic.html#fig-custom-flow">Figure&nbsp;81</a> and <a href="../dcic.html#fig-pnr-flow">Figure&nbsp;80</a>):</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1226,7 +1226,7 @@ Figure&nbsp;53: Precisely matched capacitor pair with <span class="math inline">
 <span id="cb1-10"><a aria-label="10"></a>rx<span class="at">.space</span>(<span class="fl">0.21</span><span class="at">.um</span>)<span class="at">.output</span>(<span class="st">"RX.b"</span>, <span class="st">"Min. RX space 0.21 um"</span>)</span>
 <span id="cb1-11"><a aria-label="11"></a>nw<span class="at">.enclosing</span>(pgate, <span class="fl">0.31</span><span class="at">.um</span>)<span class="at">.output</span>(<span class="st">"NW.c"</span>, <span class="st">"Min. NW enclosure of PMOS gate"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <aside class="notes">
-<p>A DRC run set does not operate on the drawn layers alone. It first computes <strong>derived layers</strong> with Boolean and sizing operations, and then applies the geometric checks of <a href="#/fig-layout-drc" class="quarto-xref">Figure&nbsp;46</a> to them. Using the generic layers of <a href="#/tbl-layers" class="quarto-xref">Table&nbsp;8</a>, the gate of a MOSFET is the intersection of <code>RX</code> and <code>PC</code>, a PMOS gate is the part of it that additionally lies inside <code>BP</code> and <code>NW</code>, and so on. The following fragment in the style of a KLayout DRC script illustrates the principle (layer numbers, rule names, and values are made up):</p>
+<p>A DRC run set does not operate on the drawn layers alone. It first computes <strong>derived layers</strong> with Boolean and sizing operations, and then applies the geometric checks of <a href="#/fig-layout-drc" class="quarto-xref">Figure&nbsp;47</a> to them. Using the generic layers of <a href="#/tbl-layers" class="quarto-xref">Table&nbsp;8</a>, the gate of a MOSFET is the intersection of <code>RX</code> and <code>PC</code>, a PMOS gate is the part of it that additionally lies inside <code>BP</code> and <code>NW</code>, and so on. The following fragment in the style of a KLayout DRC script illustrates the principle (layer numbers, rule names, and values are made up):</p>
 <p>Typical rule categories in a production run set are:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1245,7 +1245,7 @@ Figure&nbsp;53: Precisely matched capacitor pair with <span class="math inline">
 <ul>
 <li><strong>Geometric rules</strong> (width, spacing, enclosure, extension, minimum area, notches), often dependent on context: wide metal lines need a larger spacing, and long parallel runs may need a larger spacing than short ones.</li>
 <li><strong>Density rules</strong> (see <a href="#/sec-layout-drc" class="quarto-xref">Section&nbsp;4.4</a>), evaluated in sliding windows over the whole chip.</li>
-<li><strong>Antenna rules</strong> (see <a href="#/fig-layout-antenna" class="quarto-xref">Figure&nbsp;47</a>), evaluated as the ratio of the charge-collecting metal area to the connected gate area, separately for each metal level.</li>
+<li><strong>Antenna rules</strong> (see <a href="#/fig-layout-antenna" class="quarto-xref">Figure&nbsp;48</a>), evaluated as the ratio of the charge-collecting metal area to the connected gate area, separately for each metal level.</li>
 </ul>
 </section>
 <section class="slide level3 unnumbered">
@@ -1298,7 +1298,7 @@ Figure&nbsp;53: Precisely matched capacitor pair with <span class="math inline">
 <section class="slide level3 unnumbered scrollable">
 <h3>Layout Versus Schematic</h3>
 <ol start="3" type="1">
-<li><strong>Netlist comparison:</strong> the extracted netlist and the schematic netlist (e.g., exported from <code>xschem</code>) are compared as graphs. Devices and nets are matched, and device parameters are compared within a tolerance. Before the comparison, parallel devices (e.g., the fingers of <a href="#/fig-layout-multifinger" class="quarto-xref">Figure&nbsp;48</a>) and series resistor segments are usually <strong>merged</strong>, so that a layout with four fingers of width <span class="math inline">\(W\)</span> matches a schematic device of width <span class="math inline">\(4 W\)</span>.</li>
+<li><strong>Netlist comparison:</strong> the extracted netlist and the schematic netlist (e.g., exported from <code>xschem</code>) are compared as graphs. Devices and nets are matched, and device parameters are compared within a tolerance. Before the comparison, parallel devices (e.g., the fingers of <a href="#/fig-layout-multifinger" class="quarto-xref">Figure&nbsp;49</a>) and series resistor segments are usually <strong>merged</strong>, so that a layout with four fingers of width <span class="math inline">\(W\)</span> matches a schematic device of width <span class="math inline">\(4 W\)</span>.</li>
 </ol>
 <aside class="notes">
 <p>Typical LVS errors and their causes are:</p>
@@ -1350,7 +1350,7 @@ Figure&nbsp;53: Precisely matched capacitor pair with <span class="math inline">
 <li><strong>Voltage-domain checks:</strong> a thin-oxide core device whose gate or drain connects to a 3.3 V net is overstressed (see <a href="../dcic.html#sec-robust-circuits">Section&nbsp;10.1</a>); signals crossing between supply domains need level shifters.</li>
 </ul>
 <aside class="notes">
-<p>The ERC looks for circuit topologies that are electrically questionable although the layout is DRC and LVS clean. It can be run on the schematic (e.g., <code>xschem</code> flags unconnected pins and conflicting drivers, see <a href="../dcic.html#fig-custom-flow">Figure&nbsp;79</a>) as well as on the extracted layout netlist. Typical checks are:</p>
+<p>The ERC looks for circuit topologies that are electrically questionable although the layout is DRC and LVS clean. It can be run on the schematic (e.g., <code>xschem</code> flags unconnected pins and conflicting drivers, see <a href="../dcic.html#fig-custom-flow">Figure&nbsp;81</a>) as well as on the extracted layout netlist. Typical checks are:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1435,7 +1435,7 @@ Figure&nbsp;53: Precisely matched capacitor pair with <span class="math inline">
 <li><strong>Resistance</strong> follows from <a href="#/eq-layout-resistor" class="quarto-xref">Equation&nbsp;48</a> for each wire segment, plus the resistance of each contact and via. Since a single contact or via has a resistance of several ohms, arrays of vias are used for low-ohmic connections.</li>
 </ul>
 <aside class="notes">
-<p>Parasitic extraction builds on LVS: the recognized devices and nets are taken over, and for each net the parasitic elements are calculated from the geometry and a description of the process cross-section (thickness of each metal and dielectric layer, permittivities, sheet resistances, contact and via resistances; compare <a href="../dcic.html#fig-metal-stack">Figure&nbsp;40</a>).</p>
+<p>Parasitic extraction builds on LVS: the recognized devices and nets are taken over, and for each net the parasitic elements are calculated from the geometry and a description of the process cross-section (thickness of each metal and dielectric layer, permittivities, sheet resistances, contact and via resistances; compare <a href="../dcic.html#fig-metal-stack">Figure&nbsp;41</a>).</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1471,8 +1471,8 @@ Figure&nbsp;53: Precisely matched capacitor pair with <span class="math inline">
 <section id="device-versus-wiring-parasitics" class="slide level3" data-number="4.8.2">
 <h3><span class="header-section-number">4.8.2</span> Device versus Wiring Parasitics</h3>
 <aside class="notes">
-<p>The extractor must avoid counting parasitics twice. The intrinsic capacitances of a MOSFET (see <a href="../dcic.html#tbl-mosfet-caps">Table&nbsp;2</a>), including the gate overlap capacitances, are already part of the compact model and must not be extracted again. Instead, the extractor calculates the <strong>instance parameters</strong> the model needs from the actual geometry: the source and drain areas and perimeters (<code>AS</code>, <code>AD</code>, <code>PS</code>, <code>PD</code>), which set the junction capacitances, and the number of fingers, which sets the gate resistance (see <a href="../dcic.html#eq-mosfet-gate-res-fingers">Equation&nbsp;32</a>). A shared diffusion (see <a href="#/fig-layout-multifinger" class="quarto-xref">Figure&nbsp;48</a> and <a href="#/fig-layout-merged-diffusion" class="quarto-xref">Figure&nbsp;49</a>) thus directly shows up as a smaller drain capacitance in the post-layout simulation.</p>
-<p><strong>Layout-dependent effects</strong> (LDE) are handled the same way. Modern compact models (BSIM4, PSP, see <a href="../dcic.html#sec-simulation-models">Section&nbsp;11.6</a>) provide instance parameters for the mechanical stress caused by shallow-trench isolation, which depends on the distance from the gate to the edges of the active area (<code>SA</code>, <code>SB</code>), and for the well-proximity effect, which depends on the distance to the well edge. If the PDK supports these parameters, the extractor measures the distances in the layout andpasses them to the model. The dummy devices of <a href="#/fig-layout-dummies" class="quarto-xref">Figure&nbsp;50</a> mitigate exactly these effects, whose impact can only be quantified after extraction.</p>
+<p>The extractor must avoid counting parasitics twice. The intrinsic capacitances of a MOSFET (see <a href="../dcic.html#tbl-mosfet-caps">Table&nbsp;2</a>), including the gate overlap capacitances, are already part of the compact model and must not be extracted again. Instead, the extractor calculates the <strong>instance parameters</strong> the model needs from the actual geometry: the source and drain areas and perimeters (<code>AS</code>, <code>AD</code>, <code>PS</code>, <code>PD</code>), which set the junction capacitances, and the number of fingers, which sets the gate resistance (see <a href="../dcic.html#eq-mosfet-gate-res-fingers">Equation&nbsp;32</a>). A shared diffusion (see <a href="#/fig-layout-multifinger" class="quarto-xref">Figure&nbsp;49</a> and <a href="#/fig-layout-merged-diffusion" class="quarto-xref">Figure&nbsp;50</a>) thus directly shows up as a smaller drain capacitance in the post-layout simulation.</p>
+<p><strong>Layout-dependent effects</strong> (LDE) are handled the same way. Modern compact models (BSIM4, PSP, see <a href="../dcic.html#sec-simulation-models">Section&nbsp;11.6</a>) provide instance parameters for the mechanical stress caused by shallow-trench isolation, which depends on the distance from the gate to the edges of the active area (<code>SA</code>, <code>SB</code>), and for the well-proximity effect, which depends on the distance to the well edge. If the PDK supports these parameters, the extractor measures the distances in the layout andpasses them to the model. The dummy devices of <a href="#/fig-layout-dummies" class="quarto-xref">Figure&nbsp;51</a> mitigate exactly these effects, whose impact can only be quantified after extraction.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;

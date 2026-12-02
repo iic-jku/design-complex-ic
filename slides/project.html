@@ -398,14 +398,14 @@ Table&nbsp;15: Typical phases and milestones of an IC project
 <img data-src="project_files/figure-revealjs/fig-wbs-output-1.png" width="662" height="355">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-wbs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;92: Work breakdown structure (WBS): the project is broken down into deliverables, each deliverable into work packages (WP), and each work package into work units.
+Figure&nbsp;94: Work breakdown structure (WBS): the project is broken down into deliverables, each deliverable into work packages (WP), and each work package into work units.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 <aside class="notes">
-<p>To arrive at the individual work packages for the SOW, it is useful to employ a <a href="https://en.wikipedia.org/wiki/Work_breakdown_structure"><strong>work breakdown structure (WBS)</strong></a> to derive the tasks iteratively: the WBS breaks the project down into several deliverables; each deliverable consists of <strong>work packages (WPs)</strong>, and each work package can consist of several work units, as shown in <a href="#/fig-wbs" class="quarto-xref">Figure&nbsp;92</a>.</p>
+<p>To arrive at the individual work packages for the SOW, it is useful to employ a <a href="https://en.wikipedia.org/wiki/Work_breakdown_structure"><strong>work breakdown structure (WBS)</strong></a> to derive the tasks iteratively: the WBS breaks the project down into several deliverables; each deliverable consists of <strong>work packages (WPs)</strong>, and each work package can consist of several work units, as shown in <a href="#/fig-wbs" class="quarto-xref">Figure&nbsp;94</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -539,7 +539,7 @@ t_e = \frac{t_o + 4 t_m + t_p}{6}, \qquad \sigma_t = \frac{t_p - t_o}{6}.
 </ol>
 <aside class="notes">
 <p>A <a href="https://en.wikipedia.org/wiki/Gantt_chart"><strong>Gantt chart</strong></a> is one way to visualize and maintain a project schedule; it is usually updated regularly during the project. The elements of a Gantt chart are:</p>
-<p><a href="#/fig-gantt" class="quarto-xref">Figure&nbsp;93</a> shows an exemplary Gantt chart with task groups, task progress, a milestone, and dependencies.</p>
+<p><a href="#/fig-gantt" class="quarto-xref">Figure&nbsp;95</a> shows an exemplary Gantt chart with task groups, task progress, a milestone, and dependencies.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -562,7 +562,7 @@ t_e = \frac{t_o + 4 t_m + t_p}{6}, \qquad \sigma_t = \frac{t_p - t_o}{6}.
 <img data-src="project_files/figure-revealjs/fig-gantt-output-1.png" width="760" height="336">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gantt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;93: Exemplary Gantt chart of a 16-week project: bars show the task durations, dark fill the completed fraction, the diamond a milestone, and the arrows finish-to-start dependencies.
+Figure&nbsp;95: Exemplary Gantt chart of a 16-week project: bars show the task durations, dark fill the completed fraction, the diamond a milestone, and the arrows finish-to-start dependencies.
 </figcaption>
 </figure>
 </div>
@@ -719,6 +719,430 @@ Table&nbsp;16: Critical path analysis of a simplified mixed-signal chip project 
 </ul>
 <aside class="notes">
 <p>When the tapeout date is fixed by a shuttle, the schedule is best built <strong>backward</strong> from this date: the latest finish of the last task is the shuttle deadline, and a negative float in the backward pass immediately shows that the plan is not feasible and scope or resources have to be adjusted—<em>before</em> the project starts, not two weeks before the tapeout. Keep in mind that the critical path can move during the project, e.g., when the digital branch runs into problems and consumes its float, and that the CPM assumes unlimited resources: if B and C are done by the same designer, they cannot run in parallel.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Scheduling</h3>
+<!--| quarto-html-table-processing: none -->
+<style>
+/* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
+   Without a network they fall back to a serif. */
+@font-face { font-family: "Fig TeX Math"; font-style: italic; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff"); }
+@font-face { font-family: "Fig TeX Main"; font-style: normal; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff"); }
+/* Style and script sit outside the figure div, so that slides/_tools/check_numbers.py finds the figure number close to its label */
+/* a tint behind figure and caption sets the interactive figure apart from the text of the book; a translucent grey suits the light and the dark theme */
+#fig-critical-path-explorer { padding: 0.8em 1em 0.2em; border-radius: 0.4em; background: rgba(128, 128, 128, 0.08); }
+/* a slide shows the figure alone, and has no room to spare */
+.reveal #fig-critical-path-explorer { padding: 0; background: none; }
+#cpm-root { text-align: left; container-type: inline-size; }
+/* One column in the book and on a phone. On a wide container (the slide), network and chart left, stepper, plan and table right. */
+#cpm-root .cpm-grid { display: grid; gap: 0.6em 1.4em; grid-template-columns: minmax(0, 1fr); grid-template-areas: "nav" "net" "gantt" "plan" "table"; align-items: start; }
+#cpm-root .cpm-nav { grid-area: nav; }
+#cpm-root .cpm-net { grid-area: net; }
+#cpm-root .cpm-gantt { grid-area: gantt; }
+#cpm-root .cpm-plan { grid-area: plan; }
+#cpm-root .cpm-tablebox { grid-area: table; overflow-x: auto; }
+#cpm-root .cpm-net, #cpm-root .cpm-gantt { overflow-x: auto; }
+#cpm-root .cpm-net svg, #cpm-root .cpm-gantt svg { display: block; width: 100%; height: auto; min-width: 520px; }
+#cpm-root svg text { font-family: Arial, Helvetica, sans-serif; }
+#cpm-root p { margin: 0; }
+#cpm-root .cpm-buttons, #cpm-root .cpm-plan { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4em 0.6em; }
+#cpm-root .cpm-btn { font: inherit; font-size: 0.9em; line-height: 1.4; padding: 0.1em 0.6em; border: 1px solid #6c757d; border-radius: 0.25em; background: transparent; color: inherit; cursor: pointer; }
+#cpm-root .cpm-btn[aria-pressed="true"] { background: #5f5f5f; border-color: #5f5f5f; color: #fff; }
+#cpm-root .cpm-btn[aria-disabled="true"] { opacity: 0.45; cursor: default; }
+#cpm-root .cpm-btn:focus-visible { outline: 2px solid #3c5f92; outline-offset: 1px; }
+body.quarto-dark #cpm-root .cpm-btn { border-color: #adb5bd; }
+body.quarto-dark #cpm-root .cpm-btn[aria-pressed="true"] { background: #adb5bd; border-color: #adb5bd; color: #002b36; }
+body.quarto-dark #cpm-root .cpm-btn:focus-visible { outline-color: #93b4e0; }
+#cpm-root .cpm-kicker { font-weight: 600; margin: 0.4em 0 0.15em; }
+#cpm-root .cpm-formula { line-height: 1.5; }
+/* The texts of all steps share one grid cell and only the current one is visible: the box keeps the height of the longest
+   step at any width, so that plan and table do not jump while stepping */
+#cpm-root .cpm-steps { display: grid; }
+#cpm-root .cpm-steps > div { grid-area: 1 / 1; }
+#cpm-root .cpm-steps > div:not(.cpm-now) { visibility: hidden; }
+#cpm-root .cpm-plan label { margin: 0; }
+/* the week box is dimmed while the deadline is off, on the tint in both themes (the dark theme's box is light gray) */
+#cpm-root [data-k="dlOn"][aria-pressed="false"] ~ label, #cpm-root [data-k="dlOn"][aria-pressed="false"] ~ .cpm-num { color: #616161; }
+#cpm-root [data-k="dlOn"][aria-pressed="false"] ~ .cpm-num { background-color: transparent; }
+body.quarto-dark #cpm-root [data-k="dlOn"][aria-pressed="false"] ~ label, body.quarto-dark #cpm-root [data-k="dlOn"][aria-pressed="false"] ~ .cpm-num { color: #8f9aa3; }
+body.quarto-dark #cpm-root [data-k="dlOn"][aria-pressed="false"] ~ .cpm-num { border-color: rgba(128, 128, 128, 0.5); }
+/* a path name never breaks at one of its dashes */
+#cpm-root .cpm-path { white-space: nowrap; }
+/* Bootstrap's form-control would make every table row as tall as a full-size input */
+#cpm-root .cpm-num { display: inline-block; width: 3.8em; height: auto; min-height: 0; padding: 0.05em 0.3em; font: inherit; line-height: 1.3; }
+#cpm-root .cpm-table { width: 100%; margin: 0; border-collapse: collapse; font-size: 0.95em; }
+#cpm-root .cpm-table th, #cpm-root .cpm-table td { padding: 0.12em 0.4em; border-bottom: 1px solid rgba(128, 128, 128, 0.35); text-align: center; vertical-align: middle; background: transparent; }
+#cpm-root .cpm-table th { font-weight: 600; }
+#cpm-root .cpm-table .cpm-desc { text-align: left; }
+#cpm-root .cpm-table tr.cpm-cur td { background: rgba(179, 89, 0, 0.12); }
+#cpm-root .cpm-table td.cpm-new { box-shadow: inset 0 0 0 2px #b35900; }
+#cpm-root .cpm-table td.cpm-crit { font-weight: 700; }
+#cpm-root .cpm-bad { color: #b04a46; }
+body.quarto-dark #cpm-root .cpm-bad { color: #f08a80; }
+body.quarto-dark #cpm-root .cpm-table td.cpm-new { box-shadow: inset 0 0 0 2px #f0a45a; }
+/* Upright math in the TeX font of the book's equations (ES, EF, LS, LF as in eq-project-float), with an upright subscript */
+/* line-height 0: the TeX woff files declare almost no ascent and descent, so with 1 a symbol or its subscript would push its line apart */
+#cpm-root .cpm-tm, #cpm-root .cpm-tm + sub { font-family: "Fig TeX Main", serif; font-weight: normal; line-height: 0; }
+#cpm-root .cpm-tm { font-size: 1.1em; }
+/* Bootstrap's visually-hidden is missing in the reveal.js deck */
+#cpm-root .cpm-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+/* the description column only where the table has room for it */
+@container (max-width: 575.98px) {
+  #cpm-root .cpm-table .cpm-desc { display: none; }
+}
+@container (min-width: 1000px) {
+  #cpm-root .cpm-grid { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); grid-template-areas: "net nav" "net plan" "gantt table"; }
+  #cpm-root .cpm-table .cpm-desc { display: none; }
+}
+.reveal #cpm-root { font-size: 18px; }
+.reveal #cpm-root .cpm-grid { gap: 0.4em 1.2em; }
+.reveal #cpm-root .cpm-net svg, .reveal #cpm-root .cpm-gantt svg { min-width: 0; }
+.reveal #cpm-root .cpm-btn { background: white; color: #343a40; }
+.reveal #cpm-root .cpm-btn[aria-pressed="true"] { background: #5f5f5f; color: #fff; }
+.reveal #cpm-root .cpm-table th, .reveal #cpm-root .cpm-table td { padding: 0.08em 0.4em; }
+</style>
+<div id="fig-critical-path-explorer" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-critical-path-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<!--| quarto-html-table-processing: none -->
+<div id="cpm-root">
+<div class="cpm-grid">
+<div class="cpm-nav"></div>
+<div class="cpm-net"></div>
+<div class="cpm-gantt"></div>
+<div class="cpm-plan"></div>
+<div class="cpm-tablebox"></div>
+</div>
+<p class="cpm-live" aria-live="polite"></p>
+<noscript>This figure needs JavaScript.</noscript>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-critical-path-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;96: Interactive critical path method on the project of <a href="#/tbl-project-cpm" class="quarto-xref">Table&nbsp;16</a>: forward and backward pass step by step, with adjustable durations, a tapeout deadline, and one designer for B and C.
+</figcaption>
+</figure>
+</div>
+<!--| quarto-html-table-processing: none -->
+<script>
+(() => {
+  const root = document.getElementById("cpm-root");
+  const MINUS = "−";
+  // The project of tbl-project-cpm: duration in weeks and predecessors of each task
+  const TASKS = [
+    {id: "A", desc: "Specification and architecture", d: 2, pred: []},
+    {id: "B", desc: "Analog design", d: 6, pred: ["A"]},
+    {id: "C", desc: "Digital RTL design and verification", d: 4, pred: ["A"]},
+    {id: "D", desc: "Analog layout", d: 4, pred: ["B"]},
+    {id: "E", desc: "Digital synthesis and P&amp;R", d: 2, pred: ["C"]},
+    {id: "F", desc: "Top-level integration and verification", d: 3, pred: ["D", "E"]},
+    {id: "G", desc: "Sign-off and tapeout", d: 1, pred: ["F"]}
+  ];
+  const IDS = TASKS.map(t => t.id), N = IDS.length;
+  const DUR = {lo: 1, hi: 12}, DL = {lo: 1, hi: 80};
+  // One rounding for typed values, the state and every printed number: whole weeks inside the range
+  const snap = (c, v) => Math.round(Math.min(Math.max(v, c.lo), c.hi));
+  const LAST = 2 * N + 1;   // steps: start, forward pass, backward pass, float and critical path
+  const init = () => ({d: Object.fromEntries(TASKS.map(t => [t.id, t.d])), dlOn: false, dl: 16, same: false, step: LAST});
+  let st = init();
+  const num = v => (v < 0 ? MINUS : "") + Math.abs(v);
+  const weeks = v => `${v} week${v === 1 ? "" : "s"}`;
+  const and = ts => ts.length > 1 ? ts.slice(0, -1).join(", ") + " and " + ts[ts.length - 1] : ts[0];
+
+  // Forward and backward pass over the network plus an optional extra link [u, v]. The tasks are taken in topological order,
+  // alphabetical among the ready ones, which is A to G for the network of the table. Without a deadline the backward pass starts
+  // from the project end, with one from the deadline. The critical path is the chain of tasks with the smallest float: zero
+  // without a deadline, negative when the deadline comes before the project end, positive when it comes after.
+  function cpm(d, link, dl) {
+    const pred = Object.fromEntries(TASKS.map(t => [t.id, [...t.pred]]));
+    if (link) pred[link[1]].push(link[0]);
+    const succ = Object.fromEntries(IDS.map(id => [id, IDS.filter(s => pred[s].includes(id))]));
+    const order = [], left = new Set(IDS);
+    while (left.size) {
+      const t = [...left].find(id => pred[id].every(q => !left.has(q)));
+      order.push(t); left.delete(t);
+    }
+    const ES = {}, EF = {}, LS = {}, LF = {}, FL = {};
+    for (const t of order) { ES[t] = Math.max(0, ...pred[t].map(q => EF[q])); EF[t] = ES[t] + d[t]; }
+    const end = Math.max(...IDS.map(t => EF[t])), lfEnd = dl === null ? end : dl;
+    for (const t of [...order].reverse()) { LF[t] = succ[t].length ? Math.min(...succ[t].map(s => LS[s])) : lfEnd; LS[t] = LF[t] - d[t]; }
+    for (const t of IDS) FL[t] = LS[t] - ES[t];
+    const minF = Math.min(...IDS.map(t => FL[t])), crit = new Set(IDS.filter(t => FL[t] === minF));
+    const tight = (u, v) => crit.has(u) && crit.has(v) && EF[u] === ES[v];
+    // every critical path from a task without predecessor to the last task
+    const paths = [];
+    const walk = q => { const t = q[q.length - 1]; if (!succ[t].length) paths.push(q); succ[t].filter(s => tight(t, s)).forEach(s => walk([...q, s])); };
+    IDS.filter(t => !pred[t].length && crit.has(t)).forEach(t => walk([t]));
+    // the predecessors whose EF sets ES, and the successors whose LS sets LF
+    const decF = Object.fromEntries(IDS.map(t => [t, pred[t].filter(q => EF[q] === ES[t])]));
+    const decB = Object.fromEntries(IDS.map(t => [t, succ[t].filter(s => LS[s] === LF[t])]));
+    return {pred, succ, order, ES, EF, LS, LF, FL, end, minF, crit, tight, paths, decF, decB, link};
+  }
+  // One designer for B and C: the extra link in the order with the earlier project end, B first on a tie
+  function plan() {
+    const dl = st.dlOn ? st.dl : null;
+    if (!st.same) return cpm(st.d, null, dl);
+    const bc = cpm(st.d, ["B", "C"], dl), cb = cpm(st.d, ["C", "B"], dl);
+    return cb.end < bc.end ? cb : bc;
+  }
+  // Step k: 0 start, 1 to N forward pass in topological order, N + 1 to 2N backward pass in reverse order, 2N + 1 the result
+  const stepOf = (k, p) => k === 0 ? {ph: "start"} : k <= N ? {ph: "fwd", t: p.order[k - 1]} : k <= 2 * N ? {ph: "bwd", t: p.order[2 * N - k]} : {ph: "result"};
+  const fwdDone = (t, k, p) => k > p.order.indexOf(t);
+  const bwdDone = (t, k, p) => k >= 2 * N - p.order.indexOf(t);
+
+  // Week axis from the earliest LS (before week 0 when the deadline comes too early) to the project end or the deadline, with
+  // one week of room on the right and at most ten intervals of 1, 2, 4, 5, 10, 20 or 50 weeks. While a number is typed (input),
+  // the axis holds and only widens, with headroom, a committed value (change) fits it again.
+  let ax = null;
+  const nice = (lo, hi) => {
+    const s = [1, 2, 4, 5, 10, 20, 50].find(q => Math.ceil(hi / q) - Math.floor(lo / q) <= 10) || 100;
+    return {lo: Math.floor(lo / s) * s, hi: Math.ceil(hi / s) * s, step: s};
+  };
+  function axis(lo, hi, hold) {
+    if (!hold || !ax) ax = nice(lo, hi);
+    else if (lo < ax.lo || hi > ax.hi) {
+      const r = 0.25 * (ax.hi - ax.lo);
+      ax = nice(lo < ax.lo ? Math.min(lo, ax.lo - r) : ax.lo, hi > ax.hi ? Math.max(hi, ax.hi + r) : ax.hi);
+    }
+    return ax;
+  }
+
+  // SVG helpers
+  const BLUE = "#3c5f92", RED = "#b04a46", GREEN = "#4a7a2c", ORANGE = "#b35900", HILITE = "#fbe3c8", DARK = "#595959", GRID = "#e6e6e6";
+  const f1 = v => String(Math.round(v * 10) / 10);
+  const line = (xa, ya, xb, yb, col, w, dash) =>
+    `<line x1="${f1(xa)}" y1="${f1(ya)}" x2="${f1(xb)}" y2="${f1(yb)}" stroke="${col}" stroke-width="${w || 1}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  const text = (x, y, s, o = {}) => `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${o.a || "middle"}" font-size="${o.size || 14}"` +
+    `${o.bold ? ` font-weight="bold"` : ""} fill="${o.col || "black"}">${s}</text>`;
+  const rect = (x, y, w, h, fill, stroke, sw, dash) => `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" fill="${fill}"` +
+    `${stroke ? ` stroke="${stroke}" stroke-width="${sw}"` : ""}${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  const svg = (w, h, aria, desc, body) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}"><desc>${desc}</desc>` +
+    `<rect x="0" y="0" width="${w}" height="${h}" fill="white"/>${body}</svg>`;
+
+  // Network, activity on node: each box holds ES, duration and EF on top, the task in the middle, LS, float and LF below
+  const NW = 600, NH = 200, BW = 88, BH = 60, CW = BW / 3;
+  const POS = {A: [50, 90], B: [175, 40], C: [175, 140], D: [300, 40], E: [300, 140], F: [425, 90], G: [550, 90]}, KEY = [50, 162];
+  const DESC_NET = "Activity-on-node network of the tasks A to G. A leads to B and C, B to D, C to E, D and E to F, and F to G. " +
+    "Each box shows the earliest start, the duration and the earliest finish in its top row, the task in the middle, and the latest start, " +
+    "the float and the latest finish in its bottom row. A dashed box at the bottom left is the key. With one designer for B and C, " +
+    "a dashed arrow links them.";
+  function node([cx, cy], top, mid, bot, o) {
+    const x0 = cx - BW / 2, y0 = cy - BH / 2, cells = [...top, ...bot];
+    let s = rect(x0, y0, BW, BH, "white");
+    for (const i of o.hl || []) s += rect(x0 + (i % 3) * CW, y0 + (i < 3 ? 0 : 42), CW, 18, HILITE);
+    s += line(x0, y0 + 18, x0 + BW, y0 + 18, DARK, 0.8) + line(x0, y0 + 42, x0 + BW, y0 + 42, DARK, 0.8);
+    for (const c of [1, 2]) s += line(x0 + c * CW, y0, x0 + c * CW, y0 + 18, DARK, 0.8) + line(x0 + c * CW, y0 + 42, x0 + c * CW, y0 + BH, DARK, 0.8);
+    const size = o.key ? 13 : 14, col = o.key ? DARK : "black";
+    cells.forEach((v, i) => { if (v !== "") s += text(x0 + (i % 3 + 0.5) * CW, y0 + (i < 3 ? 14 : 56), v, {size, col: i === 4 && o.fcol ? o.fcol : col, bold: i === 4 && o.fbold}); });
+    s += text(cx, y0 + 35.5, mid, {size: o.key ? 13 : 15, bold: !o.key, col: o.key ? DARK : o.stroke === RED ? RED : "black"});
+    return s + rect(x0, y0, BW, BH, "none", o.stroke || "black", o.sw || 1.2, o.key ? "4 3" : "");
+  }
+  // An arrow between two boxes along the line of their centers, ending 1 unit before the second box
+  function arrow(u, v, col, w, dash) {
+    const [ux, uy] = POS[u], [vx, vy] = POS[v], dx = vx - ux, dy = vy - uy, len = Math.hypot(dx, dy);
+    const t = Math.min(dx ? BW / 2 / Math.abs(dx) : Infinity, dy ? BH / 2 / Math.abs(dy) : Infinity), ex = dx / len, ey = dy / len;
+    const xb = vx - dx * t - ex, yb = vy - dy * t - ey, hx = xb - 9 * ex, hy = yb - 9 * ey, nx = -4.5 * ey, ny = 4.5 * ex;
+    return line(ux + dx * t, uy + dy * t, hx, hy, col, w, dash) + `<polygon points="${f1(xb)},${f1(yb)} ${f1(hx + nx)},${f1(hy + ny)} ${f1(hx - nx)},${f1(hy - ny)}" fill="${col}"/>`;
+  }
+  function drawNet(p, k) {
+    const s0 = stepOf(k, p), fin = k === LAST;
+    let s = "";
+    for (const v of IDS) for (const u of p.pred[v]) {
+      const dec = (s0.ph === "fwd" && s0.t === v && p.decF[v].includes(u)) || (s0.ph === "bwd" && s0.t === u && p.decB[u].includes(v));
+      const crit = fin && p.tight(u, v), res = p.link && p.link[0] === u && p.link[1] === v;
+      s += arrow(u, v, dec ? ORANGE : crit ? RED : DARK, dec || crit ? 2.6 : 1.3, res ? "5 3" : "");
+    }
+    s += node(KEY, ["ES", "dur.", "EF"], "Task", ["LS", "float", "LF"], {key: true});
+    for (const t of IDS) {
+      const f = fwdDone(t, k, p), b = bwdDone(t, k, p), cur = s0.t === t, hl = [];
+      if (cur) hl.push(...(s0.ph === "fwd" ? [0, 2] : [3, 5]));
+      if (s0.ph === "fwd" && p.decF[s0.t].includes(t)) hl.push(2);
+      if (s0.ph === "bwd" && p.decB[s0.t].includes(t)) hl.push(3);
+      const crit = fin && p.crit.has(t);
+      s += node(POS[t], [f ? num(p.ES[t]) : "", String(st.d[t]), f ? num(p.EF[t]) : ""], t,
+        [b ? num(p.LS[t]) : "", fin ? num(p.FL[t]) : "", b ? num(p.LF[t]) : ""],
+        {hl, stroke: cur ? ORANGE : crit ? RED : "black", sw: cur ? 3 : crit ? 2.4 : 1.2, fcol: crit || p.FL[t] < 0 ? RED : "", fbold: crit});
+    }
+    const aria = `Network of the tasks A to G at step ${k + 1} of ${LAST + 1}.` + (fin ? ` ${pathText(p)}.` : "");
+    return svg(NW, NH, aria, DESC_NET, s);
+  }
+
+  // Bar chart: per task the early bar from ES to EF (filled) and below it the late bar from LS to LF (outlined)
+  const GW = 600, X0 = 34, X1 = 586, HT = 36, RH = 26, YB = HT + N * RH, GH = YB + 40;
+  const DESC_GANTT = "Bar chart over the weeks with one row per task, A at the top. Each row holds a filled bar from the earliest start to the " +
+    "earliest finish and below it an outlined bar from the latest start to the latest finish, so that the float is the shift between them. " +
+    "Dashed vertical lines mark the project end and the tapeout deadline.";
+  function drawGantt(p, k, a) {
+    const xw = w => X0 + (w - a.lo) / (a.hi - a.lo) * (X1 - X0), s0 = stepOf(k, p), fin = k === LAST, fdone = k >= N;
+    const row = t => HT + IDS.indexOf(t) * RH;
+    let s = "";
+    if (s0.t) s += rect(2, row(s0.t), GW - 4, RH, HILITE);
+    for (let w = a.lo; w <= a.hi; w += a.step) s += line(xw(w), HT, xw(w), YB, w === 0 && a.lo < 0 ? "#a6a6a6" : GRID) + line(xw(w), YB, xw(w), YB + 4, "black") + text(xw(w), YB + 18, num(w), {size: 13});
+    s += line(X0, YB, X1, YB, "black");
+    for (const t of IDS) {
+      const y = row(t), col = fin && p.crit.has(t) ? RED : BLUE;
+      s += text(14, y + RH / 2 + 5, t, {bold: true, col: fin && p.crit.has(t) ? RED : "black"});
+      if (fwdDone(t, k, p)) s += rect(xw(p.ES[t]), y + 3, xw(p.EF[t]) - xw(p.ES[t]), 10, col);
+      if (bwdDone(t, k, p)) s += rect(xw(p.LS[t]), y + 14, xw(p.LF[t]) - xw(p.LS[t]), 9, "white", col, 1.4);
+    }
+    // the link that sets the value of this step: from the end of the deciding bar to the start (or end) of the new one
+    if (s0.ph === "fwd") for (const u of p.decF[s0.t]) s += line(xw(p.EF[u]), row(u) + 8, xw(p.EF[u]), row(s0.t) + 8, ORANGE, 2, "2 2");
+    if (s0.ph === "bwd") for (const v of p.decB[s0.t]) s += line(xw(p.LS[v]), row(v) + 18.5, xw(p.LS[v]), row(s0.t) + 18.5, ORANGE, 2, "2 2");
+    // project end (known after the forward pass) and deadline, each labeled above its line, the deadline one row higher if needed
+    const late = fdone && st.dlOn && p.end > st.dl, dlCol = !fdone ? DARK : late ? RED : GREEN, labs = [];
+    if (fdone) labs.push({x: xw(p.end), s: `end ${p.end}`, col: DARK, dash: "6 3"});
+    if (st.dlOn) labs.push({x: xw(st.dl), s: `deadline ${st.dl}`, col: dlCol, dash: "2 3", w: 2});
+    labs.forEach(l => { l.w0 = l.s.length * 7.4; l.x0 = Math.min(Math.max(l.x - l.w0 / 2, 2), GW - 2 - l.w0); l.y = 28; });
+    if (labs.length === 2 && labs[0].x0 < labs[1].x0 + labs[1].w0 + 6 && labs[1].x0 < labs[0].x0 + labs[0].w0 + 6) labs[1].y = 13;
+    for (const l of labs) s += line(l.x, HT - 4, l.x, YB, l.col, l.w || 1.5, l.dash) + text(l.x0, l.y, l.s, {a: "start", size: 13, col: l.col});
+    // key
+    s += rect(X0, GH - 16, 16, 9, BLUE) + text(X0 + 22, GH - 7, "ES to EF", {a: "start", size: 13});
+    s += rect(X0 + 100, GH - 16, 16, 9, "white", BLUE, 1.4) + text(X0 + 122, GH - 7, "LS to LF", {a: "start", size: 13});
+    s += rect(X0 + 200, GH - 16, 16, 9, RED) + text(X0 + 222, GH - 7, "critical path", {a: "start", size: 13, col: RED});
+    s += text(X1, GH - 7, "week", {a: "end", size: 13});
+    const aria = `Bar chart over the weeks ${num(a.lo)} to ${num(a.hi)} at step ${k + 1} of ${LAST + 1}` + (fdone ? `, project end in week ${p.end}` : "") +
+      (st.dlOn ? `, tapeout deadline in week ${st.dl}` : "") + ".";
+    return svg(GW, GH, aria, DESC_GANTT, s);
+  }
+
+  // Formulas of a step: the symbols ES, EF, LS, LF and Float in the TeX font as in eq-project-float, the task as an upright
+  // subscript, numbers, operators, max and min in the page font
+  const V = (n, t) => `<span class="cpm-tm">${n}</span><sub>${t}</sub>`, M = s => `<span class="cpm-tm">${s}</span>`;
+  const fn = (op, n, ts) => `${op}(` + ts.map(t => V(n, t)).join(", ") + ")";
+  // The critical path is the chain of tasks with the smallest float. With a deadline that float need not be zero, so the text names the rule.
+  const pathText = (p, html) => `Critical path${p.paths.length > 1 ? "s" : ""} ` + (st.dlOn ? `(smallest float, ${num(p.minF)}): ` : "") +
+    p.paths.map(q => html ? `<span class="cpm-path">${q.join("–")}</span>` : q.join("–")).join(" and ");
+  function stepText(p, k) {
+    const s0 = stepOf(k, p), kick = `Step ${k + 1} of ${LAST + 1}: `, t = s0.t;
+    if (s0.ph === "start") {
+      const h = "Durations and dependencies only. Next starts the forward pass in week 0.";
+      return {kick: kick + "start", html: h, plain: h};
+    }
+    if (s0.ph === "fwd") {
+      const P = p.pred[t], es = num(p.ES[t]), d = st.d[t];
+      const [h1, p1] = !P.length ? [`${V("ES", t)} = 0, no predecessor`, `ES of ${t} = 0, no predecessor`]
+        : P.length === 1 ? [`${V("ES", t)} = ${V("EF", P[0])} = ${es}`, `ES of ${t} = EF of ${P[0]} = ${es}`]
+        : [`${V("ES", t)} = ${fn("max", "EF", P)} = max(${P.map(q => num(p.EF[q])).join(", ")}) = ${es}, set by ${and(p.decF[t])}`,
+           `ES of ${t} = maximum EF of ${and(P)} = ${es}, set by ${and(p.decF[t])}`];
+      return {kick: kick + `forward pass, task ${t}`, html: `${h1}<br>${V("EF", t)} = ${V("ES", t)} + ${d} = ${num(p.EF[t])}`,
+        plain: `${p1}. EF of ${t} = ${es} + ${d} = ${num(p.EF[t])}.`};
+    }
+    if (s0.ph === "bwd") {
+      const S = p.succ[t], lf = num(p.LF[t]), d = st.d[t], from = st.dlOn ? "deadline" : "project end";
+      const [h1, p1] = !S.length ? [`${V("LF", t)} = ${from} = ${lf}`, `LF of ${t} = ${from} = ${lf}`]
+        : S.length === 1 ? [`${V("LF", t)} = ${V("LS", S[0])} = ${lf}`, `LF of ${t} = LS of ${S[0]} = ${lf}`]
+        : [`${V("LF", t)} = ${fn("min", "LS", S)} = min(${S.map(q => num(p.LS[q])).join(", ")}) = ${lf}, set by ${and(p.decB[t])}`,
+           `LF of ${t} = minimum LS of ${and(S)} = ${lf}, set by ${and(p.decB[t])}`];
+      return {kick: kick + `backward pass, task ${t}`, html: `${h1}<br>${V("LS", t)} = ${V("LF", t)} ${MINUS} ${d} = ${num(p.LS[t])}`,
+        plain: `${p1}. LS of ${t} = ${lf} ${MINUS} ${d} = ${num(p.LS[t])}.`};
+    }
+    const f = p.minF;
+    const verdict = f < 0 ? `the plan misses the deadline in week ${st.dl} by ${weeks(-f)}`
+      : f === 0 ? `tapeout in week ${p.end}, on the deadline` : `tapeout in week ${p.end}, ${weeks(f)} before the deadline`;
+    const h2 = pathText(p, true) + (!st.dlOn ? ` with float 0: tapeout in week ${p.end}.` : ", " + (f < 0 ? `<span class="cpm-bad">${verdict}</span>` : verdict) + ".");
+    return {kick: kick + "float and critical path", html: `${M("Float")} = ${M("LS")} ${MINUS} ${M("ES")} = ${M("LF")} ${MINUS} ${M("EF")}<br>${h2}`,
+      plain: h2.replace(/<[^>]+>/g, "")};
+  }
+
+  // Controls: stepper, plan and the table with one duration box per task
+  const btn = (attr, label) => `<button type="button" class="cpm-btn" ${attr}>${label}</button>`;
+  root.querySelector(".cpm-nav").innerHTML = `<div class="cpm-buttons" role="group" aria-label="Steps of the critical path method">` +
+    btn(`data-go="first"`, "« Start") + btn(`data-go="back"`, "‹ Back") + btn(`data-go="next"`, "Next ›") + btn(`data-go="last"`, "Result »") +
+    `</div><div class="cpm-steps">${`<div><p class="cpm-kicker"></p><p class="cpm-formula"></p></div>`.repeat(LAST + 1)}</div>`;
+  root.querySelector(".cpm-plan").innerHTML = btn(`data-k="dlOn" aria-pressed="false"`, "Tapeout deadline") +
+    `<label for="cpm-dl">in week</label><input type="number" id="cpm-dl" class="form-control form-control-sm cpm-num" data-k="dl" ` +
+    `min="${DL.lo}" max="${DL.hi}" step="1" value="${st.dl}" aria-label="Week of the tapeout deadline">` +
+    btn(`data-k="same" aria-pressed="false"`, "B and C by the same designer") + `<span class="cpm-order"></span>` + btn(`data-k="reset"`, "Reset");
+  const th = (s, c) => `<th scope="col"${c ? ` class="${c}"` : ""}>${s}</th>`;
+  root.querySelector(".cpm-tablebox").innerHTML = `<table class="cpm-table" aria-label="Schedule of the tasks A to G"><thead><tr>` + th("Task") +
+    th("Description", "cpm-desc") + ["Duration", "Predecessors", "ES", "EF", "LS", "LF", "Float"].map(s => th(s)).join("") + `</tr></thead><tbody>` +
+    TASKS.map(t => `<tr data-t="${t.id}"><td>${t.id}</td><td class="cpm-desc">${t.desc}</td><td><input type="number" ` +
+      `class="form-control form-control-sm cpm-num" data-t="${t.id}" min="${DUR.lo}" max="${DUR.hi}" step="1" value="${t.d}" ` +
+      `aria-label="Duration of task ${t.id} in weeks"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`).join("") + `</tbody></table>`;
+  const $ = s => root.querySelector(s), live = $(".cpm-live");
+
+  function render(hold) {
+    const p = plan(), k = st.step, s0 = stepOf(k, p), fin = k === LAST;
+    $(".cpm-net").innerHTML = drawNet(p, k);
+    $(".cpm-gantt").innerHTML = drawGantt(p, k, axis(Math.min(0, ...IDS.map(t => p.LS[t])), Math.max(p.end, st.dlOn ? st.dl : 0) + 1, hold));
+    for (const tr of root.querySelectorAll(".cpm-table tbody tr")) {
+      const t = tr.dataset.t, c = tr.cells, f = fwdDone(t, k, p), b = bwdDone(t, k, p);
+      const vals = [p.pred[t].join(", ") || "–", f ? num(p.ES[t]) : "", f ? num(p.EF[t]) : "", b ? num(p.LS[t]) : "", b ? num(p.LF[t]) : "", fin ? num(p.FL[t]) : ""];
+      vals.forEach((v, i) => { c[3 + i].textContent = v; });
+      tr.classList.toggle("cpm-cur", s0.t === t);
+      const hl = s0.t !== t ? [] : s0.ph === "fwd" ? [4, 5] : [6, 7];
+      if (s0.ph === "fwd" && p.decF[s0.t].includes(t)) hl.push(5);
+      if (s0.ph === "bwd" && p.decB[s0.t].includes(t)) hl.push(6);
+      [4, 5, 6, 7].forEach(i => c[i].classList.toggle("cpm-new", hl.includes(i)));
+      c[8].classList.toggle("cpm-crit", fin && p.crit.has(t));
+      c[8].classList.toggle("cpm-bad", fin && (p.crit.has(t) || p.FL[t] < 0));
+    }
+    const tx = stepText(p, k);
+    root.querySelectorAll(".cpm-steps > div").forEach((e, i) => {
+      const x = i === k ? tx : stepText(p, i);
+      e.firstChild.textContent = x.kick; e.lastChild.innerHTML = x.html; e.classList.toggle("cpm-now", i === k);
+    });
+    const go = {first: k === 0, back: k === 0, next: k === LAST, last: k === LAST};
+    for (const b of root.querySelectorAll("[data-go]")) b.setAttribute("aria-disabled", String(go[b.dataset.go]));
+    $('[data-k="dlOn"]').setAttribute("aria-pressed", String(st.dlOn));
+    $('[data-k="same"]').setAttribute("aria-pressed", String(st.same));
+    $(".cpm-order").textContent = st.same ? `${p.link[0]} first` : "";
+    live.textContent = `${tx.kick}. ${tx.plain}`;
+  }
+
+  root.addEventListener("click", ev => {
+    const b = ev.target.closest("button");
+    if (!b || b.getAttribute("aria-disabled") === "true") return;
+    const go = b.dataset.go, k = b.dataset.k;
+    if (go) st.step = go === "first" ? 0 : go === "last" ? LAST : Math.min(Math.max(st.step + (go === "next" ? 1 : -1), 0), LAST);
+    else if (k === "dlOn") st.dlOn = !st.dlOn;
+    else if (k === "same") st.same = !st.same;
+    else if (k === "reset") {
+      st = init();
+      for (const e of root.querySelectorAll("input[type=number]")) e.value = e.dataset.t ? st.d[e.dataset.t] : st.dl;
+    }
+    render(false);
+  });
+  // A typed value takes effect at once (the box itself is left alone), a committed one is written back rounded and clamped.
+  // Typing a deadline switches the deadline on.
+  root.addEventListener("input", ev => {
+    const e = ev.target, v = parseFloat(e.value);
+    if (e.type !== "number" || !Number.isFinite(v)) return;
+    if (e.dataset.t) st.d[e.dataset.t] = snap(DUR, v);
+    else { st.dl = snap(DL, v); st.dlOn = true; }
+    render(true);
+  });
+  root.addEventListener("change", ev => {
+    const e = ev.target;
+    if (e.type !== "number") return;
+    e.value = e.dataset.t ? st.d[e.dataset.t] : st.dl;
+    render(false);
+  });
+  // The inputs and buttons handle their keys themselves, but in the reveal.js deck these keys must not reach the slide navigation
+  const NAV = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " ", "Enter"];
+  root.addEventListener("keydown", ev => {
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    if (ev.target.tagName === "INPUT" && NAV.includes(ev.key)) ev.stopPropagation();
+    else if (ev.target.tagName === "BUTTON" && (ev.key === " " || ev.key === "Enter")) ev.stopPropagation();
+  });
+  render(false);
+})();
+</script>
+<aside class="notes">
+<p><a href="#/fig-critical-path-explorer" class="quarto-xref">Figure&nbsp;96</a> steps through the forward and the backward pass of <a href="#/tbl-project-cpm" class="quarto-xref">Table&nbsp;16</a> task by task. The durations can be changed. A tapeout deadline starts the backward pass from the shuttle date, and a deadline that comes too early shows up as negative float. One designer for B and C shows how the critical path moves.</p>
+<p>The project is the one of <a href="#/tbl-project-cpm" class="quarto-xref">Table&nbsp;16</a>, with the durations of the table as the start values, so that the figure first shows the result of the table. The network draws each task as a box (activity on node) with ES, duration, and EF in the top row and LS, float, and LF in the bottom row, as the dashed key box at the bottom left shows. The arrows are the finish-to-start dependencies. The bar chart has one row per task: a filled bar from ES to EF (the earliest schedule) and below it an outlined bar from LS to LF (the latest schedule), so the float is the shift between the two. The gray dashed line marks the project end once the forward pass has found it. The dotted line marks the tapeout deadline, from then on green when the project ends in time and red when it does not. When the deadline comes before the project end, the latest starts can lie before week 0, and the week axis then reaches into negative weeks, with a darker vertical line at week 0. The table repeats the values in the form of <a href="#/tbl-project-cpm" class="quarto-xref">Table&nbsp;16</a> and holds the duration of each task, from 1 to 12 weeks.</p>
+<p>The stepper walks through the method as the text describes it. The forward pass takes the tasks in an order in which every task comes after its predecessors (A to G, or A, C, B, D, E, F, G when C has to go first), and sets ES to the largest EF of the predecessors (0 for A) and EF <span class="math inline">\(=\)</span> ES <span class="math inline">\(+\)</span> duration. The backward pass takes them in the reverse order and sets LF to the smallest LS of the successors and LS <span class="math inline">\(=\)</span> LF <span class="math inline">\(-\)</span> duration. The last task gets the project end as its LF, or the deadline when one is set, which is the backward scheduling from a shuttle date. Orange marks the task of the step and the predecessor or successor whose value decides, in the network, the chart, and the table. The last step gives the float of each task by <a href="#/eq-project-float" class="quarto-xref">Equation&nbsp;73</a> and draws the critical path in red. It consists of the tasks with the smallest float: zero without a deadline, negative when the deadline comes before the project end, and positive when the deadline leaves spare time. With a deadline, the result line names this rule and the smallest float. A float on the critical path is red and bold, the negative float of another task is red but not bold.</p>
+<p>“Tapeout deadline” sets the latest finish of G to the week in the box (1 to 80), and typing a week switches it on. “B and C by the same designer” gives up the unlimited resources of the CPM for these two tasks: one of them has to wait for the other, which the network shows as a dashed arrow and the table as an extra predecessor. The figure takes the order that ends the project earlier, B first when both orders end in the same week, and says which one it took. This is the simplest form of resource leveling and goes beyond the CPM of the text. “Reset” returns to the values of <a href="#/tbl-project-cpm" class="quarto-xref">Table&nbsp;16</a>. All values are whole weeks.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;

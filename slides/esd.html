@@ -214,7 +214,7 @@
 </ul>
 <aside class="notes">
 <p>Three standardized models are used for ESD testing of ICs, differing in the equivalent charge storage and discharge path:</p>
-<p>Each model defines the charging voltage of an equivalent capacitance and the discharge network—this defines the ESD pulse shape and the peak discharge voltage and current. An “HBM level of 1 kV” means the model capacitance is charged to 1 kV before the discharge. The equivalent circuit and the resulting pulse shapes are shown in <a href="#/fig-esd-models" class="quarto-xref">Figure&nbsp;80</a> and <a href="#/fig-esd-pulse" class="quarto-xref">Figure&nbsp;81</a>: the HBM produces a comparatively long pulse (~150 ns decay) causing mostly thermal stress, while the CDM produces a very short (~1 ns) pulse with high current, leading to large on-chip voltage drops.</p>
+<p>Each model defines the charging voltage of an equivalent capacitance and the discharge network—this defines the ESD pulse shape and the peak discharge voltage and current. An “HBM level of 1 kV” means the model capacitance is charged to 1 kV before the discharge. The equivalent circuit and the resulting pulse shapes are shown in <a href="#/fig-esd-models" class="quarto-xref">Figure&nbsp;82</a> and <a href="#/fig-esd-pulse" class="quarto-xref">Figure&nbsp;83</a>: the HBM produces a comparatively long pulse (~150 ns decay) causing mostly thermal stress, while the CDM produces a very short (~1 ns) pulse with high current, leading to large on-chip voltage drops.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -231,7 +231,7 @@
 <h3>ESD Models for Testing</h3>
 
 <img data-src="esd_files/figure-revealjs/fig-esd-models-output-1.svg" class="r-stretch quarto-figure-center" id="fig-esd-models"><p class="caption">
-Figure&nbsp;80: Equivalent circuit of the standardized ESD test models: the model capacitance <span class="math inline">\(C\)</span> is charged to the test voltage via a high-ohmic resistor; closing the switch discharges it into the DUT through the model resistance <span class="math inline">\(R\)</span>.
+Figure&nbsp;82: Equivalent circuit of the standardized ESD test models: the model capacitance <span class="math inline">\(C\)</span> is charged to the test voltage via a high-ohmic resistor; closing the switch discharges it into the DUT through the model resistance <span class="math inline">\(R\)</span>.
 </p><aside class="notes">
 Equivalent circuit of the standardized ESD test models: the model capacitance <span class="math inline">\(C\)</span> is charged to the test voltage via a high-ohmic resistor; closing the switch discharges it into the DUT through the model resistance <span class="math inline">\(R\)</span>. HBM: <span class="math inline">\(C = 100\,\)</span>pF, <span class="math inline">\(R = 1.5\,\)</span>kΩ; MM: <span class="math inline">\(C = 200\,\)</span>pF, <span class="math inline">\(R \approx 0\)</span>; CDM: the capacitance is the device itself against ground.
 <style type="text/css">
@@ -256,7 +256,7 @@ Equivalent circuit of the standardized ESD test models: the model capacitance <s
 <img data-src="esd_files/figure-revealjs/fig-esd-pulse-output-1.png" width="615" height="373">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-esd-pulse-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;81: Typical discharge current waveforms of the ESD models (schematic representation): the 1 kV HBM pulse peaks at about 0.67 A (<span class="math inline">\(V/1.5\,\)</span>kΩ) with a slow decay (<span class="math inline">\(\tau \approx 150\,\)</span>ns), while the 500 V CDM pulse reaches several amperes within a fraction of a nanosecond and rings out within a few nanoseconds.
+Figure&nbsp;83: Typical discharge current waveforms of the ESD models (schematic representation): the 1 kV HBM pulse peaks at about 0.67 A (<span class="math inline">\(V/1.5\,\)</span>kΩ) with a slow decay (<span class="math inline">\(\tau \approx 150\,\)</span>ns), while the 500 V CDM pulse reaches several amperes within a fraction of a nanosecond and rings out within a few nanoseconds.
 </figcaption>
 </figure>
 </div>
@@ -285,7 +285,7 @@ Typical discharge current waveforms of the ESD models (schematic representation)
 <aside class="notes">
 <p>In a CDM event, the <em>charge stored in the body of the IC</em> is discharged when some pin touches external ground; discharge currents of several amperes with rise times below a nanosecond are typical. HBM testing is standardized in ANSI/ESDA/JEDEC JS-001, CDM testing in JS-002.</p>
 <p>All inputs and outputs of an IC (including <span class="math inline">\(V_\mathrm{DD}\)</span> and <span class="math inline">\(V_\mathrm{SS}\)</span>) have to be protected against ESD. The protection circuits are usually bundled in a <strong>pad library</strong> providing optimized I/O cells (digital input/output, analog input/output, RF input/output, supply pads). The protection elements are made from the devices available in the technology, optimized for high-current/high-voltage operation—usually they are provided and qualified by the wafer foundry.</p>
-<p><a href="#/fig-esd-io-protection" class="quarto-xref">Figure&nbsp;82</a> shows the general protection scheme of a (bidirectional) digital I/O:</p>
+<p><a href="#/fig-esd-io-protection" class="quarto-xref">Figure&nbsp;84</a> shows the general protection scheme of a (bidirectional) digital I/O:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -321,7 +321,7 @@ Typical discharge current waveforms of the ESD models (schematic representation)
 <section class="slide level3 unnumbered">
 <h3>ESD Protection Concept</h3>
 <ul>
-<li>Often, this series resistance is implemented by extending the drain region of the MOSFETs and blocking the silicide (recall the <code>OP</code> layer from <a href="../dcic.html#sec-layout-layers">Section&nbsp;4.2</a>), the same ballasting technique used in the ggNMOS (<a href="#/fig-ggnmos" class="quarto-xref">Figure&nbsp;83</a>) described below.</li>
+<li>Often, this series resistance is implemented by extending the drain region of the MOSFETs and blocking the silicide (recall the <code>OP</code> layer from <a href="../dcic.html#sec-layout-layers">Section&nbsp;4.2</a>), the same ballasting technique used in the ggNMOS (<a href="#/fig-ggnmos" class="quarto-xref">Figure&nbsp;85</a>) described below.</li>
 <li>The <strong>layout of the protection elements</strong> is critical: they should be placed close to the pad to minimize parasitic inductance and resistance, ensuring a fast response to ESD events.</li>
 </ul>
 </section>
@@ -329,7 +329,7 @@ Typical discharge current waveforms of the ESD models (schematic representation)
 <h3>ESD Protection Concept</h3>
 
 <img data-src="esd_files/figure-revealjs/fig-esd-io-protection-output-1.svg" class="r-stretch quarto-figure-center" id="fig-esd-io-protection"><p class="caption">
-Figure&nbsp;82: ESD protection of a bidirectional digital I/O pad: the primary diodes <span class="math inline">\(D_1\)</span>/<span class="math inline">\(D_2\)</span> carry the main discharge current to the rails, the series resistor <span class="math inline">\(R_\mathrm{in}\)</span> limits the current into the secondary diodes <span class="math inline">\(D_3\)</span>/<span class="math inline">\(D_4\)</span>, which protect the gate oxide of the input receiver; the output driver <span class="math inline">\(M_\mathrm{P}\)</span>/<span class="math inline">\(M_\mathrm{N}\)</span> is decoupled from the pad by the small drain series resistance <span class="math inline">\(R_\mathrm{s}\)</span>; the power clamp closes the discharge loop between <span class="math inline">\(V_\mathrm{DD}\)</span> and <span class="math inline">\(V_\mathrm{SS}\)</span>.
+Figure&nbsp;84: ESD protection of a bidirectional digital I/O pad: the primary diodes <span class="math inline">\(D_1\)</span>/<span class="math inline">\(D_2\)</span> carry the main discharge current to the rails, the series resistor <span class="math inline">\(R_\mathrm{in}\)</span> limits the current into the secondary diodes <span class="math inline">\(D_3\)</span>/<span class="math inline">\(D_4\)</span>, which protect the gate oxide of the input receiver; the output driver <span class="math inline">\(M_\mathrm{P}\)</span>/<span class="math inline">\(M_\mathrm{N}\)</span> is decoupled from the pad by the small drain series resistance <span class="math inline">\(R_\mathrm{s}\)</span>; the power clamp closes the discharge loop between <span class="math inline">\(V_\mathrm{DD}\)</span> and <span class="math inline">\(V_\mathrm{SS}\)</span>.
 </p><aside class="notes">
 ESD protection of a bidirectional digital I/O pad: the primary diodes <span class="math inline">\(D_1\)</span>/<span class="math inline">\(D_2\)</span> carry the main discharge current to the rails, the series resistor <span class="math inline">\(R_\mathrm{in}\)</span> limits the current into the secondary diodes <span class="math inline">\(D_3\)</span>/<span class="math inline">\(D_4\)</span>, which protect the gate oxide of the input receiver; the output driver <span class="math inline">\(M_\mathrm{P}\)</span>/<span class="math inline">\(M_\mathrm{N}\)</span> is decoupled from the pad by the small drain series resistance <span class="math inline">\(R_\mathrm{s}\)</span>; the power clamp closes the discharge loop between <span class="math inline">\(V_\mathrm{DD}\)</span> and <span class="math inline">\(V_\mathrm{SS}\)</span>. All protection elements are off in normal operation.
 <style type="text/css">
@@ -357,7 +357,7 @@ ESD protection of a bidirectional digital I/O pad: the primary diodes <span clas
 </ul></li>
 </ul>
 <aside class="notes">
-<p><span class="math inline">\(V_\mathrm{DD}\)</span> pads and digital input-only or output-only pads are easily derived from the general I/O pad shown in <a href="#/fig-esd-io-protection" class="quarto-xref">Figure&nbsp;82</a>. <strong>Analog input and output pads</strong> are more critical, since the series resistances (<span class="math inline">\(R_\mathrm{s}\)</span>, <span class="math inline">\(R_\mathrm{in}\)</span>) might be prohibitive for the intended circuit function; usually, special ESD protection tailored to the specific function is designed for analog pins. For <strong>high-frequency pads</strong>, ESD protection is <strong>highly critical</strong>: often no series resistance is acceptable at all, and the protection elements add parasitic capacitance that limits the bandwidth of the I/O. Since the size of an ESD element is determined by the required low resistance and thermal dissipation, RF I/Os often limit the ESD rating of an RFIC, and RF ESD protection is always custom-designed <span class="citation" data-cites="Ker_2000">(see, e.g., <a href="#/references" role="doc-biblioref" onclick="">Ker et al. 2000</a>)</span>.</p>
+<p><span class="math inline">\(V_\mathrm{DD}\)</span> pads and digital input-only or output-only pads are easily derived from the general I/O pad shown in <a href="#/fig-esd-io-protection" class="quarto-xref">Figure&nbsp;84</a>. <strong>Analog input and output pads</strong> are more critical, since the series resistances (<span class="math inline">\(R_\mathrm{s}\)</span>, <span class="math inline">\(R_\mathrm{in}\)</span>) might be prohibitive for the intended circuit function; usually, special ESD protection tailored to the specific function is designed for analog pins. For <strong>high-frequency pads</strong>, ESD protection is <strong>highly critical</strong>: often no series resistance is acceptable at all, and the protection elements add parasitic capacitance that limits the bandwidth of the I/O. Since the size of an ESD element is determined by the required low resistance and thermal dissipation, RF I/Os often limit the ESD rating of an RFIC, and RF ESD protection is always custom-designed <span class="citation" data-cites="Ker_2000">(see, e.g., <a href="#/references" role="doc-biblioref" onclick="">Ker et al. 2000</a>)</span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -380,7 +380,7 @@ ESD protection of a bidirectional digital I/O pad: the primary diodes <span clas
 <li>Silicide-blocked extended drain ballasts the current across the device width</li>
 </ul>
 <aside class="notes">
-<p>A popular primary protection element is the <strong>grounded-gate NMOS (ggNMOS)</strong>, shown in <a href="#/fig-ggnmos" class="quarto-xref">Figure&nbsp;83</a>. In normal operation, the NMOS is off, since its gate is tied to <span class="math inline">\(V_\mathrm{SS}\)</span>. During a positive ESD event, the drain-bulk diode breaks down (reversibly) by <a href="https://en.wikipedia.org/wiki/Avalanche_breakdown">avalanche multiplication</a> and injects current into the substrate; this current, together with the substrate resistance <span class="math inline">\(R_\mathrm{sub}\)</span>, forward-biases the source-bulk junction, turning on the parasitic lateral NPN transistor (drain = collector, bulk = base, source = emitter). The device “snaps back” to a low holding voltage and conducts the ESD current between drain and source. A silicide-blocked extended drain improves the robustness by ballasting the current across the device width.</p>
+<p>A popular primary protection element is the <strong>grounded-gate NMOS (ggNMOS)</strong>, shown in <a href="#/fig-ggnmos" class="quarto-xref">Figure&nbsp;85</a>. In normal operation, the NMOS is off, since its gate is tied to <span class="math inline">\(V_\mathrm{SS}\)</span>. During a positive ESD event, the drain-bulk diode breaks down (reversibly) by <a href="https://en.wikipedia.org/wiki/Avalanche_breakdown">avalanche multiplication</a> and injects current into the substrate; this current, together with the substrate resistance <span class="math inline">\(R_\mathrm{sub}\)</span>, forward-biases the source-bulk junction, turning on the parasitic lateral NPN transistor (drain = collector, bulk = base, source = emitter). The device “snaps back” to a low holding voltage and conducts the ESD current between drain and source. A silicide-blocked extended drain improves the robustness by ballasting the current across the device width.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -403,7 +403,7 @@ ESD protection of a bidirectional digital I/O pad: the primary diodes <span clas
 <img data-src="esd_files/figure-revealjs/fig-ggnmos-output-1.png" width="758" height="335">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggnmos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;83: The grounded-gate NMOS (ggNMOS) ESD protection device: (a) cross section with the parasitic lateral NPN (drain = collector, substrate = base, source = emitter) and the substrate resistance <span class="math inline">\(R_\mathrm{sub}\)</span>; the drain contact is set back from the gate with blocked silicide, forming a ballast resistance; (b) snapback I/V characteristic—after avalanche breakdown at <span class="math inline">\(V_\mathrm{t1}\)</span>, the parasitic NPN turns on and the device conducts the ESD current at a low holding voltage <span class="math inline">\(V_\mathrm{h}\)</span>.
+Figure&nbsp;85: The grounded-gate NMOS (ggNMOS) ESD protection device: (a) cross section with the parasitic lateral NPN (drain = collector, substrate = base, source = emitter) and the substrate resistance <span class="math inline">\(R_\mathrm{sub}\)</span>; the drain contact is set back from the gate with blocked silicide, forming a ballast resistance; (b) snapback I/V characteristic—after avalanche breakdown at <span class="math inline">\(V_\mathrm{t1}\)</span>, the parasitic NPN turns on and the device conducts the ESD current at a low holding voltage <span class="math inline">\(V_\mathrm{h}\)</span>.
 </figcaption>
 </figure>
 </div>
@@ -419,7 +419,7 @@ Figure&nbsp;83: The grounded-gate NMOS (ggNMOS) ESD protection device: (a) cross
 <li>Inrush current <span class="math inline">\(I_\mathrm{rush} = C_\mathrm{decoup} \cdot dV_\mathrm{DD}/dt\)</span> <span class="math inline">\(\rightarrow\)</span> controlled supply ramp is essential</li>
 </ul>
 <aside class="notes">
-<p><a href="#/fig-rc-clamp" class="quarto-xref">Figure&nbsp;84</a> shows an <strong>RC-triggered supply clamp</strong>: during normal operation, the capacitor is charged to <span class="math inline">\(V_\mathrm{DD}\)</span>, the inverter output is low, and the large clamping NMOS <span class="math inline">\(M_\mathrm{ESD}\)</span> is off. During a (positive) ESD event, the supply rail rises much faster than the RC time constant, the capacitor voltage cannot follow, the inverter input stays low, and its output turns <span class="math inline">\(M_\mathrm{ESD}\)</span> on—providing a conducting path for the ESD current between the rails.</p>
+<p><a href="#/fig-rc-clamp" class="quarto-xref">Figure&nbsp;86</a> shows an <strong>RC-triggered supply clamp</strong>: during normal operation, the capacitor is charged to <span class="math inline">\(V_\mathrm{DD}\)</span>, the inverter output is low, and the large clamping NMOS <span class="math inline">\(M_\mathrm{ESD}\)</span> is off. During a (positive) ESD event, the supply rail rises much faster than the RC time constant, the capacitor voltage cannot follow, the inverter input stays low, and its output turns <span class="math inline">\(M_\mathrm{ESD}\)</span> on—providing a conducting path for the ESD current between the rails.</p>
 <p>Beware that a fast <span class="math inline">\(V_\mathrm{DD}\)</span> ramp during power-up can falsely trigger such a clamp! For this reason, when building the power supplies of electronic systems, designers often include additional circuitry to control the ramp rate or to temporarily disable the RC-triggered clamp during power-up. Considering also the potentially large inrush current <span class="math inline">\(I_\mathrm{rush} = C_\mathrm{decoup} \cdot dV_\mathrm{DD}/dt\)</span>, a controlled supply ramp during supply turn on is essential.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -437,7 +437,7 @@ Figure&nbsp;83: The grounded-gate NMOS (ggNMOS) ESD protection device: (a) cross
 <h3>RC-Triggered Power Clamp</h3>
 
 <img data-src="esd_files/figure-revealjs/fig-rc-clamp-output-1.svg" class="r-stretch quarto-figure-center" id="fig-rc-clamp"><p class="caption">
-Figure&nbsp;84: RC-triggered power-supply clamp: in normal operation, the capacitor is charged to <span class="math inline">\(V_\mathrm{DD}\)</span>, the inverter output is low, and the large clamp transistor <span class="math inline">\(M_\mathrm{ESD}\)</span> is off.
+Figure&nbsp;86: RC-triggered power-supply clamp: in normal operation, the capacitor is charged to <span class="math inline">\(V_\mathrm{DD}\)</span>, the inverter output is low, and the large clamp transistor <span class="math inline">\(M_\mathrm{ESD}\)</span> is off.
 </p><aside class="notes">
 RC-triggered power-supply clamp: in normal operation, the capacitor is charged to <span class="math inline">\(V_\mathrm{DD}\)</span>, the inverter output is low, and the large clamp transistor <span class="math inline">\(M_\mathrm{ESD}\)</span> is off. During a fast ESD-induced rise of <span class="math inline">\(V_\mathrm{DD}\)</span>, the RC node lags behind, the inverter output goes high, and <span class="math inline">\(M_\mathrm{ESD}\)</span> shorts the rails for the duration of the event.
 <style type="text/css">
@@ -458,7 +458,7 @@ RC-triggered power-supply clamp: in normal operation, the capacitor is charged t
 \beta_\mathrm{NPN} \cdot \beta_\mathrm{PNP} \geq 1
 \tag{64}\]</span></span></p>
 <aside class="notes">
-<p>A <a href="https://en.wikipedia.org/wiki/Silicon_controlled_rectifier"><strong>silicon-controlled rectifier (SCR, thyristor)</strong></a> can be formed in standard CMOS by utilizing the available diffusions (<span class="math inline">\(n^+\)</span> and <span class="math inline">\(p^+\)</span>) and wells (n-well and p-substrate/p-well), forming a PNPN structure, shown in <a href="#/fig-scr" class="quarto-xref">Figure&nbsp;85</a>. The structure contains <em>two cross-coupled parasitic bipolar transistors</em> (a vertical PNP and a lateral NPN); if the loop gain of the two transistors satisfies</p>
+<p>A <a href="https://en.wikipedia.org/wiki/Silicon_controlled_rectifier"><strong>silicon-controlled rectifier (SCR, thyristor)</strong></a> can be formed in standard CMOS by utilizing the available diffusions (<span class="math inline">\(n^+\)</span> and <span class="math inline">\(p^+\)</span>) and wells (n-well and p-substrate/p-well), forming a PNPN structure, shown in <a href="#/fig-scr" class="quarto-xref">Figure&nbsp;87</a>. The structure contains <em>two cross-coupled parasitic bipolar transistors</em> (a vertical PNP and a lateral NPN); if the loop gain of the two transistors satisfies</p>
 <p>then the SCR triggers and provides a very low-ohmic path (<strong>snapback</strong>). Deliberately built SCRs are excellent ESD protection devices, but the same structure exists <em>parasitically</em> in every CMOS inverter—which brings us to latch-up.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -482,7 +482,7 @@ RC-triggered power-supply clamp: in normal operation, the capacitor is charged t
 <img data-src="esd_files/figure-revealjs/fig-scr-output-1.png" width="736" height="337">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-scr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;85: The silicon-controlled rectifier (SCR) in CMOS: (a) the PNPN structure formed by the <span class="math inline">\(p^+\)</span> anode diffusion, the n-well, the <span class="math inline">\(p\)</span>-substrate, and the <span class="math inline">\(n^+\)</span> cathode diffusion; (b) equivalent circuit of the two cross-coupled parasitic bipolar transistors—if their loop gain exceeds unity, the structure latches into a low-ohmic state.
+Figure&nbsp;87: The silicon-controlled rectifier (SCR) in CMOS: (a) the PNPN structure formed by the <span class="math inline">\(p^+\)</span> anode diffusion, the n-well, the <span class="math inline">\(p\)</span>-substrate, and the <span class="math inline">\(n^+\)</span> cathode diffusion; (b) equivalent circuit of the two cross-coupled parasitic bipolar transistors—if their loop gain exceeds unity, the structure latches into a low-ohmic state.
 </figcaption>
 </figure>
 </div>
@@ -525,7 +525,7 @@ Figure&nbsp;85: The silicon-controlled rectifier (SCR) in CMOS: (a) the PNPN str
 <li><strong>Marking, training, and auditing:</strong> the EPA boundary is marked, wrist straps and mats are verified regularly (typically per shift), and personnel is trained—an EPA is a <em>process</em>, not just a set of equipment.</li>
 </ul>
 <aside class="notes">
-<p>ESD-sensitive devices and their packaging carry the <strong>ESD susceptibility symbol</strong>, whereas the EPA boundary and the protective equipment itself carry the <strong>ESD protective symbol</strong>, shown in <a href="#/fig-esd-symbols" class="quarto-xref">Figure&nbsp;86</a>.</p>
+<p>ESD-sensitive devices and their packaging carry the <strong>ESD susceptibility symbol</strong>, whereas the EPA boundary and the protective equipment itself carry the <strong>ESD protective symbol</strong>, shown in <a href="#/fig-esd-symbols" class="quarto-xref">Figure&nbsp;88</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -548,7 +548,7 @@ Figure&nbsp;85: The silicon-controlled rectifier (SCR) in CMOS: (a) the PNPN str
 <img data-src="esd_files/figure-revealjs/fig-esd-symbols-output-1.png" width="605" height="247">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-esd-symbols-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;86: The two standardized ESD symbols: (a) the susceptibility symbol (a crossed-out hand in a triangle) marks ESD-sensitive devices, assemblies, and their packaging; (b) the protective symbol (a hand in a triangle under a protecting arc) marks EPA entrances and ESD-protective equipment such as wrist straps, mats, bags, and trays.
+Figure&nbsp;88: The two standardized ESD symbols: (a) the susceptibility symbol (a crossed-out hand in a triangle) marks ESD-sensitive devices, assemblies, and their packaging; (b) the protective symbol (a hand in a triangle under a protecting arc) marks EPA entrances and ESD-protective equipment such as wrist straps, mats, bags, and trays.
 </figcaption>
 </figure>
 </div>
@@ -583,14 +583,14 @@ The two standardized ESD symbols: (a) the susceptibility symbol (a crossed-out h
 <img data-src="esd_files/figure-revealjs/fig-latchup-output-1.png" width="758" height="302">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-latchup-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;87: Parasitic thyristor in a CMOS inverter, causing latch-up: the vertical PNP (PMOS source = emitter, n-well = base, substrate = collector) and the lateral NPN (NMOS source = emitter, substrate = base, n-well = collector) are cross-coupled through the well resistance <span class="math inline">\(R_\mathrm{well}\)</span> and the substrate resistance <span class="math inline">\(R_\mathrm{sub}\)</span>.
+Figure&nbsp;89: Parasitic thyristor in a CMOS inverter, causing latch-up: the vertical PNP (PMOS source = emitter, n-well = base, substrate = collector) and the lateral NPN (NMOS source = emitter, substrate = base, n-well = collector) are cross-coupled through the well resistance <span class="math inline">\(R_\mathrm{well}\)</span> and the substrate resistance <span class="math inline">\(R_\mathrm{sub}\)</span>.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 <aside class="notes">
-<p><strong>Latch-up</strong> is the creation of a low-impedance path between the power-supply rails (<span class="math inline">\(V_\mathrm{DD}\)</span> to <span class="math inline">\(V_\mathrm{SS}\)</span>) by triggering the <strong>parasitic SCR</strong> formed by the complementary devices in CMOS, shown in <a href="#/fig-latchup" class="quarto-xref">Figure&nbsp;87</a> and already discussed in <a href="#/sec-esd-scr" class="quarto-xref">Section&nbsp;9.1.6</a>. The vertical PNP (emitter = PMOS source in the n-well, base = n-well, collector = substrate) and the lateral NPN (emitter = NMOS source, base = substrate, collector = n-well) form a PNPN structure between the rails, with the well and substrate resistances <span class="math inline">\(R_\mathrm{well}\)</span> and <span class="math inline">\(R_\mathrm{sub}\)</span> completing the classic thyristor equivalent circuit.</p>
+<p><strong>Latch-up</strong> is the creation of a low-impedance path between the power-supply rails (<span class="math inline">\(V_\mathrm{DD}\)</span> to <span class="math inline">\(V_\mathrm{SS}\)</span>) by triggering the <strong>parasitic SCR</strong> formed by the complementary devices in CMOS, shown in <a href="#/fig-latchup" class="quarto-xref">Figure&nbsp;89</a> and already discussed in <a href="#/sec-esd-scr" class="quarto-xref">Section&nbsp;9.1.6</a>. The vertical PNP (emitter = PMOS source in the n-well, base = n-well, collector = substrate) and the lateral NPN (emitter = NMOS source, base = substrate, collector = n-well) form a PNPN structure between the rails, with the well and substrate resistances <span class="math inline">\(R_\mathrm{well}\)</span> and <span class="math inline">\(R_\mathrm{sub}\)</span> completing the classic thyristor equivalent circuit.</p>
 Parasitic thyristor in a CMOS inverter, causing latch-up: the vertical PNP (PMOS source = emitter, n-well = base, substrate = collector) and the lateral NPN (NMOS source = emitter, substrate = base, n-well = collector) are cross-coupled through the well resistance <span class="math inline">\(R_\mathrm{well}\)</span> and the substrate resistance <span class="math inline">\(R_\mathrm{sub}\)</span>. Injected charge that develops <span class="math inline">\(\approx 0.7\,\)</span>V across either resistance triggers the loop.
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -670,7 +670,7 @@ Parasitic thyristor in a CMOS inverter, causing latch-up: the vertical PNP (PMOS
 <section class="slide level3 unnumbered">
 <h3>Latch-Up Prevention</h3>
 <ul>
-<li>Use <strong>guard rings</strong> around critical components (e.g., I/O drivers and any junction that may inject carriers) to collect stray charges before they can reach a parasitic base, as shown in <a href="#/fig-guard-rings" class="quarto-xref">Figure&nbsp;88</a>.</li>
+<li>Use <strong>guard rings</strong> around critical components (e.g., I/O drivers and any junction that may inject carriers) to collect stray charges before they can reach a parasitic base, as shown in <a href="#/fig-guard-rings" class="quarto-xref">Figure&nbsp;90</a>.</li>
 </ul>
 </section>
 <section class="slide level3 unnumbered">
@@ -683,7 +683,7 @@ Parasitic thyristor in a CMOS inverter, causing latch-up: the vertical PNP (PMOS
 <img data-src="esd_files/figure-revealjs/fig-guard-rings-output-1.png" width="758" height="363">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-guard-rings-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;88: Guard rings for latch-up prevention (layout top view): the NMOS is surrounded by a grounded <span class="math inline">\(p^+\)</span> guard ring, the PMOS by an <span class="math inline">\(n^+\)</span> guard ring tied to <span class="math inline">\(V_\mathrm{DD}\)</span> inside the n-well.
+Figure&nbsp;90: Guard rings for latch-up prevention (layout top view): the NMOS is surrounded by a grounded <span class="math inline">\(p^+\)</span> guard ring, the PMOS by an <span class="math inline">\(n^+\)</span> guard ring tied to <span class="math inline">\(V_\mathrm{DD}\)</span> inside the n-well.
 </figcaption>
 </figure>
 </div>
