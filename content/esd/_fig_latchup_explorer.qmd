@@ -140,20 +140,23 @@ Interactive walk around the feedback loop of the parasitic thyristor of @fig-lat
   const U = "\u202f", MINUS = "\u2212";
   const num = (x, d) => (Math.abs(x) < 0.5 * 10 ** -d ? 0 : x).toFixed(d).replace("-", MINUS);
   const PFX = [[1, "A"], [1e-3, "mA"], [1e-6, "µA"], [1e-9, "nA"]];
-  // a current with three significant digits, rounded up when up is true (a current that is needed, never shown too small)
-  function amp(I, up) {
+  // a current with three significant digits, rounded up for a needed current (never shown too small), down for a current that
+  // stays below the supply limit (never shown at it), else to the nearest
+  function amp(I, up, down) {
     if (I === 0) return "0";
     if (I < 1e-9) return "1" + U + "nA";
     for (const [p, u] of PFX) {
       if (I < 0.9995 * p && p > 1e-9) continue;
-      const dg = 2 - Math.floor(Math.log10(I / p) + 1e-12), e = 10 ** dg, v = (up ? Math.ceil(I / p * e - 1e-9) : Math.round(I / p * e)) / e;
+      const dg = 2 - Math.floor(Math.log10(I / p) + 1e-12), e = 10 ** dg, v = (up ? Math.ceil(I / p * e - 1e-9) : down ? Math.floor(I / p * e + 1e-9) : Math.round(I / p * e)) / e;
       return v.toFixed(Math.max(0, v >= 10 ** (3 - dg) ? dg - 1 : dg)) + U + u;
     }
   }
   // three significant digits, rounded up: the printed holding current decides the verdict against I_lim, which lies on this grid
   const ceil3 = I => { if (I <= 0) return 0; const e = 10 ** (2 - Math.floor(Math.log10(I) + 1e-12)); return Math.ceil(I * e - 1e-9) / e; };
   // "= value" for the text, "< value" below the smallest value printed
-  const isA = I => (I > 0 && I < 1e-9 ? "&lt; " : "= ") + amp(I);
+  const isA = (I, down) => (I > 0 && I < 1e-9 ? "&lt; " : "= ") + amp(I, false, down);
+  // the needed trigger current in mA like the slider, rounded up to three significant digits
+  const mAneed = I => ceil3(I) >= 1 ? amp(I, true) : mA3(ceil3(I) * 1000);
   const isP = f => f < 1e-4 ? "&lt; 0.01" + U + "%" : "= " + (f >= 0.9995 ? "100" : (f * 100).toPrecision(3)) + U + "%";
 
   // Quasi-static model of the thyristor equivalent circuit (fig-scr b): two exponential BJTs in the forward-active region with
@@ -259,7 +262,7 @@ Interactive walk around the feedback loop of the parasitic thyristor of @fig-lat
       line(35, 148, 45, 148, INK, 1.4) + line(40, 143, 40, 153, INK, 1.4) + line(35, 162, 45, 162, INK, 1.4);
     // removed shunts: light gray and dashed
     for (const [p, draw, sh] of parts) o += sh && S.open ? draw(LGRAY, 1.4, "4 3") : draw(col(p), wid(p));
-    if (st === 6) o += line(120, YN - 18, 176, YN + 18, GRAY, 1.6) + line(120, YN + 18, 176, YN - 18, GRAY, 1.6);
+    if (st === 6) o += line(134, YN - 12, 162, YN + 12, GRAY, 1.6) + line(134, YN + 12, 162, YN - 12, GRAY, 1.6);
     for (const [p, x, y, dx, dy, sh] of arrows) if (!(sh && S.open) && (st && st < 6 ? p <= st : st === 6 && live && p > 1)) o += head(x + 4 * dx, y + 4 * dy, dx, dy, col(p), 8);
     if (st >= 5 && live) o += loopArrow(ORANGE);
     // supply current: lit when the loop draws it
@@ -403,7 +406,7 @@ Interactive walk around the feedback loop of the parasitic thyristor of @fig-lat
     dot[1] = Math.min(dot[1], Y1);
     o += `<circle cx="${f1(dot[0])}" cy="${f1(dot[1])}" r="5.5" fill="black" stroke="white" stroke-width="1.5"/>`;
     // a dot at the trigger point gets the circle as a ring around it
-    if (fp && Math.hypot(fp[0] - dot[0], fp[1] - dot[1]) < 1) o += `<circle cx="${f1(fp[0])}" cy="${f1(fp[1])}" r="8.5" fill="none" stroke="${BLUE}" stroke-width="2"/>`;
+    if (fp && Math.hypot(fp[0] - dot[0], fp[1] - dot[1]) < 6) o += `<circle cx="${f1(fp[0])}" cy="${f1(fp[1])}" r="8.5" fill="none" stroke="${BLUE}" stroke-width="2"/>`;
     for (const [, x, y] of marks) boxes.push([x - 7, y - 7, x + 7, y + 7]);
     boxes.push([dot[0] - 7, dot[1] - 7, dot[0] + 7, dot[1] + 7]);
     // labels
@@ -436,7 +439,7 @@ Interactive walk around the feedback loop of the parasitic thyristor of @fig-lat
   }
 
   // ---------- text of the steps and the readout ----------
-  const STEPS = ["off", "trigger current into the substrate", "the NPN turns on", "NPN collector current through R_well", "the PNP turns on",
+  const STEPS = ["off", "trigger current into the substrate", "the base-emitter junction of the NPN", "NPN collector current through R_well", "the emitter-base junction of the PNP",
     "the loop is closed", "the trigger is removed"];
   const sub = (s, b) => `<i>${s}</i><sub>${b}</sub>`, beta = b => sub("β", b), bb = `${beta("NPN")}${U}<span class="lup-tm">·</span>${U}${beta("PNP")}`;
   const A = sub("A", "loop"), Idd = sub("I", "DD"), Ilim = `${sub("I", "lim")} = 200${U}mA`;
@@ -447,19 +450,23 @@ Interactive walk around the feedback loop of the parasitic thyristor of @fig-lat
     const st = S.step, P = m.P, at = !m.clamped ? "" : m.fold ? " at the trigger point" : " at the supply limit";
     // without shunts and with a loop gain of one or more, the trigger point lies at zero current: the steps print no values
     const zero = m.open && m.fold;
+    // below 0.5 V a junction is called off (its current is then below about 1 nA)
+    const onN = zero || P.x >= 0.5, onP = zero || P.y >= 0.5, ks = sub("k", "sub"), kw = sub("k", "well");
     const T = [
       ["Off", "No trigger current flows, both parasitic transistors are off, and the supply current is zero."],
       ["Injection", `A trigger current ${sub("I", "trig")} = ${mA3(S.it)} flows into the substrate, for example from a pin driven beyond the supply rails.`],
-      ["NPN on", zero ? `Without ${sub("R", "sub")}, all of the current flows into the base of the NPN and forward-biases its base-emitter junction.`
+      [onN ? "NPN on" : "NPN off", zero ? `Without ${sub("R", "sub")}, all of the current flows into the base of the NPN and forward-biases its base-emitter junction.`
         : m.open ? `Without ${sub("R", "sub")}, all of the current flows into the base of the NPN, and ${sub("V", "BE,NPN")} = ${num(P.x, 3)}${U}V${at}.`
-        : `On its way to ${sub("V", "SS")}, the current forward-biases the base-emitter junction of the NPN: ${sub("V", "BE,NPN")} = ${num(P.x, 3)}${U}V${at}. ` +
-          `Of any extra current, the base gets ${sub("R", "sub")}/(${sub("R", "sub")} + ${sub("r", "π,NPN")}) ${isP(P.fs)}, and ${sub("R", "sub")} takes the rest.`],
+        : (onN ? `On its way to ${sub("V", "SS")}, the current forward-biases the base-emitter junction of the NPN: ${sub("V", "BE,NPN")} = ${num(P.x, 3)}${U}V${at}. `
+          : `On its way to ${sub("V", "SS")}, the current raises the base-emitter voltage of the NPN only to ${sub("V", "BE,NPN")} = ${num(P.x, 3)}${U}V, so the NPN stays off. `) +
+          `Of any extra current, the base gets the share ${ks} = ${sub("R", "sub")}/(${sub("R", "sub")} + ${sub("r", "π,NPN")}) ${isP(P.fs)}, and ${sub("R", "sub")} takes the rest.`],
       ["NPN collector", `The NPN amplifies its base current ${beta("NPN")} = ${S.bn} times: ${sub("I", "C,NPN")}${zero ? "" : " " + isA(P.ic) + at} is drawn ` +
         (m.open ? "from the base of the PNP." : `through ${sub("R", "well")} and from the base of the PNP.`)],
-      ["PNP on", zero ? `Without ${sub("R", "well")}, all of the NPN collector current is base current of the PNP and forward-biases its emitter-base junction.`
+      [onP ? "PNP on" : "PNP off", zero ? `Without ${sub("R", "well")}, all of the NPN collector current is base current of the PNP and forward-biases its emitter-base junction.`
         : m.open ? `Without ${sub("R", "well")}, all of the NPN collector current is base current of the PNP, and ${sub("V", "EB,PNP")} = ${num(P.y, 3)}${U}V${at}.`
-        : `The drop across ${sub("R", "well")} forward-biases the emitter-base junction of the PNP: ${sub("V", "EB,PNP")} = ${num(P.y, 3)}${U}V${at}. ` +
-          `Of any extra NPN collector current, the PNP base supplies ${sub("R", "well")}/(${sub("R", "well")} + ${sub("r", "π,PNP")}) ${isP(P.fw)}.`],
+        : (onP ? `The drop across ${sub("R", "well")} forward-biases the emitter-base junction of the PNP: ${sub("V", "EB,PNP")} = ${num(P.y, 3)}${U}V${at}. `
+          : `The drop across ${sub("R", "well")} raises the emitter-base voltage of the PNP only to ${sub("V", "EB,PNP")} = ${num(P.y, 3)}${U}V, so the PNP stays off. `) +
+          `Of any extra NPN collector current, the PNP base supplies the share ${kw} = ${sub("R", "well")}/(${sub("R", "well")} + ${sub("r", "π,PNP")}) ${isP(P.fw)}.`],
       ["Loop closed", `The PNP amplifies ${beta("PNP")} = ${S.bp} times, and ${sub("I", "C,PNP")}${zero ? "" : " " + isA(P.ip) + at} flows back into the substrate. ` + closeText(m)],
       ["Trigger removed", removeText(m)]
     ];
@@ -467,7 +474,7 @@ Interactive walk around the feedback loop of the parasitic thyristor of @fig-lat
   }
   function closeText(m) {
     const a = loopA(m, m.P);
-    if (!m.clamped) return `Loop gain ${A} ${a}: below one, every extra current comes back smaller, and the loop settles at ${Idd} ${isA(m.P.idd)} (no latch-up).`;
+    if (!m.clamped) return `Loop gain ${A} ${a}: below one, every extra current comes back smaller, and the loop settles at ${Idd} ${isA(m.P.idd, true)} (no latch-up).`;
     if (!m.fold) return `Loop gain ${A} ${a} stays below one, so the loop does not regenerate, but the amplified trigger current alone reaches the supply limit: ${Idd} = 200${U}mA while the trigger flows (no latch-up).`;
     if (m.open) return `Loop gain ${A} = ${bb} ${a} at every current: the currents run away until the supply holds ${Idd} at ${Ilim}.`;
     return `Loop gain ${A} = 1.00 at the trigger point: beyond it, every extra current comes back larger, and the currents run away until the supply holds ${Idd} at ${Ilim}.`;
@@ -487,14 +494,14 @@ Interactive walk around the feedback loop of the parasitic thyristor of @fig-lat
     const need = ceil3(m.Ic), jesd = need > IJESD ? ", above the JESD78 test current of 100" + U + "mA" : "";
     let r1;
     if (m.fold && m.Ic <= 0) r1 = `Latches with any trigger current, since ${A} = ${bb} = ${num(m.G, 2)} without shunts.`;
-    else if (m.fold) r1 = `Latches at ${sub("I", "trig")} ≥ ${amp(need)}, where ${A} reaches one at ${Idd} = ${amp(m.at(m.yf).idd)}${jesd}.`;
-    else r1 = `Reaches the supply limit at ${sub("I", "trig")} ≥ ${amp(need)}${jesd}, with ${A} below one.`;
+    else if (m.fold) r1 = `Latches at ${sub("I", "trig")} ≥ ${mAneed(m.Ic)}${jesd}, where ${A} reaches one at ${Idd} = ${amp(m.at(m.yf).idd)}.`;
+    else r1 = `Reaches the supply limit at ${sub("I", "trig")} ≥ ${mAneed(m.Ic)}${jesd}, with ${A} below one.`;
     const r2 = m.yh === null ? `No holding current: ${A} stays below one at every current.`
       : m.Ih === 0 ? `Holding current ${sub("I", "h")} = 0.`
       : `Holding current ${sub("I", "h")} = ${amp(ceil3(m.Ih), true)}, ${m.holds ? (ceil3(m.Ih) < ILIM ? "below" : "not above") : "above"} ${Ilim}.`;
     const [v, cls] = verdict(m);
     const r3 = `With ${sub("I", "trig")} = ${mA3(S.it)}: <span class="${cls}"><b>${v}</b></span>` +
-      (m.latch ? "." : m.clamped ? ", the amplified trigger current alone reaches the supply limit." : `, ${Idd} ${isA(m.P.idd)}.`);
+      (m.latch ? "." : m.clamped ? ", the amplified trigger current alone reaches the supply limit." : `, ${Idd} ${isA(m.P.idd, true)}.`);
     return `<p>${r1} ${r2}</p><p>${r3}</p>`;
   }
   const readoutPlain = m => readout(m).replace(/<\/p><p>/g, " ").replace(/<\/?[a-z][^>]*>/gi, "").replace(/&lt;/g, "<").replace(/[\u202f\u200b]/g, " ");
@@ -583,11 +590,11 @@ Interactive walk around the feedback loop of the parasitic thyristor of @fig-lat
 ::: {.content-hidden when-format="revealjs"}
 The figure solves the thyristor equivalent circuit of @fig-scr quasi-statically. Each parasitic transistor is an exponential BJT in the forward-active region, $I_\mathrm{C} = I_\mathrm{S} (e^{V_\mathrm{BE}/\VT} - 1)$ with $I_\mathrm{S} = 1\,\text{fA}$ and $\VT = 25.8\,\text{mV}$, with a constant current gain $\beta_\mathrm{NPN}$ or $\beta_\mathrm{PNP}$ and without Early effect, so $\VDD$ does not enter the currents. This holds while $\VDD$ exceeds $V_\mathrm{BE,NPN} + V_\mathrm{EB,PNP}$, about $1.4\,\text{V}$ at the trigger point of the default values, as for an I/O supply. $R_\mathrm{sub}$ shunts the base-emitter junction of the NPN, $R_\mathrm{well}$ the emitter-base junction of the PNP, and the trigger current $I_\mathrm{trig}$ flows into the substrate. The lab supply delivers at most $I_\mathrm{lim} = 200\,\text{mA}$: when the loop draws more, the supply voltage drops below $\VDD$ until both transistors saturate, and the supply current $I_\mathrm{DD}$ stays at $I_\mathrm{lim}$. The model computes neither this voltage nor the holding voltage of the latched structure. $I_\mathrm{S}$, $I_\mathrm{lim}$, and the slider ranges are illustrative values. The trigger slider ends at the test current of JESD78.
 
-An extra current into the substrate divides between $R_\mathrm{sub}$ and the base of the NPN, whose small-signal input resistance is $r_{\pi,\mathrm{NPN}} = \beta_\mathrm{NPN} \VT / I_\mathrm{C,NPN}$, from $\gm = I_\mathrm{C}/\VT$ of the BJT. An extra NPN collector current divides in the same way between $R_\mathrm{well}$ and the base of the PNP. Around the loop, the extra current returns multiplied by the loop gain $A_\mathrm{loop} = \beta_\mathrm{NPN} \beta_\mathrm{PNP} \cdot R_\mathrm{sub}/(R_\mathrm{sub} + r_{\pi,\mathrm{NPN}}) \cdot R_\mathrm{well}/(R_\mathrm{well} + r_{\pi,\mathrm{PNP}})$. At small currents, $r_\pi$ is much larger than the shunts, which take almost all of the current, and $A_\mathrm{loop}$ is far below one. It rises with the current, and where it reaches one, the curve of solutions turns back. This trigger point sets the trigger current needed to latch. Smaller shunts, from more and closer well and substrate ties, move it to larger currents. The button *Remove $R_\mathrm{sub}$ and $R_\mathrm{well}$* sets both shunts to infinity and draws them dashed and gray. Then both fractions are one and $A_\mathrm{loop} = \beta_\mathrm{NPN} \cdot \beta_\mathrm{PNP}$ at every current, which is @eq-scr-condition, and any trigger current latches the structure for good exactly when $\beta_\mathrm{NPN} \cdot \beta_\mathrm{PNP} \geq 1$.
+An extra current into the substrate divides between $R_\mathrm{sub}$ and the base of the NPN, whose small-signal input resistance is $r_{\pi,\mathrm{NPN}} = \beta_\mathrm{NPN} \VT / I_\mathrm{C,NPN}$, from $\gm = I_\mathrm{C}/\VT$ of the BJT, so the base gets the share $k_\mathrm{sub} = R_\mathrm{sub}/(R_\mathrm{sub} + r_{\pi,\mathrm{NPN}})$. An extra NPN collector current divides in the same way between $R_\mathrm{well}$ and the base of the PNP, which supplies the share $k_\mathrm{well} = R_\mathrm{well}/(R_\mathrm{well} + r_{\pi,\mathrm{PNP}})$. Around the loop, the extra current returns multiplied by the loop gain $A_\mathrm{loop} = \beta_\mathrm{NPN} \beta_\mathrm{PNP} \cdot k_\mathrm{sub} \cdot k_\mathrm{well}$. At small currents, $r_\pi$ is much larger than the shunts, which take almost all of the current, and $A_\mathrm{loop}$ is far below one. It rises with the current, and where it reaches one, the curve of solutions turns back. This trigger point sets the trigger current needed to latch. Smaller shunts, from more and closer well and substrate ties, move it to larger currents. The button *Remove $R_\mathrm{sub}$ and $R_\mathrm{well}$* sets both shunts to infinity and draws them dashed and gray. Then both shares are one and $A_\mathrm{loop} = \beta_\mathrm{NPN} \cdot \beta_\mathrm{PNP}$ at every current, which is @eq-scr-condition, and any trigger current latches the structure for good exactly when $\beta_\mathrm{NPN} \cdot \beta_\mathrm{PNP} \geq 1$.
 
-The plot shows every solution of the two node equations against the trigger current: the stable state (solid blue), where $A_\mathrm{loop} < 1$, the unstable state (dashed), where $A_\mathrm{loop} > 1$, and the supply limit (red). The trigger axis is logarithmic from $10\,\text{µA}$ and linear across the axis break down to $I_\mathrm{trig} = 0$ at its left end. The circle marks the trigger point, and a ring around the black dot when the dot sits on it. The diamond marks the holding current $I_\mathrm{h}$, the supply current at which the loop sustains itself without trigger. If $A_\mathrm{loop}$ reaches one below $I_\mathrm{lim}$ and $I_\mathrm{h}$ does not exceed $I_\mathrm{lim}$, the latched state survives the removal of the trigger (true latch-up). If $I_\mathrm{h}$ exceeds $I_\mathrm{lim}$, it collapses (transient latch-up). If the amplified trigger current reaches $I_\mathrm{lim}$ before $A_\mathrm{loop}$ reaches one, nothing latches, and the supply current falls back with the trigger. The dotted line marks the $100\,\text{mA}$ test current of JESD78. The orange path follows the trigger current from zero to the slider value and, in step 6, back to zero. The black dot is the state of the present step, drawn on the bottom edge when $I_\mathrm{DD}$ is below $1\,\text{µA}$.
+The plot shows every solution of the two node equations against the trigger current: the stable state (solid blue), where $A_\mathrm{loop} < 1$, the unstable state (dashed), where $A_\mathrm{loop} > 1$, and the supply limit (red). The trigger axis is logarithmic from $10\,\text{µA}$ and linear across the axis break down to $I_\mathrm{trig} = 0$ at its left end. The circle marks the trigger point. When the black dot sits on it, the circle becomes a ring around the dot. The diamond marks the holding current $I_\mathrm{h}$, the supply current at which the loop sustains itself without trigger. If $A_\mathrm{loop}$ reaches one below $I_\mathrm{lim}$ and $I_\mathrm{h}$ does not exceed $I_\mathrm{lim}$, the latched state survives the removal of the trigger (true latch-up). If $I_\mathrm{h}$ exceeds $I_\mathrm{lim}$, it collapses (transient latch-up). If the amplified trigger current reaches $I_\mathrm{lim}$ before $A_\mathrm{loop}$ reaches one, nothing latches, and the supply current falls back with the trigger. The dotted line marks the $100\,\text{mA}$ test current of JESD78. The orange path follows the trigger current from zero to the slider value and, in step 6, back to zero. The black dot is the state of the present step, drawn on the bottom edge when $I_\mathrm{DD}$ is below $1\,\text{µA}$.
 
-*Back* and *Next* walk around the loop. The schematic draws the parts of the present step in orange and those of earlier steps in light orange, and in step 6 it crosses out the trigger source. The arrowheads on the wires give the direction of the conventional current. The loop arrow $A_\mathrm{loop}$ follows the signal around the loop, from the substrate through the NPN to the n-well and through the PNP back to the substrate, so on the NPN collector wire and on the PNP base wire it runs against the current. Steps 2 to 5 print the values at the applied trigger current. Once the trigger current exceeds the trigger point, they print the values at the trigger point, or at the supply limit where the amplified trigger current reaches it first.
+*Back* and *Next* walk around the loop. The schematic draws the parts of the present step in orange and those of earlier steps in light orange, and in step 6 it crosses out the trigger source. The arrowheads on the wires give the direction of the conventional current. The loop arrow $A_\mathrm{loop}$ follows the signal around the loop, from the substrate through the NPN to the n-well and through the PNP back to the substrate, so on the NPN collector wire and on the PNP base wire it runs against the current. Steps 2 to 5 print the values at the applied trigger current, and steps 2 and 4 call a junction off below $0.5\,\text{V}$. Once the trigger current exceeds the trigger point, they print the values at the trigger point, or at the supply limit where the amplified trigger current reaches it first.
 :::
 :::
 
