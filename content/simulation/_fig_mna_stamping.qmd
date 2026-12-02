@@ -89,13 +89,14 @@ body.quarto-dark #mna-root .mna-bar .btn:not(.active) { color: #adb5bd; border-c
 #mna-root .mna-c i, #mna-root .mna-c .mna-tm { font-size: 1em; }
 @container (min-width: 720px) {
   #mna-root .mna-grid { grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); grid-template-areas: "sch eq" "ctl text"; }
-  /* room for the longest explanation, the solve step of the example, so that the figure keeps its height from step to step */
-  #mna-root .mna-text { min-height: 11em; }
+  /* room for the longest explanation, the solve step of the example with negative currents, so that the figure keeps its height */
+  #mna-root .mna-text { min-height: 12.4em; }
   /* the equation shrinks with its column, so that the four-row system of the loop case fits without a scroll bar */
   #mna-root .mna-eq { font-size: min(1em, 1.85cqi); }
 }
 @container (max-width: 480px) {
   #mna-root .mna-circ { margin-left: 0; }
+  #mna-root .mna-controls { grid-template-columns: max-content minmax(3.5em, 1fr) 4.5em; column-gap: 0.5em; }
   #mna-root .mna-eq { font-size: 0.85em; padding: 0.5em 0.3em; }
   #mna-root .mna-c { padding: 0.2em 0.3em; }
   /* the explanation names the rows, so a phone drops the row labels and keeps the equation readable */
