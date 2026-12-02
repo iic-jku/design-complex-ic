@@ -373,12 +373,12 @@
   },
   "fig-ac-parametric": {
    "chapter": 6,
-   "number": "67",
+   "number": "70",
    "type": "fig"
   },
   "fig-ate": {
    "chapter": 6,
-   "number": "59",
+   "number": "62",
    "type": "fig"
   },
   "fig-band-diagram": {
@@ -398,37 +398,42 @@
   },
   "fig-continuity": {
    "chapter": 6,
-   "number": "62",
+   "number": "65",
    "type": "fig"
   },
   "fig-cost-example": {
    "chapter": 7,
-   "number": "71",
+   "number": "75",
    "type": "fig"
   },
   "fig-cpk": {
    "chapter": 6,
-   "number": "68",
+   "number": "71",
+   "type": "fig"
+  },
+  "fig-critical-path-explorer": {
+   "chapter": 12,
+   "number": "101",
    "type": "fig"
   },
   "fig-custom-flow": {
    "chapter": 8,
-   "number": "79",
+   "number": "83",
    "type": "fig"
   },
   "fig-cvd-sputter": {
    "chapter": 3,
-   "number": "32",
+   "number": "33",
    "type": "fig"
   },
   "fig-czochralski": {
    "chapter": 3,
-   "number": "25",
+   "number": "26",
    "type": "fig"
   },
   "fig-damascene": {
    "chapter": 3,
-   "number": "33",
+   "number": "34",
    "type": "fig"
   },
   "fig-dibl": {
@@ -438,67 +443,82 @@
   },
   "fig-die-per-wafer": {
    "chapter": 7,
-   "number": "69",
+   "number": "72",
    "type": "fig"
   },
   "fig-doping-process": {
    "chapter": 3,
-   "number": "27",
+   "number": "28",
    "type": "fig"
   },
   "fig-doping-profiles": {
    "chapter": 3,
-   "number": "31",
+   "number": "32",
+   "type": "fig"
+  },
+  "fig-drc-explorer": {
+   "chapter": 4,
+   "number": "55",
    "type": "fig"
   },
   "fig-esd-io-protection": {
    "chapter": 9,
-   "number": "82",
+   "number": "86",
    "type": "fig"
   },
   "fig-esd-models": {
    "chapter": 9,
-   "number": "80",
+   "number": "84",
    "type": "fig"
   },
   "fig-esd-pulse": {
    "chapter": 9,
-   "number": "81",
+   "number": "85",
    "type": "fig"
   },
   "fig-esd-symbols": {
    "chapter": 9,
-   "number": "86",
+   "number": "90",
    "type": "fig"
   },
   "fig-fishbone": {
    "chapter": 10,
-   "number": "89",
+   "number": "94",
    "type": "fig"
   },
   "fig-gantt": {
    "chapter": 12,
-   "number": "93",
+   "number": "100",
    "type": "fig"
   },
   "fig-ggnmos": {
    "chapter": 9,
-   "number": "83",
+   "number": "87",
    "type": "fig"
   },
   "fig-good-die-per-wafer": {
    "chapter": 7,
-   "number": "70",
+   "number": "73",
+   "type": "fig"
+  },
+  "fig-ground-bounce-explorer": {
+   "chapter": 5,
+   "number": "60",
    "type": "fig"
   },
   "fig-guard-rings": {
    "chapter": 9,
-   "number": "88",
+   "number": "93",
    "type": "fig"
   },
   "fig-history-timeline": {
    "chapter": 1,
    "number": "2",
+   "type": "fig"
+  },
+  "fig-ic-explorer": {
+   "chapter": 2,
+   "number": "25",
    "type": "fig"
   },
   "fig-ic-ihp": {
@@ -513,82 +533,92 @@
   },
   "fig-impl-choices": {
    "chapter": 8,
-   "number": "73",
+   "number": "77",
+   "type": "fig"
+  },
+  "fig-integration-explorer": {
+   "chapter": 11,
+   "number": "98",
    "type": "fig"
   },
   "fig-jtag": {
    "chapter": 6,
-   "number": "64",
+   "number": "67",
    "type": "fig"
   },
   "fig-latchup": {
    "chapter": 9,
-   "number": "87",
+   "number": "91",
+   "type": "fig"
+  },
+  "fig-latchup-explorer": {
+   "chapter": 9,
+   "number": "92",
    "type": "fig"
   },
   "fig-layout-antenna": {
    "chapter": 4,
-   "number": "47",
+   "number": "48",
    "type": "fig"
   },
   "fig-layout-cap-matching": {
    "chapter": 4,
-   "number": "53",
+   "number": "54",
    "type": "fig"
   },
   "fig-layout-common-centroid": {
    "chapter": 4,
-   "number": "52",
+   "number": "53",
    "type": "fig"
   },
   "fig-layout-diff-resistor": {
    "chapter": 4,
-   "number": "43",
+   "number": "44",
    "type": "fig"
   },
   "fig-layout-drc": {
    "chapter": 4,
-   "number": "46",
+   "number": "47",
    "type": "fig"
   },
   "fig-layout-dummies": {
    "chapter": 4,
-   "number": "50",
+   "number": "51",
    "type": "fig"
   },
   "fig-layout-matched-resistors": {
    "chapter": 4,
-   "number": "51",
+   "number": "52",
    "type": "fig"
   },
   "fig-layout-merged-diffusion": {
    "chapter": 4,
-   "number": "49",
+   "number": "50",
    "type": "fig"
   },
   "fig-layout-mom-cap": {
    "chapter": 4,
-   "number": "44",
+   "number": "45",
    "type": "fig"
   },
   "fig-layout-mosfets": {
    "chapter": 4,
-   "number": "41",
+   "number": "42",
    "type": "fig"
   },
   "fig-layout-multifinger": {
    "chapter": 4,
-   "number": "48",
+   "number": "49",
    "type": "fig"
   },
   "fig-layout-poly-resistor": {
    "chapter": 4,
-   "number": "42",
+   "number": "43",
    "type": "fig"
   },
   "fig-layout-vpnp": {
    "chapter": 4,
-   "number": "45",
+   "number": "46",
    "type": "fig"
   },
   "fig-length-scales": {
@@ -598,22 +628,27 @@
   },
   "fig-litho-scanner": {
    "chapter": 3,
-   "number": "30",
+   "number": "31",
    "type": "fig"
   },
   "fig-measurement-errors": {
    "chapter": 6,
-   "number": "60",
+   "number": "63",
    "type": "fig"
   },
   "fig-metal-stack": {
    "chapter": 3,
-   "number": "40",
+   "number": "41",
    "type": "fig"
   },
   "fig-mna-circuit": {
    "chapter": 11,
-   "number": "90",
+   "number": "95",
+   "type": "fig"
+  },
+  "fig-mna-stamping": {
+   "chapter": 11,
+   "number": "96",
    "type": "fig"
   },
   "fig-moores-law": {
@@ -633,17 +668,17 @@
   },
   "fig-mutual-inductance": {
    "chapter": 5,
-   "number": "58",
+   "number": "61",
    "type": "fig"
   },
   "fig-nand2-schematic": {
    "chapter": 8,
-   "number": "74",
+   "number": "78",
    "type": "fig"
   },
   "fig-newton-raphson-explorer": {
    "chapter": 11,
-   "number": "91",
+   "number": "97",
    "type": "fig"
   },
   "fig-nmos-clm": {
@@ -683,22 +718,22 @@
   },
   "fig-oxidation": {
    "chapter": 3,
-   "number": "28",
+   "number": "29",
    "type": "fig"
   },
   "fig-package-parasitics": {
    "chapter": 5,
-   "number": "57",
+   "number": "59",
    "type": "fig"
   },
   "fig-package-types": {
    "chapter": 5,
-   "number": "55",
+   "number": "57",
    "type": "fig"
   },
   "fig-photolithography": {
    "chapter": 3,
-   "number": "29",
+   "number": "30",
    "type": "fig"
   },
   "fig-pmos-id-log": {
@@ -713,87 +748,87 @@
   },
   "fig-pnr-flow": {
    "chapter": 8,
-   "number": "78",
+   "number": "82",
    "type": "fig"
   },
   "fig-process-backend": {
    "chapter": 3,
-   "number": "39",
+   "number": "40",
    "type": "fig"
   },
   "fig-process-gate": {
    "chapter": 3,
-   "number": "36",
+   "number": "37",
    "type": "fig"
   },
   "fig-process-implants": {
    "chapter": 3,
-   "number": "37",
+   "number": "38",
    "type": "fig"
   },
   "fig-process-silicide": {
    "chapter": 3,
-   "number": "38",
+   "number": "39",
    "type": "fig"
   },
   "fig-process-sti": {
    "chapter": 3,
-   "number": "34",
+   "number": "35",
    "type": "fig"
   },
   "fig-process-wells": {
    "chapter": 3,
-   "number": "35",
+   "number": "36",
    "type": "fig"
   },
   "fig-ram-bist": {
    "chapter": 6,
-   "number": "63",
+   "number": "66",
    "type": "fig"
   },
   "fig-rc-clamp": {
    "chapter": 9,
-   "number": "84",
+   "number": "88",
    "type": "fig"
   },
   "fig-repeatability": {
    "chapter": 6,
-   "number": "61",
+   "number": "64",
    "type": "fig"
   },
   "fig-resistivity": {
    "chapter": 3,
-   "number": "26",
+   "number": "27",
    "type": "fig"
   },
   "fig-rtl-flow": {
    "chapter": 8,
-   "number": "77",
+   "number": "81",
    "type": "fig"
   },
   "fig-scan-path": {
    "chapter": 6,
-   "number": "66",
+   "number": "69",
    "type": "fig"
   },
   "fig-scr": {
    "chapter": 9,
-   "number": "85",
+   "number": "89",
    "type": "fig"
   },
   "fig-semicustom-flow": {
    "chapter": 8,
-   "number": "76",
+   "number": "80",
    "type": "fig"
   },
   "fig-stdcell-layout": {
    "chapter": 8,
-   "number": "75",
+   "number": "79",
    "type": "fig"
   },
   "fig-stuck-at": {
    "chapter": 6,
-   "number": "65",
+   "number": "68",
    "type": "fig"
   },
   "fig-supply-trend": {
@@ -808,7 +843,7 @@
   },
   "fig-thermal-network": {
    "chapter": 5,
-   "number": "56",
+   "number": "58",
    "type": "fig"
   },
   "fig-utb-finfet": {
@@ -816,9 +851,14 @@
    "number": "18",
    "type": "fig"
   },
+  "fig-wafer-map-explorer": {
+   "chapter": 7,
+   "number": "74",
+   "type": "fig"
+  },
   "fig-wbs": {
    "chapter": 12,
-   "number": "92",
+   "number": "99",
    "type": "fig"
   },
   "fig-wdep-phis": {
@@ -828,12 +868,12 @@
   },
   "fig-wire-bond": {
    "chapter": 5,
-   "number": "54",
+   "number": "56",
    "type": "fig"
   },
   "fig-y-diagram": {
    "chapter": 8,
-   "number": "72",
+   "number": "76",
    "type": "fig"
   },
   "nte-body-effect": {

@@ -141,6 +141,10 @@ Latch-up is triggered by a current or voltage stimulus on an input, output, or I
 - **Transient latch-up:** the low-impedance state persists only while the stimulus is applied.
 - **True latch-up:** the state remains after the stimulus is removed and can only be ended by a power-supply shutdown—use a **current limit** on the power supply when testing ICs in the lab! The large current can destroy the chip by overheating and electromigration.
 
+@fig-latchup-explorer walks around the feedback loop of the parasitic thyristor step by step and solves a simple model of it: set the current gains, the shunt resistances $R_\mathrm{sub}$ and $R_\mathrm{well}$, and the trigger current, and see which trigger current latches the structure and whether the latched state survives the removal of the trigger.
+
+{{< include /content/esd/_fig_latchup_explorer.qmd >}}
+
 ### Latch-Up Testing
 
 Latch-up testing is a standard procedure during IC qualification (JEDEC JESD78): a current-limited (typically 100 mA), 10 ms pulse is applied to all pads, with the voltage compliance constrained to 1.5× the maximum supply voltage above ground and to a defined negative value below ground; additionally, a supply over-voltage test is applied. After each stimulus, the supply current is monitored to detect a latched state.

@@ -244,6 +244,10 @@ In practice, DRC is run **early and often**: on each cell while it is being draw
 
 Flagged errors that are known to be harmless (e.g., in a foundry-supplied device template, a seal ring, or an ESD structure) can be **waived**. Every waiver must be documented and approved by the foundry, as the responsibility for a resulting manufacturing problem then lies with the designer (see @sec-project-reviews).
 
+@fig-drc-explorer runs the fragment above, extended by an endcap rule and an `RX` to `NW` spacing rule, step by step on the two transistors of an inverter. The sliders change the drawn dimensions, and a copy of the cell abutted to the first shows how a DRC-clean cell can fail in its context.
+
+{{< include /content/layout/_fig_drc_explorer.qmd >}}
+
 ### Layout Versus Schematic
 
 LVS proves that the layout implements the circuit that was simulated. The check consists of three steps:
