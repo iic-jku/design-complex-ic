@@ -94,6 +94,10 @@ $$ {#eq-mna-result}
 {{< include /content/simulation/_fig_mna_circuit.qmd >}}
 :::
 
+@fig-mna-stamping builds @eq-mna-result the way a simulator does, one element stamp per step, and then solves it for element values you choose. Two variants of the circuit, one with a floating node and one with a loop of ideal voltage sources, end with a singular $\mathbf{G}$.
+
+{{< include /content/simulation/_fig_mna_stamping.qmd >}}
+
 ### Controlled Sources
 
 Voltage and current sources can also be controlled elements, like a voltage-controlled current source—such elements are needed, e.g., to model active devices like MOSFETs and BJTs:
