@@ -228,7 +228,7 @@
 <li>The <strong>test head</strong>: contains the most sensitive measurement electronics, and carries the <strong>device interface board (DIB)</strong> connecting to the device under test (DUT).</li>
 </ol>
 <aside class="notes">
-<p>Mixed-signal IC test equipment (manufacturers include Teradyne, Advantest, Cohu, and National Instruments) consists of the parts shown in <a href="#/fig-ate" class="quarto-xref">Figure&nbsp;62</a>:</p>
+<p>Mixed-signal IC test equipment (manufacturers include Teradyne, Advantest, Cohu, and National Instruments) consists of the parts shown in <a href="#/fig-ate" class="quarto-xref">Figure&nbsp;63</a>:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -251,7 +251,7 @@
 <img data-src="testing_files/figure-revealjs/fig-ate-output-1.png" width="758" height="266">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;62: Structure of a mixed-signal automatic test equipment (ATE): the workstation controls the mainframe (power supplies, instruments, tester computer with DSP), which connects to the test head carrying the sensitive measurement frontends and the device interface board (DIB) with the DUT socket; a handler feeds the devices.
+Figure&nbsp;63: Structure of a mixed-signal automatic test equipment (ATE): the workstation controls the mainframe (power supplies, instruments, tester computer with DSP), which connects to the test head carrying the sensitive measurement frontends and the device interface board (DIB) with the DUT socket; a handler feeds the devices.
 </figcaption>
 </figure>
 </div>
@@ -290,7 +290,7 @@ Figure&nbsp;62: Structure of a mixed-signal automatic test equipment (ATE): the 
 <li><strong>Repeatability &amp; reproducibility (R&amp;R)</strong> are required to obtain the same test results across different testers, DIBs, and test sites.</li>
 </ul>
 <aside class="notes">
-<p>The classification of measurement errors is summarized in <a href="#/fig-measurement-errors" class="quarto-xref">Figure&nbsp;63</a>: accuracy relates the measurement to the true value (via instrument traceability to standards), while precision splits into repeatability and reproducibility, illustrated in <a href="#/fig-repeatability" class="quarto-xref">Figure&nbsp;64</a>.</p>
+<p>The classification of measurement errors is summarized in <a href="#/fig-measurement-errors" class="quarto-xref">Figure&nbsp;64</a>: accuracy relates the measurement to the true value (via instrument traceability to standards), while precision splits into repeatability and reproducibility, illustrated in <a href="#/fig-repeatability" class="quarto-xref">Figure&nbsp;65</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -313,7 +313,7 @@ Figure&nbsp;62: Structure of a mixed-signal automatic test equipment (ATE): the 
 <img data-src="testing_files/figure-revealjs/fig-measurement-errors-output-1.png" width="758" height="336">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-measurement-errors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;63: Classification of measurement errors: accuracy is ensured by instrument traceability to standards, while precision splits into repeatability (same person, machine, and setup) and reproducibility (different person, machine, or setup).
+Figure&nbsp;64: Classification of measurement errors: accuracy is ensured by instrument traceability to standards, while precision splits into repeatability (same person, machine, and setup) and reproducibility (different person, machine, or setup).
 </figcaption>
 </figure>
 </div>
@@ -330,7 +330,7 @@ Figure&nbsp;63: Classification of measurement errors: accuracy is ensured by ins
 <img data-src="testing_files/figure-revealjs/fig-repeatability-output-1.png" width="758" height="297">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-repeatability-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;64: Repeatability versus reproducibility: (a) repeatability is the spread of a single measurement setup; (b) reproducibility is the difference between the mean values obtained by different operators, machines, or setups.
+Figure&nbsp;65: Repeatability versus reproducibility: (a) repeatability is the spread of a single measurement setup; (b) reproducibility is the difference between the mean values obtained by different operators, machines, or setups.
 </figcaption>
 </figure>
 </div>
@@ -397,7 +397,7 @@ Figure&nbsp;64: Repeatability versus reproducibility: (a) repeatability is the s
 <li>A very small voltage means a short is detected at the IC pin → <strong>short</strong>.</li>
 </ul>
 <aside class="notes">
-<p>The <strong>continuity test</strong> verifies the contact between the DIB and all pins of the DUT. As essentially all pins have some circuitry connected (at least the ESD protection diodes), a small current is forced into or out of each pin (with a voltage limit to protect the device in case of opens), and the resulting voltage is measured, as sketched in <a href="#/fig-continuity" class="quarto-xref">Figure&nbsp;65</a>:</p>
+<p>The <strong>continuity test</strong> verifies the contact between the DIB and all pins of the DUT. As essentially all pins have some circuitry connected (at least the ESD protection diodes), a small current is forced into or out of each pin (with a voltage limit to protect the device in case of opens), and the resulting voltage is measured, as sketched in <a href="#/fig-continuity" class="quarto-xref">Figure&nbsp;66</a>:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -414,7 +414,7 @@ Figure&nbsp;64: Repeatability versus reproducibility: (a) repeatability is the s
 <h3>Continuity Test</h3>
 
 <img data-src="testing_files/figure-revealjs/fig-continuity-output-1.svg" class="r-stretch quarto-figure-center" id="fig-continuity"><p class="caption">
-Figure&nbsp;65: Continuity test: the tester forces a small current into the pin and measures the resulting voltage across the ESD protection diodes of the DUT.
+Figure&nbsp;66: Continuity test: the tester forces a small current into the pin and measures the resulting voltage across the ESD protection diodes of the DUT.
 </p><aside class="notes">
 Continuity test: the tester forces a small current into the pin and measures the resulting voltage across the ESD protection diodes of the DUT. A voltage near one diode drop confirms contact; a voltage running into the limit indicates an open, a near-zero voltage a short.
 <style type="text/css">
@@ -481,7 +481,7 @@ Continuity test: the tester forces a small current into the pin and measures the
 <li>ROM: read out and compute a checksum/CRC or hash—<span class="math inline">\(\mathcal{O}(n)\)</span>.</li>
 </ul>
 <aside class="notes">
-<p>Applying these RAM tests can be done by external reads/writes (slow), by the internal CPU (faster), or by dedicated <a href="https://en.wikipedia.org/wiki/Built-in_self-test"><strong>built-in self-test (BIST)</strong></a> hardware (fastest, at the cost of extra silicon area). <a href="#/fig-ram-bist" class="quarto-xref">Figure&nbsp;66</a> shows the structure of a RAM BIST: a controller with pattern and address generators exercises the RAM, and a comparator checks the read-back data.</p>
+<p>Applying these RAM tests can be done by external reads/writes (slow), by the internal CPU (faster), or by dedicated <a href="https://en.wikipedia.org/wiki/Built-in_self-test"><strong>built-in self-test (BIST)</strong></a> hardware (fastest, at the cost of extra silicon area). <a href="#/fig-ram-bist" class="quarto-xref">Figure&nbsp;67</a> shows the structure of a RAM BIST: a controller with pattern and address generators exercises the RAM, and a comparator checks the read-back data.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -504,7 +504,7 @@ Continuity test: the tester forces a small current into the pin and measures the
 <img data-src="testing_files/figure-revealjs/fig-ram-bist-output-1.png" width="758" height="321">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ram-bist-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;66: RAM built-in self-test (BIST): a controller sequences a test-pattern generator and an address generator that exercise the RAM through multiplexers; the read-back data is checked in a comparator, yielding a pass/fail result.
+Figure&nbsp;67: RAM built-in self-test (BIST): a controller sequences a test-pattern generator and an address generator that exercise the RAM through multiplexers; the read-back data is checked in a comparator, yielding a pass/fail result.
 </figcaption>
 </figure>
 </div>
@@ -528,7 +528,7 @@ RAM built-in self-test (BIST): a controller sequences a test-pattern generator a
 <h3><span class="header-section-number">6.5.4</span> JTAG Test and Debug Port</h3>
 <aside class="notes">
 <p><a href="https://en.wikipedia.org/wiki/JTAG"><strong>JTAG</strong></a> (IEEE Standard 1149.1) is a standardized test and debug port using serial communication to access IC-internal functional blocks (like the RAM BIST). JTAG uses four or five additional signals: <em>TDI</em> (test data in), <em>TDO</em> (test data out), <em>TCK</em> (test clock), <em>TMS</em> (test mode select), and optionally <em>TRST</em> (test reset). A two-pin version (cJTAG, IEEE 1149.7) uses only <em>TMSC</em> (test serial data) and <em>TCKC</em> (test clock).</p>
-<p>JTAG was originally introduced to check <strong>interconnection faults on the PCB level</strong>, as solder joints are the main cause of failing boards: all IC pins can be forced to 0 or 1 (or read) via the boundary-scan chain, so all intended PCB connections between ICs can be tested after board manufacturing (see <a href="#/fig-jtag" class="quarto-xref">Figure&nbsp;67</a>). Meanwhile, JTAG is also extensively used to <strong>access internal components of an IC for debugging and test</strong>.</p>
+<p>JTAG was originally introduced to check <strong>interconnection faults on the PCB level</strong>, as solder joints are the main cause of failing boards: all IC pins can be forced to 0 or 1 (or read) via the boundary-scan chain, so all intended PCB connections between ICs can be tested after board manufacturing (see <a href="#/fig-jtag" class="quarto-xref">Figure&nbsp;68</a>). Meanwhile, JTAG is also extensively used to <strong>access internal components of an IC for debugging and test</strong>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -551,7 +551,7 @@ RAM built-in self-test (BIST): a controller sequences a test-pattern generator a
 <img data-src="testing_files/figure-revealjs/fig-jtag-output-1.png" width="758" height="290">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-jtag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;67: JTAG boundary scan on a PCB: the boundary-scan cells (small squares) at every pin of each IC form a serial shift register; the chain runs from TDI through all devices to TDO, controlled by TCK and TMS.
+Figure&nbsp;68: JTAG boundary scan on a PCB: the boundary-scan cells (small squares) at every pin of each IC form a serial shift register; the chain runs from TDI through all devices to TDO, controlled by TCK and TMS.
 </figcaption>
 </figure>
 </div>
@@ -601,7 +601,7 @@ JTAG boundary scan on a PCB: the boundary-scan cells (small squares) at every pi
 <aside class="notes">
 <p>Digital circuits consist (besides RAM and ROM) of combinational logic and state machines. For testing, two properties of a circuit node matter:</p>
 <p>Combinational circuits are controllable and observable, so it is relatively easy to determine test patterns. Sequential circuits, however, have <strong>states</strong>! Finite state machines can be very difficult to test, requiring many cycles to enter a desired state. Beyond a certain size, <strong>exhaustive testing</strong> with all possible input vectors becomes impractical: for a circuit with <span class="math inline">\(N\)</span> inputs and <span class="math inline">\(M\)</span> state bits, <span class="math inline">\(2^{N+M}\)</span> patterns would be needed. For example, <span class="math inline">\(N = 40\)</span> inputs and 32 states (<span class="math inline">\(M = 5\)</span>) at 10 ns per pattern results in roughly 100 hours of test time.</p>
-<p>Chip failures (opens, weak or strong shorts to other nodes) can cause very complex failure behavior, which is too time-consuming to test exhaustively—so a simplified <strong>stuck-at model</strong> is used: all failures are assumed to make nodes stuck at 0 (shorted to <span class="math inline">\(V_\mathrm{SS}\)</span>) or stuck at 1 (shorted to <span class="math inline">\(V_\mathrm{DD}\)</span>). This simple model is not quite true in reality, but works well enough in practice. Its limitation is demonstrated in <a href="#/fig-stuck-at" class="quarto-xref">Figure&nbsp;68</a>: an open in one pull-up branch of a CMOS NAND gate causes a <em>sequential</em> effect (the output keeps its previous value for one input combination), which needs two test vectors in the right order to be detected.</p>
+<p>Chip failures (opens, weak or strong shorts to other nodes) can cause very complex failure behavior, which is too time-consuming to test exhaustively—so a simplified <strong>stuck-at model</strong> is used: all failures are assumed to make nodes stuck at 0 (shorted to <span class="math inline">\(V_\mathrm{SS}\)</span>) or stuck at 1 (shorted to <span class="math inline">\(V_\mathrm{DD}\)</span>). This simple model is not quite true in reality, but works well enough in practice. Its limitation is demonstrated in <a href="#/fig-stuck-at" class="quarto-xref">Figure&nbsp;69</a>: an open in one pull-up branch of a CMOS NAND gate causes a <em>sequential</em> effect (the output keeps its previous value for one input combination), which needs two test vectors in the right order to be detected.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -618,7 +618,7 @@ JTAG boundary scan on a PCB: the boundary-scan cells (small squares) at every pi
 <h3>Scan-Path Test</h3>
 
 <img data-src="testing_files/figure-revealjs/fig-stuck-at-output-1.svg" class="r-stretch quarto-figure-center" id="fig-stuck-at"><p class="caption">
-Figure&nbsp;68: Limitation of the stuck-at fault model: a CMOS NAND gate with an open defect in the pull-up path of <span class="math inline">\(B\)</span>.
+Figure&nbsp;69: Limitation of the stuck-at fault model: a CMOS NAND gate with an open defect in the pull-up path of <span class="math inline">\(B\)</span>.
 </p><aside class="notes">
 Limitation of the stuck-at fault model: a CMOS NAND gate with an open defect in the pull-up path of <span class="math inline">\(B\)</span>. For <span class="math inline">\(A = 1\)</span>, <span class="math inline">\(B = 0\)</span>, neither the pull-up nor the pull-down network conducts, so the output floats and keeps its previous value <span class="math inline">\(Y_{n-1}\)</span>—a sequential effect that requires two test vectors in the correct order to detect.
 <style type="text/css">
@@ -640,7 +640,7 @@ Limitation of the stuck-at fault model: a CMOS NAND gate with an open defect in 
 <li>If each register can be observed and controlled this way, the test problem reduces to testing the combinational logic between the registers.</li>
 </ul>
 <aside class="notes">
-<p>A manufacturing test would ideally check every node in the circuit, applying the smallest sequence of test vectors necessary to prove that each node is not stuck. To increase observability and controllability, i.e., <a href="https://en.wikipedia.org/wiki/Design_for_testing"><strong>design for test (DFT)</strong></a>, the <strong>scan-path test</strong> is introduced, shown in <a href="#/fig-scan-path" class="quarto-xref">Figure&nbsp;69</a>:</p>
+<p>A manufacturing test would ideally check every node in the circuit, applying the smallest sequence of test vectors necessary to prove that each node is not stuck. To increase observability and controllability, i.e., <a href="https://en.wikipedia.org/wiki/Design_for_testing"><strong>design for test (DFT)</strong></a>, the <strong>scan-path test</strong> is introduced, shown in <a href="#/fig-scan-path" class="quarto-xref">Figure&nbsp;70</a>:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -677,7 +677,7 @@ Limitation of the stuck-at fault model: a CMOS NAND gate with an open defect in 
 <img data-src="testing_files/figure-revealjs/fig-scan-path-output-1.png" width="758" height="237">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-scan-path-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;69: Scan-path test: every flip-flop is replaced by a scan flip-flop with an input multiplexer.
+Figure&nbsp;70: Scan-path test: every flip-flop is replaced by a scan flip-flop with an input multiplexer.
 </figcaption>
 </figure>
 </div>
@@ -701,7 +701,7 @@ Scan-path test: every flip-flop is replaced by a scan flip-flop with an input mu
 <h3><span class="header-section-number">6.5.7</span> AC Parametric Tests</h3>
 <aside class="notes">
 <p>Analog and mixed-signal parametric tests are highly dependent on the given function; examples are gain, phase, distortion, rejection (CMRR, PSRR), and noise. The DIB must be designed to reflect the conditions of the IC datasheet, e.g., applying the proper output loading (<span class="math inline">\(R\)</span> and <span class="math inline">\(C\)</span>); different loads for different tests can be switched in via relays. Noise tests can be very time-consuming due to the long averaging needed to detect small signals; additional circuitry on the DIB can help to increase repeatability and speed.</p>
-<p>Modern mixed-signal testers use <strong>arbitrary waveform generators (AWGs)</strong> and <strong>digitizers</strong> to create and capture analog signals, with <strong>DSPs</strong> to speed up signal generation and analysis, as shown in <a href="#/fig-ac-parametric" class="quarto-xref">Figure&nbsp;70</a>. Concepts from sampling theory (quantization noise, under/oversampling, aliasing and reconstruction, FFT, windowing, sampling-clock coherence, etc.) apply!</p>
+<p>Modern mixed-signal testers use <strong>arbitrary waveform generators (AWGs)</strong> and <strong>digitizers</strong> to create and capture analog signals, with <strong>DSPs</strong> to speed up signal generation and analysis, as shown in <a href="#/fig-ac-parametric" class="quarto-xref">Figure&nbsp;71</a>. Concepts from sampling theory (quantization noise, under/oversampling, aliasing and reconstruction, FFT, windowing, sampling-clock coherence, etc.) apply!</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -724,7 +724,7 @@ Scan-path test: every flip-flop is replaced by a scan flip-flop with an input mu
 <img data-src="testing_files/figure-revealjs/fig-ac-parametric-output-1.png" width="758" height="212">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ac-parametric-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;70: Mixed-signal AC parametric test setup: an arbitrary waveform generator (AWG) synthesizes the stimulus from a pattern memory, the DUT response is captured by a digitizer, and a DSP evaluates the records (FFT, filtering, averaging).
+Figure&nbsp;71: Mixed-signal AC parametric test setup: an arbitrary waveform generator (AWG) synthesizes the stimulus from a pattern memory, the DUT response is captured by a digitizer, and a DSP evaluates the records (FFT, filtering, averaging).
 </figcaption>
 </figure>
 </div>
@@ -792,7 +792,7 @@ C_\mathrm{p} = \frac{\mathrm{USL} - \mathrm{LSL}}{6 \sigma}
 C_\mathrm{pk} = \min \left\lbrace \frac{\mathrm{USL} - \overline{X}}{3 \sigma},  \frac{\overline{X} - \mathrm{LSL}}{3 \sigma} \right\rbrace
 \tag{56}\]</span></span></p>
 <aside class="notes">
-<p><span class="math inline">\(C_\mathrm{p}\)</span> measures whether the process spread fits between the limits at all, while <span class="math inline">\(C_\mathrm{pk}\)</span> additionally accounts for the centering of the distribution. Ideally, <span class="math inline">\(C_\mathrm{p} = C_\mathrm{pk}\)</span> (the process is well centered), and <span class="math inline">\(C_\mathrm{pk} &gt; 2\)</span> (which might not be achievable, so lower values like <span class="math inline">\(C_\mathrm{pk} &gt; 1.5\)</span> may have to be accepted). <a href="#/fig-cpk" class="quarto-xref">Figure&nbsp;71</a> illustrates well-centered and off-center distributions.</p>
+<p><span class="math inline">\(C_\mathrm{p}\)</span> measures whether the process spread fits between the limits at all, while <span class="math inline">\(C_\mathrm{pk}\)</span> additionally accounts for the centering of the distribution. Ideally, <span class="math inline">\(C_\mathrm{p} = C_\mathrm{pk}\)</span> (the process is well centered), and <span class="math inline">\(C_\mathrm{pk} &gt; 2\)</span> (which might not be achievable, so lower values like <span class="math inline">\(C_\mathrm{pk} &gt; 1.5\)</span> may have to be accepted). <a href="#/fig-cpk" class="quarto-xref">Figure&nbsp;72</a> illustrates well-centered and off-center distributions.</p>
 <p>During product qualification, the <span class="math inline">\(C_\mathrm{p}\)</span>/<span class="math inline">\(C_\mathrm{pk}\)</span> values are evaluated on a sufficient sample size, and critical tests are improved (change of datasheet limits, better centering of a parameter by redesign, process centering, etc.).</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -816,7 +816,7 @@ C_\mathrm{pk} = \min \left\lbrace \frac{\mathrm{USL} - \overline{X}}{3 \sigma}, 
 <img data-src="testing_files/figure-revealjs/fig-cpk-output-1.png" width="758" height="259">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cpk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;71: Process capability: (a) a well-centered distribution with small spread (<span class="math inline">\(C_\mathrm{p} = C_\mathrm{pk} = 2\)</span>); (b) the same spread but off-center—<span class="math inline">\(C_\mathrm{p}\)</span> is unchanged, but <span class="math inline">\(C_\mathrm{pk}\)</span> drops to 1, indicating parts close to the upper specification limit; (c) a centered but wide distribution, where both indices are poor and yield is lost at both limits.
+Figure&nbsp;72: Process capability: (a) a well-centered distribution with small spread (<span class="math inline">\(C_\mathrm{p} = C_\mathrm{pk} = 2\)</span>); (b) the same spread but off-center—<span class="math inline">\(C_\mathrm{p}\)</span> is unchanged, but <span class="math inline">\(C_\mathrm{pk}\)</span> drops to 1, indicating parts close to the upper specification limit; (c) a centered but wide distribution, where both indices are poor and yield is lost at both limits.
 </figcaption>
 </figure>
 </div>

@@ -226,14 +226,14 @@
 <img data-src="packaging_files/figure-revealjs/fig-wire-bond-output-1.png" width="758" height="281">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-wire-bond-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;56: Cross section of a wire-bonded lead-frame package: the die is glued to the paddle, bond wires connect the die pads to the leads (a down-bond connects directly to the grounded paddle), and the epoxy mold compound protects the assembly.
+Figure&nbsp;57: Cross section of a wire-bonded lead-frame package: the die is glued to the paddle, bond wires connect the die pads to the leads (a down-bond connects directly to the grounded paddle), and the epoxy mold compound protects the assembly.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 <aside class="notes">
-<p>Traditionally, an IC is surrounded by a <strong>pad frame</strong>: metal pads on a pitch of 80 to 200 µm along the die circumference. <a href="https://en.wikipedia.org/wiki/Wire_bonding"><strong>Bond wires</strong></a> attach the pads to the package, a <a href="https://en.wikipedia.org/wiki/Lead_frame"><strong>lead frame</strong></a> distributes the signals within the package, and a metal heat spreader (paddle) helps with cooling. In <a href="https://en.wikipedia.org/wiki/Flip_chip"><strong>flip-chip</strong></a> packages or WLPs, the pads can instead be distributed arbitrarily across the die area (close to the relevant circuit blocks). <a href="#/fig-wire-bond" class="quarto-xref">Figure&nbsp;56</a> shows the wire-bond arrangement.</p>
+<p>Traditionally, an IC is surrounded by a <strong>pad frame</strong>: metal pads on a pitch of 80 to 200 µm along the die circumference. <a href="https://en.wikipedia.org/wiki/Wire_bonding"><strong>Bond wires</strong></a> attach the pads to the package, a <a href="https://en.wikipedia.org/wiki/Lead_frame"><strong>lead frame</strong></a> distributes the signals within the package, and a metal heat spreader (paddle) helps with cooling. In <a href="https://en.wikipedia.org/wiki/Flip_chip"><strong>flip-chip</strong></a> packages or WLPs, the pads can instead be distributed arbitrarily across the die area (close to the relevant circuit blocks). <a href="#/fig-wire-bond" class="quarto-xref">Figure&nbsp;57</a> shows the wire-bond arrangement.</p>
 Cross section of a wire-bonded lead-frame package: the die is glued to the paddle, bond wires connect the die pads to the leads (a down-bond connects directly to the grounded paddle), and the epoxy mold compound protects the assembly. The exposed paddle is soldered to the PCB for grounding and heat removal.
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -288,7 +288,7 @@ Cross section of a wire-bonded lead-frame package: the die is glued to the paddl
 </ul>
 <aside class="notes">
 <p>Simple lead-frame-based packages using bond wires are cost-effective but have a limited number of I/Os, and the bond wires cause parasitic inductance and mutual (inductive and capacitive) coupling. Laminate-based packages can have several signal and power layers (2–4), like tiny PCBs; they are based either on bond wires or on <strong>flip-chip</strong> assembly:</p>
-<p><a href="#/fig-package-types" class="quarto-xref">Figure&nbsp;57</a> shows cross sections of the most important package families.</p>
+<p><a href="#/fig-package-types" class="quarto-xref">Figure&nbsp;58</a> shows cross sections of the most important package families.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -311,7 +311,7 @@ Cross section of a wire-bonded lead-frame package: the die is glued to the paddl
 <img data-src="packaging_files/figure-revealjs/fig-package-types-output-1.png" width="422" height="1334">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-package-types-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;57: Cross sections of important package families: (a) wire-bonded lead-frame package (e.g., QFN), (b) flip-chip laminate package (BGA) with solder bumps and balls, (c) wafer-level chip-scale package (WLCSP), where the redistribution layer (RDL) and the balls are processed on the wafer, (d) fan-out wafer-level package (FO-WLP), where the fan-out area is created by a mold frame, (e) die stack with bond wires, and (f) system-in-package with a wire-bonded die, a flip-chip die, and a passive component on one laminate substrate, and (g) 2.5D integration, where chiplets (here two logic dice and a high-bandwidth memory stack) sit on Cu pillars on a silicon interposer with fine-pitch wiring and through-silicon vias, which is flip-chip mounted on a laminate substrate and covered by a lid.
+Figure&nbsp;58: Cross sections of important package families: (a) wire-bonded lead-frame package (e.g., QFN), (b) flip-chip laminate package (BGA) with solder bumps and balls, (c) wafer-level chip-scale package (WLCSP), where the redistribution layer (RDL) and the balls are processed on the wafer, (d) fan-out wafer-level package (FO-WLP), where the fan-out area is created by a mold frame, (e) die stack with bond wires, and (f) system-in-package with a wire-bonded die, a flip-chip die, and a passive component on one laminate substrate, and (g) 2.5D integration, where chiplets (here two logic dice and a high-bandwidth memory stack) sit on Cu pillars on a silicon interposer with fine-pitch wiring and through-silicon vias, which is flip-chip mounted on a laminate substrate and covered by a lid.
 </figcaption>
 </figure>
 </div>
@@ -402,7 +402,7 @@ Cross sections of important package families: (a) wire-bonded lead-frame package
 <li>Each chiplet can be fabricated in the most suitable technology (<strong>heterogeneous integration</strong>), e.g., the compute logic in a leading-edge node, while I/O, analog, or RF functions stay in a mature, cheaper node.</li>
 </ul>
 <aside class="notes">
-<p>High-end systems like GPUs, AI accelerators, and server processors increasingly split a large SoC into several smaller dice, called <a href="https://en.wikipedia.org/wiki/Chiplet"><strong>chiplets</strong></a>, which are placed side by side on a <strong>silicon interposer</strong> (<a href="#/fig-package-types" class="quarto-xref">Figure&nbsp;57</a> (g)); a well-known example is TSMC’s CoWoS (chip-on-wafer-on-substrate). This approach is motivated by several factors:</p>
+<p>High-end systems like GPUs, AI accelerators, and server processors increasingly split a large SoC into several smaller dice, called <a href="https://en.wikipedia.org/wiki/Chiplet"><strong>chiplets</strong></a>, which are placed side by side on a <strong>silicon interposer</strong> (<a href="#/fig-package-types" class="quarto-xref">Figure&nbsp;58</a> (g)); a well-known example is TSMC’s CoWoS (chip-on-wafer-on-substrate). This approach is motivated by several factors:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -495,7 +495,7 @@ R_\mathrm{th,series} = \sum_{i} R_{\mathrm{th},i}
 \Delta T = R_\mathrm{th,ja} \cdot P_\mathrm{diss}
 \tag{51}\]</span></span></p>
 <aside class="notes">
-<p>with <span class="math inline">\(\Delta T\)</span> the on-chip temperature rise versus the ambient temperature in K, <span class="math inline">\(R_\mathrm{th,ja}\)</span> the junction-to-ambient thermal resistance in K/W, and <span class="math inline">\(P_\mathrm{diss}\)</span> the on-chip power dissipation in W, the die temperature can be estimated. A typical <span class="math inline">\(R_\mathrm{th,ja}\)</span> value is provided by the package manufacturer; for high accuracy, a thermal simulation has to be performed. Strictly speaking, <span class="math inline">\(R_\mathrm{th,ja}\)</span> is defined for a specific PCB design and environment (standardized in, e.g., JEDEC JESD51) and needs re-evaluation for specific cases (PCB size, number of layers, copper and via density, casing, airflow, etc.). <a href="#/fig-thermal-network" class="quarto-xref">Figure&nbsp;58</a> shows how a complete thermal path is modeled as a resistor network.</p>
+<p>with <span class="math inline">\(\Delta T\)</span> the on-chip temperature rise versus the ambient temperature in K, <span class="math inline">\(R_\mathrm{th,ja}\)</span> the junction-to-ambient thermal resistance in K/W, and <span class="math inline">\(P_\mathrm{diss}\)</span> the on-chip power dissipation in W, the die temperature can be estimated. A typical <span class="math inline">\(R_\mathrm{th,ja}\)</span> value is provided by the package manufacturer; for high accuracy, a thermal simulation has to be performed. Strictly speaking, <span class="math inline">\(R_\mathrm{th,ja}\)</span> is defined for a specific PCB design and environment (standardized in, e.g., JEDEC JESD51) and needs re-evaluation for specific cases (PCB size, number of layers, copper and via density, casing, airflow, etc.). <a href="#/fig-thermal-network" class="quarto-xref">Figure&nbsp;59</a> shows how a complete thermal path is modeled as a resistor network.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -512,7 +512,7 @@ R_\mathrm{th,series} = \sum_{i} R_{\mathrm{th},i}
 <h3>Thermal Calculations</h3>
 
 <img data-src="packaging_files/figure-revealjs/fig-thermal-network-output-1.svg" class="r-stretch quarto-figure-center" id="fig-thermal-network"><p class="caption">
-Figure&nbsp;58: Thermal equivalent network of a packaged IC: the dissipated power <span class="math inline">\(P_\mathrm{diss}\)</span> acts as a current source injecting heat into the junction node.
+Figure&nbsp;59: Thermal equivalent network of a packaged IC: the dissipated power <span class="math inline">\(P_\mathrm{diss}\)</span> acts as a current source injecting heat into the junction node.
 </p><aside class="notes">
 Thermal equivalent network of a packaged IC: the dissipated power <span class="math inline">\(P_\mathrm{diss}\)</span> acts as a current source injecting heat into the junction node. The heat flows through the parallel paths junction→case→heatsink→ambient and junction→board→ambient; every interface is modeled by a thermal resistance, and the node ‘voltages’ are the local temperatures (<span class="math inline">\(T_\mathrm{j}\)</span> junction, <span class="math inline">\(T_\mathrm{c}\)</span> case, <span class="math inline">\(T_\mathrm{s}\)</span> heatsink, <span class="math inline">\(T_\mathrm{b}\)</span> board). The bottom rail is the ambient temperature <span class="math inline">\(T_\mathrm{a}\)</span>.
 <style type="text/css">
@@ -536,9 +536,9 @@ Thermal equivalent network of a packaged IC: the dissipated power <span class="m
 <h3>Package Parasitics</h3>
 
 <img data-src="packaging_files/figure-revealjs/fig-package-parasitics-output-1.svg" class="r-stretch quarto-figure-center" id="fig-package-parasitics"><p class="caption">
-Figure&nbsp;59: Equivalent circuit of a single package connection from the PCB to the on-chip pad: the bond wire and package trace contribute a series inductance and resistance, while the package trace and the bond pad add shunt capacitances.
+Figure&nbsp;60: Equivalent circuit of a single package connection from the PCB to the on-chip pad: the bond wire and package trace contribute a series inductance and resistance, while the package trace and the bond pad add shunt capacitances.
 </p><aside class="notes">
-<p>The parasitics associated with the package and the connections to the chip introduce difficulties in high-speed or high-accuracy designs: trace self-inductance, mutual inductance, and capacitance limit the achievable performance. Packaging continues to limit the performance of high-end designs, which is why advanced packages like WLCSP with minimal <span class="math inline">\(L\)</span> and <span class="math inline">\(C\)</span> are used for high-performance ICs. <a href="#/fig-package-parasitics" class="quarto-xref">Figure&nbsp;59</a> shows the equivalent circuit of a single package connection.</p>
+<p>The parasitics associated with the package and the connections to the chip introduce difficulties in high-speed or high-accuracy designs: trace self-inductance, mutual inductance, and capacitance limit the achievable performance. Packaging continues to limit the performance of high-end designs, which is why advanced packages like WLCSP with minimal <span class="math inline">\(L\)</span> and <span class="math inline">\(C\)</span> are used for high-performance ICs. <a href="#/fig-package-parasitics" class="quarto-xref">Figure&nbsp;60</a> shows the equivalent circuit of a single package connection.</p>
 Equivalent circuit of a single package connection from the PCB to the on-chip pad: the bond wire and package trace contribute a series inductance and resistance, while the package trace and the bond pad add shunt capacitances. These parasitics limit bandwidth and cause supply bounce (<span class="math inline">\(V = L\,di/dt\)</span>).
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -796,7 +796,7 @@ body.quarto-dark #gbx-root .gbx-bad { color: #f08a80; }
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ground-bounce-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;60: Interactive supply bounce <span class="math inline">\(V = L_\mathrm{eff}\,\Delta i/\Delta t\)</span> of <span class="math inline">\(N\)</span> bond wires in a row by <a href="#/eq-ind-round-wire" class="quarto-xref">Equation&nbsp;52</a> and <a href="#/eq-ind-mutual" class="quarto-xref">Equation&nbsp;54</a>, starting with the two wires of <a href="#/nte-bond-wire-inductance" class="quarto-xref">Note&nbsp;5</a>: (a) inductance against <span class="math inline">\(N\)</span> with its reference, (b) cross-section with the current in each wire.
+Figure&nbsp;61: Interactive supply bounce <span class="math inline">\(V = L_\mathrm{eff}\,\Delta i/\Delta t\)</span> of <span class="math inline">\(N\)</span> bond wires in a row by <a href="#/eq-ind-round-wire" class="quarto-xref">Equation&nbsp;52</a> and <a href="#/eq-ind-mutual" class="quarto-xref">Equation&nbsp;54</a>, starting with the two wires of <a href="#/nte-bond-wire-inductance" class="quarto-xref">Note&nbsp;5</a>: (a) inductance against <span class="math inline">\(N\)</span> with its reference, (b) cross-section with the current in each wire.
 </figcaption>
 </figure>
 </div>
@@ -1157,7 +1157,7 @@ Figure&nbsp;60: Interactive supply bounce <span class="math inline">\(V = L_\mat
 </script>
 <aside class="notes">
 <p>Where a single connection to the chip would sustain a prohibitively large transient voltage drop (<span class="math inline">\(V = L \, di/dt\)</span>), multiple pads, bond wires, and package pins are used in parallel: <span class="math inline">\(N\)</span> parallel connections reduce the effective inductance by roughly <span class="math inline">\(N\)</span> (somewhat less due to the mutual coupling between the parallel wires). This is standard practice for power supplies and high-current outputs.</p>
-<p><a href="#/fig-ground-bounce-explorer" class="quarto-xref">Figure&nbsp;60</a> extends <a href="#/nte-bond-wire-inductance" class="quarto-xref">Note&nbsp;5</a> to up to eight bond wires in a row. It computes the effective inductance from the self- and mutual inductances of all wires, shows how the current divides among them, and, with alternating supply and return wires, how the mutual coupling turns into an advantage.</p>
+<p><a href="#/fig-ground-bounce-explorer" class="quarto-xref">Figure&nbsp;61</a> extends <a href="#/nte-bond-wire-inductance" class="quarto-xref">Note&nbsp;5</a> to up to eight bond wires in a row. It computes the effective inductance from the self- and mutual inductances of all wires, shows how the current divides among them, and, with alternating supply and return wires, how the mutual coupling turns into an advantage.</p>
 <p>The sliders set the number <span class="math inline">\(N\)</span> of bond wires in a row, their spacing <span class="math inline">\(d\)</span>, length <span class="math inline">\(l\)</span>, and height <span class="math inline">\(h\)</span> above the ground plane, and the current step <span class="math inline">\(\Delta i\)</span> within <span class="math inline">\(\Delta t\)</span>. The wire radius is fixed at <span class="math inline">\(r = 12.5\,\mu\text{m}\)</span>. The figure starts with the two wires of <a href="#/nte-bond-wire-inductance" class="quarto-xref">Note&nbsp;5</a>, and <span class="math inline">\(N = 1\)</span> gives its single wire.</p>
 <p>Each wire has the self-inductance <span class="math inline">\(L = L' l\)</span> of <a href="#/eq-ind-round-wire" class="quarto-xref">Equation&nbsp;52</a>, and each pair of wires the mutual inductance <span class="math inline">\(L_\mathrm{m}' l\)</span> of <a href="#/eq-ind-mutual" class="quarto-xref">Equation&nbsp;54</a> at its distance (<span class="math inline">\(d\)</span>, <span class="math inline">\(2d\)</span>, and so on). Like these equations, the model assumes straight, parallel wires at the same height and neglects resistance. Real bond wires fan out toward the package, so their spacing grows along the wire. Wires in parallel see the same voltage, so with the inductance matrix <span class="math inline">\(\mathbf{L}\)</span> (self-inductances on the diagonal, mutual inductances elsewhere) the effective inductance is <span class="math inline">\(L_\mathrm{eff} = 1/(\mathbf{1}^\mathrm{T} \mathbf{L}^{-1} \mathbf{1})\)</span>, which gives the <span class="math inline">\((L + L_\mathrm{m})/2\)</span> of <a href="#/nte-bond-wire-inductance" class="quarto-xref">Note&nbsp;5</a> for two wires. The current divides as <span class="math inline">\(\mathbf{L}^{-1} \mathbf{1}\)</span>: the edge wires carry more than the middle ones, since a middle wire couples to neighbors on both sides.</p>
 <p>Panel (a) shows <span class="math inline">\(L_\mathrm{eff}\)</span> (blue) and <span class="math inline">\(L/N\)</span> without coupling (gray, dashed) for <span class="math inline">\(N\)</span> from 1 to 8, with the selected <span class="math inline">\(N\)</span> marked. Panel (b) is a cross-section, not to scale, with the current out of the page (dot) and a bar for the current of each wire, labeled with its share, against the dashed level of an even split. The readout gives <span class="math inline">\(L'\)</span>, <span class="math inline">\(L\)</span>, and the bounce of a single wire, <span class="math inline">\(L_\mathrm{m}\)</span> and <span class="math inline">\(k = L_\mathrm{m}/L\)</span> of neighboring wires, <span class="math inline">\(L_\mathrm{eff}\)</span>, and the bounce <span class="math inline">\(V = L_\mathrm{eff} \, \Delta i/\Delta t\)</span> against the 1.2 V core supply of <a href="#/nte-bond-wire-inductance" class="quarto-xref">Note&nbsp;5</a>. A bounce of 1.2 V or more is marked, since the collapsed supply could not deliver the assumed current step.</p>
@@ -1197,7 +1197,7 @@ Figure&nbsp;60: Interactive supply bounce <span class="math inline">\(V = L_\mat
 <li>Interpose <span class="math inline">\(V_\mathrm{SS}\)</span> or <span class="math inline">\(V_\mathrm{DD}\)</span> wires between critical bond wires; the return current in the interposed wire partially cancels the coupled flux.</li>
 </ol>
 <aside class="notes">
-<p>Supply noise and other disturbances can couple through the mutual inductance (and capacitance) of adjacent bond wires and package traces. The design of the pad frame and the position of the bond wires play a critical role in isolating sensitive connections! Two methods reduce the mutual coupling, illustrated in <a href="#/fig-mutual-inductance" class="quarto-xref">Figure&nbsp;61</a>:</p>
+<p>Supply noise and other disturbances can couple through the mutual inductance (and capacitance) of adjacent bond wires and package traces. The design of the pad frame and the position of the bond wires play a critical role in isolating sensitive connections! Two methods reduce the mutual coupling, illustrated in <a href="#/fig-mutual-inductance" class="quarto-xref">Figure&nbsp;62</a>:</p>
 <p>Mutual inductance can even be used to advantage: routing a supply and its return current in adjacent, parallel bond wires carrying <strong>opposite currents</strong> reduces the effective loop inductance.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1221,7 +1221,7 @@ Figure&nbsp;60: Interactive supply bounce <span class="math inline">\(V = L_\mat
 <img data-src="packaging_files/figure-revealjs/fig-mutual-inductance-output-1.png" width="758" height="253">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mutual-inductance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;61: Reducing mutual coupling between bond wires (top view of a chip corner): the noisy output wire couples into the parallel sensitive wire via the mutual inductance <span class="math inline">\(M\)</span> (left); interposing a grounded <span class="math inline">\(V_\mathrm{SS}\)</span> wire (middle) or arranging the wires perpendicular to each other at a corner (right) strongly reduces the coupling.
+Figure&nbsp;62: Reducing mutual coupling between bond wires (top view of a chip corner): the noisy output wire couples into the parallel sensitive wire via the mutual inductance <span class="math inline">\(M\)</span> (left); interposing a grounded <span class="math inline">\(V_\mathrm{SS}\)</span> wire (middle) or arranging the wires perpendicular to each other at a corner (right) strongly reduces the coupling.
 </figcaption>
 </figure>
 </div>

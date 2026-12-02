@@ -1077,22 +1077,277 @@ Common-centroid arrangements of two matched devices A and B, each split into two
 </section>
 <section class="slide level3 unnumbered">
 <h3>Matching</h3>
-<div id="cell-fig-layout-cap-matching" class="cell" data-execution_count="13">
-<div class="cell-output cell-output-display">
-<div id="fig-layout-cap-matching" class="quarto-float quarto-figure quarto-figure-center">
+<!--| quarto-html-table-processing: none -->
+<style>
+/* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
+   Without a network they fall back to a serif. */
+@font-face { font-family: "Fig TeX Math"; font-style: italic; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff"); }
+@font-face { font-family: "Fig TeX Main"; font-style: normal; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff"); }
+/* Style and script sit outside the figure div, so that slides/_tools/check_numbers.py finds the figure number close to its label */
+/* a tint behind figure and caption sets the interactive figure apart from the text of the book; a translucent grey suits the light and the dark theme */
+#fig-common-centroid-explorer { padding: 0.8em 1em 0.2em; border-radius: 0.4em; background: rgba(128, 128, 128, 0.08); }
+/* a slide shows the figure alone, and has no room to spare */
+.reveal #fig-common-centroid-explorer { padding: 0; background: none; }
+#ccx-root { text-align: left; container-type: inline-size; }
+/* Two stacks, arrangement and drawing, then sliders, readout and table: side by side on a wide container, one below the other otherwise */
+#ccx-root .ccx-grid { display: grid; gap: 0.6em 1.4em; grid-template-columns: minmax(0, 1fr); align-items: start; }
+#ccx-root .ccx-col { display: flex; flex-direction: column; gap: 0.6em; min-width: 0; }
+#ccx-root .ccx-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4em 0.5em; font-size: 0.9em; }
+#ccx-root .ccx-buttons .btn { padding: 0.1em 0.6em; }
+/* Bootstrap fills a focused outline button, which would look pressed: an unpressed one gets a focus ring only */
+#ccx-root .ccx-buttons .btn:not(.active):focus-visible { color: var(--bs-btn-color); background-color: transparent; border-color: var(--bs-btn-border-color); box-shadow: 0 0 0 0.2rem rgba(108, 117, 125, 0.5); }
+#ccx-root .ccx-draw { overflow-x: auto; width: 100%; max-width: 640px; margin-inline: auto; }
+#ccx-root .ccx-draw svg { display: block; width: 100%; height: auto; min-width: 460px; }
+#ccx-root svg text { font-family: Arial, Helvetica, sans-serif; }
+#ccx-root .ccx-controls { display: grid; grid-template-columns: max-content minmax(8em, 1fr) 5.5em; gap: 0.2em 0.8em; align-items: center; font-size: 0.9em; }
+#ccx-root .ccx-controls label { margin: 0; }
+#ccx-root .ccx-controls input[type=number] { padding: 0.1em 0.3em; font: inherit; width: 100%; box-sizing: border-box; }
+#ccx-root .ccx-readout { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.1em 0.8em; font-size: 0.9em; }
+#ccx-root .ccx-readout > span { padding: 0.1em 0; border-bottom: 1px solid rgba(128, 128, 128, 0.35); }
+#ccx-root .ccx-table { overflow-x: auto; font-size: 0.9em; }
+#ccx-root .ccx-table table { width: 100%; margin: 0; border-collapse: collapse; font-size: 1em; }
+#ccx-root .ccx-table th, #ccx-root .ccx-table td { padding: 0.15em 0.5em; border-bottom: 1px solid rgba(128, 128, 128, 0.35); text-align: right; white-space: nowrap; }
+#ccx-root .ccx-table th:first-child { text-align: left; }
+/* room above the head for the drawn bar of the mean of u squared */
+#ccx-root .ccx-table thead th { font-weight: 600; border-bottom-width: 2px; padding-top: 0.45em; }
+#ccx-root .ccx-table tbody th { font-weight: normal; }
+/* the arrangement in the drawing: its name in bold and a bar at the left, no background, which would cost the green its contrast */
+#ccx-root .ccx-table tr.ccx-sel th { font-weight: 700; box-shadow: inset 3px 0 0 #6c757d; }
+#ccx-root .ccx-zero { color: #4a7a2c; }
+body.quarto-dark #ccx-root .ccx-zero { color: #93c572; }
+body.quarto-dark #ccx-root .ccx-buttons .btn:not(.active) { color: #adb5bd; border-color: #adb5bd; }
+body.quarto-dark #ccx-root .ccx-table tr.ccx-sel th { box-shadow: inset 3px 0 0 #adb5bd; }
+/* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, with an upright subscript */
+/* line-height 0: the TeX woff files declare almost no ascent and descent, so with 1 a symbol or its subscript would push its line apart */
+#ccx-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 0; }
+#ccx-root i + sub, #ccx-root i + sup, #ccx-root .ccx-tm { font-family: "Fig TeX Main", serif; font-weight: normal; line-height: 0; }
+#ccx-root .ccx-tm { font-size: 1.1em; }
+/* The bar of a mean is drawn: text-decoration: overline would land on the baseline of the TeX font, which declares almost no ascent.
+   The inline box takes the metrics of that font, so its top is the baseline and the bar sits at a fixed height above it.
+   Line height 0 as for the symbols, else the span would push its line apart. */
+#ccx-root .ccx-ov { position: relative; font-family: "Fig TeX Math", serif; line-height: 0; }
+#ccx-root .ccx-ov::after { content: ""; position: absolute; left: 0.2em; right: 0.02em; top: -0.62em; border-top: 0.06em solid currentColor; }
+#ccx-root .ccx-ov.ccx-ov2::after { top: -1.12em; right: 0; }
+/* Bootstrap's visually-hidden is missing in the reveal.js deck */
+#ccx-root .ccx-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@container (max-width: 575.98px) {
+  #ccx-root .ccx-controls { grid-template-columns: 1fr 5.5em; }
+  #ccx-root .ccx-controls label { grid-column: 1 / -1; margin-top: 0.3em; }
+  #ccx-root .ccx-readout { grid-template-columns: minmax(0, 1fr); }
+  #ccx-root .ccx-readout > span:nth-child(odd) { border-bottom: none; padding-bottom: 0; }
+  /* the table fits a phone: the units of the head on a second line, a long arrangement name on two lines, less padding */
+  #ccx-root .ccx-table .ccx-unit { display: block; }
+  #ccx-root .ccx-table tbody th { white-space: normal; }
+  #ccx-root .ccx-table th, #ccx-root .ccx-table td { padding-inline: 0.25em; }
+}
+/* Wide container (the slide): arrangement and drawing left, sliders, readout and table right */
+@container (min-width: 960px) {
+  #ccx-root .ccx-grid { grid-template-columns: minmax(0, 600fr) minmax(0, 560fr); }
+  #ccx-root .ccx-draw { max-width: none; }
+}
+.reveal #ccx-root { font-size: 17px; }
+.reveal #ccx-root i { font-style: italic; }   /* reset by reveal.js */
+.reveal #ccx-root .ccx-col { gap: 0.4em; }
+.reveal #ccx-root .ccx-draw svg { min-width: 0; }
+.reveal #ccx-root input, .reveal #ccx-root button { font-size: 16px; }
+.reveal #ccx-root .ccx-table th, .reveal #ccx-root .ccx-table td { padding: 0.1em 0.4em; }
+.reveal #ccx-root .ccx-table thead th { padding-top: 0.45em; }
+/* the deck has no Bootstrap: outline buttons, the pressed one filled */
+.reveal #ccx-root .ccx-buttons .btn { border: 1px solid #6c757d; border-radius: 0.25em; background: white; color: #343a40; cursor: pointer; }
+.reveal #ccx-root .ccx-buttons .btn.active { background: #5f5f5f; border-color: #5f5f5f; color: white; }
+</style>
+<div id="fig-common-centroid-explorer" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig">
-<div aria-describedby="fig-layout-cap-matching-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img data-src="layout_files/figure-revealjs/fig-layout-cap-matching-output-1.png" width="470" height="470">
+<div aria-describedby="fig-common-centroid-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<!--| quarto-html-table-processing: none -->
+<div id="ccx-root">
+<div class="ccx-grid">
+<div class="ccx-col"><div class="ccx-buttons" role="group" aria-label="Arrangement"></div><div class="ccx-draw"></div></div>
+<div class="ccx-col"><div class="ccx-controls"></div><div class="ccx-readout"></div><div class="ccx-table"></div></div>
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-layout-cap-matching-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;54: Precisely matched capacitor pair with <span class="math inline">\(C_1 = 8 C_2\)</span>, built from identical unit capacitors: the single <span class="math inline">\(C_2\)</span> unit sits at the common centroid of the eight <span class="math inline">\(C_1\)</span> units, and a ring of grounded dummy capacitors (D) ensures that every active unit sees identical surroundings.
+<p class="ccx-live" aria-live="polite"></p>
+<noscript>This figure needs JavaScript.</noscript>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-common-centroid-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;54: Interactive version of <a href="#/fig-layout-common-centroid" class="quarto-xref">Figure&nbsp;53</a> with the two devices A and B in five arrangements of unit devices on a process gradient of selectable magnitude, direction, and quadratic term, showing the local parameter of every unit, the centroids of A and B, and the mismatch <span class="math inline">\(\Delta P/P\)</span> computed from the unit positions (illustrative gradient values).
 </figcaption>
 </figure>
 </div>
-</div>
-</div>
+<!--| quarto-html-table-processing: none -->
+<script>
+(() => {
+  const root = document.getElementById("ccx-root");
+  // Unit devices [x, y, device] in unit pitches from the center of the array, x along the row, y upward
+  const row = (s, y) => [...s].map((d, i) => [i - (s.length - 1) / 2, y, d]);
+  const ARR = [
+    { name: "AABB", title: "Side by side (AABB)", cells: row("AABB", 0) },
+    { name: "ABAB", title: "Interdigitated (ABAB)", cells: row("ABAB", 0) },
+    { name: "ABBA", title: "Linear common centroid (ABBA)", cells: row("ABBA", 0) },
+    // as in fig-layout-common-centroid: A at the top left and the bottom right
+    { name: "cross-coupled 2×2", title: "Cross-coupled 2×2", cells: [...row("AB", 0.5), ...row("BA", -0.5)] },
+    { name: "ABBA/BAAB", title: "Common centroid in two rows (ABBA/BAAB)", cells: [...row("ABBA", 0.5), ...row("BAAB", -0.5)] }
+  ];
+  const controls = {
+    g1: { lo: 0, hi: 1, step: 0.01, d: 2, v: 0.5, unit: "% per pitch", label: "Linear gradient <i>g</i><sub>1</sub> (% per pitch)" },
+    th: { lo: 0, hi: 360, step: 1, d: 0, v: 30, unit: "degrees", label: "Direction <i>θ</i> (degrees)" },
+    g2: { lo: -0.2, hi: 0.2, step: 0.01, d: 2, v: 0, unit: "% per pitch squared", label: "Quadratic term <i>g</i><sub>2</sub> (% per pitch²)" }
+  };
+  const cur = { g1: 0.5, th: 30, g2: 0, sel: 3 };
+
+  // Unit i at (x, y) has P_i = P0 (1 + p_i) with p_i = g1 u + g2 u^2 in percent, u = x cos(theta) + y sin(theta). The units of a
+  // device add up, and the mismatch is taken against the nominal n P0, so dP/P = g1 (mean u_A - mean u_B) + g2 (mean u2_A - mean u2_B).
+  function calc(a, s) {
+    const t = s.th * Math.PI / 180, c = Math.cos(t), sn = Math.sin(t);
+    const units = a.cells.map(([x, y, d]) => { const u = x * c + y * sn; return { x, y, d, u, p: s.g1 * u + s.g2 * u * u }; });
+    const dev = d => {
+      const us = units.filter(q => q.d === d), n = us.length, mean = f => us.reduce((acc, q) => acc + f(q), 0) / n;
+      return { n, sum: us.reduce((acc, q) => acc + q.p, 0), x: mean(q => q.x), y: mean(q => q.y), u: mean(q => q.u), u2: mean(q => q.u * q.u) };
+    };
+    const A = dev("A"), B = dev("B"), du = A.u - B.u, du2 = A.u2 - B.u2;
+    return { units, A, B, du, du2, lin: s.g1 * du, quad: s.g2 * du2, mm: (A.sum - B.sum) / A.n, c, s: sn };
+  }
+
+  // One rounding for every printed value, from the unrounded numbers
+  const NB = "\u202f";                                                       // narrow no-break space before a unit
+  const num = (x, d) => (Math.abs(x) < 0.5 * Math.pow(10, -d) ? 0 : x).toFixed(d).replace("-", "\u2212");
+  const sgn = (x, d) => { const s = num(x, d); return /^[0.]+$/.test(s) || s[0] === "\u2212" ? s : "+" + s; };
+  const pct = x => sgn(x, 3) + NB + "%";
+  const snap = (c, v) => +(Math.round(Math.min(Math.max(v, c.lo), c.hi) / c.step) * c.step).toFixed(c.d);
+
+  // Drawing: unit pitch PC, cell CE, array center (CX, CY), direction dial at (DX, DY)
+  const W = 600, H = 330, PC = 86, CE = 76, CX = 235, CY = 168, DX = 535, DY = 100, DR = 34, FS = 14;
+  const CA = "#64a0e8", CB = "#e57373", DA = "#1d3f73", DB = "#7a1f1f";      // fills of fig-layout-common-centroid, dark marks
+  const f1 = v => v.toFixed(1);
+  const text = (x, y, s, anchor, size) => `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor}" font-size="${size}" fill="black">${s}</text>`;
+  // Symbols in the TeX fonts of the book's equations (the @font-face rules above), 1.17 times the Arial text around them
+  const mi = s => `<tspan font-family="'Fig TeX Math', serif" font-style="italic" font-size="117%">${s}</tspan>`;
+  const ring = (x, y, col, w) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="9" fill="none" stroke="${col}" stroke-width="${w}"/>`;
+  const cross = (x, y, col, w) => `<path d="M${f1(x - 4.2)} ${f1(y - 4.2)}L${f1(x + 4.2)} ${f1(y + 4.2)}M${f1(x - 4.2)} ${f1(y + 4.2)}L${f1(x + 4.2)} ${f1(y - 4.2)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
+  // Shading as in fig-layout-common-centroid: YlOrBr at an opacity of 0.35 on white, here from -PMAX to +PMAX percent
+  const YLORBR = ["ffffe5", "fff7bc", "fee391", "fec44f", "fe9929", "ec7014", "cc4c02", "993404", "662506"].map(h => [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)));
+  const PMAX = 2.5;
+  function shade(p) {
+    const t = Math.min(Math.max((p + PMAX) / (2 * PMAX), 0), 1) * 8, i = Math.min(Math.floor(t), 7), f = t - i;
+    return "rgb(" + YLORBR[i].map((v, j) => Math.round(255 - 0.35 * (255 - v - (YLORBR[i + 1][j] - v) * f))).join(",") + ")";
+  }
+  const DESC = "One arrangement of the unit devices of A (blue) and B (red) on a shaded area whose shade follows the local parameter, " +
+    "each unit labeled with its device and the deviation of its parameter in percent, a ring at the centroid of A and a cross at the centroid of B, " +
+    "and at the right a dial with an arrow along the direction u of the gradient and the angle theta.";
+
+  function draw(a, r) {
+    const xs = a.cells.map(q => q[0]), ys = a.cells.map(q => q[1]);
+    // the shaded area reaches half a pitch beyond the cells, the gradient runs along u across its projection
+    const hw = (Math.max(...xs) - Math.min(...xs) + 2) / 2, hh = (Math.max(...ys) - Math.min(...ys) + 2) / 2;
+    const U0 = hw * Math.abs(r.c) + hh * Math.abs(r.s), X = x => CX + x * PC, Y = y => CY - y * PC;
+    let stops = "", s = "";
+    for (let k = 0; k <= 24; k++) { const u = -U0 + 2 * U0 * k / 24; stops += `<stop offset="${(k / 24).toFixed(4)}" stop-color="${shade(cur.g1 * u + cur.g2 * u * u)}"/>`; }
+    let scale = "";
+    for (let k = 0; k <= 8; k++) scale += `<stop offset="${k / 8}" stop-color="${shade(-PMAX + 2 * PMAX * k / 8)}"/>`;
+    s += `<defs><linearGradient id="ccx-grad" gradientUnits="userSpaceOnUse" x1="${f1(X(-U0 * r.c))}" y1="${f1(Y(-U0 * r.s))}" x2="${f1(X(U0 * r.c))}" y2="${f1(Y(U0 * r.s))}">${stops}</linearGradient>` +
+      `<linearGradient id="ccx-scale">${scale}</linearGradient></defs>`;
+    s += `<rect x="${f1(X(-hw))}" y="${f1(Y(hh))}" width="${f1(2 * hw * PC)}" height="${f1(2 * hh * PC)}" fill="url(#ccx-grad)" stroke="#8c8c8c"/>`;
+    for (const q of r.units) {
+      const x = X(q.x), y = Y(q.y);
+      s += `<rect x="${f1(x - CE / 2)}" y="${f1(y - CE / 2)}" width="${CE}" height="${CE}" fill="${q.d === "A" ? CA : CB}" stroke="black"/>`;
+      s += text(x, y - 18, q.d, "middle", 15) + text(x, y + 29, pct(q.p), "middle", FS);
+    }
+    // centroids: both halos first, so that a cross on the same spot stays visible inside the ring
+    const ax = X(r.A.x), ay = Y(r.A.y), bx = X(r.B.x), by = Y(r.B.y);
+    s += ring(ax, ay, "white", 5.5) + cross(bx, by, "white", 5.5) + ring(ax, ay, DA, 2.5) + cross(bx, by, DB, 2.5);
+    // dial: the row direction dashed, the arrow along u
+    const ux = r.c, uy = -r.s, tx = DX + (DR - 1) * ux, ty = DY + (DR - 1) * uy;
+    const hx = tx - 9 * ux, hy = ty - 9 * uy;
+    s += `<circle cx="${DX}" cy="${DY}" r="${DR}" fill="white" stroke="#a6a6a6"/>` +
+      `<line x1="${DX}" y1="${DY}" x2="${DX + DR}" y2="${DY}" stroke="#8c8c8c" stroke-dasharray="3 3"/>` +
+      `<line x1="${DX}" y1="${DY}" x2="${f1(hx)}" y2="${f1(hy)}" stroke="#333333" stroke-width="2.2"/>` +
+      `<polygon points="${f1(tx)},${f1(ty)} ${f1(hx - 4.5 * uy)},${f1(hy + 4.5 * ux)} ${f1(hx + 4.5 * uy)},${f1(hy - 4.5 * ux)}" fill="#333333"/>` +
+      `<circle cx="${DX}" cy="${DY}" r="2.5" fill="#333333"/>`;
+    s += text(DX + 47 * ux, DY + 47 * uy + 4, mi("u"), "middle", 15) + text(DX, DY + 72, `${mi("θ")} = ${num(cur.th, 0)}°`, "middle", 15);
+    s += text(12, 22, a.title, "start", 15);
+    // key: the two centroid marks and the scale of the shading
+    const KY = 318;
+    s += ring(18, KY - 5, DA, 2.5) + text(34, KY, "centroid of A", "start", FS) + cross(152, KY - 5, DB, 2.5) + text(166, KY, "centroid of B", "start", FS);
+    s += text(332, KY, "shading", "end", FS) + text(388, KY, sgn(-PMAX, 1) + NB + "%", "end", FS) +
+      `<rect x="394" y="${KY - 12}" width="100" height="14" fill="url(#ccx-scale)" stroke="#8c8c8c"/>` + text(500, KY, sgn(PMAX, 1) + NB + "%", "start", FS);
+    const aria = `${a.title} on a gradient of ${num(cur.g1, 2)} % per pitch at ${num(cur.th, 0)} degrees with a quadratic term of ${num(cur.g2, 2)} % per pitch squared. ` +
+      `Units of A: ${r.units.filter(q => q.d === "A").map(q => pct(q.p)).join(", ")}. Units of B: ${r.units.filter(q => q.d === "B").map(q => pct(q.p)).join(", ")}. ` +
+      `Centroid of A at ${num(r.A.x, 2)}, ${num(r.A.y, 2)}, of B at ${num(r.B.x, 2)}, ${num(r.B.y, 2)} pitches. Mismatch ${pct(r.mm)}.`;
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria}"><desc>${DESC}</desc><rect x="0" y="0" width="${W}" height="${H}" fill="white"/>${s}</svg>`;
+  }
+
+  const DELTA = `<span class="ccx-tm">Δ</span>`, DP = `${DELTA}<i>P</i><span class="ccx-tm">/</span><i>P</i>`;
+  const DU = `${DELTA}<span class="ccx-ov"><i>u</i></span>`, DU2 = `${DELTA}<span class="ccx-ov ccx-ov2"><i>u</i><sup>2</sup></span>`;
+  function readout(r) {
+    // the mean deviation of a device, so that row A minus row B is the mismatch against n P0
+    const dev = (k, v) => [`Mean deviation of ${k}`, `${pct(v.sum / v.n)}, centroid at (${num(v.x, 2)}, ${num(v.y, 2)}) in pitches`];
+    return [dev("A", r.A), dev("B", r.B),
+      [`Linear part <i>g</i><sub>1</sub>${DU}`, pct(r.lin)],
+      [`Quadratic part <i>g</i><sub>2</sub>${DU2}`, pct(r.quad)],
+      [`Mismatch ${DP}`, pct(r.mm)]
+    ].map(([k, v]) => `<span>${k}</span><span>${v}</span>`).join("");
+  }
+  function table(all) {
+    const head = `<thead><tr><th scope="col">Arrangement</th><th scope="col">${DU} <span class="ccx-unit">(pitch)</span></th>` +
+      `<th scope="col">${DU2} <span class="ccx-unit">(pitch²)</span></th><th scope="col">${DP}</th></tr></thead>`;
+    const rows = all.map((r, i) => `<tr${i === cur.sel ? ` class="ccx-sel"` : ""}><th scope="row">${ARR[i].name}</th><td>${sgn(r.du, 3)}</td><td>${sgn(r.du2, 3)}</td>` +
+      `<td${num(r.mm, 3) === "0.000" ? ` class="ccx-zero"` : ""}>${pct(r.mm)}</td></tr>`).join("");
+    return `<table>${head}<tbody>${rows}</tbody></table>`;
+  }
+
+  // controls: the range inputs hold the values, each number input mirrors its range input
+  const box = root.querySelector(".ccx-controls"), btns = root.querySelector(".ccx-buttons");
+  box.innerHTML = Object.entries(controls).map(([k, c]) =>
+    `<label for="ccx-${k}">${c.label}</label>` +
+    `<input type="range" class="form-range" id="ccx-${k}" data-k="${k}" min="${c.lo}" max="${c.hi}" step="${c.step}" value="${c.v}">` +
+    `<input type="number" class="form-control form-control-sm" data-k="${k}" min="${c.lo}" max="${c.hi}" step="${c.step}" value="${c.v.toFixed(c.d)}" aria-label="${c.label.replace(/<[^>]+>/g, "")}">`).join("");
+  btns.innerHTML = ARR.map((a, i) => `<button type="button" class="btn btn-sm btn-outline-secondary${i === cur.sel ? " active" : ""}" data-i="${i}" aria-pressed="${i === cur.sel}">${a.name}</button>`).join("");
+
+  function update() {
+    const all = ARR.map(a => calc(a, cur)), r = all[cur.sel], a = ARR[cur.sel];
+    for (const [k, c] of Object.entries(controls)) box.querySelector(`#ccx-${k}`).setAttribute("aria-valuetext", `${num(cur[k], c.d)} ${c.unit}`);
+    root.querySelector(".ccx-draw").innerHTML = draw(a, r);
+    root.querySelector(".ccx-readout").innerHTML = readout(r);
+    root.querySelector(".ccx-table").innerHTML = table(all);
+    root.querySelector(".ccx-live").textContent = `${a.title}: mismatch ${pct(r.mm)}, linear part ${pct(r.lin)}, quadratic part ${pct(r.quad)}. ` +
+      "Other arrangements: " + all.map((q, i) => `${ARR[i].name} ${pct(q.mm)}`).filter((t, i) => i !== cur.sel).join(", ") + ".";
+  }
+  // On input the source keeps its text (a focused number box may hold a half-typed value), the other input follows
+  box.addEventListener("input", ev => {
+    const el = ev.target, k = el.dataset.k, x = parseFloat(el.value);
+    if (!k || !Number.isFinite(x)) return;
+    const c = controls[k];
+    cur[k] = snap(c, x);
+    for (const o of box.querySelectorAll(`input[data-k="${k}"]`)) if (o !== el) o.value = cur[k].toFixed(c.d);
+    update();
+  });
+  box.addEventListener("change", ev => {
+    const el = ev.target, k = el.dataset.k;
+    if (k && el.type === "number") el.value = cur[k].toFixed(controls[k].d);
+  });
+  btns.addEventListener("click", ev => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    cur.sel = +b.dataset.i;
+    for (const o of btns.querySelectorAll("button")) { const on = o === b; o.classList.toggle("active", on); o.setAttribute("aria-pressed", String(on)); }
+    update();
+  });
+  // Keys that reveal.js uses stay with the inputs, which handle them, and Space and Enter stay with the buttons
+  const NAV = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " ", "Enter"];
+  root.addEventListener("keydown", ev => {
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    if (ev.target.tagName === "INPUT" && NAV.includes(ev.key)) ev.stopPropagation();
+    else if (ev.target.tagName === "BUTTON" && (ev.key === " " || ev.key === "Enter")) ev.stopPropagation();
+  });
+  update();
+})();
+</script>
 <aside class="notes">
-<p>The same principle applies to capacitors: <a href="#/fig-layout-cap-matching" class="quarto-xref">Figure&nbsp;54</a> shows a matched capacitor pair with a ratio of <span class="math inline">\(C_1 = 8 C_2\)</span>, realized from identical unit capacitors with a common centroid and surrounded by dummy capacitors. If <span class="math inline">\(C_1\)</span> and <span class="math inline">\(C_2\)</span> are used, e.g., in a switched-capacitor amplifier, the voltage gain can be precisely set to <span class="math inline">\(A_\mathrm{v} = C_1 / C_2 = 8\)</span>.</p>
+<p>In <a href="#/fig-common-centroid-explorer" class="quarto-xref">Figure&nbsp;54</a> we can place the two devices in five arrangements on a gradient of selectable magnitude and direction, add a quadratic term, and follow the local parameter of every unit, the centroids of A and B, and the resulting mismatch.</p>
+<p>The buttons select the arrangement of the two devices A (blue) and B (red), each built from identical unit devices: side by side (AABB), interdigitated (ABAB), the linear common centroid (ABBA) and the cross-coupled 2×2 arrangement of <a href="#/fig-layout-common-centroid" class="quarto-xref">Figure&nbsp;53</a>, and a common centroid in two rows (ABBA/BAAB). <span class="math inline">\(P\)</span> stands for a device quantity that adds up over the units, for example the current of parallel unit transistors, the capacitance of parallel unit capacitors, or the resistance of unit resistors in series. A unit at <span class="math inline">\((x, y)\)</span>, counted in unit pitches from the center of the array with <span class="math inline">\(x\)</span> along the row, has the value <span class="math inline">\(P_i = P_0\,(1 + g_1 u_i + g_2 u_i^2)\)</span>, where <span class="math inline">\(u = x \cos\theta + y \sin\theta\)</span> is the position along the direction <span class="math inline">\(\theta\)</span> of the gradient, counted counterclockwise from the row (the arrow in the dial, whose dashed line is the row direction). The sliders set the linear gradient <span class="math inline">\(g_1\)</span>, the direction <span class="math inline">\(\theta\)</span>, and a quadratic term <span class="math inline">\(g_2\)</span> centered on the array, which curves the profile along <span class="math inline">\(\theta\)</span> only: a valley for <span class="math inline">\(g_2 &gt; 0\)</span> and a ridge for <span class="math inline">\(g_2 &lt; 0\)</span>. A valley centered elsewhere along <span class="math inline">\(u\)</span> is the same valley plus a linear term (a center at <span class="math inline">\(u_0\)</span> corresponds to <span class="math inline">\(g_1 = -2 g_2 u_0\)</span>, plus an offset common to both devices, and since the slider runs from 0 to 1, a negative <span class="math inline">\(g_1\)</span> is set as <span class="math inline">\(-g_1\)</span> at <span class="math inline">\(\theta + 180^\circ\)</span>), so the two terms cover every quadratic profile along <span class="math inline">\(\theta\)</span>. A round hot spot right above the center of the array curves equally in both directions. It is the sum of two such profiles with the same <span class="math inline">\(g_2\)</span> along <span class="math inline">\(\theta\)</span> and <span class="math inline">\(\theta + 90^\circ\)</span>, and for that sum the residue of the 2×2 cancels. A hot spot off to the side curves differently along and across the line to it, so the 2×2 keeps a residue on the diagonal. The values are illustrative, and the mismatch is proportional to them.</p>
+<p>The drawing shows the selected arrangement on the shading of <a href="#/fig-layout-common-centroid" class="quarto-xref">Figure&nbsp;53</a>, here following the profile set by the sliders (darker is a larger <span class="math inline">\(P\)</span>, scale below the drawing, clipped at <span class="math inline">\(\pm 2.5\,\%\)</span>), each unit with its deviation <span class="math inline">\(\Delta P_i/P_0 = g_1 u_i + g_2 u_i^2\)</span>, and the centroids of A (ring) and B (cross), in pitches from the center of the array. With <span class="math inline">\(P_\mathrm{A} = \sum_{i \in \mathrm{A}} P_i\)</span>, the mismatch is taken against the nominal value <span class="math inline">\(n P_0\)</span> of a device of <span class="math inline">\(n\)</span> units, <span class="math inline">\(\Delta P/P = (P_\mathrm{A} - P_\mathrm{B})/(n P_0)\)</span>, which equals <span class="math inline">\(g_1 \Delta\bar{u} + g_2 \Delta\overline{u^2}\)</span>, where <span class="math inline">\(\Delta\bar{u} = \bar{u}_\mathrm{A} - \bar{u}_\mathrm{B}\)</span> is the distance between the centroids along <span class="math inline">\(u\)</span> and <span class="math inline">\(\Delta\overline{u^2}\)</span> the difference between the mean values of <span class="math inline">\(u^2\)</span> over the units of A and of B. The readout gives the mean deviation of the units of each device, so the row of A minus the row of B is the mismatch. The table lists <span class="math inline">\(\Delta\bar{u}\)</span>, <span class="math inline">\(\Delta\overline{u^2}\)</span>, and the mismatch for every arrangement, the drawn one in bold with a bar at the left, and a mismatch that prints as <span class="math inline">\(0.000\,\%\)</span> in green. Every value is computed from the unit positions and rounded only for display, so a printed result may differ in the last digit from one computed from printed values.</p>
+<p>The model holds the systematic part of the mismatch only: there is no random mismatch as in <a href="../dcic.html#eq-robust-pelgrom">Equation&nbsp;65</a>, and no edge effect of the kind that the dummies of <a href="#/fig-layout-dummies" class="quarto-xref">Figure&nbsp;51</a> remove. AABB and ABAB are mirror images of themselves with A and B swapped, so a quadratic term centered on them cancels, but any shift of its center brings back a linear term. ABBA/BAAB cancels both terms, so its residue starts at the third order.</p>
+<p>The same principle applies to capacitors: <a href="#/fig-layout-cap-matching" class="quarto-xref">Figure&nbsp;55</a> shows a matched capacitor pair with a ratio of <span class="math inline">\(C_1 = 8 C_2\)</span>, realized from identical unit capacitors with a common centroid and surrounded by dummy capacitors. If <span class="math inline">\(C_1\)</span> and <span class="math inline">\(C_2\)</span> are used, e.g., in a switched-capacitor amplifier, the voltage gain can be precisely set to <span class="math inline">\(A_\mathrm{v} = C_1 / C_2 = 8\)</span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1104,6 +1359,23 @@ Figure&nbsp;54: Precisely matched capacitor pair with <span class="math inline">
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Matching</h3>
+<div id="cell-fig-layout-cap-matching" class="cell" data-execution_count="13">
+<div class="cell-output cell-output-display">
+<div id="fig-layout-cap-matching" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-layout-cap-matching-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img data-src="layout_files/figure-revealjs/fig-layout-cap-matching-output-1.png" width="470" height="470">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-layout-cap-matching-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;55: Precisely matched capacitor pair with <span class="math inline">\(C_1 = 8 C_2\)</span>, built from identical unit capacitors: the single <span class="math inline">\(C_2\)</span> unit sits at the common centroid of the eight <span class="math inline">\(C_1\)</span> units, and a ring of grounded dummy capacitors (D) ensures that every active unit sees identical surroundings.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
 </section>
 <section id="floor-planning" class="slide level3" data-number="4.5.3">
 <h3><span class="header-section-number">4.5.3</span> Floor Planning</h3>
@@ -1180,7 +1452,7 @@ Figure&nbsp;54: Precisely matched capacitor pair with <span class="math inline">
 <li><strong>LVS (layout versus schematic):</strong> a netlist extracted from the layout data is compared against the schematic netlist, checking connectivity of signals and power as well as device sizes (<span class="math inline">\(W\)</span> and <span class="math inline">\(L\)</span> of transistors, dimensions of <span class="math inline">\(R\)</span> and <span class="math inline">\(C\)</span>). Usually, all flagged errors must be corrected.</li>
 </ul>
 <aside class="notes">
-<p>Before tapeout, the layout must pass a set of automated checks. Three of them form the core of every verification flow (see <a href="../dcic.html#fig-custom-flow">Figure&nbsp;83</a> and <a href="../dcic.html#fig-pnr-flow">Figure&nbsp;82</a>):</p>
+<p>Before tapeout, the layout must pass a set of automated checks. Three of them form the core of every verification flow (see <a href="../dcic.html#fig-custom-flow">Figure&nbsp;84</a> and <a href="../dcic.html#fig-pnr-flow">Figure&nbsp;83</a>):</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1258,7 +1530,7 @@ Figure&nbsp;54: Precisely matched capacitor pair with <span class="math inline">
 <aside class="notes">
 <p>In practice, DRC is run <strong>early and often</strong>: on each cell while it is being drawn (Magic even checks interactively in the background), on each block when it is assembled, and on the full chip at the end. A DRC-clean cell is not automatically clean in its context; abutting cells, routing over cells, fill structures, and the pad ring create new interactions that only the full-chip run reveals. The IHP open-source PDK ships KLayout DRC decks with different rule coverage (a regular deck for fast iterations and a maximal deck for sign-off, see <a href="../dcic.html#sec-latchup">Section&nbsp;9.2</a>); MPW shuttle providers typically run their own <strong>precheck</strong> on the submitted GDSII and reject the data if it fails.</p>
 <p>Flagged errors that are known to be harmless (e.g., in a foundry-supplied device template, a seal ring, or an ESD structure) can be <strong>waived</strong>. Every waiver must be documented and approved by the foundry, as the responsibility for a resulting manufacturing problem then lies with the designer (see <a href="../dcic.html#sec-project-reviews">Section&nbsp;12.9</a>).</p>
-<p><a href="#/fig-drc-explorer" class="quarto-xref">Figure&nbsp;55</a> runs the fragment above, extended by an endcap rule and an <code>RX</code> to <code>NW</code> spacing rule, step by step on the two transistors of an inverter. The sliders change the drawn dimensions, and a copy of the cell abutted to the first shows how a DRC-clean cell can fail in its context.</p>
+<p><a href="#/fig-drc-explorer" class="quarto-xref">Figure&nbsp;56</a> runs the fragment above, extended by an endcap rule and an <code>RX</code> to <code>NW</code> spacing rule, step by step on the two transistors of an inverter. The sliders change the drawn dimensions, and a copy of the cell abutted to the first shows how a DRC-clean cell can fail in its context.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1364,7 +1636,7 @@ body.quarto-dark #drx-root .btn:not(.active) { color: #adb5bd; border-color: #ad
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-drc-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;55: Interactive DRC run of the run set fragment of this section, extended by two rules, on the transistors of an inverter. The layout is illustrative, and the added rules use the values of the corresponding SG13CMOS5L rules.
+Figure&nbsp;56: Interactive DRC run of the run set fragment of this section, extended by two rules, on the transistors of an inverter. The layout is illustrative, and the added rules use the values of the corresponding SG13CMOS5L rules.
 </figcaption>
 </figure>
 </div>
@@ -1855,7 +2127,7 @@ Figure&nbsp;55: Interactive DRC run of the run set fragment of this section, ext
 <li><strong>Voltage-domain checks:</strong> a thin-oxide core device whose gate or drain connects to a 3.3 V net is overstressed (see <a href="../dcic.html#sec-robust-circuits">Section&nbsp;10.1</a>); signals crossing between supply domains need level shifters.</li>
 </ul>
 <aside class="notes">
-<p>The ERC looks for circuit topologies that are electrically questionable although the layout is DRC and LVS clean. It can be run on the schematic (e.g., <code>xschem</code> flags unconnected pins and conflicting drivers, see <a href="../dcic.html#fig-custom-flow">Figure&nbsp;83</a>) as well as on the extracted layout netlist. Typical checks are:</p>
+<p>The ERC looks for circuit topologies that are electrically questionable although the layout is DRC and LVS clean. It can be run on the schematic (e.g., <code>xschem</code> flags unconnected pins and conflicting drivers, see <a href="../dcic.html#fig-custom-flow">Figure&nbsp;84</a>) as well as on the extracted layout netlist. Typical checks are:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
