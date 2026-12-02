@@ -6045,6 +6045,581 @@ Figure&nbsp;91: Parasitic thyristor in a CMOS inverter, causing latch-up: the ve
 <li><strong>Transient latch-up:</strong> the low-impedance state persists only while the stimulus is applied.</li>
 <li><strong>True latch-up:</strong> the state remains after the stimulus is removed and can only be ended by a power-supply shutdown—use a <strong>current limit</strong> on the power supply when testing ICs in the lab! The large current can destroy the chip by overheating and electromigration.</li>
 </ul>
+<p><a href="#fig-latchup-explorer" class="quarto-xref">Figure&nbsp;92</a> walks around the feedback loop of the parasitic thyristor step by step and solves a simple model of it: set the current gains, the shunt resistances <span class="math inline">\(R_\mathrm{sub}\)</span> and <span class="math inline">\(R_\mathrm{well}\)</span>, and the trigger current, and see which trigger current latches the structure and whether the latched state survives the removal of the trigger.</p>
+<!--| quarto-html-table-processing: none -->
+<style>
+/* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
+   Without a network they fall back to a serif. */
+@font-face { font-family: "Fig TeX Math"; font-style: italic; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff"); }
+@font-face { font-family: "Fig TeX Main"; font-style: normal; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff"); }
+/* Style and script sit outside the figure div, so that slides/_tools/check_numbers.py finds the figure number close to its label */
+/* a tint behind figure and caption sets the interactive figure apart from the text of the book; a translucent grey suits the light and the dark theme */
+#fig-latchup-explorer { padding: 0.8em 1em 0.2em; border-radius: 0.4em; background: rgba(128, 128, 128, 0.08); }
+/* a slide shows the figure alone, and has no room to spare */
+.reveal #fig-latchup-explorer { padding: 0; background: none; }
+#lup-root { text-align: left; container-type: inline-size; }
+#lup-root .lup-controls { display: grid; grid-template-columns: max-content minmax(6em, 1fr) 5.5em; gap: 0.25em 0.8em; align-items: center; font-size: 0.9em; }
+#lup-root .lup-controls label { margin: 0; }
+#lup-root .lup-controls input[type=number] { padding: 0.1em 0.3em; font: inherit; width: 100%; box-sizing: border-box; }
+#lup-root .lup-controls .lup-dim { opacity: 0.45; }
+/* the buttons fill the free cells after the last slider */
+#lup-root .lup-buttons { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4em 0.8em; margin: 0.2em 0; }
+#lup-root .lup-buttons .btn { padding: 0.1em 0.6em; }
+#lup-root .lup-buttons .btn[aria-disabled="true"] { opacity: 0.45; cursor: default; }
+/* Bootstrap fills a focused outline button, which would look pressed: an unpressed one gets a focus ring only */
+#lup-root .lup-buttons .btn:not(.active):focus-visible { color: var(--bs-btn-color); background-color: transparent; border-color: var(--bs-btn-border-color); box-shadow: 0 0 0 0.2rem rgba(108, 117, 125, 0.5); }
+#lup-root .lup-main { display: grid; gap: 0.5em 1em; grid-template-columns: minmax(0, 1fr); grid-template-areas: "schem" "step" "plot" "readout"; }
+#lup-root .lup-schem { grid-area: schem; overflow-x: auto; width: 100%; max-width: 480px; margin-inline: auto; }
+#lup-root .lup-plot { grid-area: plot; overflow-x: auto; width: 100%; max-width: 680px; margin-inline: auto; }
+#lup-root .lup-schem svg { display: block; width: 100%; height: auto; min-width: 400px; }
+#lup-root .lup-plot svg { display: block; width: 100%; height: auto; min-width: 520px; }
+#lup-root svg text { font-family: Arial, Helvetica, sans-serif; }
+#lup-root .lup-step { grid-area: step; font-size: 0.9em; }
+#lup-root .lup-readout { grid-area: readout; font-size: 0.9em; }
+#lup-root .lup-step p, #lup-root .lup-readout p { margin: 0 0 0.3em; }
+#lup-root .lup-ok { color: #4a7a2c; }
+#lup-root .lup-bad { color: #b04a46; }
+body.quarto-dark #lup-root .lup-ok { color: #93c572; }
+body.quarto-dark #lup-root .lup-bad { color: #f08a80; }
+body.quarto-dark #lup-root .lup-buttons .btn:not(.active) { color: #adb5bd; border-color: #adb5bd; }
+/* Bootstrap's visually-hidden is missing in the reveal.js deck */
+#lup-root .lup-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+/* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, with an upright subscript */
+/* line-height 0: the TeX woff files declare almost no ascent and descent, so with 1 a symbol or its subscript would push its line apart */
+#lup-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 0; }
+#lup-root i + sub, #lup-root .lup-tm { font-family: "Fig TeX Main", serif; line-height: 0; }
+#lup-root .lup-tm { font-weight: normal; font-size: 1.1em; }
+/* two slider rows side by side in the book column, one label per row on a phone */
+@container (min-width: 600px) {
+  #lup-root .lup-controls { grid-template-columns: max-content minmax(5em, 1fr) 5.5em max-content minmax(5em, 1fr) 5.5em; }
+  #lup-root .lup-buttons { grid-column: span 3; }
+}
+@container (max-width: 480px) {
+  #lup-root .lup-controls { grid-template-columns: minmax(6em, 1fr) 5.5em; }
+  #lup-root .lup-controls label { grid-column: 1 / -1; margin-top: 0.3em; }
+}
+/* Wide container (the slide): three slider rows side by side, circuit and plot next to each other */
+@container (min-width: 960px) {
+  #lup-root .lup-controls { grid-template-columns: repeat(3, max-content minmax(5em, 1fr) 5em); }
+  #lup-root .lup-main { grid-template-columns: minmax(0, 440fr) minmax(0, 620fr); grid-template-areas: "schem plot" "step step" "readout readout"; }
+  #lup-root .lup-schem, #lup-root .lup-plot { max-width: none; }
+  #lup-root .lup-schem svg, #lup-root .lup-plot svg { min-width: 0; }
+}
+.reveal #lup-root { font-size: 17px; }
+.reveal #lup-root i { font-style: italic; }   /* reset by reveal.js */
+.reveal #lup-root input, .reveal #lup-root button { font-size: 16px; }
+/* both drawings at the same height, low enough for the slide */
+.reveal #lup-root .lup-main svg { max-height: 350px; }
+.reveal #lup-root .lup-main { row-gap: 0.2em; }
+/* the deck has no Bootstrap: outline buttons, the pressed toggle filled */
+.reveal #lup-root .lup-buttons .btn { border: 1px solid #6c757d; border-radius: 0.25em; background: white; color: #343a40; cursor: pointer; }
+.reveal #lup-root .lup-buttons .btn.active { background: #5f5f5f; border-color: #5f5f5f; color: white; }
+@media (prefers-reduced-motion: reduce) { #lup-root * { transition: none !important; } }
+</style>
+<div id="fig-latchup-explorer" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-latchup-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<!--| quarto-html-table-processing: none -->
+<div id="lup-root">
+<div class="lup-controls"></div>
+<div class="lup-main">
+<div class="lup-schem"></div>
+<div class="lup-plot"></div>
+<div class="lup-step"></div>
+<div class="lup-readout"></div>
+</div>
+<p class="lup-live" aria-live="polite"></p>
+<noscript>This figure needs JavaScript.</noscript>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-latchup-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;92: Interactive walk around the feedback loop of the parasitic thyristor of <a href="#fig-latchup" class="quarto-xref">Figure&nbsp;91</a>, with the supply current against the trigger current from a quasi-static model of the equivalent circuit of <a href="#fig-scr" class="quarto-xref">Figure&nbsp;89</a>, a current-limited lab supply, and illustrative device values.
+</figcaption>
+</figure>
+</div>
+<!--| quarto-html-table-processing: none -->
+<script>
+(() => {
+  const root = document.getElementById("lup-root");
+  // Thermal voltage of the book (300 K). Saturation currents, current limit of the lab supply and all slider ranges are illustrative.
+  const VT = 0.0258, IS = 1e-15, ILIM = 0.2, IJESD = 0.1, YMAX = 1.4;
+  const BETAS = [0.1, 0.2, 0.3, 0.5, 0.7, 1, 1.5, 2, 3, 5, 7, 10, 15, 20, 30, 50, 70, 100];
+  const RES = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000];
+  const TRIG = [0.01, 0.015, 0.022, 0.033, 0.047, 0.068, 0.1, 0.15, 0.22, 0.33, 0.47, 0.68, 1, 1.5, 2.2, 3.3, 4.7, 6.8, 10, 15, 22, 33, 47, 68, 100];
+  const controls = [
+    {k: "bn", label: `<i>β</i><sub>NPN</sub>`, plain: "Current gain of the NPN", unit: "", vals: BETAS, step: 0.1, d: 1, v: 2},
+    {k: "bp", label: `<i>β</i><sub>PNP</sub>`, plain: "Current gain of the PNP", unit: "", vals: BETAS, step: 0.1, d: 1, v: 20},
+    {k: "rs", label: `<i>R</i><sub>sub</sub> (Ω)`, plain: "Substrate resistance in ohm", unit: "Ω", vals: RES, step: 1, d: 0, v: 100},
+    {k: "rw", label: `<i>R</i><sub>well</sub> (Ω)`, plain: "Well resistance in ohm", unit: "Ω", vals: RES, step: 1, d: 0, v: 100},
+    {k: "it", label: `Trigger <i>I</i><sub>trig</sub> (mA)`, plain: "Trigger current in milliampere", unit: "mA", vals: TRIG, sig: 3, v: 22}
+  ];
+  for (const c of controls) { c.lo = c.vals[0]; c.hi = c.vals[c.vals.length - 1]; }
+  const ctl = k => controls.find(c => c.k === k);
+  const S = Object.fromEntries(controls.map(c => [c.k, c.v]));
+  S.open = false; S.step = 0;
+  const NSTEP = 6;
+
+  // One rounding for typed values, slider values and every printed number. The trigger current has three significant digits,
+  // the grid on which the needed trigger current is printed (rounded up), so that the verdict always agrees with the two numbers.
+  const snap = (c, v) => { v = Math.min(Math.max(v, c.lo), c.hi); return c.sig ? +v.toPrecision(c.sig) : +(Math.round(v / c.step) * c.step).toFixed(c.d); };
+  // the arrow step of the trigger box: one unit in the third digit of the present value
+  const tstep = v => 10 ** (Math.floor(Math.log10(v) + 1e-9) - 2);
+  const mA3 = v => v.toPrecision(3) + U + "mA";
+  const U = "\u202f", MINUS = "\u2212";
+  const num = (x, d) => (Math.abs(x) < 0.5 * 10 ** -d ? 0 : x).toFixed(d).replace("-", MINUS);
+  const PFX = [[1, "A"], [1e-3, "mA"], [1e-6, "µA"], [1e-9, "nA"]];
+  // a current with three significant digits, rounded up for a needed current (never shown too small), down for a current that
+  // stays below the supply limit (never shown at it), else to the nearest
+  function amp(I, up, down) {
+    if (I === 0) return "0";
+    if (I < 1e-9) return "1" + U + "nA";
+    for (const [p, u] of PFX) {
+      if (I < 0.9995 * p && p > 1e-9) continue;
+      const dg = 2 - Math.floor(Math.log10(I / p) + 1e-12), e = 10 ** dg, v = (up ? Math.ceil(I / p * e - 1e-9) : down ? Math.floor(I / p * e + 1e-9) : Math.round(I / p * e)) / e;
+      return v.toFixed(Math.max(0, v >= 10 ** (3 - dg) ? dg - 1 : dg)) + U + u;
+    }
+  }
+  // three significant digits, rounded up: the printed holding current decides the verdict against I_lim, which lies on this grid
+  const ceil3 = I => { if (I <= 0) return 0; const e = 10 ** (2 - Math.floor(Math.log10(I) + 1e-12)); return Math.ceil(I * e - 1e-9) / e; };
+  // "= value" for the text, "< value" below the smallest value printed
+  const isA = (I, down) => (I > 0 && I < 1e-9 ? "&lt; " : "= ") + amp(I, false, down);
+  // the needed trigger current in mA like the slider, rounded up to three significant digits
+  const mAneed = I => ceil3(I) >= 1 ? amp(I, true) : mA3(ceil3(I) * 1000);
+  const isP = f => f < 1e-4 ? "&lt; 0.01" + U + "%" : "= " + (f >= 0.9995 ? "100" : (f * 100).toPrecision(3)) + U + "%";
+
+  // Quasi-static model of the thyristor equivalent circuit (fig-scr b): two exponential BJTs in the forward-active region with
+  // constant current gains, R_sub across the base-emitter junction of the NPN, R_well across the one of the PNP, I_trig into the
+  // substrate. y = V_EB of the PNP parametrizes every solution: KCL at the n-well gives I_C of the NPN, its exponential law
+  // V_BE, and KCL at the substrate the trigger current that holds this state.
+  function model(s) {
+    const bn = s.bn, bp = s.bp, G = Math.round(bn * bp * 100) / 100, open = s.open;
+    const rs = open ? Infinity : s.rs, rw = open ? Infinity : s.rw;
+    const at = y => {
+      const ip = IS * Math.expm1(y / VT), ic = y / rw + ip / bp, x = VT * Math.log1p(ic / IS);
+      const gn = (ic + IS) / (bn * VT), gp = (ip + IS) / (bp * VT);            // 1/r_pi = g_m/beta, g_m = I_C/V_T
+      const fs = open ? 1 : rs * gn / (1 + rs * gn), fw = open ? 1 : rw * gp / (1 + rw * gp);
+      return {y, x, ip, ic, fs, fw, A: G * fs * fw, it: x / rs + y / (bn * rw) + ip * (1 / G - 1), idd: y / rw + ip * (1 + 1 / bp)};
+    };
+    // smallest y in [lo, hi] where the monotonic test turns true
+    const bis = (f, lo, hi) => { for (let i = 0; i < 64; i++) { const m = (lo + hi) / 2; if (f(m)) hi = m; else lo = m; } return hi; };
+    const ylim = bis(y => at(y).idd >= ILIM, 0, YMAX);
+    // The loop gain rises with the current, so I_trig(y) has a single maximum where it reaches one: the trigger point
+    const yf = at(0).A >= 1 ? 0 : at(YMAX).A >= 1 ? bis(y => at(y).A >= 1, 0, YMAX) : null;
+    const yh = yf === null ? null : at(yf).it <= 0 ? yf : bis(y => at(y).it <= 0, yf, YMAX);
+    const fold = yf !== null && yf < ylim, yc = fold ? yf : ylim;
+    const m = {G, open, at, ylim, yf, yh, fold, yc, Ic: at(yc).it, Ih: yh === null ? Infinity : at(yh).idd};
+    m.holds = fold && yh !== null && ceil3(m.Ih) <= ILIM;
+    m.Iapp = s.it / 1000;
+    // at the supply limit while the trigger flows, and latched only if the loop gain reached one on the way
+    m.clamped = m.Iapp >= ceil3(m.Ic) * (1 - 1e-9);
+    m.latch = m.clamped && fold;
+    m.yLow = I => bis(y => at(y).it >= I, 0, yc);
+    // the state the steps describe: at the applied trigger, or at the trigger point (or the limit) once the trigger exceeds it
+    m.P = m.clamped ? at(yc) : at(m.yLow(m.Iapp));
+    // every solution: the curve sampled evenly in log I_DD, with the trigger point, holding point and limit inserted
+    const ys = [];
+    for (let k = 0; k <= 240; k++) { const I = 10 ** (-6.3 + k / 240 * (Math.log10(ILIM) + 6.3)); ys.push(bis(y => at(y).idd >= I, 0, YMAX)); }
+    for (const y of [yf, yh, ylim]) if (y !== null && y <= ylim) ys.push(y);
+    ys.sort((a, b) => a - b);
+    m.stable = ys.filter(y => yf === null || y <= yf).map(at);
+    m.unstable = fold ? ys.filter(y => y >= yf && y <= Math.min(ylim, yh)).map(at) : [];
+    m.clampFrom = m.holds ? 0 : Math.max(at(ylim).it, 0);
+    return m;
+  }
+
+  // SVG helpers
+  const f1 = v => v.toFixed(1);
+  const line = (xa, ya, xb, yb, col, w, dash) =>
+    `<line x1="${f1(xa)}" y1="${f1(ya)}" x2="${f1(xb)}" y2="${f1(yb)}" stroke="${col}" stroke-width="${w || 1}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  const poly = (pts, col, w, dash, op) => pts.length < 2 ? "" :
+    `<polyline points="${pts.map(p => f1(p[0]) + "," + f1(p[1])).join(" ")}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ""}${op ? ` stroke-opacity="${op}"` : ""}/>`;
+  const text = (x, y, s, anchor, col, size, halo) => {
+    const a = `x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor || "middle"}" font-size="${size || 14}"`;
+    return (halo ? `<text ${a} fill="none" stroke="white" stroke-width="4" stroke-linejoin="round">${s}</text>` : "") + `<text ${a} fill="${col || "black"}">${s}</text>`;
+  };
+  // a filled arrowhead at (x, y) pointing along (dx, dy)
+  const head = (x, y, dx, dy, col, s) => {
+    const L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, k = s || 7, bx = x - k * ux, by = y - k * uy;
+    return `<polygon points="${f1(x)},${f1(y)} ${f1(bx - 0.5 * k * uy)},${f1(by + 0.5 * k * ux)} ${f1(bx + 0.5 * k * uy)},${f1(by - 0.5 * k * ux)}" fill="${col}"/>`;
+  };
+  // Symbols in the TeX fonts of the book's equations (the @font-face rules above), 1.17 times the Arial text around them, which
+  // matches the x-heights. mi: an italic symbol, sym: a symbol with an upright subscript, back on the baseline afterwards.
+  const TI = `font-family="'Fig TeX Math', serif" font-style="italic"`, TM = `font-family="'Fig TeX Main', serif"`;
+  const mi = s => `<tspan ${TI} font-size="117%">${s}</tspan>`;
+  const sym = (s, sub) => `${mi(s)}<tspan ${TM} dy="3" font-size="85%">${sub}</tspan><tspan dy="-3">\u200b</tspan>`;
+  const svg = (w, h, aria, desc, body) =>
+    `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;")}"><desc>${desc}</desc><rect x="0" y="0" width="${w}" height="${h}" fill="white"/>${body}</svg>`;
+  const BLUE = "#2f5f9e", RED = "#b04a46", ORANGE = "#b35900", LORANGE = "#dfa25e", GRAY = "#767676", LGRAY = "#b3b3b3", INK = "#333333", GRID = "#e6e6e6";
+
+  // ---------- the equivalent circuit, one part per step of the loop ----------
+  const W1 = 440, H1 = 300, YDD = 34, YSS = 276, XL = 200, XR = 340, YP = 108, YN = 200;
+  // parts: [step, svg drawer(color, width, dash), shunt], arrows: [step, x, y, dx, dy, shunt]
+  const res = (x, y, c, w, d) => `<rect x="${x - 6}" y="${y}" width="12" height="38" fill="white" stroke="${c}" stroke-width="${w}"${d ? ` stroke-dasharray="${d}"` : ""}/>`;
+  const parts = [
+    [1, (c, w) => line(100, YN, 135, YN, c, w) + `<circle cx="148" cy="${YN}" r="13" fill="white" stroke="${c}" stroke-width="${w}"/>` +
+      line(141, YN, 154, YN, c, w) + head(157, YN, 1, 0, c, 6) + line(161, YN, XL, YN, c, w) + `<circle cx="96" cy="${YN}" r="4" fill="white" stroke="${c}" stroke-width="1.6"/>`],
+    [2, (c, w, d) => line(XL, YN, XL, 220, c, w, d) + res(XL, 220, c, w, d) + line(XL, 258, XL, YSS, c, w, d), true],
+    [2, (c, w) => line(XL, YN, XR - 18, YN, c, w) + line(XR - 18, YN - 13, XR - 18, YN + 13, c, w + 1.4) + line(XR - 18, YN + 6, XR - 3, YN + 16, c, w) +
+      head(XR, YN + 18, 18, 12, c, 8) + line(XR, YN + 18, XR, YSS, c, w)],
+    [3, (c, w) => line(XR - 18, YN - 6, XR, YN - 18, c, w) + line(XR, YN - 18, XR, YP, c, w)],
+    [3, (c, w, d) => line(XR, YDD, XR, 50, c, w, d) + res(XR, 50, c, w, d) + line(XR, 88, XR, YP, c, w, d), true],
+    [4, (c, w) => line(XL, YDD, XL, YP - 18, c, w) + line(XL, YP - 18, XL + 15, YP - 8, c, w) + head(XL + 18, YP - 6, 18, 12, c, 8) +
+      line(XL + 18, YP - 13, XL + 18, YP + 13, c, w + 1.4) + line(XL + 18, YP, XR, YP, c, w)],
+    [5, (c, w) => line(XL + 18, YP + 6, XL, YP + 18, c, w) + line(XL, YP + 18, XL, YN, c, w)]
+  ];
+  const arrows = [[1, 182, YN, 1, 0], [2, XL, 270, 0, 1, true], [2, 265, YN, 1, 0], [3, XR, 150, 0, 1], [3, XR, 100, 0, 1, true], [4, 290, YP, 1, 0], [5, XL, 168, 0, 1]];
+  // the loop arrow, counterclockwise as the signal runs: substrate, NPN, n-well, PNP, substrate
+  function loopArrow(c) {
+    // the head sits on the circle: tip at 360°, base one head length k back along the arc, pointing along the chord between them
+    const cx = 270, cy = 154, r = 16, k = 8, at = a => [cx + r * Math.cos(a * Math.PI / 180), cy - r * Math.sin(a * Math.PI / 180)];
+    const tip = at(360), base = at(360 - k / r * 180 / Math.PI), pts = [];
+    for (let a = 70; a < 340; a += 10) pts.push(at(a));
+    pts.push(at(340));
+    return poly(pts, c, 2.2) + head(tip[0], tip[1], tip[0] - base[0], tip[1] - base[1], c, k) + text(cx + 22, cy + 5, sym("A", "loop"), "start", c, 14);
+  }
+  const DESC1 = "Thyristor equivalent circuit between the supply rails: a lab supply with a current limit, the PNP with its emitter at VDD, " +
+    "its base at the n-well and its collector at the substrate, the NPN with its collector at the n-well, its base at the substrate and its " +
+    "emitter at VSS, R_well from VDD to the n-well, R_sub from the substrate to VSS, and a trigger current source from a pin into the substrate. " +
+    "The parts of the present step of the loop are drawn in orange, the parts of earlier steps in light orange.";
+
+  function drawSchem(m) {
+    const st = S.step, live = st === 6 ? m.clamped && m.holds : true;
+    // step 6: the trigger is off, the loop stays lit only if the state holds
+    const col = p => st === 6 ? (p === 1 ? GRAY : live ? ORANGE : INK) : p === st ? ORANGE : p < st ? LORANGE : INK;
+    const wid = p => (st === 6 ? p > 1 && live : p === st) ? 3 : p < st && st < 6 ? 2.4 : 1.6;
+    let o = line(40, YDD, 390, YDD, INK, 1.6) + line(40, YSS, 390, YSS, INK, 1.6);
+    // lab supply: a voltage source between the rails
+    o += line(40, YDD, 40, 140, INK, 1.6) + line(40, 170, 40, YSS, INK, 1.6) + `<circle cx="40" cy="155" r="15" fill="white" stroke="${INK}" stroke-width="1.6"/>` +
+      line(35, 148, 45, 148, INK, 1.4) + line(40, 143, 40, 153, INK, 1.4) + line(35, 162, 45, 162, INK, 1.4);
+    // removed shunts: light gray and dashed
+    for (const [p, draw, sh] of parts) o += sh && S.open ? draw(LGRAY, 1.4, "4 3") : draw(col(p), wid(p));
+    if (st === 6) o += line(134, YN - 12, 162, YN + 12, GRAY, 1.6) + line(134, YN + 12, 162, YN - 12, GRAY, 1.6);
+    for (const [p, x, y, dx, dy, sh] of arrows) if (!(sh && S.open) && (st && st < 6 ? p <= st : st === 6 && live && p > 1)) o += head(x + 4 * dx, y + 4 * dy, dx, dy, col(p), 8);
+    if (st >= 5 && live) o += loopArrow(ORANGE);
+    // supply current: lit when the loop draws it
+    const sup = st === 6 ? live : st >= 3;
+    o += head(124, YDD, 1, 0, sup ? ORANGE : INK, 8) + text(118, YDD - 8, sym("I", "DD"), "middle", sup ? ORANGE : "black", 14);
+    for (const [x, y] of [[XL, YN], [XR, YP]]) o += `<circle cx="${x}" cy="${y}" r="3.5" fill="${INK}"/>`;
+    // names, and the quantity of the present step next to its part
+    o += text(396, YDD + 5, sym("V", "DD"), "start") + text(396, YSS + 5, sym("V", "SS"), "start") +
+      text(60, 112, "lab supply", "start") + text(60, 130, `${sym("I", "lim")} = 200${U}mA`, "start") +
+      text(88, YN + 5, "pin", "end") + text(148, YN - 20, sym("I", "trig"), "middle", st === 1 ? ORANGE : "black") +
+      text(192, YP - 4, "PNP", "end") + text(356, YN + 5, "NPN", "start") +
+      text(352, 74, sym("R", "well"), "start", S.open ? GRAY : "black") + text(212, 244, sym("R", "sub"), "start", S.open ? GRAY : "black") +
+      text(350, YP + 5, "n-well", "start") + text(188, 228, "substrate", "end");
+    if (st === 2) o += text(188, 252, sym("V", "BE,NPN"), "end", ORANGE);
+    if (st === 3) o += text(350, 150, sym("I", "C,NPN"), "start", ORANGE);
+    if (st === 4) o += text(328, 74, sym("V", "EB,PNP"), "end", ORANGE);
+    if (st === 5) o += text(192, 156, sym("I", "C,PNP"), "end", ORANGE);
+    return svg(W1, H1, `Thyristor equivalent circuit, step ${st} of ${NSTEP}: ${STEPS[st]}`, DESC1, o);
+  }
+
+  // ---------- the supply current against the trigger current ----------
+  const W2 = 620, H2 = 300, X0 = 76, X1 = 608, Y0 = 14, Y1 = 248, XZ = X0 + 10, XG = X0 + 42;
+  // trigger axis: 0 at XZ, linear up to 10 µA at XG (across the axis break), logarithmic from 10 µA to 1 A
+  const xA = I => I <= 0 ? XZ : I < 1e-5 ? XZ + I / 1e-5 * (XG - XZ) : XG + Math.log10(I / 1e-5) / 5 * (X1 - XG);
+  const yA = I => Y1 - (Math.log10(Math.max(I, 1e-12)) + 6) / 6 * (Y1 - Y0);
+  const pt = s => [xA(s.it), Math.min(yA(s.idd), Y1 + 40)];
+  const TICK = ["1" + U + "µA", "10" + U + "µA", "100" + U + "µA", "1" + U + "mA", "10" + U + "mA", "100" + U + "mA", "1" + U + "A"];
+  const DESC2 = "Supply current on a logarithmic axis from 1 microampere to 1 ampere against the trigger current, with zero at the left end and " +
+    "a logarithmic axis from 10 microampere to 1 ampere after an axis break. A solid blue curve is the stable state, a dashed blue curve the " +
+    "unstable one, a red horizontal line the supply limit. A circle marks the trigger point, a diamond the holding current at zero trigger " +
+    "current, a dotted gray line the JESD78 test current of 100 milliampere, an orange path the trigger pulse, and a black dot the present state.";
+
+  // Label placer: candidates [preference, x, baseline, anchor, width]. The first, by preference, whose box stays inside the frame,
+  // clear of the obstacle points and of the boxes placed so far, wins. Else a curve label is left out, a marker label takes the
+  // candidate with the fewest hits.
+  const boxOf = (x, b, a, w) => { const x0 = a === "end" ? x - w : a === "middle" ? x - w / 2 : x; return [x0 - 2, b - 13, x0 + w + 2, b + 5]; };
+  const hit = (u, v) => u[0] < v[2] && v[0] < u[2] && u[1] < v[3] && v[1] < u[3];
+  function place(cands, pts, boxes, optional) {
+    let best = null, bestN = Infinity;
+    for (const c of cands.sort((u, v) => u[0] - v[0])) {
+      const bx = boxOf(c[1], c[2], c[3], c[4]);
+      if (bx[0] < X0 + 1 || bx[2] > X1 - 1 || bx[1] < Y0 + 1 || bx[3] > Y1 - 1) continue;
+      const n = pts.filter(p => p[0] > bx[0] && p[0] < bx[2] && p[1] > bx[1] && p[1] < bx[3]).length + 50 * boxes.filter(o => hit(bx, o)).length;
+      if (n < bestN) { best = c; bestN = n; if (!n) break; }
+    }
+    if (optional && bestN) return null;
+    if (best) boxes.push(boxOf(best[1], best[2], best[3], best[4]));
+    return best;
+  }
+  // points along a polyline, at most 3 units apart
+  const track = (ps, out) => {
+    for (let i = 1; i < ps.length; i++) {
+      const [a, b] = [ps[i - 1], ps[i]], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 3));
+      for (let k = 0; k <= n; k++) out.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]);
+    }
+    return ps;
+  };
+  // the path of the trigger pulse up to the present step, as polylines with an arrowhead each
+  function pulsePath(m) {
+    const st = S.step, segs = [], low = (I0, I1) => m.stable.filter(s => s.it >= I0 && s.it <= I1).map(pt);
+    if (st === 0) return segs;
+    const yC = yA(ILIM);
+    if (st < 6 || !m.clamped) {
+      const top = st < 5 || !m.clamped ? m.P.it : m.Ic;
+      const up = low(0, top).concat([pt(st < 5 || !m.clamped ? m.P : m.at(m.yc))]);
+      segs.push(st === 6 ? up.reverse() : up);
+      if (st >= 5 && m.clamped && st < 6) {
+        if (m.fold) segs.push([pt(m.at(m.yf)), [xA(m.Ic), yC]]);
+        segs.push([[xA(m.Ic), yC], [xA(m.Iapp), yC]]);
+      }
+      return segs;
+    }
+    // step 6 after a latch: back along the limit, then hold at zero or drop to the stable branch
+    if (m.holds) { segs.push([[xA(m.Iapp), yC], [XZ, yC]]); return segs; }
+    const Iend = m.at(m.ylim).it;
+    segs.push([[xA(m.Iapp), yC], [xA(Iend), yC]]);
+    const back = m.at(m.yLow(Iend));
+    if (m.fold) segs.push([[xA(Iend), yC], pt(back)]);
+    segs.push(low(0, back.it).concat([pt(back)]).reverse());
+    return segs;
+  }
+
+  function drawPlot(m) {
+    let o = `<clipPath id="lup-clip"><rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}"/></clipPath>`;
+    for (let k = 0; k <= 6; k++) {
+      const y = Y1 - k / 6 * (Y1 - Y0);
+      o += line(X0, y, X1, y, GRID) + line(X0 - 4, y, X0, y, "black") + text(X0 - 7, y + 4.5, TICK[k], "end", "black", 13);
+    }
+    for (let k = 0; k <= 5; k++) {
+      const x = XG + k / 5 * (X1 - XG);
+      o += line(x, Y0, x, Y1, GRID) + line(x, Y1, x, Y1 + 4, "black") + text(x, Y1 + 19, TICK[k + 1], "middle", "black", 13);
+    }
+    o += line(XZ, Y1, XZ, Y1 + 4, "black") + text(XZ, Y1 + 19, "0", "middle", "black", 13);
+    o += `<rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}" fill="none" stroke="black"/>`;
+    // axis break between 0 and 10 µA
+    const xb = (XZ + XG) / 2;
+    for (const y of [Y0, Y1]) o += `<rect x="${xb - 4}" y="${y - 3}" width="8" height="6" fill="white"/>` + line(xb - 7, y + 5, xb - 1, y - 5, "black") + line(xb + 1, y + 5, xb + 7, y - 5, "black");
+    o += text((XG + X1) / 2, Y1 + 42, `trigger current ${sym("I", "trig")}`, "middle", "black", 14) +
+      `<text transform="translate(16 ${(Y0 + Y1) / 2}) rotate(-90)" text-anchor="middle" font-size="14">supply current ${sym("I", "DD")}</text>`;
+    const pts = [], boxes = [];
+    // JESD78 test current
+    const xj = xA(IJESD);
+    o += line(xj, Y0, xj, Y1, GRAY, 1.2, "2 3");
+    track([[xj, Y0], [xj, Y1]], pts);
+    // pulse path underneath the curves
+    let body = "";
+    for (const sg of pulsePath(m)) {
+      body += poly(sg, "#e8a33d", 9, null, 0.45);
+      track(sg, pts);
+      if (sg.length > 1) {
+        // arrowhead at the middle of the drawn length
+        let L = 0; for (let i = 1; i < sg.length; i++) L += Math.hypot(sg[i][0] - sg[i - 1][0], sg[i][1] - sg[i - 1][1]);
+        let acc = 0;
+        for (let i = 1; i < sg.length; i++) {
+          const d = Math.hypot(sg[i][0] - sg[i - 1][0], sg[i][1] - sg[i - 1][1]);
+          if (d > 0 && acc + d >= L / 2) {
+            const t = (L / 2 - acc) / d, hx = sg[i - 1][0] + t * (sg[i][0] - sg[i - 1][0]), hy = sg[i - 1][1] + t * (sg[i][1] - sg[i - 1][1]);
+            body += head(hx + 4 * (sg[i][0] - sg[i - 1][0]) / d, hy + 4 * (sg[i][1] - sg[i - 1][1]) / d, sg[i][0] - sg[i - 1][0], sg[i][1] - sg[i - 1][1], ORANGE, 10);
+            boxes.push([hx - 8, hy - 8, hx + 8, hy + 8]);
+            break;
+          }
+          acc += d;
+        }
+      }
+    }
+    // stable, unstable, supply limit
+    const sPts = m.stable.map(pt), uPts = m.unstable.filter(s => s.it > -1e-12).map(pt), yC = yA(ILIM), limVis = xA(m.clampFrom) < X1 - 2;
+    body += poly(track(sPts, pts), BLUE, 2.4) + poly(track(uPts, pts), BLUE, 2, "6 4") + (limVis ? poly(track([[xA(m.clampFrom), yC], [X1, yC]], pts), RED, 2.4) : "");
+    o += `<g clip-path="url(#lup-clip)">${body}</g>`;
+    // markers: trigger point (circle), holding current (diamond), present state (dot)
+    const marks = [];
+    let fp = null;
+    if (m.fold && m.Ic > 0) { fp = pt(m.at(m.yf)); o += `<circle cx="${f1(fp[0])}" cy="${f1(fp[1])}" r="5" fill="white" stroke="${BLUE}" stroke-width="2"/>`; marks.push(["f", ...fp]); }
+    if (m.holds && m.Ih >= 1e-6) {
+      const y = yA(m.Ih);
+      o += `<polygon points="${f1(XZ)},${f1(y - 6)} ${f1(XZ + 6)},${f1(y)} ${f1(XZ)},${f1(y + 6)} ${f1(XZ - 6)},${f1(y)}" fill="white" stroke="${BLUE}" stroke-width="2"/>`;
+      marks.push(["h", XZ, y]);
+    }
+    const st = S.step, after = m.clamped && m.holds ? [XZ, yC] : [XZ, Y1];
+    const dot = st === 0 ? [XZ, Y1] : st < 5 ? pt(m.P) : st === 5 ? (m.clamped ? [xA(m.Iapp), yC] : pt(m.P)) : after;
+    dot[1] = Math.min(dot[1], Y1);
+    o += `<circle cx="${f1(dot[0])}" cy="${f1(dot[1])}" r="5.5" fill="black" stroke="white" stroke-width="1.5"/>`;
+    // a dot at the trigger point gets the circle as a ring around it
+    if (fp && Math.hypot(fp[0] - dot[0], fp[1] - dot[1]) < 6) o += `<circle cx="${f1(fp[0])}" cy="${f1(fp[1])}" r="8.5" fill="none" stroke="${BLUE}" stroke-width="2"/>`;
+    for (const [, x, y] of marks) boxes.push([x - 7, y - 7, x + 7, y + 7]);
+    boxes.push([dot[0] - 7, dot[1] - 7, dot[0] + 7, dot[1] + 7]);
+    // labels
+    let lab = "";
+    const put = (cands, s, col, opt) => { const c = place(cands, pts, boxes, opt); if (c) lab += text(c[1], c[2], s, c[3], col, 14, true); };
+    put([[0, xj - 5, Y0 + 15, "end", 50], [1, xj + 5, Y0 + 15, "start", 50], [2, xj - 5, Y1 - 6, "end", 50], [3, xj + 5, Y1 - 6, "start", 50],
+      [4, xj - 5, (Y0 + Y1) / 2, "end", 50], [5, xj + 5, (Y0 + Y1) / 2, "start", 50]], "JESD78", "#666666");
+    const lc = [];
+    for (let k = 0; k < 8; k++) { const x = X1 - 6 - k * 40; lc.push([k, x, yC - 7, "end", 82], [10 + k, x, yC + 18, "end", 82]); }
+    if (limVis) put(lc, "supply limit", RED);
+    for (const [k, x, y] of marks) {
+      // candidates around the marker, the closer the better
+      const w = k === "f" ? 66 : 22, s = k === "f" ? `${sym("A", "loop")} = 1` : sym("I", "h"), c = [];
+      for (const dy of [5, -9, 19, -23, 33, -37, 47]) {
+        for (let j = 0; j < 5; j++) c.push([j * 12 + Math.abs(dy - 5), x + 9 + j * 12, y + dy, "start", w], [j * 12 + Math.abs(dy - 5) + 1, x - 9 - j * 12, y + dy, "end", w]);
+        if (dy < -5 || dy > 15) c.push([Math.abs(dy - 5) + 2, x, y + dy, "middle", w]);
+      }
+      put(c, s, BLUE);
+    }
+    // curve labels next to the visible part of their branch, preferably at 60 % of its height (stable) or its middle (unstable)
+    const vis = arr => arr.filter(s => s.idd > 1.5e-6 && s.it > 1.2e-5).map(pt);
+    const vs = vis(m.stable), vu = vis(m.unstable), cs = [], cu = [];
+    vs.forEach(([x, y], i) => { const d = Math.abs(i - 0.6 * vs.length); for (const k of [0, 1, 2]) cs.push([d + 40 * k, x + 9 + 12 * k, y + 5, "start", 46], [d + 40 * k + 20, x - 9 - 12 * k, y + 5, "end", 46]); });
+    vu.forEach(([x, y], i) => { const d = Math.abs(i - 0.5 * vu.length); cu.push([d, x, y - 9, "middle", 62], [d + 30, x, y + 21, "middle", 62], [d + 15, x + 9, y + 5, "start", 62], [d + 45, x - 9, y + 5, "end", 62]); });
+    if (cs.length) put(cs, "stable", BLUE, true);
+    if (cu.length) put(cu, "unstable", BLUE, true);
+    o += lab;
+    const aria = `Supply current against trigger current. ${readoutPlain(m)}`;
+    return svg(W2, H2, aria, DESC2, o);
+  }
+
+  // ---------- text of the steps and the readout ----------
+  const STEPS = ["off", "trigger current into the substrate", "the base-emitter junction of the NPN", "NPN collector current through R_well", "the emitter-base junction of the PNP",
+    "the loop is closed", "the trigger is removed"];
+  const sub = (s, b) => `<i>${s}</i><sub>${b}</sub>`, beta = b => sub("β", b), bb = `${beta("NPN")}${U}<span class="lup-tm">·</span>${U}${beta("PNP")}`;
+  const A = sub("A", "loop"), Idd = sub("I", "DD"), Ilim = `${sub("I", "lim")} = 200${U}mA`;
+  // the loop gain with its relation: one at the trigger point, the exact product without shunts, else rounded down so that it
+  // never prints as one
+  const loopA = (m, s) => m.open ? "= " + num(m.G, 2) : m.latch ? "= 1.00" : s.A < 0.01 ? "&lt; 0.01" : "= " + num(Math.floor(s.A * 100 + 1e-9) / 100, 2);
+  function stepText(m) {
+    const st = S.step, P = m.P, at = !m.clamped ? "" : m.fold ? " at the trigger point" : " at the supply limit";
+    // without shunts and with a loop gain of one or more, the trigger point lies at zero current: the steps print no values
+    const zero = m.open && m.fold;
+    // below 0.5 V a junction is called off (its current is then below about 1 nA)
+    const onN = zero || P.x >= 0.5, onP = zero || P.y >= 0.5, ks = sub("k", "sub"), kw = sub("k", "well");
+    const T = [
+      ["Off", "No trigger current flows, both parasitic transistors are off, and the supply current is zero."],
+      ["Injection", `A trigger current ${sub("I", "trig")} = ${mA3(S.it)} flows into the substrate, for example from a pin driven beyond the supply rails.`],
+      [onN ? "NPN on" : "NPN off", zero ? `Without ${sub("R", "sub")}, all of the current flows into the base of the NPN and forward-biases its base-emitter junction.`
+        : m.open ? `Without ${sub("R", "sub")}, all of the current flows into the base of the NPN, and ${sub("V", "BE,NPN")} = ${num(P.x, 3)}${U}V${at}.`
+        : (onN ? `On its way to ${sub("V", "SS")}, the current forward-biases the base-emitter junction of the NPN: ${sub("V", "BE,NPN")} = ${num(P.x, 3)}${U}V${at}. `
+          : `On its way to ${sub("V", "SS")}, the current raises the base-emitter voltage of the NPN only to ${sub("V", "BE,NPN")} = ${num(P.x, 3)}${U}V, so the NPN stays off. `) +
+          `Of any extra current, the base gets the share ${ks} = ${sub("R", "sub")}/(${sub("R", "sub")} + ${sub("r", "π,NPN")}) ${isP(P.fs)}, and ${sub("R", "sub")} takes the rest.`],
+      ["NPN collector", `The NPN amplifies its base current ${beta("NPN")} = ${S.bn} times: ${sub("I", "C,NPN")}${zero ? "" : " " + isA(P.ic) + at} is drawn ` +
+        (m.open ? "from the base of the PNP." : `through ${sub("R", "well")} and from the base of the PNP.`)],
+      [onP ? "PNP on" : "PNP off", zero ? `Without ${sub("R", "well")}, all of the NPN collector current is base current of the PNP and forward-biases its emitter-base junction.`
+        : m.open ? `Without ${sub("R", "well")}, all of the NPN collector current is base current of the PNP, and ${sub("V", "EB,PNP")} = ${num(P.y, 3)}${U}V${at}.`
+        : (onP ? `The drop across ${sub("R", "well")} forward-biases the emitter-base junction of the PNP: ${sub("V", "EB,PNP")} = ${num(P.y, 3)}${U}V${at}. `
+          : `The drop across ${sub("R", "well")} raises the emitter-base voltage of the PNP only to ${sub("V", "EB,PNP")} = ${num(P.y, 3)}${U}V, so the PNP stays off. `) +
+          `Of any extra NPN collector current, the PNP base supplies the share ${kw} = ${sub("R", "well")}/(${sub("R", "well")} + ${sub("r", "π,PNP")}) ${isP(P.fw)}.`],
+      ["Loop closed", `The PNP amplifies ${beta("PNP")} = ${S.bp} times, and ${sub("I", "C,PNP")}${zero ? "" : " " + isA(P.ip) + at} flows back into the substrate. ` + closeText(m)],
+      ["Trigger removed", removeText(m)]
+    ];
+    return `<p><b>Step ${st} of ${NSTEP}: ${T[st][0]}.</b> ${T[st][1]}</p>`;
+  }
+  function closeText(m) {
+    const a = loopA(m, m.P);
+    if (!m.clamped) return `Loop gain ${A} ${a}: below one, every extra current comes back smaller, and the loop settles at ${Idd} ${isA(m.P.idd, true)} (no latch-up).`;
+    if (!m.fold) return `Loop gain ${A} ${a} stays below one, so the loop does not regenerate, but the amplified trigger current alone reaches the supply limit: ${Idd} = 200${U}mA while the trigger flows (no latch-up).`;
+    if (m.open) return `Loop gain ${A} = ${bb} ${a} at every current: the currents run away until the supply holds ${Idd} at ${Ilim}.`;
+    return `Loop gain ${A} = 1.00 at the trigger point: beyond it, every extra current comes back larger, and the currents run away until the supply holds ${Idd} at ${Ilim}.`;
+  }
+  function removeText(m) {
+    if (!m.clamped) return `${Idd} falls back to zero: the loop gain never reached one (no latch-up).`;
+    if (!m.fold) return `${Idd} falls back to zero: below ${sub("I", "lim")}, the loop gain stays below one (no latch-up).`;
+    if (m.holds && m.Ih === 0) return `${Idd} stays at ${Ilim}: without shunts, the loop sustains itself at any current (true latch-up). Only switching off the supply ends it.`;
+    if (m.holds) return `${Idd} stays at ${Ilim}: the supply delivers the holding current ${sub("I", "h")} = ${amp(ceil3(m.Ih), true)}, so the loop sustains itself (true latch-up). Only switching off the supply ends it.`;
+    return `${Idd} falls back to zero: the supply cannot deliver the holding current ${sub("I", "h")} = ${amp(ceil3(m.Ih), true)} (transient latch-up).`;
+  }
+  function verdict(m) {
+    if (!m.latch) return ["no latch-up", "lup-ok"];
+    return m.holds ? ["true latch-up", "lup-bad"] : ["transient latch-up", ""];
+  }
+  function readout(m) {
+    const need = ceil3(m.Ic), jesd = need > IJESD ? ", above the JESD78 test current of 100" + U + "mA" : "";
+    let r1;
+    if (m.fold && m.Ic <= 0) r1 = `Latches with any trigger current, since ${A} = ${bb} = ${num(m.G, 2)} without shunts.`;
+    else if (m.fold) r1 = `Latches at ${sub("I", "trig")} ≥ ${mAneed(m.Ic)}${jesd}, where ${A} reaches one at ${Idd} = ${amp(m.at(m.yf).idd)}.`;
+    else r1 = `Reaches the supply limit at ${sub("I", "trig")} ≥ ${mAneed(m.Ic)}${jesd}, with ${A} below one.`;
+    const r2 = m.yh === null ? `No holding current: ${A} stays below one at every current.`
+      : m.Ih === 0 ? `Holding current ${sub("I", "h")} = 0.`
+      : `Holding current ${sub("I", "h")} = ${amp(ceil3(m.Ih), true)}, ${m.holds ? (ceil3(m.Ih) < ILIM ? "below" : "not above") : "above"} ${Ilim}.`;
+    const [v, cls] = verdict(m);
+    const r3 = `With ${sub("I", "trig")} = ${mA3(S.it)}: <span class="${cls}"><b>${v}</b></span>` +
+      (m.latch ? "." : m.clamped ? ", the amplified trigger current alone reaches the supply limit." : `, ${Idd} ${isA(m.P.idd, true)}.`);
+    return `<p>${r1} ${r2}</p><p>${r3}</p>`;
+  }
+  const readoutPlain = m => readout(m).replace(/<\/p><p>/g, " ").replace(/<\/?[a-z][^>]*>/gi, "").replace(/&lt;/g, "<").replace(/[\u202f\u200b]/g, " ");
+
+  // ---------- controls ----------
+  const box = root.querySelector(".lup-controls");
+  // index of a value in its list: the largest not above it
+  const pos = (c, v) => Math.max(0, c.vals.findLastIndex(x => x <= v + 1e-9));
+  // the trigger box steps by one unit in the third digit, from 0 so that every three-digit value is a step
+  box.innerHTML = controls.map(c =>
+    `<label for="lup-${c.k}">${c.label}</label>` +
+    `<input type="range" class="form-range" id="lup-${c.k}" data-k="${c.k}" min="0" max="${c.vals.length - 1}" step="1" value="${pos(c, c.v)}">` +
+    `<input type="number" class="form-control form-control-sm" data-k="${c.k}" min="${c.sig ? 0 : c.lo}" max="${c.hi}" step="${c.sig ? tstep(c.v) : c.step}" value="${c.v}" aria-label="${c.plain}">`).join("") +
+    `<div class="lup-buttons"><button type="button" class="btn btn-sm btn-outline-secondary lup-back">Back</button>` +
+    `<button type="button" class="btn btn-sm btn-outline-secondary lup-next">Next</button>` +
+    `<button type="button" class="btn btn-sm btn-outline-secondary lup-open" aria-pressed="false">Remove <i>R</i><sub>sub</sub> and <i>R</i><sub>well</sub></button></div>`;
+  const btns = box.querySelector(".lup-buttons");
+  const input = (k, type) => box.querySelector(`input[type=${type}][data-k="${k}"]`);
+  const back = btns.querySelector(".lup-back"), next = btns.querySelector(".lup-next"), openB = btns.querySelector(".lup-open");
+  const schem = root.querySelector(".lup-schem"), plot = root.querySelector(".lup-plot"), stepEl = root.querySelector(".lup-step");
+  const readEl = root.querySelector(".lup-readout"), live = root.querySelector(".lup-live");
+
+  function render() {
+    for (const c of controls) {
+      const r = input(c.k, "range");
+      r.value = pos(c, S[c.k]);
+      r.setAttribute("aria-valuetext", `${S[c.k]}${c.unit ? " " + c.unit : ""}`);
+      if (c.sig) input(c.k, "number").step = tstep(S[c.k]);
+    }
+    for (const k of ["rs", "rw"]) for (const t of ["range", "number"]) { const e = input(k, t); e.disabled = S.open; e.classList.toggle("lup-dim", S.open); }
+    for (const k of ["rs", "rw"]) box.querySelector(`label[for="lup-${k}"]`).classList.toggle("lup-dim", S.open);
+    back.setAttribute("aria-disabled", String(S.step === 0));
+    next.setAttribute("aria-disabled", String(S.step === NSTEP));
+    const m = model(S);
+    schem.innerHTML = drawSchem(m);
+    plot.innerHTML = drawPlot(m);
+    stepEl.innerHTML = stepText(m);
+    readEl.innerHTML = readout(m);
+    live.textContent = `Step ${S.step} of ${NSTEP}, ${STEPS[S.step]}. ` + readoutPlain(m);
+  }
+  box.addEventListener("input", ev => {
+    const el = ev.target, c = ctl(el.dataset.k || "");
+    if (!c) return;
+    if (el.type === "range") {
+      S[c.k] = c.vals[+el.value];
+      input(c.k, "number").value = S[c.k];
+    } else {
+      const x = parseFloat(el.value);
+      if (!Number.isFinite(x)) return;
+      S[c.k] = snap(c, x);                // the box keeps what is typed until change
+    }
+    render();
+  });
+  box.addEventListener("change", ev => { const el = ev.target; if (el.type === "number" && el.dataset.k) el.value = S[el.dataset.k]; });
+  btns.addEventListener("click", ev => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    if (b === back && S.step > 0) S.step--;
+    else if (b === next && S.step < NSTEP) S.step++;
+    else if (b === openB) { S.open = !S.open; openB.classList.toggle("active", S.open); openB.setAttribute("aria-pressed", String(S.open)); }
+    else return;
+    render();
+  });
+  // Keys that reveal.js uses stay with the inputs, which handle them, and Space and Enter stay with the buttons
+  const NAV = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
+  root.addEventListener("keydown", ev => {
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    // a slider whose value was typed between two list entries steps from that value, also at the ends of the list
+    const c = ev.target.type === "range" && ctl(ev.target.dataset.k), v = c && S[c.k];
+    if (c && !c.vals.includes(v) && ["ArrowLeft", "ArrowDown", "ArrowRight", "ArrowUp", "Home", "End"].includes(ev.key)) {
+      const L = c.vals, up = ev.key === "ArrowRight" || ev.key === "ArrowUp";
+      S[c.k] = ev.key === "Home" ? L[0] : ev.key === "End" ? L[L.length - 1] : up ? L.find(x => x > v) : L.findLast(x => x < v);
+      input(c.k, "number").value = S[c.k];
+      ev.preventDefault(); ev.stopPropagation();
+      render();
+      return;
+    }
+    if (ev.target.tagName === "INPUT" && NAV.includes(ev.key)) ev.stopPropagation();
+    else if (ev.target.tagName === "BUTTON" && (ev.key === " " || ev.key === "Enter")) ev.stopPropagation();
+  });
+  render();
+})();
+</script>
+<p>The figure solves the thyristor equivalent circuit of <a href="#fig-scr" class="quarto-xref">Figure&nbsp;89</a> quasi-statically. Each parasitic transistor is an exponential BJT in the forward-active region, <span class="math inline">\(I_\mathrm{C} = I_\mathrm{S} (e^{V_\mathrm{BE}/V_\mathrm{T}} - 1)\)</span> with <span class="math inline">\(I_\mathrm{S} = 1\,\text{fA}\)</span> and <span class="math inline">\(V_\mathrm{T}= 25.8\,\text{mV}\)</span>, with a constant current gain <span class="math inline">\(\beta_\mathrm{NPN}\)</span> or <span class="math inline">\(\beta_\mathrm{PNP}\)</span> and without Early effect, so <span class="math inline">\(V_\mathrm{DD}\)</span> does not enter the currents. This holds while <span class="math inline">\(V_\mathrm{DD}\)</span> exceeds <span class="math inline">\(V_\mathrm{BE,NPN} + V_\mathrm{EB,PNP}\)</span>, about <span class="math inline">\(1.4\,\text{V}\)</span> at the trigger point of the default values, as for an I/O supply. <span class="math inline">\(R_\mathrm{sub}\)</span> shunts the base-emitter junction of the NPN, <span class="math inline">\(R_\mathrm{well}\)</span> the emitter-base junction of the PNP, and the trigger current <span class="math inline">\(I_\mathrm{trig}\)</span> flows into the substrate. The lab supply delivers at most <span class="math inline">\(I_\mathrm{lim} = 200\,\text{mA}\)</span>: when the loop draws more, the supply voltage drops below <span class="math inline">\(V_\mathrm{DD}\)</span> until both transistors saturate, and the supply current <span class="math inline">\(I_\mathrm{DD}\)</span> stays at <span class="math inline">\(I_\mathrm{lim}\)</span>. The model computes neither this voltage nor the holding voltage of the latched structure. <span class="math inline">\(I_\mathrm{S}\)</span>, <span class="math inline">\(I_\mathrm{lim}\)</span>, and the slider ranges are illustrative values. The trigger slider ends at the test current of JESD78.</p>
+<p>An extra current into the substrate divides between <span class="math inline">\(R_\mathrm{sub}\)</span> and the base of the NPN, whose small-signal input resistance is <span class="math inline">\(r_{\pi,\mathrm{NPN}} = \beta_\mathrm{NPN} V_\mathrm{T}/ I_\mathrm{C,NPN}\)</span>, from <span class="math inline">\(g_\mathrm{m}= I_\mathrm{C}/V_\mathrm{T}\)</span> of the BJT, so the base gets the share <span class="math inline">\(k_\mathrm{sub} = R_\mathrm{sub}/(R_\mathrm{sub} + r_{\pi,\mathrm{NPN}})\)</span>. An extra NPN collector current divides in the same way between <span class="math inline">\(R_\mathrm{well}\)</span> and the base of the PNP, which supplies the share <span class="math inline">\(k_\mathrm{well} = R_\mathrm{well}/(R_\mathrm{well} + r_{\pi,\mathrm{PNP}})\)</span>. Around the loop, the extra current returns multiplied by the loop gain <span class="math inline">\(A_\mathrm{loop} = \beta_\mathrm{NPN} \beta_\mathrm{PNP} \cdot k_\mathrm{sub} \cdot k_\mathrm{well}\)</span>. At small currents, <span class="math inline">\(r_\pi\)</span> is much larger than the shunts, which take almost all of the current, and <span class="math inline">\(A_\mathrm{loop}\)</span> is far below one. It rises with the current, and where it reaches one, the curve of solutions turns back. This trigger point sets the trigger current needed to latch. Smaller shunts, from more and closer well and substrate ties, move it to larger currents. The button <em>Remove <span class="math inline">\(R_\mathrm{sub}\)</span> and <span class="math inline">\(R_\mathrm{well}\)</span></em> sets both shunts to infinity and draws them dashed and gray. Then both shares are one and <span class="math inline">\(A_\mathrm{loop} = \beta_\mathrm{NPN} \cdot \beta_\mathrm{PNP}\)</span> at every current, which is <a href="#eq-scr-condition" class="quarto-xref">Equation&nbsp;64</a>, and any trigger current latches the structure for good exactly when <span class="math inline">\(\beta_\mathrm{NPN} \cdot \beta_\mathrm{PNP} \geq 1\)</span>.</p>
+<p>The plot shows every solution of the two node equations against the trigger current: the stable state (solid blue), where <span class="math inline">\(A_\mathrm{loop} &lt; 1\)</span>, the unstable state (dashed), where <span class="math inline">\(A_\mathrm{loop} &gt; 1\)</span>, and the supply limit (red). The trigger axis is logarithmic from <span class="math inline">\(10\,\text{µA}\)</span> and linear across the axis break down to <span class="math inline">\(I_\mathrm{trig} = 0\)</span> at its left end. The circle marks the trigger point. When the black dot sits on it, the circle becomes a ring around the dot. The diamond marks the holding current <span class="math inline">\(I_\mathrm{h}\)</span>, the supply current at which the loop sustains itself without trigger. If <span class="math inline">\(A_\mathrm{loop}\)</span> reaches one below <span class="math inline">\(I_\mathrm{lim}\)</span> and <span class="math inline">\(I_\mathrm{h}\)</span> does not exceed <span class="math inline">\(I_\mathrm{lim}\)</span>, the latched state survives the removal of the trigger (true latch-up). If <span class="math inline">\(I_\mathrm{h}\)</span> exceeds <span class="math inline">\(I_\mathrm{lim}\)</span>, it collapses (transient latch-up). If the amplified trigger current reaches <span class="math inline">\(I_\mathrm{lim}\)</span> before <span class="math inline">\(A_\mathrm{loop}\)</span> reaches one, nothing latches, and the supply current falls back with the trigger. The dotted line marks the <span class="math inline">\(100\,\text{mA}\)</span> test current of JESD78. The orange path follows the trigger current from zero to the slider value and, in step 6, back to zero. The black dot is the state of the present step, drawn on the bottom edge when <span class="math inline">\(I_\mathrm{DD}\)</span> is below <span class="math inline">\(1\,\text{µA}\)</span>.</p>
+<p><em>Back</em> and <em>Next</em> walk around the loop. The schematic draws the parts of the present step in orange and those of earlier steps in light orange, and in step 6 it crosses out the trigger source. The arrowheads on the wires give the direction of the conventional current. The loop arrow <span class="math inline">\(A_\mathrm{loop}\)</span> follows the signal around the loop, from the substrate through the NPN to the n-well and through the PNP back to the substrate, so on the NPN collector wire and on the PNP base wire it runs against the current. Steps 2 to 5 print the values at the applied trigger current, and steps 2 and 4 call a junction off below <span class="math inline">\(0.5\,\text{V}\)</span>. Once the trigger current exceeds the trigger point, they print the values at the trigger point, or at the supply limit where the amplified trigger current reaches it first.</p>
 <section id="latch-up-testing" class="level3" data-number="9.2.1">
 <h3 data-number="9.2.1" class="anchored" data-anchor-id="latch-up-testing"><span class="header-section-number">9.2.1</span> Latch-Up Testing</h3>
 <p>Latch-up testing is a standard procedure during IC qualification (JEDEC JESD78): a current-limited (typically 100 mA), 10 ms pulse is applied to all pads, with the voltage compliance constrained to 1.5× the maximum supply voltage above ground and to a defined negative value below ground; additionally, a supply over-voltage test is applied. After each stimulus, the supply current is monitored to detect a latched state.</p>
@@ -6055,17 +6630,17 @@ Figure&nbsp;91: Parasitic thyristor in a CMOS inverter, causing latch-up: the ve
 <ul>
 <li>Physical <strong>separation</strong> of the diffusions/wells forming the parasitic BJTs lowers their current gain (shallow-trench isolation helps to increase the electrical distance without a large spacing penalty).</li>
 <li><strong>Reduce the parasitic resistances</strong> <span class="math inline">\(R_\mathrm{well}\)</span> and <span class="math inline">\(R_\mathrm{sub}\)</span> that develop the triggering base-emitter voltages: place many well and substrate ties, and/or use an <strong>epi-process</strong> with a highly doped substrate.</li>
-<li>Use <strong>guard rings</strong> around critical components (e.g., I/O drivers and any junction that may inject carriers) to collect stray charges before they can reach a parasitic base, as shown in <a href="#fig-guard-rings" class="quarto-xref">Figure&nbsp;92</a>.</li>
+<li>Use <strong>guard rings</strong> around critical components (e.g., I/O drivers and any junction that may inject carriers) to collect stray charges before they can reach a parasitic base, as shown in <a href="#fig-guard-rings" class="quarto-xref">Figure&nbsp;93</a>.</li>
 </ul>
 <div id="cell-fig-guard-rings" class="cell" data-execution_count="87">
 <div class="cell-output cell-output-display">
 <div id="fig-guard-rings" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-guard-rings-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="dcic_files/figure-html/fig-guard-rings-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-88" title="Figure&nbsp;92: Guard rings for latch-up prevention (layout top view): the NMOS is surrounded by a grounded p^+ guard ring, the PMOS by an n^+ guard ring tied to V_\mathrm{DD} inside the n-well. The rings collect injected minority and majority carriers before they can act as base current for the parasitic bipolar transistors."><img src="dcic_files/figure-html/fig-guard-rings-output-1.png" width="758" height="363" class="figure-img"></a>
+<a href="dcic_files/figure-html/fig-guard-rings-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-88" title="Figure&nbsp;93: Guard rings for latch-up prevention (layout top view): the NMOS is surrounded by a grounded p^+ guard ring, the PMOS by an n^+ guard ring tied to V_\mathrm{DD} inside the n-well. The rings collect injected minority and majority carriers before they can act as base current for the parasitic bipolar transistors."><img src="dcic_files/figure-html/fig-guard-rings-output-1.png" width="758" height="363" class="figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-guard-rings-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;92: Guard rings for latch-up prevention (layout top view): the NMOS is surrounded by a grounded <span class="math inline">\(p^+\)</span> guard ring, the PMOS by an <span class="math inline">\(n^+\)</span> guard ring tied to <span class="math inline">\(V_\mathrm{DD}\)</span> inside the n-well. The rings collect injected minority and majority carriers before they can act as base current for the parasitic bipolar transistors.
+Figure&nbsp;93: Guard rings for latch-up prevention (layout top view): the NMOS is surrounded by a grounded <span class="math inline">\(p^+\)</span> guard ring, the PMOS by an <span class="math inline">\(n^+\)</span> guard ring tied to <span class="math inline">\(V_\mathrm{DD}\)</span> inside the n-well. The rings collect injected minority and majority carriers before they can act as base current for the parasitic bipolar transistors.
 </figcaption>
 </figure>
 </div>
@@ -6168,7 +6743,7 @@ Figure&nbsp;92: Guard rings for latch-up prevention (layout top view): the NMOS 
 </ol>
 <section id="the-fishbone-diagram" class="level3" data-number="10.5.1">
 <h3 data-number="10.5.1" class="anchored" data-anchor-id="the-fishbone-diagram"><span class="header-section-number">10.5.1</span> The Fishbone Diagram</h3>
-<p>During the root-cause analysis of a failure, a structured method of investigation helps; the <a href="https://en.wikipedia.org/wiki/Ishikawa_diagram"><strong>fishbone (Ishikawa) diagram</strong></a> shown in <a href="#fig-fishbone" class="quarto-xref">Figure&nbsp;93</a> visualizes the cause-and-effect investigation <span class="citation" data-cites="Ishikawa_QC">(<a href="#ref-Ishikawa_QC" role="doc-biblioref">Ishikawa 1976</a>)</span>. In a tree-like structure, the potential causes leading to an effect are organized, and details (branches) are added as debugging or brainstorming progresses. Causes are usually grouped into categories:</p>
+<p>During the root-cause analysis of a failure, a structured method of investigation helps; the <a href="https://en.wikipedia.org/wiki/Ishikawa_diagram"><strong>fishbone (Ishikawa) diagram</strong></a> shown in <a href="#fig-fishbone" class="quarto-xref">Figure&nbsp;94</a> visualizes the cause-and-effect investigation <span class="citation" data-cites="Ishikawa_QC">(<a href="#ref-Ishikawa_QC" role="doc-biblioref">Ishikawa 1976</a>)</span>. In a tree-like structure, the potential causes leading to an effect are organized, and details (branches) are added as debugging or brainstorming progresses. Causes are usually grouped into categories:</p>
 <ul>
 <li><strong>People</strong>: anyone involved in the process.</li>
 <li><strong>Methods</strong>: policies, procedures, rules, and regulations.</li>
@@ -6182,10 +6757,10 @@ Figure&nbsp;92: Guard rings for latch-up prevention (layout top view): the NMOS 
 <div id="fig-fishbone" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-fishbone-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="dcic_files/figure-html/fig-fishbone-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-89" title="Figure&nbsp;93: Fishbone (Ishikawa) diagram for structured root-cause analysis: the effect (the observed problem) forms the head, the main bones are the cause categories, and detailed causes are added as smaller branches during the investigation."><img src="dcic_files/figure-html/fig-fishbone-output-1.png" width="758" height="394" class="figure-img"></a>
+<a href="dcic_files/figure-html/fig-fishbone-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-89" title="Figure&nbsp;94: Fishbone (Ishikawa) diagram for structured root-cause analysis: the effect (the observed problem) forms the head, the main bones are the cause categories, and detailed causes are added as smaller branches during the investigation."><img src="dcic_files/figure-html/fig-fishbone-output-1.png" width="758" height="394" class="figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fishbone-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;93: Fishbone (Ishikawa) diagram for structured root-cause analysis: the effect (the observed problem) forms the head, the main bones are the cause categories, and detailed causes are added as smaller branches during the investigation.
+Figure&nbsp;94: Fishbone (Ishikawa) diagram for structured root-cause analysis: the effect (the observed problem) forms the head, the main bones are the cause categories, and detailed causes are added as smaller branches during the investigation.
 </figcaption>
 </figure>
 </div>
@@ -6251,7 +6826,7 @@ Note&nbsp;7: MNA Example
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Let us perform the modified nodal analysis for the simple circuit in <a href="#fig-mna-circuit" class="quarto-xref">Figure&nbsp;94</a>. As a first step, the voltage nodes are numbered, and the directions of the branch currents are fixed. The KCL equations are formulated for each node except the reference node (current flowing out counts positive):</p>
+<p>Let us perform the modified nodal analysis for the simple circuit in <a href="#fig-mna-circuit" class="quarto-xref">Figure&nbsp;95</a>. As a first step, the voltage nodes are numbered, and the directions of the branch currents are fixed. The KCL equations are formulated for each node except the reference node (current flowing out counts positive):</p>
 <p>Node <span class="math inline">\(v_1\)</span>: <span class="math inline">\(i_\mathrm{a} + i_\mathrm{b} = 0\)</span>, and node <span class="math inline">\(v_2\)</span>: <span class="math inline">\(-i_\mathrm{b} + i_\mathrm{c} - i_\mathrm{d} = 0\)</span>.</p>
 <p>Next, the currents are expressed through the element equations. For node <span class="math inline">\(v_1\)</span>:</p>
 <p><span class="math display">\[
@@ -6283,10 +6858,10 @@ v_1 \\ v_2 \\ i_\mathrm{a}
 <div id="fig-mna-circuit" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mna-circuit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="dcic_files/figure-html/fig-mna-circuit-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-90" title="Figure&nbsp;94: Example circuit for the modified nodal analysis: a voltage source V_\mathrm{g}, two resistors, and a current source I_\mathrm{g}. The node voltages v_1, v_2 (with node 0 as reference) and the branch currents i_\mathrm{a} to i_\mathrm{d} are annotated."><img src="dcic_files/figure-html/fig-mna-circuit-output-1.svg" class="img-fluid figure-img"></a>
+<a href="dcic_files/figure-html/fig-mna-circuit-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-90" title="Figure&nbsp;95: Example circuit for the modified nodal analysis: a voltage source V_\mathrm{g}, two resistors, and a current source I_\mathrm{g}. The node voltages v_1, v_2 (with node 0 as reference) and the branch currents i_\mathrm{a} to i_\mathrm{d} are annotated."><img src="dcic_files/figure-html/fig-mna-circuit-output-1.svg" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mna-circuit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;94: Example circuit for the modified nodal analysis: a voltage source <span class="math inline">\(V_\mathrm{g}\)</span>, two resistors, and a current source <span class="math inline">\(I_\mathrm{g}\)</span>. The node voltages <span class="math inline">\(v_1\)</span>, <span class="math inline">\(v_2\)</span> (with node 0 as reference) and the branch currents <span class="math inline">\(i_\mathrm{a}\)</span> to <span class="math inline">\(i_\mathrm{d}\)</span> are annotated.
+Figure&nbsp;95: Example circuit for the modified nodal analysis: a voltage source <span class="math inline">\(V_\mathrm{g}\)</span>, two resistors, and a current source <span class="math inline">\(I_\mathrm{g}\)</span>. The node voltages <span class="math inline">\(v_1\)</span>, <span class="math inline">\(v_2\)</span> (with node 0 as reference) and the branch currents <span class="math inline">\(i_\mathrm{a}\)</span> to <span class="math inline">\(i_\mathrm{d}\)</span> are annotated.
 </figcaption>
 </figure>
 </div>
@@ -6294,6 +6869,441 @@ Figure&nbsp;94: Example circuit for the modified nodal analysis: a voltage sourc
 </div>
 </div>
 </div>
+<p><a href="#fig-mna-stamping" class="quarto-xref">Figure&nbsp;96</a> builds <a href="#eq-mna-result" class="quarto-xref">Equation&nbsp;66</a> the way a simulator does, one element stamp per step, and then solves it for element values you choose. Two variants of the circuit, one with a floating node and one with a loop of ideal voltage sources, end with a singular <span class="math inline">\(\mathbf{G}\)</span>.</p>
+<!--| quarto-html-table-processing: none -->
+<style>
+/* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
+   Without a network they fall back to a serif. */
+@font-face { font-family: "Fig TeX Math"; font-style: italic; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff"); }
+@font-face { font-family: "Fig TeX Main"; font-style: normal; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff"); }
+/* Style and script sit outside the figure div, so that slides/_tools/check_numbers.py finds the figure number close to its label */
+/* a tint behind figure and caption sets the interactive figure apart from the text of the book; a translucent grey suits the light and the dark theme */
+#fig-mna-stamping { padding: 0.8em 1em 0.2em; border-radius: 0.4em; background: rgba(128, 128, 128, 0.08); }
+/* a slide shows the figure alone, and has no room to spare */
+.reveal #fig-mna-stamping { padding: 0; background: none; }
+#mna-root { text-align: left; container-type: inline-size; }
+#mna-root .mna-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4em 0.4em; margin-bottom: 0.6em; font-size: 0.9em; }
+#mna-root .mna-bar .btn { padding: 0.1em 0.6em; }
+#mna-root .mna-circ { margin-left: 0.8em; }
+/* Bootstrap fills a focused outline button, which would look pressed: an unpressed one gets a focus ring only */
+#mna-root .mna-bar .btn:not(.active):focus-visible { color: var(--bs-btn-color); background-color: transparent; border-color: var(--bs-btn-border-color); box-shadow: 0 0 0 0.2rem rgba(108, 117, 125, 0.5); }
+#mna-root .mna-bar .btn[aria-disabled=true] { opacity: 0.45; cursor: default; }
+/* Schematic next to the equation, sliders next to the explanation, one column on a phone */
+#mna-root .mna-grid { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "sch" "eq" "text" "ctl"; gap: 0.6em 1.2em; align-items: start; }
+/* One box in the proportions of the example for all three circuits: the wider loop circuit scales into it, so the figure keeps its height */
+#mna-root .mna-sch { grid-area: sch; justify-self: center; width: 100%; max-width: 440px; aspect-ratio: 362 / 210; background: white; }
+#mna-root .mna-eqbox { grid-area: eq; align-self: center; overflow-x: auto; min-width: 0; }
+#mna-root .mna-text { grid-area: text; }
+#mna-root .mna-ctl { grid-area: ctl; }
+#mna-root .mna-sch svg { display: block; width: 100%; height: 100%; }
+#mna-root svg text { font-family: Arial, Helvetica, sans-serif; }
+/* The equation is a white panel in both themes, laid out as one grid so that the rows of the matrix and both vectors line up */
+#mna-root .mna-eq { display: grid; width: max-content; margin: 0 auto; padding: 0.5em 0.8em; background: white; color: black; align-items: center; justify-items: center; }
+#mna-root .mna-c, #mna-root .mna-op { font-family: "Fig TeX Main", serif; font-size: 1.1em; }
+/* The final entry sits invisibly under the present one, so the columns keep their width from step to step */
+#mna-root .mna-c { display: grid; padding: 0.2em 0.45em; border-radius: 0.25em; }
+#mna-root .mna-c > span { grid-area: 1 / 1; justify-self: center; align-self: center; white-space: nowrap; line-height: 0; }
+/* With line-height 0, a glyph of the TeX fonts stands on top of its line box: the padding gives an entry without a fraction its height */
+#mna-root .mna-c > .mna-pl, #mna-root .mna-op { padding-top: 0.68em; line-height: 0; }
+#mna-root .mna-ghost { visibility: hidden; }
+#mna-root .mna-hit { background: #fde3c4; }
+#mna-root .mna-add { color: #8f4300; }
+#mna-root .mna-zero { color: #666; }
+#mna-root .mna-bin { margin: 0 0.2em; }
+/* A stacked fraction: the TeX fonts declare almost no ascent and descent, so with line-height 0 the baseline sits at the top of the
+   content box, and the padding gives the glyphs their room above and below the bar */
+#mna-root .mna-fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; font-size: 0.85em; line-height: 0; }
+#mna-root .mna-fr > span:first-child { padding: 0.7em 0.15em 0.14em; border-bottom: 0.07em solid currentColor; }
+#mna-root .mna-fr > span:last-child { padding: 0.83em 0.1em 0.28em; }
+#mna-root .mna-br { align-self: stretch; width: 0.3em; border: 0.1em solid black; }
+#mna-root .mna-bl { border-right: none; margin-left: 0.2em; }
+#mna-root .mna-brr { border-left: none; margin-right: 0.2em; }
+#mna-root .mna-rl { justify-self: end; font-size: 0.8em; color: #555; padding-right: 0.5em; white-space: nowrap; }
+#mna-root .mna-text { font-size: 0.9em; min-height: 7.6em; }
+#mna-root .mna-text p { margin: 0 0 0.35em; }
+#mna-root .mna-ok { color: #4a7a2c; }
+#mna-root .mna-bad { color: #b04a46; }
+body.quarto-dark #mna-root .mna-ok { color: #93c572; }
+body.quarto-dark #mna-root .mna-bad { color: #f08a80; }
+body.quarto-dark #mna-root .mna-bar .btn:not(.active) { color: #adb5bd; border-color: #adb5bd; }
+#mna-root .mna-head { margin: 0.2em 0 0.3em; font-size: 0.9em; }
+#mna-root .mna-controls { display: grid; grid-template-columns: max-content minmax(6em, 1fr) 5em; gap: 0.25em 0.8em; align-items: center; font-size: 0.9em; }
+#mna-root .mna-controls label { margin: 0; }
+#mna-root .mna-controls input[type=number] { padding: 0.1em 0.3em; font: inherit; width: 100%; box-sizing: border-box; }
+#mna-root .mna-off { opacity: 0.45; }
+#mna-root .mna-nw { white-space: nowrap; }
+/* Bootstrap's visually-hidden is missing in the reveal.js deck */
+#mna-root .mna-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+/* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, with an upright subscript */
+/* line-height 0: the TeX woff files declare almost no ascent and descent, so with 1 a symbol or its subscript would push its line apart */
+#mna-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 0; }
+#mna-root i + sub, #mna-root .mna-tm { font-family: "Fig TeX Main", serif; font-weight: normal; line-height: 0; }
+#mna-root .mna-tm { font-size: 1.1em; }
+/* inside the equation panel the cell already sets the TeX size */
+#mna-root .mna-c i, #mna-root .mna-c .mna-tm { font-size: 1em; }
+@container (min-width: 720px) {
+  #mna-root .mna-grid { grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); grid-template-areas: "sch eq" "ctl text"; }
+  /* room for the longest explanation, the solve step of the example with negative currents, so that the figure keeps its height */
+  #mna-root .mna-text { min-height: 12.4em; }
+  /* the equation shrinks with its column, so that the four-row system of the loop case fits without a scroll bar */
+  #mna-root .mna-eq { font-size: min(1em, 1.85cqi); }
+}
+@container (max-width: 480px) {
+  #mna-root .mna-circ { margin-left: 0; }
+  #mna-root .mna-controls { grid-template-columns: max-content minmax(3.5em, 1fr) 4.5em; column-gap: 0.5em; }
+  #mna-root .mna-eq { font-size: min(0.85em, 5cqi); padding: 0.5em 0.3em; }
+  #mna-root .mna-c { padding: 0.2em 0.3em; }
+  /* the explanation names the rows, so a phone drops the row labels and keeps the equation readable */
+  #mna-root .mna-rl { display: none; }
+}
+.reveal #mna-root { font-size: 20px; }
+.reveal #mna-root i { font-style: italic; }
+.reveal #mna-root input, .reveal #mna-root button { font-size: 16px; }
+.reveal #mna-root .mna-text { min-height: 7.2em; }
+/* a fixed height scales both schematics (the loop one is wider) about alike, and the equation gets the room the slide has */
+.reveal #mna-root .mna-sch { max-width: none; aspect-ratio: auto; height: 250px; }
+.reveal #mna-root .mna-eq { font-size: 1.05em; }
+/* the deck has no Bootstrap: outline buttons, the pressed circuit filled */
+.reveal #mna-root .mna-bar .btn { border: 1px solid #6c757d; border-radius: 0.25em; background: white; color: #343a40; cursor: pointer; }
+.reveal #mna-root .mna-bar .btn.active { background: #5f5f5f; border-color: #5f5f5f; color: white; }
+</style>
+<div id="fig-mna-stamping" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mna-stamping-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<!--| quarto-html-table-processing: none -->
+<div id="mna-root">
+<div class="mna-bar"></div>
+<div class="mna-grid">
+<div class="mna-sch"></div>
+<div class="mna-eqbox"><div class="mna-eq" role="img"></div></div>
+<div class="mna-text"></div>
+<div class="mna-ctl"><p class="mna-head"></p><div class="mna-controls"></div></div>
+</div>
+<p class="mna-live" aria-live="polite"></p>
+<noscript>This figure needs JavaScript.</noscript>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mna-stamping-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;96: Interactive assembly of <a href="#eq-mna-result" class="quarto-xref">Equation&nbsp;66</a> for the circuit of <a href="#fig-mna-circuit" class="quarto-xref">Figure&nbsp;95</a>, one element stamp per step, its solution for illustrative element values, and two variants of the circuit with a singular matrix.
+</figcaption>
+</figure>
+</div>
+<!--| quarto-html-table-processing: none -->
+<script>
+(() => {
+  const root = document.getElementById("mna-root");
+  const TH = "\u202f", MINUS = "\u2212";   // a narrow no-break space before units, a real minus sign
+  // Symbols in HTML: italic with an upright subscript, upright math, a stacked fraction 1/x for the matrix, a slashed one for text
+  const hi = (s, sub) => `<i>${s}</i>` + (sub ? `<sub>${sub}</sub>` : "");
+  const ht = s => `<span class="mna-tm">${s}</span>`;
+  const fr = (s, sub) => `<span class="mna-fr"><span>1</span><span>${hi(s, sub)}</span></span>`;
+  const sl = (s, sub) => `${ht("1/")}${hi(s, sub)}`;
+  const V1 = hi("v", "1"), V2 = hi("v", "2"), IA = hi("i", "a"), IB = hi("i", "b"), IC = hi("i", "c"), ID = hi("i", "d"), IE = hi("i", "e");
+  const VG = hi("V", "g"), VH = hi("V", "h"), IG = hi("I", "g"), R1 = hi("R", "1"), R2 = hi("R", "2"), C1 = hi("C", "1"), C2 = hi("C", "2");
+
+  // The elements of fig-mna-circuit with node 0 as the reference. g: conductance between a and b, c: capacitor (open at dc),
+  // i: current source driving its current from node a into node b, v: voltage source with + at a, - at b, and its branch
+  // current (unknown k) flowing into the + terminal, as i_a in the figure.
+  const EL = {
+    R1: {t: "g", s: "R", sub: "1", a: 1, b: 2}, R2: {t: "g", s: "R", sub: "2", a: 2, b: 0},
+    C1: {t: "c", s: "C", sub: "1", a: 1, b: 2}, C2: {t: "c", s: "C", sub: "2", a: 2, b: 0},
+    Ig: {t: "i", s: "I", sub: "g", a: 0, b: 2},
+    Vg: {t: "v", s: "V", sub: "g", a: 1, b: 0, k: 3}, Vh: {t: "v", s: "V", sub: "h", a: 1, b: 0, k: 4}
+  };
+  // The stepper takes the elements in the order the callout uses them: R1 and R2, then I_g, then V_g with its extra row
+  const MODES = {
+    ex: {els: ["R1", "R2", "Ig", "Vg"], x: [V1, V2, IA], rows: [`node ${V1}`, `node ${V2}`, `source ${VG}`]},
+    cap: {els: ["C1", "C2", "Ig", "Vg"], x: [V1, V2, IA], rows: [`node ${V1}`, `node ${V2}`, `source ${VG}`]},
+    loop: {els: ["R1", "R2", "Ig", "Vg", "Vh"], x: [V1, V2, IA, IE], rows: [`node ${V1}`, `node ${V2}`, `source ${VG}`, `source ${VH}`]}
+  };
+  // The stamp of one element: entries {r, c, sg, term} of the matrix (c a column) or of the source vector (c = "w").
+  // Rows and columns of node 0 do not exist, so their entries drop out.
+  function stamp(key) {
+    const e = EL[key], out = [];
+    if (e.t === "g") for (const [r, c, sg] of [[e.a, e.a, 1], [e.b, e.b, 1], [e.a, e.b, -1], [e.b, e.a, -1]]) { if (r && c) out.push({r, c, sg, term: key}); }
+    else if (e.t === "i") { if (e.b) out.push({r: e.b, c: "w", sg: 1, term: key}); if (e.a) out.push({r: e.a, c: "w", sg: -1, term: key}); }
+    else if (e.t === "v") {
+      for (const [n, sg] of [[e.a, 1], [e.b, -1]]) if (n) out.push({r: n, c: e.k, sg, term: "1"}, {r: e.k, c: n, sg, term: "1"});
+      out.push({r: e.k, c: "w", sg: 1, term: key});
+    }
+    return out;
+  }
+  // The symbolic system after the first s elements, each term with the step that added it
+  function assemble(mode, s) {
+    const cells = {};
+    MODES[mode].els.slice(0, s).forEach((key, j) => { for (const q of stamp(key)) (cells[q.r + "," + q.c] ||= []).push({...q, step: j + 1}); });
+    return cells;
+  }
+
+  // Values for the solve step (illustrative): kΩ, mS, mA and V fit together without factors
+  const controls = [
+    {k: "Vg", label: `${VG} (V)`, name: "Source voltage V g in volt", lo: -5, hi: 5, step: 0.1, v: 2},
+    {k: "R1", label: `${R1} (kΩ)`, name: "Resistor R 1 in kiloohm", lo: 0.1, hi: 10, step: 0.1, v: 1},
+    {k: "R2", label: `${R2} (kΩ)`, name: "Resistor R 2 in kiloohm", lo: 0.1, hi: 10, step: 0.1, v: 1},
+    {k: "Ig", label: `${IG} (mA)`, name: "Source current I g in milliampere", lo: -5, hi: 5, step: 0.1, v: 1}
+  ];
+  const st = {mode: "ex", step: 0, Vg: 2, R1: 1, R2: 1, Ig: 1};
+  // one rounding for slider values, typed values and the number boxes, and one for every printed result
+  const snap = (c, v) => Number((Math.round(Math.min(Math.max(v, c.lo), c.hi) / c.step) * c.step).toFixed(1));
+  const fx = (v, d) => (Math.abs(v) < 0.5 * 10 ** -d ? 0 : v).toFixed(d).replace("-", MINUS);
+  // Results to 1e-3, half to even, after the float noise below 1e-7 is stripped, so that the printed terms of a KCL line
+  // always add up to the printed sum (I_g is a whole number of 0.1 mA).
+  const r3 = v => { const n = Math.round(v * 1e7), q = Math.floor(n / 1e4), r = n - q * 1e4; return (r > 5000 || (r === 5000 && q % 2 !== 0) ? q + 1 : q) / 1e3; };
+  const f3 = v => fx(r3(v), 3), nw = h => `<span class="mna-nw">${h}</span>`;
+
+  // The numeric system with the same stamps, solved by Gaussian elimination with partial pivoting (a simulator uses sparse LU).
+  // V_h has no value: the loop case is singular for any V_h, so it is never needed.
+  function solve(mode) {
+    const els = MODES[mode].els, n = MODES[mode].x.length;
+    const G = Array.from({length: n}, () => Array(n).fill(0)), w = Array(n).fill(0);
+    const val = t => t === "1" ? 1 : t === "R1" ? 1 / st.R1 : t === "R2" ? 1 / st.R2 : t === "Ig" ? st.Ig : t === "Vg" ? st.Vg : NaN;
+    for (const key of els) for (const q of stamp(key)) { if (q.c === "w") w[q.r - 1] += q.sg * val(q.term); else G[q.r - 1][q.c - 1] += q.sg * val(q.term); }
+    const A = G.map((row, i) => [...row, w[i]]), tol = 1e-12 * Math.max(...G.flat().map(Math.abs));
+    let det = 1;
+    for (let j = 0; j < n; j++) {
+      let p = j;
+      for (let i = j + 1; i < n; i++) if (Math.abs(A[i][j]) > Math.abs(A[p][j])) p = i;
+      if (!(Math.abs(A[p][j]) > tol)) return {det: 0};
+      if (p !== j) { [A[p], A[j]] = [A[j], A[p]]; det = -det; }
+      det *= A[j][j];
+      for (let i = j + 1; i < n; i++) { const f = A[i][j] / A[j][j]; for (let c = j; c <= n; c++) A[i][c] -= f * A[j][c]; }
+    }
+    const x = Array(n).fill(0);
+    for (let i = n - 1; i >= 0; i--) { let s = A[i][n]; for (let c = i + 1; c < n; c++) s -= A[i][c] * x[c]; x[i] = s / A[i][i]; }
+    return {det, x};
+  }
+
+  // Schematic of fig-mna-circuit
+  const ORANGE = "#b35900", GRAYL = "#9a9a9a", GRAYT = "#6e6e6e", BLUE = "#1f45b8";
+  const TI = `font-family="'Fig TeX Math', serif" font-style="italic"`, TM = `font-family="'Fig TeX Main', serif"`;
+  // Symbols in the TeX fonts of the book's equations (the @font-face rules above), 1.17 times the Arial text around them, which
+  // matches the x-heights. mi: an italic symbol, sym: a symbol with an upright subscript, back on the baseline afterwards.
+  const mi = s => `<tspan ${TI} font-size="117%">${s}</tspan>`;
+  const sym = (s, sub) => `${mi(s)}<tspan ${TM} dy="3" font-size="85%">${sub}</tspan><tspan dy="-3">\u200b</tspan>`;
+  const pl = (pts, col, w) => `<polyline points="${pts.map(p => p.join(",")).join(" ")}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const tx = (x, y, s, anchor, col) => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="16" fill="${col}">${s}</text>`;
+  const dot = (x, y) => `<circle cx="${x}" cy="${y}" r="3.2" fill="black"/>`;
+  // A branch-current arrow from (x0, y0) to (x1, y1), horizontal or vertical
+  const arrow = (x0, y0, x1, y1, col) => {
+    const dx = Math.sign(x1 - x0), dy = Math.sign(y1 - y0);
+    return pl([[x0, y0], [x1 - 6 * dx, y1 - 6 * dy]], col, 1.4) +
+      `<polygon points="${x1},${y1} ${x1 - 8 * dx - 4 * dy},${y1 - 8 * dy - 4 * dx} ${x1 - 8 * dx + 4 * dy},${y1 - 8 * dy + 4 * dx}" fill="${col}"/>`;
+  };
+  // Two-terminal symbols from (x, ya) down to (x, yb) or from (xa, y) to (xb, y), with leads, in a color and a line width.
+  // The sources have their + terminal and their arrow at the top.
+  const zig = (a, b) => { const m = (a + b) / 2, p = [[a, 0], [m - 20, 0]]; for (let i = 0; i < 6; i++) p.push([+(m - 20 + 10 / 3 * (2 * i + 1)).toFixed(1), i % 2 ? 6 : -6]); return [...p, [m + 20, 0], [b, 0]]; };
+  const resH = (xa, xb, y, col, w) => pl(zig(xa, xb).map(([u, v]) => [u, y + v]), col, w);
+  const resV = (x, ya, yb, col, w) => pl(zig(ya, yb).map(([u, v]) => [x + v, u]), col, w);
+  const capH = (xa, xb, y, col, w) => { const m = (xa + xb) / 2; return pl([[xa, y], [m - 4, y]], col, w) + pl([[m + 4, y], [xb, y]], col, w) + pl([[m - 4, y - 10], [m - 4, y + 10]], col, w + 0.6) + pl([[m + 4, y - 10], [m + 4, y + 10]], col, w + 0.6); };
+  const capV = (x, ya, yb, col, w) => { const m = (ya + yb) / 2; return pl([[x, ya], [x, m - 4]], col, w) + pl([[x, m + 4], [x, yb]], col, w) + pl([[x - 10, m - 4], [x + 10, m - 4]], col, w + 0.6) + pl([[x - 10, m + 4], [x + 10, m + 4]], col, w + 0.6); };
+  const circ = (x, m, col, w) => `<circle cx="${x}" cy="${m}" r="17" fill="white" stroke="${col}" stroke-width="${w}"/>`;
+  const srcV = (x, ya, yb, col, w) => { const m = (ya + yb) / 2; return pl([[x, ya], [x, m - 17]], col, w) + pl([[x, m + 17], [x, yb]], col, w) + circ(x, m, col, w) +
+    pl([[x - 4.5, m - 7], [x + 4.5, m - 7]], col, 1.6) + pl([[x, m - 11.5], [x, m - 2.5]], col, 1.6) + pl([[x - 4.5, m + 8], [x + 4.5, m + 8]], col, 1.6); };
+  const srcI = (x, ya, yb, col, w) => { const m = (ya + yb) / 2; return pl([[x, ya], [x, m - 17]], col, w) + pl([[x, m + 17], [x, yb]], col, w) + circ(x, m, col, w) +
+    pl([[x, m + 10], [x, m - 4]], col, 1.6) + `<polygon points="${x},${m - 11} ${x - 4},${m - 3} ${x + 4},${m - 3}" fill="${col}"/>`; };
+  // Layout of fig-mna-circuit: top wire at YT, bottom wire at YB, V_h of the loop case left of V_g
+  const YT = 44, YB = 184, YM = 114;
+  const GEO = {
+    Vg: {draw: c => srcV(50, YT, YB, c.col, c.w), lab: [26, YM + 5, "end"], arr: [66, 66, 66, 96], al: [72, 86, "start"], i: "a"},
+    R1: {draw: c => resH(120, 180, YT, c.col, c.w), lab: [150, YT - 18, "middle"], arr: [134, 60, 166, 60], al: [150, 78, "middle"], i: "b"},
+    C1: {draw: c => capH(120, 180, YT, c.col, c.w), lab: [150, YT - 18, "middle"], arr: [134, 60, 166, 60], al: [150, 78, "middle"], i: "b"},
+    R2: {draw: c => resV(210, YT, YB, c.col, c.w), lab: [196, YM + 5, "end"], arr: [234, 90, 234, 120], al: [240, 110, "start"], i: "c"},
+    C2: {draw: c => capV(210, YT, YB, c.col, c.w), lab: [194, YM + 5, "end"], arr: [234, 90, 234, 120], al: [240, 110, "start"], i: "c"},
+    Ig: {draw: c => srcI(310, YT, YB, c.col, c.w), lab: [286, YM + 5, "end"], arr: [336, 130, 336, 100], al: [342, 120, "start"], i: "d"},
+    Vh: {draw: c => srcV(-22, YT, YB, c.col, c.w), lab: [-44, YM + 5, "end"], arr: [-6, 66, -6, 96], al: [0, 86, "start"], i: "e"}
+  };
+  const DESC_SCH = "The circuit of the modified nodal analysis example: a voltage source V g with its plus terminal at node v 1, the resistor R 1 " +
+    "from v 1 to v 2, the resistor R 2 from v 2 to node 0, and a current source I g driving its current from node 0 into v 2, with the branch " +
+    "currents i a to i d. The capacitor case replaces R 1 and R 2 by capacitors C 1 and C 2, the loop case adds a voltage source V h in parallel " +
+    "with V g. The element of the present step is orange, the elements already stamped are black, and the others gray.";
+
+  function drawSchematic() {
+    const els = MODES[st.mode].els, loop = st.mode === "loop", x0 = loop ? -70 : 0, W = loop ? 432 : 362;
+    let s = "";
+    // wires and junctions first, the elements on top
+    s += pl([[50, YT], [120, YT]], "black", 1.6) + pl([[180, YT], [310, YT]], "black", 1.6) + pl([[loop ? -22 : 50, YB], [310, YB]], "black", 1.6);
+    if (loop) s += pl([[-22, YT], [50, YT]], "black", 1.6) + dot(50, YT) + dot(50, YB);
+    s += dot(90, YT) + dot(210, YT) + dot(210, YB) + dot(90, YB);
+    els.forEach((key, j) => {
+      const g = GEO[key], e = EL[key], now = j + 1 === st.step, done = j + 1 < st.step;
+      const c = now ? {col: ORANGE, w: 2.6} : done ? {col: "black", w: 1.6} : {col: GRAYL, w: 1.6};
+      const tcol = now ? ORANGE : done ? "black" : GRAYT;
+      s += g.draw(c) + tx(g.lab[0], g.lab[1], sym(e.s, e.sub), g.lab[2], tcol);
+      s += arrow(...g.arr, c.col === GRAYL ? GRAYL : c.col) + tx(g.al[0], g.al[1], sym("i", g.i), g.al[2], tcol);
+    });
+    s += tx(90, YT - 12, sym("v", "1"), "middle", BLUE) + tx(210, YT - 12, sym("v", "2"), "middle", BLUE) + tx(90, YB + 20, "0", "middle", BLUE);
+    const k = st.step >= 1 && st.step <= els.length ? els[st.step - 1] : null;
+    const names = els.map(e => EL[e].s + " " + EL[e].sub).join(", ");
+    const aria = `Circuit with ${names}. ` + (k ? `The element of this step, ${EL[k].s} ${EL[k].sub}, is highlighted.` : st.step ? "All elements are stamped." : "No element is stamped yet.");
+    return `<svg viewBox="${x0} 0 ${W} 210" role="img" aria-label="${aria}"><desc>${DESC_SCH}</desc>` +
+      `<rect x="${x0}" y="0" width="${W}" height="210" fill="white"/>${s}</svg>`;
+  }
+
+  // The matrix equation
+  const termH = q => q.term === "1" ? "1" : EL[q.term].t === "g" ? fr(EL[q.term].s, EL[q.term].sub) : hi(EL[q.term].s, EL[q.term].sub);
+  // An entry as the book writes it: 0, or the terms with a leading minus and binary + and - between them. now: the step whose terms are new.
+  function entry(list, now) {
+    if (!list || !list.length) return `<span class="mna-zero">0</span>`;
+    return list.map((q, j) => {
+      const op = j === 0 ? (q.sg < 0 ? MINUS : "") : `<span class="mna-bin">${q.sg < 0 ? MINUS : "+"}</span>`;
+      return `<span${q.step === now ? ` class="mna-add"` : ""}>${op}${termH(q)}</span>`;
+    }).join("");
+  }
+  const termA = q => q.term === "1" ? "1" : EL[q.term].t === "g" ? `1/${EL[q.term].s}${EL[q.term].sub}` : EL[q.term].s + EL[q.term].sub;
+  const entryA = list => !list || !list.length ? "0" : list.map((q, j) => (j === 0 ? (q.sg < 0 ? "minus " : "") : (q.sg < 0 ? " minus " : " plus ")) + termA(q)).join("");
+
+  function drawEquation() {
+    const m = MODES[st.mode], n = m.x.length, now = st.step, cells = assemble(st.mode, now), fin = assemble(st.mode, m.els.length);
+    const at = (r, c, html, cls) => `<div class="${cls}" style="grid-row: ${r}; grid-column: ${c};">${html}</div>`;
+    const isFr = list => !!list && list.some(q => q.term !== "1" && EL[q.term].t === "g");
+    const part = (list, newStep, ghost) => `<span class="${ghost ? "mna-ghost" : ""}${isFr(list) ? "" : " mna-pl"}"${ghost ? ` aria-hidden="true"` : ""}>${entry(list, newStep)}</span>`;
+    const cell = (r, c, key) => {
+      const list = cells[r + "," + key], hit = list && list.some(q => q.step === now);
+      return at(r, c, part(fin[r + "," + key], -1, true) + part(list, now, false), "mna-c" + (hit ? " mna-hit" : ""));
+    };
+    const span = `1 / span ${n}`, br = (c, cls) => `<div class="mna-br ${cls}" style="grid-row: ${span}; grid-column: ${c};"></div>`;
+    let h = br(2, "mna-bl") + br(3 + n, "mna-brr") + br(4 + n, "mna-bl") + br(6 + n, "mna-brr") + br(8 + n, "mna-bl") + br(10 + n, "mna-brr");
+    h += `<div class="mna-op" style="grid-row: ${span}; grid-column: ${7 + n};">${MINUS}</div><div class="mna-op" style="grid-row: ${span}; grid-column: ${11 + n}; margin-left: 0.3em;">= 0</div>`;
+    for (let r = 1; r <= n; r++) {
+      h += at(r, 1, m.rows[r - 1], "mna-rl");
+      for (let c = 1; c <= n; c++) h += cell(r, 2 + c, c);
+      h += at(r, 5 + n, `<span class="mna-pl">${m.x[r - 1]}</span>`, "mna-c") + cell(r, 9 + n, "w");
+    }
+    const eq = root.querySelector(".mna-eq");
+    eq.style.gridTemplateRows = `repeat(${n}, minmax(2.6em, 1fr))`;
+    eq.innerHTML = h;
+    const rowsA = Array.from({length: n}, (_, i) => `Row ${i + 1}: ` + Array.from({length: n}, (_, c) => entryA(cells[(i + 1) + "," + (c + 1)])).join(", ") + `, source ${entryA(cells[(i + 1) + ",w"])}.`);
+    eq.setAttribute("aria-label", `Matrix equation, matrix times unknowns minus sources equals zero. ${rowsA.join(" ")}`);
+  }
+
+  // The explanation of each step and the solve step
+  const lastStep = () => MODES[st.mode].els.length + 1;
+  const pos = list => list.map(([r, c]) => `(${r},${TH}${c})`).join(" and ");
+  function stepHtml() {
+    const m = MODES[st.mode], s = st.step, N = lastStep(), head = `<b>Step ${s} of ${N}.</b> `;
+    if (s === 0) {
+      const n = m.x.length, src = st.mode === "loop" ? `the voltage sources ${VG} and ${VH}` : `the voltage source ${VG}`;
+      return `<p><b>Start.</b> Nodes ${V1} and ${V2} (node 0 is the reference) and ${src} give ${n === 3 ? "three" : "four"} unknowns, ` +
+        `${m.x.slice(0, -1).join(", ")}, and ${m.x[n - 1]}. The simulator sets up a ${n}${TH}×${TH}${n} matrix and a source vector of zeros. Rows 1 and 2 will hold the KCL ` +
+        `of the two nodes, the other rows the equations of the sources. Entries are named (row,${TH}column).</p>`;
+    }
+    if (s === N) return solveHtml();
+    const key = m.els[s - 1];
+    if (key === "R1") return `<p>${head}Conductance stamp of ${R1}, which connects ${V1} and ${V2}: +${sl("R", "1")} at ${pos([[1, 1], [2, 2]])}, ` +
+      `${MINUS}${sl("R", "1")} at ${pos([[1, 2], [2, 1]])}. This is the current ${IB} = (${V1} ${MINUS} ${V2})/${R1}, which leaves node ${V1} (row 1) and enters node ${V2} (row 2).</p>`;
+    if (key === "R2") return `<p>${head}Conductance stamp of ${R2}, which connects ${V2} and node 0. Node 0 has no row and no column, so of the four ` +
+      `entries only +${sl("R", "2")} at ${pos([[2, 2]])} is left: the current ${IC} = ${V2}/${R2} leaving node ${V2}.</p>`;
+    if (key === "C1") return `<p>${head}${C1} connects ${V1} and ${V2}. In the dc analysis, a capacitor is an open circuit, so ${C1} adds no entry.</p>`;
+    if (key === "C2") return `<p>${head}${C2} connects ${V2} and node 0 and is open at dc as well. Only the current source is left at node ${V2}, ` +
+      `and it forces a current, not a voltage: node ${V2} has no dc path to node 0.</p>`;
+    if (key === "Ig") return `<p>${head}Current-source stamp: ${IG} drives a known current from node 0 into node ${V2}, so +${IG} goes to row 2 ` +
+      `of the source vector. The equation subtracts it, which gives the term ${MINUS}${IG} = ${MINUS}${ID} of the KCL at node ${V2}.</p>`;
+    if (key === "Vg") return `<p>${head}Voltage-source stamp: the current ${IA} of ${VG} is the unknown of column 3, its equation fills row 3. ` +
+      `The 1 at ${pos([[1, 3]])} adds ${IA} to the KCL at node ${V1}, the 1 at ${pos([[3, 1]])} with +${VG} in the source vector gives the ` +
+      `compensating equation ${V1} ${MINUS} ${VG} = 0. The minus terminal sits on node 0, so its ${MINUS}1 entries drop out.` +
+      (st.mode === "ex" ? " The matrix equation of the example is complete." : st.mode === "cap" ? ` Row 2 and column 2 stay zero: nothing ties ${V2} to the other nodes.` : "") + `</p>`;
+    return `<p>${head}Voltage-source stamp of ${VH}, in parallel with ${VG}: its current ${IE} is the unknown of column 4, its equation ` +
+      `${V1} ${MINUS} ${VH} = 0 fills row 4. Rows 3 and 4 of the matrix are now equal.</p>`;
+  }
+  // The currents of a KCL line under the operators of its symbolic line, a negative value in parentheses
+  const vals = (ops, v) => v.map((x, j) => { const f = f3(x), t = f.startsWith(MINUS) ? `(${f})` : f; return (j ? ` ${ops[j]} ` : ops[0]) + t; }).join("");
+  function solveHtml() {
+    const N = lastStep(), r = solve(st.mode), head = `<b>Step ${N} of ${N}, solve.</b> `;
+    if (st.mode === "cap") return `<p>${head}Determinant 0: the matrix has no inverse. Row 2 reads 0 = ${IG} = ${fx(st.Ig, 1)}${TH}mA, ` +
+      (st.Ig !== 0 ? `<span class="mna-bad">so the KCL at node ${V2} cannot hold, and no solution exists.</span>` : `<span class="mna-bad">so any ${V2} fits it, and the solution is not unique.</span>`) + `</p>`;
+    if (st.mode === "loop") return `<p>${head}Determinant 0: the matrix has no inverse. Rows 3 and 4 demand ${nw(`${V1} = ${VG}`)} and ${nw(`${V1} = ${VH}`)}. ` +
+      `<span class="mna-bad">For ${nw(`${VG} ≠ ${VH}`)}, no solution exists. For ${nw(`${VG} = ${VH}`)}, the two sources share the current in any ratio, and the solution is not unique.</span></p>`;
+    const [v1, v2, ia] = r.x, ib = (v1 - v2) / st.R1, ic = v2 / st.R2, id = st.Ig, k1 = ia + ib, k2 = -ib + ic - id;
+    const ok = v => `<span class="mna-ok">${nw(`${f3(v)}${TH}mA ✓`)}</span>`;
+    return `<p>${head}Determinant ${MINUS}(${sl("R", "1")} + ${sl("R", "2")}) = ${nw(`${f3(r.det)}${TH}mS`)}, so the matrix has an inverse: ` +
+      `${nw(`${V1} = ${f3(v1)}${TH}V`)}, ${nw(`${V2} = ${f3(v2)}${TH}V`)}, ${nw(`${IA} = ${f3(ia)}${TH}mA`)}.</p>` +
+      `<p>KCL at ${V1}: ${IA} + ${IB} = ${vals(["", "+"], [ia, ib])} = ${ok(k1)}</p>` +
+      `<p>KCL at ${V2}: ${MINUS}${IB} + ${IC} ${MINUS} ${ID} = ${vals([MINUS, "+", MINUS], [ib, ic, id])} = ${ok(k2)}</p>` +
+      `<p>with ${IB} = (${V1} ${MINUS} ${V2})/${R1}, ${IC} = ${V2}/${R2}, ${ID} = ${IG}.</p>`;
+  }
+  function announce() {
+    const m = MODES[st.mode], s = st.step, N = lastStep();
+    if (s === 0) return `Start: empty ${m.x.length} by ${m.x.length} matrix.`;
+    if (s < N) { const k = m.els[s - 1], e = EL[k], list = stamp(k);
+      return `Step ${s} of ${N}: ${e.s} ${e.sub} adds ` + (list.length ? list.map(q => `${q.sg < 0 ? "minus " : ""}${termA(q)} at ${q.c === "w" ? `row ${q.r} of the source vector` : `row ${q.r}, column ${q.c}`}`).join(", ") : "no entry") + "."; }
+    const r = solve(st.mode);
+    if (!r.x) return `Step ${N} of ${N}: determinant 0, ` + (st.mode === "loop" ? "no solution for V g not equal to V h, not unique for V g equal to V h." :
+      st.Ig !== 0 ? "no solution exists." : "the solution is not unique.");
+    return `Step ${N} of ${N}: v1 = ${f3(r.x[0])} V, v2 = ${f3(r.x[1])} V, ia = ${f3(r.x[2])} mA. KCL holds at both nodes.`;
+  }
+
+  // Buttons and sliders
+  const bar = root.querySelector(".mna-bar"), box = root.querySelector(".mna-controls");
+  const btn = (cls, label, extra) => `<button type="button" class="btn btn-sm btn-outline-secondary ${cls}"${extra || ""}>${label}</button>`;
+  bar.innerHTML = btn("mna-reset", "Reset") + btn("mna-back", "Back") + btn("mna-next", "Next") +
+    `<span class="mna-circ" role="group" aria-label="Circuit">` +
+    btn("active", "Example", ` data-mode="ex" aria-pressed="true"`) + " " +
+    btn("", `${R1}, ${R2} ${ht("→")} ${C1}, ${C2}`, ` data-mode="cap" aria-pressed="false" aria-label="Capacitors C 1, C 2 instead of R 1, R 2, at dc"`) + " " +
+    btn("", `${VH} ${ht("∥")} ${VG}`, ` data-mode="loop" aria-pressed="false" aria-label="Second voltage source V h in parallel with V g"`) + `</span>`;
+  root.querySelector(".mna-head").innerHTML = "Values for the solve step (illustrative):";
+  box.innerHTML = controls.map(c => {
+    const attr = `data-k="${c.k}" min="${c.lo}" max="${c.hi}" step="${c.step}" value="${c.v.toFixed(1)}" aria-label="${c.name}"`;
+    return `<label for="mna-${c.k}" data-k="${c.k}">${c.label}</label><input type="range" class="form-range" id="mna-${c.k}" ${attr}>` +
+      `<input type="number" class="form-control form-control-sm" ${attr}>`;
+  }).join("");
+
+  function draw() {
+    const N = lastStep();
+    root.querySelector(".mna-sch").innerHTML = drawSchematic();
+    drawEquation();
+    root.querySelector(".mna-text").innerHTML = stepHtml();
+    root.querySelector(".mna-back").setAttribute("aria-disabled", String(st.step === 0));
+    root.querySelector(".mna-reset").setAttribute("aria-disabled", String(st.step === 0));
+    root.querySelector(".mna-next").setAttribute("aria-disabled", String(st.step === N));
+    // Sliders that change nothing are dimmed and disabled: all in the loop case (singular for any value), all but I_g at dc
+    const off = st.mode === "loop" ? ["Vg", "R1", "R2", "Ig"] : st.mode === "cap" ? ["Vg", "R1", "R2"] : [];
+    for (const el of box.querySelectorAll("[data-k]")) {
+      el.classList.toggle("mna-off", off.includes(el.dataset.k));
+      if (el.tagName === "INPUT") el.disabled = off.includes(el.dataset.k);
+    }
+    root.querySelector(".mna-live").textContent = announce();
+  }
+  bar.addEventListener("click", ev => {
+    const b = ev.target.closest("button");
+    if (!b || b.getAttribute("aria-disabled") === "true") return;
+    const N = lastStep();
+    if (b.dataset.mode) {
+      const wasLast = st.step === N;
+      st.mode = b.dataset.mode;
+      st.step = wasLast ? lastStep() : Math.min(st.step, lastStep() - 1);
+      for (const o of bar.querySelectorAll("[data-mode]")) { const on = o === b; o.classList.toggle("active", on); o.setAttribute("aria-pressed", String(on)); }
+    } else if (b.classList.contains("mna-reset")) st.step = 0;
+    else if (b.classList.contains("mna-back")) st.step = Math.max(0, st.step - 1);
+    else if (b.classList.contains("mna-next")) st.step = Math.min(N, st.step + 1);
+    draw();
+  });
+  // The range input and the number input of a value mirror each other through the state. The source element is never rewritten
+  // on input (a typed 0.9 would become 0.69), a number box is normalized on change.
+  box.addEventListener("input", ev => {
+    const el = ev.target, c = controls.find(q => q.k === el.dataset.k), v = parseFloat(el.value);
+    if (!c || !Number.isFinite(v)) return;
+    st[c.k] = snap(c, v);
+    for (const o of box.querySelectorAll(`input[data-k="${c.k}"]`)) if (o !== el) o.value = st[c.k].toFixed(1);
+    draw();
+  });
+  box.addEventListener("change", ev => {
+    const el = ev.target;
+    if (el.type === "number") el.value = st[el.dataset.k].toFixed(1);
+  });
+  // Keys that reveal.js uses stay with the inputs, which handle them, and Space and Enter stay with the buttons
+  const NAV = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " ", "Enter"];
+  root.addEventListener("keydown", ev => {
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    if (ev.target.tagName === "INPUT" && NAV.includes(ev.key)) ev.stopPropagation();
+    else if (ev.target.tagName === "BUTTON" && (ev.key === " " || ev.key === "Enter")) ev.stopPropagation();
+  });
+  draw();
+})();
+</script>
+<p>The Next button steps through the elements in the order the example uses them: <span class="math inline">\(R_1\)</span>, <span class="math inline">\(R_2\)</span>, <span class="math inline">\(I_\mathrm{g}\)</span>, then <span class="math inline">\(V_\mathrm{g}\)</span>. Each step adds the element’s stamp to the matrix <span class="math inline">\(\mathbf{G}\)</span> and the source vector <span class="math inline">\(\mathbf{w}\)</span> of <span class="math inline">\(\mathbf{G}\mathbf{x} - \mathbf{w} = 0\)</span>, with <span class="math inline">\(\mathbf{x} = [v_1, v_2, i_\mathrm{a}]\)</span> as in <a href="#eq-mna-result" class="quarto-xref">Equation&nbsp;66</a>. A conductance <span class="math inline">\(1/R\)</span> between nodes <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> adds <span class="math inline">\(+1/R\)</span> at <span class="math inline">\((m, m)\)</span> and <span class="math inline">\((n, n)\)</span> and <span class="math inline">\(-1/R\)</span> at <span class="math inline">\((m, n)\)</span> and <span class="math inline">\((n, m)\)</span> (row, column). A current source that drives <span class="math inline">\(I\)</span> from node <span class="math inline">\(m\)</span> into node <span class="math inline">\(n\)</span> adds <span class="math inline">\(-I\)</span> to row <span class="math inline">\(m\)</span> and <span class="math inline">\(+I\)</span> to row <span class="math inline">\(n\)</span> of <span class="math inline">\(\mathbf{w}\)</span>. A voltage source <span class="math inline">\(V\)</span> with its + terminal at node <span class="math inline">\(m\)</span> and its − terminal at node <span class="math inline">\(n\)</span>, whose branch current is the unknown <span class="math inline">\(k\)</span> and flows into the + terminal as <span class="math inline">\(i_\mathrm{a}\)</span> does in <a href="#fig-mna-circuit" class="quarto-xref">Figure&nbsp;95</a>, adds <span class="math inline">\(+1\)</span> at <span class="math inline">\((m, k)\)</span> and <span class="math inline">\((k, m)\)</span>, <span class="math inline">\(-1\)</span> at <span class="math inline">\((n, k)\)</span> and <span class="math inline">\((k, n)\)</span>, and <span class="math inline">\(+V\)</span> to row <span class="math inline">\(k\)</span> of <span class="math inline">\(\mathbf{w}\)</span>. Entries for node 0 drop out, as the reference node has no row and no column. After the last element, the matrix equation equals <a href="#eq-mna-result" class="quarto-xref">Equation&nbsp;66</a>.</p>
+<p>Back and Reset go one step back and to the empty matrix. The circuit buttons switch to the variants described below and keep the present step. In the schematic, the element of the present step is orange, the elements already stamped are black, and the others gray. In the equation, the entries the step touches have an orange background and their new terms orange text. Zeros are gray, the row labels name the node of each KCL row and the source of each extra row.</p>
+<p>The solve step uses the values set with the sliders, which are illustrative: the example in the text is symbolic. It solves <span class="math inline">\(\mathbf{G}\mathbf{x} = \mathbf{w}\)</span> by Gaussian elimination with partial pivoting, which is the dense form of the LU factorization a simulator uses, and checks the KCL at both nodes with <span class="math inline">\(i_\mathrm{b} = (v_1 - v_2)/R_1\)</span>, <span class="math inline">\(i_\mathrm{c} = v_2/R_2\)</span>, and <span class="math inline">\(i_\mathrm{d} = I_\mathrm{g}\)</span>. The values are rounded half to even to three decimals for display, which keeps the printed terms of each KCL line adding up to the printed sum. In the KCL lines, the currents stand under the operators of the symbolic line, a negative current in parentheses.</p>
+<p>The two other circuits show the causes of a singular <span class="math inline">\(\mathbf{G}\)</span> named in the example. With <span class="math inline">\(C_1\)</span> and <span class="math inline">\(C_2\)</span> in place of <span class="math inline">\(R_1\)</span> and <span class="math inline">\(R_2\)</span>, both capacitors are open at dc (see <a href="#sec-simulation-dc" class="quarto-xref">Section&nbsp;11.2</a>), node <span class="math inline">\(v_2\)</span> has no dc path, and row 2 and column 2 of <span class="math inline">\(\mathbf{G}\)</span> stay zero. With a second ideal source <span class="math inline">\(V_\mathrm{h}\)</span> in parallel with <span class="math inline">\(V_\mathrm{g}\)</span>, the two sources form a loop, the system gains the unknown <span class="math inline">\(i_\mathrm{e}\)</span>, and rows 3 and 4 of <span class="math inline">\(\mathbf{G}\)</span> are equal. In both cases <span class="math inline">\(\det \mathbf{G} = 0\)</span>. <span class="math inline">\(V_\mathrm{h}\)</span> needs no value, as the matrix is singular for any <span class="math inline">\(V_\mathrm{h}\)</span>. Sliders that change nothing are dimmed and disabled: all four in the loop case, and all but <span class="math inline">\(I_\mathrm{g}\)</span> in the capacitor case, where <span class="math inline">\(I_\mathrm{g}\)</span> decides between no solution and infinitely many.</p>
 <section id="controlled-sources" class="level3" data-number="11.1.1">
 <h3 data-number="11.1.1" class="anchored" data-anchor-id="controlled-sources"><span class="header-section-number">11.1.1</span> Controlled Sources</h3>
 <p>Voltage and current sources can also be controlled elements, like a voltage-controlled current source—such elements are needed, e.g., to model active devices like MOSFETs and BJTs:</p>
@@ -6337,6 +7347,470 @@ x_{n+1} = x_n - \left[ \frac{d}{dx} f(x_n) \right]^{-1} f(x_n)
 <li>Very-high-impedance nodes and strong nonlinearities (e.g., in diodes) may cause convergence issues. The simulator automatically places a conductance in parallel with such structures, controlled by the parameter <code>GMIN</code> (default <span class="math inline">\(10^{-12}\)</span>, i.e., 1 TΩ)—which itself can cause accuracy issues, e.g., in sample-and-hold circuits.</li>
 <li>Another method to achieve convergence is <strong>source stepping</strong>: slowly ramp the voltage and current sources from zero to their final values, using the result of each step as the starting point for the next (alternatively, <code>GMIN</code> stepping can be used).</li>
 </ul>
+<p><a href="#fig-newton-raphson-explorer" class="quarto-xref">Figure&nbsp;97</a> steps through the Newton-Raphson iteration for a diode in series with a resistor. Set the start guess that a <code>.nodeset</code> would provide, switch the junction limiting of SPICE on or off, and see how many iterations the convergence test with <code>RELTOL</code>, <code>VNTOL</code>, and <code>ABSTOL</code> needs.</p>
+<!--| quarto-html-table-processing: none -->
+<style>
+/* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
+   Without a network they fall back to a serif. */
+@font-face { font-family: "Fig TeX Math"; font-style: italic; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff"); }
+@font-face { font-family: "Fig TeX Main"; font-style: normal; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff"); }
+/* Style and script sit outside the figure div, so that slides/_tools/check_numbers.py finds the figure number close to its label */
+/* a tint behind figure and caption sets the interactive figure apart from the text of the book; a translucent grey suits the light and the dark theme */
+#fig-newton-raphson-explorer { padding: 0.8em 1em 0.2em; border-radius: 0.4em; background: rgba(128, 128, 128, 0.08); }
+/* a slide shows the figure alone, and has no room to spare */
+.reveal #fig-newton-raphson-explorer { padding: 0; background: none; }
+#nwr-root { text-align: left; container-type: inline-size; }
+#nwr-root .nwr-controls { display: grid; grid-template-columns: max-content minmax(7em, 1fr) 5.5em; gap: 0.3em 0.8em; align-items: center; font-size: 0.9em; }
+#nwr-root .nwr-controls label { margin: 0; }
+#nwr-root .nwr-controls input[type=number] { padding: 0.1em 0.3em; font: inherit; width: 100%; box-sizing: border-box; }
+#nwr-root .nwr-opts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3em 0.5em; }
+#nwr-root .nwr-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3em 0.5em; margin: 0.4em 0; font-size: 0.9em; }
+#nwr-root .btn { padding: 0.1em 0.6em; }
+/* Bootstrap fills a focused outline button, which would look pressed: an unpressed one gets a focus ring only */
+#nwr-root .btn:not(.active):focus-visible { color: var(--bs-btn-color); background-color: transparent; border-color: var(--bs-btn-border-color); box-shadow: 0 0 0 0.2rem rgba(108, 117, 125, 0.5); }
+#nwr-root .btn[aria-disabled=true] { opacity: 0.45; cursor: default; }
+#nwr-root code { background: transparent; color: inherit; padding: 0; font-size: 0.95em; }
+#nwr-root .nwr-gap { margin-left: 0.8em; }
+#nwr-root .nwr-grid { display: grid; gap: 0.5em 1.2em; grid-template-columns: minmax(0, 1fr); align-items: start; }
+#nwr-root .nwr-a, #nwr-root .nwr-b, #nwr-root .nwr-tbl { overflow-x: auto; width: 100%; margin-inline: auto; }
+#nwr-root .nwr-a { max-width: 640px; }
+#nwr-root .nwr-b, #nwr-root .nwr-tbl { max-width: 600px; }
+#nwr-root .nwr-a svg { display: block; width: 100%; height: auto; min-width: 470px; }
+#nwr-root .nwr-b svg { display: block; width: 100%; height: auto; min-width: 440px; }
+#nwr-root svg text { font-family: Arial, Helvetica, sans-serif; }
+#nwr-root .nwr-table { width: 100%; margin: 0.3em 0 0; border-collapse: collapse; font-size: 0.85em; font-variant-numeric: tabular-nums; }
+#nwr-root .nwr-table th, #nwr-root .nwr-table td { padding: 0.1em 0.45em; border-bottom: 1px solid rgba(128, 128, 128, 0.35); text-align: right; white-space: nowrap; }
+#nwr-root .nwr-table th { font-weight: 600; }
+#nwr-root .nwr-table th:nth-child(3), #nwr-root .nwr-table td:nth-child(3) { text-align: left; }
+#nwr-root .nwr-table tr.nwr-now td { background: rgba(128, 128, 128, 0.14); }
+#nwr-root .nwr-readout { font-size: 0.9em; margin: 0.4em 0 0; }
+#nwr-root .nwr-ok { color: #4a7a2c; }
+#nwr-root .nwr-bad { color: #b04a46; }
+/* the gray of the present row takes the status colors below 4.5:1, so they are a little darker there */
+#nwr-root tr.nwr-now .nwr-ok { color: #3f6b24; }
+#nwr-root tr.nwr-now .nwr-bad { color: #a3403c; }
+body.quarto-dark #nwr-root .nwr-ok { color: #93c572; }
+body.quarto-dark #nwr-root .nwr-bad { color: #f08a80; }
+body.quarto-dark #nwr-root .btn:not(.active) { color: #adb5bd; border-color: #adb5bd; }
+/* Bootstrap's visually-hidden is missing in the reveal.js deck */
+#nwr-root .nwr-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+/* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, with an upright subscript */
+/* line-height 0: the TeX woff files declare almost no ascent and descent, so with 1 a symbol or its subscript would push its line apart */
+#nwr-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 0; }
+#nwr-root i + sub, #nwr-root .nwr-tm { font-family: "Fig TeX Main", serif; font-weight: normal; line-height: 0; }
+#nwr-root .nwr-tm { font-size: 1.1em; }
+@container (max-width: 520px) {
+  #nwr-root .nwr-controls { grid-template-columns: minmax(6em, 1fr) 5.5em; }
+  #nwr-root .nwr-controls label { grid-column: 1 / -1; }
+  #nwr-root .nwr-table { font-size: 0.75em; }
+  #nwr-root .nwr-table th, #nwr-root .nwr-table td { padding: 0.1em 0.25em; }
+}
+/* Wide container (the slide): the I/V plane on the left, error plot and table on the right */
+@container (min-width: 960px) {
+  #nwr-root .nwr-controls { grid-template-columns: max-content minmax(8em, 1fr) 5em max-content; }
+  #nwr-root .nwr-opts { grid-column: auto; }
+  #nwr-root .nwr-grid { grid-template-columns: minmax(0, 600fr) minmax(0, 560fr); }
+  #nwr-root .nwr-a, #nwr-root .nwr-b, #nwr-root .nwr-tbl { max-width: none; }
+}
+.reveal #nwr-root { font-size: 17px; }
+.reveal #nwr-root i { font-style: italic; }   /* reset by reveal.js */
+.reveal #nwr-root .nwr-a svg, .reveal #nwr-root .nwr-b svg { min-width: 0; }
+.reveal #nwr-root input, .reveal #nwr-root button { font-size: 15px; }
+.reveal #nwr-root .nwr-steps { margin: 0.2em 0; }
+.reveal #nwr-root .nwr-readout { margin-top: 0.2em; }
+.reveal #nwr-root .nwr-table { font-size: 14px; }
+.reveal #nwr-root .nwr-table th, .reveal #nwr-root .nwr-table td { padding: 0.05em 0.4em; border-bottom: 1px solid rgba(128, 128, 128, 0.35); }
+/* the deck has no Bootstrap: outline buttons, the pressed ones filled */
+.reveal #nwr-root .btn { border: 1px solid #6c757d; border-radius: 0.25em; background: white; color: #343a40; cursor: pointer; }
+.reveal #nwr-root .btn.active { background: #5f5f5f; border-color: #5f5f5f; color: white; }
+@media (prefers-reduced-motion: reduce) { #nwr-root * { transition: none !important; } }
+</style>
+<div id="fig-newton-raphson-explorer" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-newton-raphson-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<!--| quarto-html-table-processing: none -->
+<div id="nwr-root">
+<div class="nwr-controls"></div>
+<div class="nwr-steps"></div>
+<div class="nwr-grid"><div class="nwr-a"></div><div><div class="nwr-b"></div><div class="nwr-tbl"></div></div></div>
+<p class="nwr-readout"></p>
+<p class="nwr-live" aria-live="polite"></p>
+<noscript>This figure needs JavaScript.</noscript>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-newton-raphson-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;97: Interactive Newton-Raphson iteration for a diode in series with a resistor (illustrative values, <span class="math inline">\(V_\mathrm{T}\)</span> of <a href="#sec-mosfet-subthreshold" class="quarto-xref">Section&nbsp;2.3.5</a>): (a) companion models in the I/V plane, (b) error per iteration and the convergence test with <code>RELTOL</code>, <code>VNTOL</code>, and <code>ABSTOL</code>.
+</figcaption>
+</figure>
+</div>
+<!--| quarto-html-table-processing: none -->
+<script>
+(() => {
+  const root = document.getElementById("nwr-root");
+  // V_s, R and I_S are illustrative (I_S is the default of the ngspice diode), V_T = 25.8 mV is the thermal voltage of sec-mosfet-subthreshold
+  const VS = 5, R = 1e3, IS = 1e-14, VT = 0.0258;
+  // VNTOL and ABSTOL at the defaults of the chapter, RELTOL around its default, ITL1: ngspice's iteration limit for the operating point
+  const VNTOL = 1e-6, ABSTOL = 1e-12, ITL1 = 100, RELTOLS = [0.01, 0.001, 0.0001];
+  const VCRIT = VT * Math.log(VT / (Math.SQRT2 * IS));          // as in ngspice's diode model, 0.728 V
+  const iD = v => IS * (Math.exp(v / VT) - 1), gD = v => IS / VT * Math.exp(v / VT);
+  // The exact solution v*: Newton from above the root converges monotonically on this concave f(v)
+  let VSOL = VT * Math.log(VS / R / IS + 1);
+  for (let j = 0; j < 60; j++) VSOL += ((VS - VSOL) / R - iD(VSOL)) / (1 / R + gD(VSOL));
+  // DEVpnjlim of ngspice: a rise of more than 2 V_T to above V_crit becomes logarithmic. In this circuit a step down is shorter
+  // than V_T and v stays positive, so the branches of DEVpnjlim for falling and negative voltages never act and are left out.
+  const pnjlim = (vn, vo) => vn <= VCRIT || vn - vo <= 2 * VT ? [vn, false] :
+    [vo > 0 ? vo + VT * (2 + Math.log((vn - vo) / VT - 2)) : VT * Math.log(vn / VT), true];
+
+  // One run: it[n].v is v_n, it[n].u the voltage at which iteration n + 1 linearizes the diode, it[n].lim whether pnjlim set it
+  function runNR(v0, lim, rt) {
+    const it = [{v: v0, u: v0, lim: false}];
+    for (let n = 1; n <= ITL1; n++) {
+      const p = it[n - 1], g = gD(p.u), ieq = iD(p.u) - g * p.u;
+      const v = (VS / R - ieq) / (1 / R + g);                      // KCL of the node with the companion model
+      const i0 = (VS - p.v) / R, i1 = (VS - v) / R;                // the current through V_s, an unknown of the MNA
+      const r = {v, g, ieq, dv: Math.abs(v - p.v), tv: rt * Math.max(Math.abs(v), Math.abs(p.v)) + VNTOL,
+        di: Math.abs(i1 - i0), ti: rt * Math.max(Math.abs(i0), Math.abs(i1)) + ABSTOL, limited: p.lim};
+      r.okV = r.dv <= r.tv; r.okI = r.di <= r.ti;
+      // as in ngspice's NIiter: never in the first iteration, nor in one whose diode voltage was limited
+      r.conv = n > 1 && !p.lim && r.okV && r.okI;
+      [r.u, r.lim] = lim ? pnjlim(v, p.u) : [v, false];
+      it.push(r);
+      if (r.conv) break;
+    }
+    return {it, N: it.length - 1, conv: it[it.length - 1].conv};
+  }
+
+  // Printing: a thin space before units, a real minus, SI prefixes down to a (atto, the smallest currents of the readout), powers of
+  // ten beyond
+  const U = "\u2009";
+  const num = (x, d) => { const r = Math.round(x * 10 ** d) / 10 ** d; return (r < 0 ? "−" : "") + Math.abs(r).toFixed(d); };
+  const fv = v => num(v, 7);
+  function si(x, unit, d = 3, svg = false) {
+    if (x === 0) return "0" + U + unit;
+    const a = Math.abs(x), s = x < 0 ? "−" : "";
+    let e = Math.floor(Math.log10(a)), m = +(a / 10 ** e).toPrecision(d);
+    if (m >= 10) { m /= 10; e++; }
+    if (e >= -18 && e < 3) { const k = Math.floor(e / 3) * 3; return s + (m * 10 ** (e - k)).toPrecision(d) + U + "afpnµm "[k / 3 + 6].trim() + unit; }
+    const x10 = String(e).replace("-", "−");
+    return s + m.toFixed(d - 1) + "·10" + (svg ? `<tspan dy="-6" font-size="75%">${x10}</tspan><tspan dy="6">\u200b</tspan>` : `<sup>${x10}</sup>`) + U + unit;
+  }
+  // Significant digits for a value and its tolerance: enough that the printed pair differs whenever the values do, so the verdict
+  // (made on the unrounded values, as in the simulator) never contradicts the printed numbers
+  const digits = (a, b) => { let d = 3; while (d < 9 && a !== b && +a.toPrecision(d) === +b.toPrecision(d)) d++; return d; };
+
+  // SVG helpers
+  const FS = 14, FT = 13, BLUE = "#3c5f92", ORANGE = "#b35900", GREEN = "#3d7a2b", RED = "#b04a46", DARK = "#595959", GRID = "#e6e6e6";
+  const f1 = v => v.toFixed(1);
+  const line = (xa, ya, xb, yb, col, w, dash) =>
+    `<line x1="${f1(xa)}" y1="${f1(ya)}" x2="${f1(xb)}" y2="${f1(yb)}" stroke="${col}" stroke-width="${w || 1}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  const poly = (pts, col, w, dash) =>
+    `<polyline points="${pts.map(p => f1(p[0]) + "," + f1(p[1])).join(" ")}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  // The white halo is a separate copy underneath, so it cannot paint over a subscript of the same label
+  const text = (x, y, s, anchor, col, size, halo) => {
+    const a = `x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor || "middle"}" font-size="${size || FS}"`;
+    return (halo ? `<text ${a} fill="none" stroke="white" stroke-width="4" stroke-linejoin="round">${s}</text>` : "") + `<text ${a} fill="${col || "black"}">${s}</text>`;
+  };
+  const head = (x, y, ux, uy, col) => `<polygon points="${f1(x)},${f1(y)} ${f1(x - 8 * ux - 4 * uy)},${f1(y - 8 * uy + 4 * ux)} ${f1(x - 8 * ux + 4 * uy)},${f1(y - 8 * uy - 4 * ux)}" fill="${col}"/>`;
+  // Symbols in the TeX fonts of the book's equations (the @font-face rules above), 1.17 times the Arial text around them, which
+  // matches the x-heights. mi: an italic symbol, mr: upright math (digits, operators, bars), sym: a symbol with an upright
+  // subscript, back on the baseline afterwards.
+  const TI = `font-family="'Fig TeX Math', serif" font-style="italic"`, TM = `font-family="'Fig TeX Main', serif"`;
+  const mi = s => `<tspan ${TI} font-size="117%">${s}</tspan>`, mr = s => `<tspan ${TM} font-size="117%">${s}</tspan>`;
+  const sub = (s, dy) => `<tspan ${TM} dy="${dy}" font-size="85%">${s}</tspan><tspan dy="${-dy}">\u200b</tspan>`;
+  const sym = (s, b) => mi(s) + sub(b, 4);
+  const svg = (w, h, aria, desc, body) =>
+    `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}"><desc>${desc}</desc><rect x="0" y="0" width="${w}" height="${h}" fill="white"/>${body}</svg>`;
+  // Axis ticks: a step of 1, 2 or 5 times a power of ten, at most nMax ticks
+  function ticks(lo, hi, nMax) {
+    let p = 10 ** Math.floor(Math.log10((hi - lo) / nMax)), stp;
+    while (!(stp = [1, 2, 5, 10].map(m => m * p).find(s => (hi - lo) / s <= nMax))) p *= 10;
+    const out = [];
+    for (let t = Math.ceil(lo / stp - 1e-9); t * stp <= hi + 1e-9 * stp; t++) out.push(t * stp);
+    return {out, d: Math.max(0, -Math.floor(Math.log10(stp) + 1e-9))};
+  }
+  // Label placer: candidates [x, baseline, anchor, width] in viewBox units, by preference. The first whose box stays inside the
+  // frame and clear of the obstacle points and the boxes placed so far wins, none means the label is left out.
+  const boxOf = (x, b, a, w) => { const x0 = a === "end" ? x - w : a === "middle" ? x - w / 2 : x; return [x0 - 2, b - 13, x0 + w + 2, b + 5]; };
+  const hit = (u, v) => u[0] < v[2] && v[0] < u[2] && u[1] < v[3] && v[1] < u[3];
+  function place(cands, pts, boxes, fr) {
+    const ok = cands.find(([x, b, a, w]) => {
+      const bx = boxOf(x, b, a, w);
+      return bx[0] >= fr[0] && bx[2] <= fr[2] && bx[1] >= fr[1] && bx[3] <= fr[3] &&
+        !pts.some(p => p[0] > bx[0] && p[0] < bx[2] && p[1] > bx[1] && p[1] < bx[3]) && !boxes.some(o => hit(bx, o));
+    });
+    if (ok) boxes.push(boxOf(...ok));
+    return ok;
+  }
+  // Points along a polyline, at most 3 units apart, as obstacles for the labels
+  const track = (ps, out) => {
+    for (let i = 1; i < ps.length; i++) {
+      const [a, b] = [ps[i - 1], ps[i]], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 3));
+      for (let k = 0; k <= n; k++) out.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]);
+    }
+    return ps;
+  };
+  // Candidates around a marker: right, left, above, below, then the same farther out
+  const around = (x, y, w, r) => [0, 14, 28].flatMap(d => [[x + r + 3 + d, y - r - d, "start", w], [x - r - 3 - d, y - r - d, "end", w], [x + r + 3 + d, y + r + 13 + d, "start", w],
+    [x - r - 3 - d, y + r + 13 + d, "end", w], [x, y - r - 6 - d, "middle", w], [x, y + r + 17 + d, "middle", w], [x + r + 5 + d, y + 5, "start", w], [x - r - 5 - d, y + 5, "end", w]]);
+  // Candidates beside a curve (a list of points at most 3 units apart): at fractions of its length, the label box on either side,
+  // centered on the normal just far enough to clear the local direction of the curve
+  function beside(ps, w, fracs) {
+    const out = [];
+    for (const f of fracs) {
+      const j = Math.min(ps.length - 2, Math.max(0, Math.round(f * (ps.length - 1)))), [x, y] = ps[j];
+      const dx = ps[j + 1][0] - x, dy = ps[j + 1][1] - y, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+      const d = w / 2 * Math.abs(nx) + 9 * Math.abs(ny) + 4;
+      for (const g of [-1, 1]) out.push([x + g * nx * d, y + g * ny * d + 4, "middle", w]);
+    }
+    return out;
+  }
+
+  // Axes of (a) fit the whole run: every iterate, every point of linearization, and v*, with room for the knee of the diode left
+  // of v*. Diode currents far above the load line are left out (their tangent gets an arrow at the top).
+  function fitA(run) {
+    const us = run.it.slice(0, -1).map(r => r.u), xs = [VSOL, ...run.it.map(r => r.v), ...us], hi0 = Math.max(...xs);
+    const lo0 = Math.min(...xs, VSOL - 0.15 * (hi0 - Math.min(...xs))), mid = (lo0 + hi0) / 2, span = Math.max(hi0 - lo0, 0.03) * 1.12;
+    const lo = mid - span / 2, iMax = (VS - lo) / R;
+    const top = Math.max(iMax, ...us.map(iD).filter(i => i <= 2.5 * iMax)) * 1.12 * 1e3, t = ticks(0, top, 6).out;
+    return {lo, hi: mid + span / 2, yhi: Math.ceil(top / (t[1] - t[0]) - 1e-9) * (t[1] - t[0]) / 1e3};
+  }
+  const fitB = run => [5, 10, 20, 50, 100].find(m => m >= run.N);
+
+  // (a) I/V plane at step k: the companion model of iteration k at the voltage it[k - 1].u, and the new estimate v_k
+  const A = {W: 600, H: 372, X0: 64, X1: 588, Y0: 54, Y1: 318};
+  const DESC_A = "Diode current and load line against the node voltage. The tangent to the diode curve at the voltage of linearization is the " +
+    "companion model of the present iteration, it crosses the load line at the new estimate. Earlier estimates are dots on the load line.";
+  function drawA() {
+    const {lo, hi, yhi} = axA, ylo = -0.1 * yhi, k = st.k, it = run.it, kx = (A.X1 - A.X0) / (hi - lo), ky = (A.Y1 - A.Y0) / (yhi - ylo);
+    const X = v => A.X0 + (v - lo) * kx, Y = i => A.Y1 - (i - ylo) * ky, iR = v => (VS - v) / R;
+    const pts = [], boxes = [], marks = [], fr = [A.X0 + 2, A.Y0 + 2, A.X1 - 2, A.Y1 - 2];
+    let s = text(4, 18, "(a) I/V plane", "start", "black", FS), c = "", m = "", lab = "";
+    const tx = ticks(lo, hi, 7), ty = ticks(0, yhi * 1e3, 6);
+    for (const t of tx.out) s += line(X(t), A.Y0, X(t), A.Y1, GRID) + line(X(t), A.Y1, X(t), A.Y1 + 4, "black") + text(X(t), A.Y1 + 19, num(t, tx.d), "middle", "black", FT);
+    for (const t of ty.out) s += line(A.X0, Y(t / 1e3), A.X1, Y(t / 1e3), t ? GRID : "#a6a6a6") + text(A.X0 - 7, Y(t / 1e3) + 4.5, num(t, ty.d), "end", "black", FT);
+    s += text((A.X0 + A.X1) / 2, A.Y1 + 44, `${mi("v")} (V)`, "middle", "black", FS) +
+      `<text transform="translate(20 ${(A.Y0 + A.Y1) / 2}) rotate(-90)" text-anchor="middle" font-size="${FS}">${mi("i")} (mA)</text>`;
+    // Diode curve up to the top of the plot, in steps of at most 2 units along both axes, and the load line
+    const vEnd = Math.min(hi, VT * Math.log(yhi / IS + 1)), dP = [], lP = [];
+    for (let v = lo; ; v = Math.min(vEnd, v + 2 / Math.max(kx, gD(v) * ky))) { dP.push([X(v), Y(iD(v))]); if (v >= vEnd) break; }
+    c += poly(dP, BLUE, 2.2) + poly(track([[X(lo), Y(iR(lo))], [X(hi), Y(iR(hi))]], lP), ORANGE, 2.2);
+    pts.push(...dP, ...lP);
+    // Markers, each an obstacle for the labels
+    const ring = (x, y, r, fill, stroke, w) => { m += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`; boxes.push([x - r - 1, y - r - 1, x + r + 1, y + r + 1]); };
+    // The touch point of the companion model on the diode curve, or, where it lies far above the plot, an arrow at the top along
+    // the tangent (straight up before the first iteration) with the diode current printed above it
+    function touch(u, name, g) {
+      const x = X(u), i = iD(u);
+      if (i <= yhi) { ring(x, Y(i), 5, "white", BLUE, 2); if (name) marks.push({pr: 5, x, y: Y(i), r: 6, s: name, w: 17, col: BLUE}); return; }
+      const xe = g ? X(u + (yhi - i) / g) : x, sl = g ? g * ky / kx : Infinity, ux = 1 / Math.sqrt(1 + sl * sl), uy = -Math.sqrt(1 - ux * ux);
+      m += head(xe + 9 * ux, A.Y0 + 9 * uy, ux, uy, g ? GREEN : BLUE);
+      const val = si(i, "A", 3, true), w = (name ? 30 : 0) + 34 + 7.5 * val.replace(/<[^>]+>/g, "").length;
+      lab += text(Math.min(Math.max(xe, A.X0 + w / 2), A.X1 - w / 2), A.Y0 - 13, sym("i", "D") + (name ? mr("(") + name + mr(")") : "") + ` = ${val}`, "middle", "black", FS);
+    }
+    let aria;
+    if (k === 0) {
+      aria = `I/V plane before the first iteration: start guess v0 = ${num(it[0].v, 2)} V`;
+      // a dotted line from i = 0 up to the start point on the diode curve, or up to the top of the plot
+      const x0 = X(it[0].v), yTop = Math.max(Y(iD(it[0].v)), A.Y0);
+      c += line(x0, Y(0), x0, yTop, BLUE, 1.4, "2 3");
+      track([[x0, Y(0)], [x0, yTop]], pts);
+      touch(it[0].u, sym("v", "0"), 0);
+    } else {
+      const p = it[k - 1], r = it[k], u = p.u, i0 = iD(u), g = r.g;
+      aria = `I/V plane, iteration ${k}: companion model at ${fv(u)} V, new estimate v${k} = ${fv(r.v)} V`;
+      // Tangent from the bottom to the top of the plot: v at a given current stays exact even where g is huge
+      const vAt = i => u + (i - i0) / g, iAt = v => i0 + g * (v - u);
+      const a = vAt(ylo) >= lo ? [vAt(ylo), ylo] : [lo, iAt(lo)], b = vAt(yhi) <= hi ? [vAt(yhi), yhi] : [hi, iAt(hi)], tP = [];
+      c += poly(track([[X(a[0]), Y(a[1])], [X(b[0]), Y(b[1])]], tP), GREEN, 2);
+      pts.push(...tP);
+      const xv = X(r.v), yv = Y(iR(r.v));
+      marks.push({pr: 0, x: xv, y: yv, r: 6, s: sym("v", k), w: 10 + 7 * String(k).length});
+      for (let n = 1; n < k - 1; n++) ring(X(it[n].v), Y(iR(it[n].v)), 2.5, "#8c8c8c", "none", 0);
+      touch(u, k === 1 ? sym("v", "0") : "", g);
+      if (k > 1) {
+        const xp = X(p.v), yp = Y(iR(p.v));
+        ring(xp, yp, 4.5, "white", "black", 1.5);
+        marks.push({pr: 4, x: xp, y: yp, r: 5.5, s: sym("v", k - 1), w: 10 + 7 * String(k - 1).length});
+        // pnjlim moved the diode voltage: an arrow in the strip below i = 0
+        if (p.lim) {
+          const ya = (A.Y1 + Y(0)) / 2, xu = X(u), dir = Math.sign(xu - xp);
+          m += line(xp, ya, xu - 6 * dir, ya, RED, 1.8) + head(xu, ya, dir, 0, RED);
+          // its label sits on a long arrow (the halo cuts the line), so the arrow is no obstacle for it, but for every other label
+          const own = pts.slice(), at = f => xp + (xu - xp) * f;
+          track([[xp, ya], [xu, ya]], pts);
+          const on = Math.abs(xu - xp) > 70 ? [0.5, 0.25, 0.75].map(f => [at(f), ya + 5, "middle", 40]) : [];
+          marks.push({pr: 6, s: "pnjlim", col: RED, pts: own, cands: [...on, [at(0.5), ya - 7, "middle", 40], [Math.max(xp, xu) + 8, ya + 5, "start", 40], [Math.min(xp, xu) - 8, ya + 5, "end", 40]]});
+        }
+      }
+      ring(xv, yv, 5, "black", "white", 1.5);
+      marks.push({pr: 1, s: "companion model", col: GREEN, cands: beside(tP, 108, [0.5, 0.3, 0.7, 0.15, 0.85, 0.05, 0.95])});
+    }
+    // The two curves, the diode preferably on its steep part
+    marks.push({pr: 2, s: "diode", col: BLUE, cands: beside(dP, 38, [0.9, 0.8, 0.7, 0.6, 0.95, 0.5, 0.4, 0.3, 0.2, 0.1, 0.85, 0.75, 0.65, 0.55, 0.45, 0.35, 0.25, 0.15])},
+      {pr: 3, s: "load line", col: ORANGE, cands: beside(lP, 60, [0.75, 0.6, 0.45, 0.88, 0.3, 0.15, 0.95, 0.05, 0.1, 0.2, 0.25, 0.35, 0.4, 0.5, 0.55, 0.65, 0.7, 0.8, 0.85, 0.9])});
+    // Labels by priority, a label without a free place is left out
+    for (const q of marks.sort((a, b) => a.pr - b.pr)) {
+      const ok = place(q.cands || around(q.x, q.y, q.w, q.r), q.pts || pts, boxes, fr);
+      if (ok) lab += text(ok[0], ok[1], q.s, ok[2], q.col || "black", FS, true);
+    }
+    s += `<defs><clipPath id="nwr-clip"><rect x="${A.X0}" y="${A.Y0}" width="${A.X1 - A.X0}" height="${A.Y1 - A.Y0}"/></clipPath></defs>` +
+      `<g clip-path="url(#nwr-clip)">${c}</g>${m}<rect x="${A.X0}" y="${A.Y0}" width="${A.X1 - A.X0}" height="${A.Y1 - A.Y0}" fill="none" stroke="black"/>${lab}`;
+    return svg(A.W, A.H, aria, DESC_A, s);
+  }
+
+  // (b) error, step and voltage tolerance per iteration on a log axis, up to step k
+  const B = {W: 560, H: 228, X0: 64, X1: 548, Y0: 54, Y1: 186}, LMIN = -14, LMAX = 1.5;
+  const DESC_B = "Error of each estimate against the exact solution, step from the estimate before, and the tolerance of the voltage test, " +
+    "on a logarithmic axis against the iteration number.";
+  function drawB() {
+    const k = st.k, it = run.it, X = n => B.X0 + (n + 0.5) / (nAx + 1) * (B.X1 - B.X0);
+    const Y = x => B.Y1 - (Math.min(LMAX, Math.max(LMIN, Math.log10(x))) - LMIN) / (LMAX - LMIN) * (B.Y1 - B.Y0);
+    let s = text(4, 18, "(b) error and step per iteration", "start", "black", FS);
+    for (let e = 0; e >= -12; e -= 3) s += line(B.X0, Y(10 ** e), B.X1, Y(10 ** e), GRID) + text(B.X0 - 7, Y(10 ** e) + 4.5, `10<tspan dy="-6" font-size="75%">${String(e).replace("-", "−")}</tspan>`, "end", "black", FT);
+    for (let n = 0; n <= nAx; n += nAx / 5) s += line(X(n), B.Y1, X(n), B.Y1 + 4, "black") + text(X(n), B.Y1 + 19, String(n), "middle", "black", FT);
+    s += text(B.X1, B.Y1 + 38, `iteration ${mi("n")}`, "end", "black", FS) +
+      `<text transform="translate(20 ${(B.Y0 + B.Y1) / 2}) rotate(-90)" text-anchor="middle" font-size="${FS}">voltage (V)</text>`;
+    // Legend row above the plot
+    const bar = t => mr("|") + t + mr("|"), vn = mi("v") + `<tspan ${TI} dy="4" font-size="85%">n</tspan><tspan dy="-4">\u200b</tspan>`;
+    s += `<circle cx="70" cy="36" r="3.5" fill="black"/>` + text(79, 41, "error " + bar(vn + mr("\u2009−\u2009") + mi("v") + mr("*")), "start", "black", FS) +
+      `<circle cx="226" cy="36" r="3.5" fill="white" stroke="${BLUE}" stroke-width="1.6"/>` + text(235, 41, "step " + bar(mr("Δ") + mi("v")), "start", BLUE, FS) +
+      line(336, 36, 360, 36, DARK, 1.6, "5 3") + text(366, 41, "tolerance of the voltage test", "start", DARK, FS);
+    const r = nAx >= 50 ? 2.2 : 3.5, eP = [], sP = [], tP = [];
+    let mE = "", mS = "";
+    for (let n = 0; n <= k; n++) {
+      const e = Math.abs(it[n].v - VSOL), x = X(n);
+      eP.push([x, Y(e)]);
+      mE += e < 10 ** LMIN ? `<polygon points="${f1(x - 4)},${f1(B.Y1 - 7)} ${f1(x + 4)},${f1(B.Y1 - 7)} ${f1(x)},${f1(B.Y1 - 1)}" fill="black"/>` :
+        `<circle cx="${f1(x)}" cy="${f1(Y(e))}" r="${n === k ? r + 1.5 : r}" fill="black"/>`;
+      if (n) {
+        sP.push([x, Y(it[n].dv)]); tP.push([x, Y(it[n].tv)]);
+        mS += `<circle cx="${f1(x)}" cy="${f1(Y(it[n].dv))}" r="${n === k ? r + 2.5 : r + 1}" fill="white" stroke="${BLUE}" stroke-width="1.6"/>`;
+      }
+    }
+    // the step circles under the error dots, so that an error close to the step stays visible inside its circle
+    s += (tP.length > 1 ? poly(tP, DARK, 1.6, "5 3") : tP.length ? line(tP[0][0] - 8, tP[0][1], tP[0][0] + 8, tP[0][1], DARK, 1.6, "5 3") : "") +
+      poly(sP, BLUE, 1) + poly(eP, "black", 1.2) + mS + mE;
+    s += `<rect x="${B.X0}" y="${B.Y0}" width="${B.X1 - B.X0}" height="${B.Y1 - B.Y0}" fill="none" stroke="black"/>`;
+    const e = Math.abs(it[k].v - VSOL);
+    return svg(B.W, B.H, `Error per iteration on a log axis up to iteration ${k}: error ${e.toExponential(1).replace("-", "\u2212")} V`, DESC_B, s);
+  }
+
+  // Table of the last six steps: the verdict next to v_n (so it stays in view on a phone), then the two tests of ngspice
+  const ok = (good, t) => `<span class="nwr-${good ? "ok" : "bad"}">${t}</span>`;
+  const absD = s => `<span class="nwr-tm">|Δ</span><i>${s}</i><span class="nwr-tm">|</span>`;
+  function drawTable() {
+    const k = st.k, it = run.it, n0 = Math.max(0, k - 5);
+    let h = `<table class="nwr-table" aria-label="The last six iterations with the voltage test and the current test of ngspice"><thead><tr>` +
+      `<th><i>n</i></th><th><i>v</i><sub><i>n</i></sub> (V)</th><th>converged</th><th>${absD("v")}</th><th>tolerance</th><th>${absD("i")}</th><th>tolerance</th></tr></thead><tbody>`;
+    for (let n = n0; n < n0 + 6; n++) {
+      const r = it[n];
+      if (!r || n > k) { h += `<tr><td>\u00a0</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`; continue; }
+      h += `<tr${n === k ? ` class="nwr-now"` : ""}><td>${n}</td><td>${fv(r.v)}</td>`;
+      if (!n) { h += `<td>start</td><td></td><td></td><td></td><td></td></tr>`; continue; }
+      const dV = digits(r.dv, r.tv), dI = digits(r.di, r.ti);
+      h += `<td>${r.conv ? ok(true, "yes") : ok(false, n === 1 ? "no, first" : r.limited ? "no, limited" : "no")}</td>` +
+        `<td>${ok(r.okV, si(r.dv, "V", dV))}</td><td>${si(r.tv, "V", dV)}</td><td>${ok(r.okI, si(r.di, "A", dI))}</td><td>${si(r.ti, "A", dI)}</td></tr>`;
+    }
+    return h + "</tbody></table>";
+  }
+
+  // State: start guess, limiting, RELTOL, the step shown, and the axes (held while a slider is dragged)
+  const st = {v0: 0, lim: false, rt: 0.001, k: 1};
+  let run, axA, nAx;
+  function compute(hold) {
+    const atEnd = run && st.k === run.N;
+    run = runNR(st.v0, st.lim, st.rt);
+    const a = fitA(run), b = fitB(run);
+    if (hold && axA) {
+      // widen only where the run leaves the held axis, then with a fifth of the span as headroom
+      const sp = Math.max(axA.hi, a.hi) - Math.min(axA.lo, a.lo);
+      axA = {lo: a.lo < axA.lo ? a.lo - 0.2 * sp : axA.lo, hi: a.hi > axA.hi ? a.hi + 0.2 * sp : axA.hi, yhi: Math.max(axA.yhi, a.yhi)};
+      nAx = Math.max(nAx, b);
+    } else { axA = a; nAx = b; }
+    st.k = atEnd ? run.N : Math.min(st.k, run.N);
+    draw();
+  }
+  const runText = () => run.conv ? ok(true, `converged after ${run.N} iterations`) :
+    ok(false, `no convergence within ${ITL1} iterations (the limit <code>itl1</code> of ngspice)`);
+  function draw() {
+    const k = st.k, it = run.it, r = it[k];
+    root.querySelector(".nwr-a").innerHTML = drawA();
+    root.querySelector(".nwr-b").innerHTML = drawB();
+    root.querySelector(".nwr-tbl").innerHTML = drawTable();
+    root.querySelector(".nwr-count").innerHTML = `Iteration ${k} of ${run.N}: ${runText()}`;
+    const v = (n, x) => `<i>v</i><sub>${n}</sub> = ${x}${U}V`;
+    let t;
+    if (!k) t = `Start guess ${v(0, num(st.v0, 2))}, the value a <code>.nodeset</code> would set. Next linearizes the diode there.`;
+    else {
+      const p = it[k - 1], lim = p.lim ? ` (limited by <code>pnjlim</code> from ${v(k - 1, fv(p.v))})` : "";
+      t = `Iteration ${k} linearizes the diode at ${fv(p.u)}${U}V${lim}: <i>i</i><sub>D</sub> = ${si(iD(p.u), "A")}, ` +
+        `<i>G</i><sub>eq</sub> = ${si(r.g, "S")}, <i>I</i><sub>eq</sub> = ${si(r.ieq, "A")}. The linear circuit gives ${v(k, fv(r.v))}.`;
+    }
+    root.querySelector(".nwr-readout").innerHTML = t;
+    root.querySelector(".nwr-live").textContent = `Iteration ${k} of ${run.N}: v${k} = ${fv(r.v)} V` +
+      (k ? `, step ${si(r.dv, "V")}, ${r.conv ? "converged" : "not converged"}` : "") + `. The run ${run.conv ? `converges after ${run.N} iterations` : `does not converge within ${ITL1} iterations`}.`;
+    for (const b of root.querySelectorAll("[data-step]")) {
+      const end = b.dataset.step === "start" || b.dataset.step === "back" ? k === 0 : k === run.N;
+      b.setAttribute("aria-disabled", String(end));
+    }
+  }
+
+  // Controls: the range input holds v_0, the number box mirrors it, both on the 0.01 V grid
+  const ctl = root.querySelector(".nwr-controls"), steps = root.querySelector(".nwr-steps");
+  const btn = (cls, attrs, label) => `<button type="button" class="btn btn-sm btn-outline-secondary${cls}" ${attrs}>${label}</button>`;
+  ctl.innerHTML = `<label for="nwr-v0">Start guess <i>v</i><sub>0</sub> (V)</label>` +
+    `<input type="range" class="form-range" id="nwr-v0" min="0" max="${VS}" step="0.01" value="0">` +
+    `<input type="number" class="form-control form-control-sm" id="nwr-v0n" min="0" max="${VS}" step="0.01" value="0.00" aria-label="Start guess v0 in V">` +
+    `<span class="nwr-opts">${btn(" nwr-lim", `aria-pressed="false"`, "Junction limiting (<code>pnjlim</code>)")}` +
+    `<span role="group" aria-label="RELTOL" class="nwr-gap"><code>RELTOL</code> ` +
+    RELTOLS.map(x => btn(x === st.rt ? " active" : "", `data-rt="${x}" aria-pressed="${x === st.rt}"`, String(x))).join(" ") + `</span></span>`;
+  steps.innerHTML = btn("", `data-step="start"`, "Start") + btn("", `data-step="back"`, "Back") + btn("", `data-step="next"`, "Next") +
+    btn("", `data-step="end"`, "Run to end") + `<span class="nwr-count nwr-gap"></span>`;
+  const range = ctl.querySelector("#nwr-v0"), box = ctl.querySelector("#nwr-v0n");
+  const snap = x => Math.round(Math.min(Math.max(x, 0), VS) * 100) / 100;
+  function setV0(x, src, hold) {
+    st.v0 = snap(x);
+    if (src !== range) range.value = st.v0;
+    if (src !== box) box.value = st.v0.toFixed(2);
+    range.setAttribute("aria-valuetext", `${st.v0.toFixed(2)} V`);
+    compute(hold);
+  }
+  range.addEventListener("input", () => setV0(parseFloat(range.value), range, true));
+  range.addEventListener("change", () => compute(false));
+  box.addEventListener("input", () => { const x = parseFloat(box.value); if (Number.isFinite(x)) setV0(x, box, true); });
+  box.addEventListener("change", () => { box.value = st.v0.toFixed(2); compute(false); });
+  ctl.addEventListener("click", ev => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    if (b.classList.contains("nwr-lim")) { st.lim = !st.lim; b.classList.toggle("active", st.lim); b.setAttribute("aria-pressed", String(st.lim)); }
+    else { st.rt = +b.dataset.rt; for (const o of ctl.querySelectorAll("[data-rt]")) { const on = o === b; o.classList.toggle("active", on); o.setAttribute("aria-pressed", String(on)); } }
+    compute(false);
+  });
+  const go = k => { const n = Math.min(Math.max(k, 0), run.N); if (n !== st.k) { st.k = n; draw(); } };
+  const act = {start: () => go(0), back: () => go(st.k - 1), next: () => go(st.k + 1), end: () => go(run.N)};
+  steps.addEventListener("click", ev => { const b = ev.target.closest("[data-step]"); if (b) act[b.dataset.step](); });
+  // Keys that reveal.js uses stay with the inputs, which handle them, Space and Enter stay with the buttons, and the arrow keys step
+  // through the iterations on any focused button of the figure
+  const NAV = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
+  root.addEventListener("keydown", ev => {
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    const t = ev.target;
+    if (t.tagName === "INPUT" && NAV.includes(ev.key)) ev.stopPropagation();
+    else if (t.tagName === "BUTTON" && (ev.key === " " || ev.key === "Enter")) ev.stopPropagation();
+    else if (t.tagName === "BUTTON" && (ev.key === "ArrowLeft" || ev.key === "ArrowRight")) {
+      ev.stopPropagation(); ev.preventDefault();
+      go(st.k + (ev.key === "ArrowRight" ? 1 : -1));
+    }
+  });
+  compute(false);
+})();
+</script>
+<p>The figure solves the node equation of a voltage source <span class="math inline">\(V_\mathrm{s}\)</span> that drives a diode through a resistor <span class="math inline">\(R\)</span>, <span class="math inline">\(f(v) = (V_\mathrm{s} - v)/R - I_\mathrm{S} (e^{v/V_\mathrm{T}} - 1) = 0\)</span>, which is <a href="#eq-dc-nonlinear" class="quarto-xref">Equation&nbsp;67</a> with the diode voltage <span class="math inline">\(v\)</span> as the only unknown. The diode follows the ideal exponential law with the saturation current <span class="math inline">\(I_\mathrm{S}\)</span> (the diode of SPICE with emission coefficient 1 and no series resistance). <span class="math inline">\(V_\mathrm{s} = 5\,\text{V}\)</span>, <span class="math inline">\(R = 1\,\text{k}\Omega\)</span>, and <span class="math inline">\(I_\mathrm{S} = 10\,\text{fA}\)</span> (the default of the ngspice diode model) are illustrative, <span class="math inline">\(V_\mathrm{T}= 25.8\,\text{mV}\)</span> is the thermal voltage at 300 K of <a href="#sec-mosfet-subthreshold" class="quarto-xref">Section&nbsp;2.3.5</a>, and the solution is <span class="math inline">\(v^* = 0.6912\,\text{V}\)</span>. Iteration <span class="math inline">\(n\)</span> replaces the diode by its companion model at a voltage <span class="math inline">\(u\)</span>, the conductance <span class="math inline">\(G_\mathrm{eq} = (I_\mathrm{S}/V_\mathrm{T})\, e^{u/V_\mathrm{T}}\)</span> in parallel with the current source <span class="math inline">\(I_\mathrm{eq} = i_\mathrm{D}(u) - G_\mathrm{eq} u\)</span>, and the linear circuit gives <span class="math inline">\(v_n\)</span>. Without limiting, <span class="math inline">\(u = v_{n-1}\)</span>, and this is the Newton step <span class="math inline">\(v_n = v_{n-1} - f(v_{n-1})/f'(v_{n-1})\)</span> of the text.</p>
+<p>The slider sets the start guess <span class="math inline">\(v_0\)</span>, the guess that a <code>.nodeset</code> provides, the toggle switches the junction limiting on, and the <code>RELTOL</code> buttons choose the relative tolerance. Start, Back, Next, and Run to end move through the iterations of the run, and on a focused button of the figure, the arrow keys do the same.</p>
+<p>Panel (a) shows the diode characteristic <span class="math inline">\(i_\mathrm{D}(v)\)</span> (blue) and the load line <span class="math inline">\((V_\mathrm{s} - v)/R\)</span> (orange), which cross at <span class="math inline">\(v^*\)</span>. The companion model of the present iteration is the tangent to the diode characteristic at <span class="math inline">\(u\)</span> (green, its touch point as a blue ring), and it crosses the load line at the new estimate <span class="math inline">\(v_n\)</span> (black dot, the one before as a circle, older ones in gray). Where the touch point lies far above the plot, an arrow at the top marks where the tangent leaves the plot, and the diode current at <span class="math inline">\(u\)</span> is printed above it. Before the first iteration, a dotted blue line rises from <span class="math inline">\(i = 0\)</span> to the start point <span class="math inline">\(v_0\)</span> on the diode characteristic, with such an arrow where its diode current lies above the plot. The red arrow below <span class="math inline">\(i = 0\)</span> shows how the limiting moved the diode voltage from <span class="math inline">\(v_{n-1}\)</span> to <span class="math inline">\(u\)</span>. The readout prints <span class="math inline">\(u\)</span>, <span class="math inline">\(i_\mathrm{D}(u)\)</span>, <span class="math inline">\(G_\mathrm{eq}\)</span>, <span class="math inline">\(I_\mathrm{eq}\)</span>, and <span class="math inline">\(v_n\)</span>.</p>
+<p>Junction limiting follows <code>DEVpnjlim</code> of ngspice with <span class="math inline">\(V_\mathrm{crit} = V_\mathrm{T}\ln\!\big(V_\mathrm{T}/(\sqrt{2}\, I_\mathrm{S})\big) = 0.728\,\text{V}\)</span>: when <span class="math inline">\(v_{n-1}\)</span> lies above <span class="math inline">\(V_\mathrm{crit}\)</span> and more than <span class="math inline">\(2V_\mathrm{T}\)</span> above the last linearization voltage <span class="math inline">\(u'\)</span>, the diode is linearized at <span class="math inline">\(u = u' + V_\mathrm{T}\big(2 + \ln((v_{n-1} - u')/V_\mathrm{T}- 2)\big)\)</span> instead (at <span class="math inline">\(u = V_\mathrm{T}\ln(v_{n-1}/V_\mathrm{T})\)</span> after <span class="math inline">\(u' = 0\)</span>), so its current rises by the factor <span class="math inline">\(e^2 \big((v_{n-1} - u')/V_\mathrm{T}- 2\big)\)</span> instead of <span class="math inline">\(e^{(v_{n-1} - u')/V_\mathrm{T}}\)</span>. ngspice always applies this limiting, the off position shows the plain iteration of the text.</p>
+<p>Panel (b) shows on a log axis the error <span class="math inline">\(|v_n - v^*|\)</span> (black), which the simulator does not know, the step <span class="math inline">\(|\Delta v| = |v_n - v_{n-1}|\)</span>, which it tests (blue), and the tolerance of the voltage test (dashed). Close to the solution, the error roughly squares from one iteration to the next, <span class="math inline">\(|v_{n} - v^*| \approx |v_{n-1} - v^*|^2/(2V_\mathrm{T})\)</span>, which is the quadratic convergence of the text. Errors below <span class="math inline">\(10^{-14}\,\text{V}\)</span> sit on the bottom edge as triangles. The table lists the last six iterations with the two tests of ngspice. The node voltage passes if <span class="math inline">\(|\Delta v| \le \mathtt{RELTOL} \cdot \max(|v_{n-1}|, |v_n|) + \mathtt{VNTOL}\)</span>, and the current <span class="math inline">\(i = (V_\mathrm{s} - v)/R\)</span> through the source, an unknown of the MNA, passes if <span class="math inline">\(|\Delta i| = |i_n - i_{n-1}|\)</span> is at most <span class="math inline">\(\mathtt{RELTOL} \cdot \max(|i_{n-1}|, |i_n|) + \mathtt{ABSTOL}\)</span>, with <code>VNTOL</code> and <code>ABSTOL</code> at their defaults. With <span class="math inline">\(\mathtt{RELTOL} = 0.01\)</span>, a step of <span class="math inline">\(V_\mathrm{T}\)</span> passes the voltage test above about 2.6 V, and it is the current test that keeps the iteration going. As in ngspice, neither the first iteration nor one whose diode voltage was limited counts as converged, and the run stops after <span class="math inline">\(\mathtt{itl1} = 100\)</span> iterations, the default of ngspice for the operating point.</p>
+<p>The figure runs a plain Newton iteration from <span class="math inline">\(v_0\)</span>. ngspice holds a node with a <code>.nodeset</code> at its value for at least the first two iterations, which for a start up to about <span class="math inline">\(V_\mathrm{crit}\)</span> adds two iterations to the count of the figure with limiting on. Without a <code>.nodeset</code>, ngspice linearizes the diode at <span class="math inline">\(V_\mathrm{crit}\)</span> in the first iteration, which comes close to a start at <span class="math inline">\(v_0 = 0.73\,\text{V}\)</span> with limiting on. <code>GMIN</code> in parallel with the diode is left out, at <span class="math inline">\(10^{-12}\,\text{S}\)</span> it hardly matters here.</p>
 </section>
 </section>
 <section id="sec-simulation-ac" class="level2" data-number="11.3">
@@ -6411,7 +7885,7 @@ Table&nbsp;14: Discrete-time integration methods used in circuit simulation
 <li><code>BE</code>, <code>TR</code>, and <code>Gear2</code> are stable on stiff circuits, but <code>BE</code> shows strong artificial numerical damping (<code>TR</code> shows none, <code>Gear2</code> weak damping).</li>
 </ul>
 <p>Overall, <code>Gear2</code> is a robust choice for most circuits. Note that simulator defaults differ: <code>ngspice</code>, for example, uses <code>TR</code> by default, and switches to Gear integration with <code>.options method=gear</code> (the order is set by <code>maxord</code>).</p>
-<p><a href="#fig-integration-explorer" class="quarto-xref">Figure&nbsp;95</a> applies the four methods of <a href="#tbl-integration" class="quarto-xref">Table&nbsp;14</a> with a fixed time step to an RC circuit and to a lossless LC tank. The interactive figure shows at which step each method becomes unstable or rings on the RC circuit, and how much the oscillation of the tank grows or decays per period, with <code>FE</code> growing at any step. A table lists the error factor per step and the amplitude ratio per period.</p>
+<p><a href="#fig-integration-explorer" class="quarto-xref">Figure&nbsp;98</a> applies the four methods of <a href="#tbl-integration" class="quarto-xref">Table&nbsp;14</a> with a fixed time step to an RC circuit and to a lossless LC tank. The interactive figure shows at which step each method becomes unstable or rings on the RC circuit, and how much the oscillation of the tank grows or decays per period, with <code>FE</code> growing at any step. A table lists the error factor per step and the amplitude ratio per period.</p>
 <!--| quarto-html-table-processing: none -->
 <style>
 /* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
@@ -6499,7 +7973,7 @@ body.quarto-dark #itg-root .itg-tg:focus-visible { outline-color: #93b5e0; }
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-integration-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;95: Interactive comparison of the integration methods of <a href="#tbl-integration" class="quarto-xref">Table&nbsp;14</a> at a fixed time step <span class="math inline">\(\Delta T\)</span>, normalized to the time constant <span class="math inline">\(\tau\)</span>: (a) step response of an RC circuit with <span class="math inline">\(\tau = RC\)</span>, (b) lossless LC tank released from <span class="math inline">\(v = V_0\)</span> with <span class="math inline">\(\tau = 1/\omega_0\)</span>, each against its exact solution (gray).
+Figure&nbsp;98: Interactive comparison of the integration methods of <a href="#tbl-integration" class="quarto-xref">Table&nbsp;14</a> at a fixed time step <span class="math inline">\(\Delta T\)</span>, normalized to the time constant <span class="math inline">\(\tau\)</span>: (a) step response of an RC circuit with <span class="math inline">\(\tau = RC\)</span>, (b) lossless LC tank released from <span class="math inline">\(v = V_0\)</span> with <span class="math inline">\(\tau = 1/\omega_0\)</span>, each against its exact solution (gray).
 </figcaption>
 </figure>
 </div>
@@ -6938,16 +8412,16 @@ Table&nbsp;15: Typical phases and milestones of an IC project
 </section>
 <section id="sec-project-wbs" class="level2" data-number="12.4">
 <h2 data-number="12.4" class="anchored" data-anchor-id="sec-project-wbs"><span class="header-section-number">12.4</span> Work Breakdown Structure</h2>
-<p>To arrive at the individual work packages for the SOW, it is useful to employ a <a href="https://en.wikipedia.org/wiki/Work_breakdown_structure"><strong>work breakdown structure (WBS)</strong></a> to derive the tasks iteratively: the WBS breaks the project down into several deliverables; each deliverable consists of <strong>work packages (WPs)</strong>, and each work package can consist of several work units, as shown in <a href="#fig-wbs" class="quarto-xref">Figure&nbsp;96</a>.</p>
+<p>To arrive at the individual work packages for the SOW, it is useful to employ a <a href="https://en.wikipedia.org/wiki/Work_breakdown_structure"><strong>work breakdown structure (WBS)</strong></a> to derive the tasks iteratively: the WBS breaks the project down into several deliverables; each deliverable consists of <strong>work packages (WPs)</strong>, and each work package can consist of several work units, as shown in <a href="#fig-wbs" class="quarto-xref">Figure&nbsp;99</a>.</p>
 <div id="cell-fig-wbs" class="cell" data-execution_count="90">
 <div class="cell-output cell-output-display">
 <div id="fig-wbs" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-wbs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="dcic_files/figure-html/fig-wbs-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-91" title="Figure&nbsp;96: Work breakdown structure (WBS): the project is broken down into deliverables, each deliverable into work packages (WP), and each work package into work units."><img src="dcic_files/figure-html/fig-wbs-output-1.png" width="662" height="355" class="figure-img"></a>
+<a href="dcic_files/figure-html/fig-wbs-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-91" title="Figure&nbsp;99: Work breakdown structure (WBS): the project is broken down into deliverables, each deliverable into work packages (WP), and each work package into work units."><img src="dcic_files/figure-html/fig-wbs-output-1.png" width="662" height="355" class="figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-wbs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;96: Work breakdown structure (WBS): the project is broken down into deliverables, each deliverable into work packages (WP), and each work package into work units.
+Figure&nbsp;99: Work breakdown structure (WBS): the project is broken down into deliverables, each deliverable into work packages (WP), and each work package into work units.
 </figcaption>
 </figure>
 </div>
@@ -6989,16 +8463,16 @@ t_e = \frac{t_o + 4 t_m + t_p}{6}, \qquad \sigma_t = \frac{t_p - t_o}{6}.
 <li>Task responsibilities (who does it)</li>
 <li>Required resources</li>
 </ol>
-<p><a href="#fig-gantt" class="quarto-xref">Figure&nbsp;97</a> shows an exemplary Gantt chart with task groups, task progress, a milestone, and dependencies.</p>
+<p><a href="#fig-gantt" class="quarto-xref">Figure&nbsp;100</a> shows an exemplary Gantt chart with task groups, task progress, a milestone, and dependencies.</p>
 <div id="cell-fig-gantt" class="cell" data-execution_count="91">
 <div class="cell-output cell-output-display">
 <div id="fig-gantt" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-gantt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="dcic_files/figure-html/fig-gantt-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-92" title="Figure&nbsp;97: Exemplary Gantt chart of a 16-week project: bars show the task durations, dark fill the completed fraction, the diamond a milestone, and the arrows finish-to-start dependencies."><img src="dcic_files/figure-html/fig-gantt-output-1.png" width="760" height="336" class="figure-img"></a>
+<a href="dcic_files/figure-html/fig-gantt-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-92" title="Figure&nbsp;100: Exemplary Gantt chart of a 16-week project: bars show the task durations, dark fill the completed fraction, the diamond a milestone, and the arrows finish-to-start dependencies."><img src="dcic_files/figure-html/fig-gantt-output-1.png" width="760" height="336" class="figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gantt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;97: Exemplary Gantt chart of a 16-week project: bars show the task durations, dark fill the completed fraction, the diamond a milestone, and the arrows finish-to-start dependencies.
+Figure&nbsp;100: Exemplary Gantt chart of a 16-week project: bars show the task durations, dark fill the completed fraction, the diamond a milestone, and the arrows finish-to-start dependencies.
 </figcaption>
 </figure>
 </div>
@@ -7125,7 +8599,7 @@ Table&nbsp;16: Critical path analysis of a simplified mixed-signal chip project 
 </figure>
 </div>
 <p>When the tapeout date is fixed by a shuttle, the schedule is best built <strong>backward</strong> from this date: the latest finish of the last task is the shuttle deadline, and a negative float in the backward pass immediately shows that the plan is not feasible and scope or resources have to be adjusted—<em>before</em> the project starts, not two weeks before the tapeout. Keep in mind that the critical path can move during the project, e.g., when the digital branch runs into problems and consumes its float, and that the CPM assumes unlimited resources: if B and C are done by the same designer, they cannot run in parallel.</p>
-<p><a href="#fig-critical-path-explorer" class="quarto-xref">Figure&nbsp;98</a> steps through the forward and the backward pass of <a href="#tbl-project-cpm" class="quarto-xref">Table&nbsp;16</a> task by task. The durations can be changed. A tapeout deadline starts the backward pass from the shuttle date, and a deadline that comes too early shows up as negative float. One designer for B and C shows how the critical path moves.</p>
+<p><a href="#fig-critical-path-explorer" class="quarto-xref">Figure&nbsp;101</a> steps through the forward and the backward pass of <a href="#tbl-project-cpm" class="quarto-xref">Table&nbsp;16</a> task by task. The durations can be changed. A tapeout deadline starts the backward pass from the shuttle date, and a deadline that comes too early shows up as negative float. One designer for B and C shows how the critical path moves.</p>
 <!--| quarto-html-table-processing: none -->
 <style>
 /* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
@@ -7222,7 +8696,7 @@ body.quarto-dark #cpm-root .cpm-table td.cpm-new { box-shadow: inset 0 0 0 2px #
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-critical-path-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;98: Interactive critical path method on the project of <a href="#tbl-project-cpm" class="quarto-xref">Table&nbsp;16</a>: forward and backward pass step by step, with adjustable durations, a tapeout deadline, and one designer for B and C.
+Figure&nbsp;101: Interactive critical path method on the project of <a href="#tbl-project-cpm" class="quarto-xref">Table&nbsp;16</a>: forward and backward pass step by step, with adjustable durations, a tapeout deadline, and one designer for B and C.
 </figcaption>
 </figure>
 </div>
