@@ -176,6 +176,10 @@ Gradients across a die can be caused by doping and film-thickness variations (we
 
 {{< include /content/layout/_fig_layout_common_centroid.qmd >}}
 
+In @fig-common-centroid-explorer we can place the two devices in five arrangements on a gradient of selectable magnitude and direction, add a quadratic term, and follow the local parameter of every unit, the centroids of A and B, and the resulting mismatch.
+
+{{< include /content/layout/_fig_common_centroid_explorer.qmd >}}
+
 The same principle applies to capacitors: @fig-layout-cap-matching shows a matched capacitor pair with a ratio of $C_1 = 8 C_2$, realized from identical unit capacitors with a common centroid and surrounded by dummy capacitors. If $C_1$ and $C_2$ are used, e.g., in a switched-capacitor amplifier, the voltage gain can be precisely set to $A_\mathrm{v} = C_1 / C_2 = 8$.
 
 {{< include /content/layout/_fig_layout_cap_matching.qmd >}}
@@ -243,6 +247,10 @@ Typical rule categories in a production run set are:
 In practice, DRC is run **early and often**: on each cell while it is being drawn (Magic even checks interactively in the background), on each block when it is assembled, and on the full chip at the end. A DRC-clean cell is not automatically clean in its context; abutting cells, routing over cells, fill structures, and the pad ring create new interactions that only the full-chip run reveals. The IHP open-source PDK ships KLayout DRC decks with different rule coverage (a regular deck for fast iterations and a maximal deck for sign-off, see @sec-latchup); MPW shuttle providers typically run their own **precheck** on the submitted GDSII and reject the data if it fails.
 
 Flagged errors that are known to be harmless (e.g., in a foundry-supplied device template, a seal ring, or an ESD structure) can be **waived**. Every waiver must be documented and approved by the foundry, as the responsibility for a resulting manufacturing problem then lies with the designer (see @sec-project-reviews).
+
+@fig-drc-explorer runs the fragment above, extended by an endcap rule and an `RX` to `NW` spacing rule, step by step on the two transistors of an inverter. The sliders change the drawn dimensions, and a copy of the cell abutted to the first shows how a DRC-clean cell can fail in its context.
+
+{{< include /content/layout/_fig_drc_explorer.qmd >}}
 
 ### Layout Versus Schematic
 

@@ -1,0 +1,501 @@
+::: {.content-hidden}
+Copyright (C) 2017-2026 Harald Pretl and co-authors (harald.pretl@jku.at)
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+:::
+
+::: {.content-visible when-format="html"}
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<style>
+/* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
+   Without a network they fall back to a serif. */
+@font-face { font-family: "Fig TeX Math"; font-style: italic; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff"); }
+@font-face { font-family: "Fig TeX Main"; font-style: normal; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff"); }
+/* Style and script sit outside the figure div, so that slides/_tools/check_numbers.py finds the figure number close to its label */
+/* a tint behind figure and caption sets the interactive figure apart from the text of the book; a translucent grey suits the light and the dark theme */
+#fig-newton-raphson-explorer { padding: 0.8em 1em 0.2em; border-radius: 0.4em; background: rgba(128, 128, 128, 0.08); }
+/* a slide shows the figure alone, and has no room to spare */
+.reveal #fig-newton-raphson-explorer { padding: 0; background: none; }
+#nwr-root { text-align: left; container-type: inline-size; }
+#nwr-root .nwr-controls { display: grid; grid-template-columns: max-content minmax(7em, 1fr) 5.5em; gap: 0.3em 0.8em; align-items: center; font-size: 0.9em; }
+#nwr-root .nwr-controls label { margin: 0; }
+#nwr-root .nwr-controls input[type=number] { padding: 0.1em 0.3em; font: inherit; width: 100%; box-sizing: border-box; }
+#nwr-root .nwr-opts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3em 0.5em; }
+#nwr-root .nwr-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3em 0.5em; margin: 0.4em 0; font-size: 0.9em; }
+#nwr-root .btn { padding: 0.1em 0.6em; }
+/* Bootstrap fills a focused outline button, which would look pressed: an unpressed one gets a focus ring only */
+#nwr-root .btn:not(.active):focus-visible { color: var(--bs-btn-color); background-color: transparent; border-color: var(--bs-btn-border-color); box-shadow: 0 0 0 0.2rem rgba(108, 117, 125, 0.5); }
+#nwr-root .btn[aria-disabled=true] { opacity: 0.45; cursor: default; }
+#nwr-root code { background: transparent; color: inherit; padding: 0; font-size: 0.95em; }
+#nwr-root .nwr-gap { margin-left: 0.8em; }
+#nwr-root .nwr-grid { display: grid; gap: 0.5em 1.2em; grid-template-columns: minmax(0, 1fr); align-items: start; }
+#nwr-root .nwr-a, #nwr-root .nwr-b, #nwr-root .nwr-tbl { overflow-x: auto; width: 100%; margin-inline: auto; }
+#nwr-root .nwr-a { max-width: 640px; }
+#nwr-root .nwr-b, #nwr-root .nwr-tbl { max-width: 600px; }
+#nwr-root .nwr-a svg { display: block; width: 100%; height: auto; min-width: 470px; }
+#nwr-root .nwr-b svg { display: block; width: 100%; height: auto; min-width: 440px; }
+#nwr-root svg text { font-family: Arial, Helvetica, sans-serif; }
+#nwr-root .nwr-table { width: 100%; margin: 0.3em 0 0; border-collapse: collapse; font-size: 0.85em; font-variant-numeric: tabular-nums; }
+#nwr-root .nwr-table th, #nwr-root .nwr-table td { padding: 0.1em 0.45em; border-bottom: 1px solid rgba(128, 128, 128, 0.35); text-align: right; white-space: nowrap; }
+#nwr-root .nwr-table th { font-weight: 600; }
+#nwr-root .nwr-table th:nth-child(3), #nwr-root .nwr-table td:nth-child(3) { text-align: left; }
+#nwr-root .nwr-table tr.nwr-now td { background: rgba(128, 128, 128, 0.14); }
+#nwr-root .nwr-readout { font-size: 0.9em; margin: 0.4em 0 0; }
+#nwr-root .nwr-ok { color: #4a7a2c; }
+#nwr-root .nwr-bad { color: #b04a46; }
+/* the gray of the present row takes the status colors below 4.5:1, so they are a little darker there */
+#nwr-root tr.nwr-now .nwr-ok { color: #3f6b24; }
+#nwr-root tr.nwr-now .nwr-bad { color: #a3403c; }
+body.quarto-dark #nwr-root .nwr-ok { color: #93c572; }
+body.quarto-dark #nwr-root .nwr-bad { color: #f08a80; }
+body.quarto-dark #nwr-root .btn:not(.active) { color: #adb5bd; border-color: #adb5bd; }
+/* Bootstrap's visually-hidden is missing in the reveal.js deck */
+#nwr-root .nwr-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+/* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, with an upright subscript */
+/* line-height 0: the TeX woff files declare almost no ascent and descent, so with 1 a symbol or its subscript would push its line apart */
+#nwr-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 0; }
+#nwr-root i + sub, #nwr-root .nwr-tm { font-family: "Fig TeX Main", serif; font-weight: normal; line-height: 0; }
+#nwr-root .nwr-tm { font-size: 1.1em; }
+@container (max-width: 520px) {
+  #nwr-root .nwr-controls { grid-template-columns: minmax(6em, 1fr) 5.5em; }
+  #nwr-root .nwr-controls label { grid-column: 1 / -1; }
+  #nwr-root .nwr-table { font-size: 0.75em; }
+  #nwr-root .nwr-table th, #nwr-root .nwr-table td { padding: 0.1em 0.25em; }
+}
+/* Wide container (the slide): the I/V plane on the left, error plot and table on the right */
+@container (min-width: 960px) {
+  #nwr-root .nwr-controls { grid-template-columns: max-content minmax(8em, 1fr) 5em max-content; }
+  #nwr-root .nwr-opts { grid-column: auto; }
+  #nwr-root .nwr-grid { grid-template-columns: minmax(0, 600fr) minmax(0, 560fr); }
+  #nwr-root .nwr-a, #nwr-root .nwr-b, #nwr-root .nwr-tbl { max-width: none; }
+}
+.reveal #nwr-root { font-size: 17px; }
+.reveal #nwr-root i { font-style: italic; }   /* reset by reveal.js */
+.reveal #nwr-root .nwr-a svg, .reveal #nwr-root .nwr-b svg { min-width: 0; }
+.reveal #nwr-root input, .reveal #nwr-root button { font-size: 15px; }
+.reveal #nwr-root .nwr-steps { margin: 0.2em 0; }
+.reveal #nwr-root .nwr-readout { margin-top: 0.2em; }
+.reveal #nwr-root .nwr-table { font-size: 14px; }
+.reveal #nwr-root .nwr-table th, .reveal #nwr-root .nwr-table td { padding: 0.05em 0.4em; border-bottom: 1px solid rgba(128, 128, 128, 0.35); }
+/* the deck has no Bootstrap: outline buttons, the pressed ones filled */
+.reveal #nwr-root .btn { border: 1px solid #6c757d; border-radius: 0.25em; background: white; color: #343a40; cursor: pointer; }
+.reveal #nwr-root .btn.active { background: #5f5f5f; border-color: #5f5f5f; color: white; }
+@media (prefers-reduced-motion: reduce) { #nwr-root * { transition: none !important; } }
+</style>
+```
+
+::: {#fig-newton-raphson-explorer}
+
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<div id="nwr-root">
+<div class="nwr-controls"></div>
+<div class="nwr-steps"></div>
+<div class="nwr-grid"><div class="nwr-a"></div><div><div class="nwr-b"></div><div class="nwr-tbl"></div></div></div>
+<p class="nwr-readout"></p>
+<p class="nwr-live" aria-live="polite"></p>
+<noscript>This figure needs JavaScript.</noscript>
+</div>
+```
+
+Interactive Newton-Raphson iteration for a diode in series with a resistor (illustrative values, $\VT$ of @sec-mosfet-subthreshold): (a) companion models in the I/V plane, (b) error per iteration and the convergence test with `RELTOL`, `VNTOL`, and `ABSTOL`.
+:::
+
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<script>
+(() => {
+  const root = document.getElementById("nwr-root");
+  // V_s, R and I_S are illustrative (I_S is the default of the ngspice diode), V_T = 25.8 mV is the thermal voltage of sec-mosfet-subthreshold
+  const VS = 5, R = 1e3, IS = 1e-14, VT = 0.0258;
+  // VNTOL and ABSTOL at the defaults of the chapter, RELTOL around its default, ITL1: ngspice's iteration limit for the operating point
+  const VNTOL = 1e-6, ABSTOL = 1e-12, ITL1 = 100, RELTOLS = [0.01, 0.001, 0.0001];
+  const VCRIT = VT * Math.log(VT / (Math.SQRT2 * IS));          // as in ngspice's diode model, 0.728 V
+  const iD = v => IS * (Math.exp(v / VT) - 1), gD = v => IS / VT * Math.exp(v / VT);
+  // The exact solution v*: Newton from above the root converges monotonically on this concave f(v)
+  let VSOL = VT * Math.log(VS / R / IS + 1);
+  for (let j = 0; j < 60; j++) VSOL += ((VS - VSOL) / R - iD(VSOL)) / (1 / R + gD(VSOL));
+  // DEVpnjlim of ngspice: a rise of more than 2 V_T to above V_crit becomes logarithmic. In this circuit a step down is shorter
+  // than V_T and v stays positive, so the branches of DEVpnjlim for falling and negative voltages never act and are left out.
+  const pnjlim = (vn, vo) => vn <= VCRIT || vn - vo <= 2 * VT ? [vn, false] :
+    [vo > 0 ? vo + VT * (2 + Math.log((vn - vo) / VT - 2)) : VT * Math.log(vn / VT), true];
+
+  // One run: it[n].v is v_n, it[n].u the voltage at which iteration n + 1 linearizes the diode, it[n].lim whether pnjlim set it
+  function runNR(v0, lim, rt) {
+    const it = [{v: v0, u: v0, lim: false}];
+    for (let n = 1; n <= ITL1; n++) {
+      const p = it[n - 1], g = gD(p.u), ieq = iD(p.u) - g * p.u;
+      const v = (VS / R - ieq) / (1 / R + g);                      // KCL of the node with the companion model
+      const i0 = (VS - p.v) / R, i1 = (VS - v) / R;                // the current through V_s, an unknown of the MNA
+      const r = {v, g, ieq, dv: Math.abs(v - p.v), tv: rt * Math.max(Math.abs(v), Math.abs(p.v)) + VNTOL,
+        di: Math.abs(i1 - i0), ti: rt * Math.max(Math.abs(i0), Math.abs(i1)) + ABSTOL, limited: p.lim};
+      r.okV = r.dv <= r.tv; r.okI = r.di <= r.ti;
+      // as in ngspice's NIiter: never in the first iteration, nor in one whose diode voltage was limited
+      r.conv = n > 1 && !p.lim && r.okV && r.okI;
+      [r.u, r.lim] = lim ? pnjlim(v, p.u) : [v, false];
+      it.push(r);
+      if (r.conv) break;
+    }
+    return {it, N: it.length - 1, conv: it[it.length - 1].conv};
+  }
+
+  // Printing: a thin space before units, a real minus, SI prefixes down to a (atto, the smallest currents of the readout), powers of
+  // ten beyond
+  const U = "\u2009";
+  const num = (x, d) => { const r = Math.round(x * 10 ** d) / 10 ** d; return (r < 0 ? "−" : "") + Math.abs(r).toFixed(d); };
+  const fv = v => num(v, 7);
+  function si(x, unit, d = 3, svg = false) {
+    if (x === 0) return "0" + U + unit;
+    const a = Math.abs(x), s = x < 0 ? "−" : "";
+    let e = Math.floor(Math.log10(a)), m = +(a / 10 ** e).toPrecision(d);
+    if (m >= 10) { m /= 10; e++; }
+    if (e >= -18 && e < 3) { const k = Math.floor(e / 3) * 3; return s + (m * 10 ** (e - k)).toPrecision(d) + U + "afpnµm "[k / 3 + 6].trim() + unit; }
+    const x10 = String(e).replace("-", "−");
+    return s + m.toFixed(d - 1) + "·10" + (svg ? `<tspan dy="-6" font-size="75%">${x10}</tspan><tspan dy="6">\u200b</tspan>` : `<sup>${x10}</sup>`) + U + unit;
+  }
+  // Significant digits for a value and its tolerance: enough that the printed pair differs whenever the values do, so the verdict
+  // (made on the unrounded values, as in the simulator) never contradicts the printed numbers
+  const digits = (a, b) => { let d = 3; while (d < 9 && a !== b && +a.toPrecision(d) === +b.toPrecision(d)) d++; return d; };
+
+  // SVG helpers
+  const FS = 14, FT = 13, BLUE = "#3c5f92", ORANGE = "#b35900", GREEN = "#3d7a2b", RED = "#b04a46", DARK = "#595959", GRID = "#e6e6e6";
+  const f1 = v => v.toFixed(1);
+  const line = (xa, ya, xb, yb, col, w, dash) =>
+    `<line x1="${f1(xa)}" y1="${f1(ya)}" x2="${f1(xb)}" y2="${f1(yb)}" stroke="${col}" stroke-width="${w || 1}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  const poly = (pts, col, w, dash) =>
+    `<polyline points="${pts.map(p => f1(p[0]) + "," + f1(p[1])).join(" ")}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  // The white halo is a separate copy underneath, so it cannot paint over a subscript of the same label
+  const text = (x, y, s, anchor, col, size, halo) => {
+    const a = `x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor || "middle"}" font-size="${size || FS}"`;
+    return (halo ? `<text ${a} fill="none" stroke="white" stroke-width="4" stroke-linejoin="round">${s}</text>` : "") + `<text ${a} fill="${col || "black"}">${s}</text>`;
+  };
+  const head = (x, y, ux, uy, col) => `<polygon points="${f1(x)},${f1(y)} ${f1(x - 8 * ux - 4 * uy)},${f1(y - 8 * uy + 4 * ux)} ${f1(x - 8 * ux + 4 * uy)},${f1(y - 8 * uy - 4 * ux)}" fill="${col}"/>`;
+  // Symbols in the TeX fonts of the book's equations (the @font-face rules above), 1.17 times the Arial text around them, which
+  // matches the x-heights. mi: an italic symbol, mr: upright math (digits, operators, bars), sym: a symbol with an upright
+  // subscript, back on the baseline afterwards.
+  const TI = `font-family="'Fig TeX Math', serif" font-style="italic"`, TM = `font-family="'Fig TeX Main', serif"`;
+  const mi = s => `<tspan ${TI} font-size="117%">${s}</tspan>`, mr = s => `<tspan ${TM} font-size="117%">${s}</tspan>`;
+  const sub = (s, dy) => `<tspan ${TM} dy="${dy}" font-size="85%">${s}</tspan><tspan dy="${-dy}">\u200b</tspan>`;
+  const sym = (s, b) => mi(s) + sub(b, 4);
+  const svg = (w, h, aria, desc, body) =>
+    `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}"><desc>${desc}</desc><rect x="0" y="0" width="${w}" height="${h}" fill="white"/>${body}</svg>`;
+  // Axis ticks: a step of 1, 2 or 5 times a power of ten, at most nMax ticks
+  function ticks(lo, hi, nMax) {
+    let p = 10 ** Math.floor(Math.log10((hi - lo) / nMax)), stp;
+    while (!(stp = [1, 2, 5, 10].map(m => m * p).find(s => (hi - lo) / s <= nMax))) p *= 10;
+    const out = [];
+    for (let t = Math.ceil(lo / stp - 1e-9); t * stp <= hi + 1e-9 * stp; t++) out.push(t * stp);
+    return {out, d: Math.max(0, -Math.floor(Math.log10(stp) + 1e-9))};
+  }
+  // Label placer: candidates [x, baseline, anchor, width] in viewBox units, by preference. The first whose box stays inside the
+  // frame and clear of the obstacle points and the boxes placed so far wins, none means the label is left out.
+  const boxOf = (x, b, a, w) => { const x0 = a === "end" ? x - w : a === "middle" ? x - w / 2 : x; return [x0 - 2, b - 13, x0 + w + 2, b + 5]; };
+  const hit = (u, v) => u[0] < v[2] && v[0] < u[2] && u[1] < v[3] && v[1] < u[3];
+  function place(cands, pts, boxes, fr) {
+    const ok = cands.find(([x, b, a, w]) => {
+      const bx = boxOf(x, b, a, w);
+      return bx[0] >= fr[0] && bx[2] <= fr[2] && bx[1] >= fr[1] && bx[3] <= fr[3] &&
+        !pts.some(p => p[0] > bx[0] && p[0] < bx[2] && p[1] > bx[1] && p[1] < bx[3]) && !boxes.some(o => hit(bx, o));
+    });
+    if (ok) boxes.push(boxOf(...ok));
+    return ok;
+  }
+  // Points along a polyline, at most 3 units apart, as obstacles for the labels
+  const track = (ps, out) => {
+    for (let i = 1; i < ps.length; i++) {
+      const [a, b] = [ps[i - 1], ps[i]], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 3));
+      for (let k = 0; k <= n; k++) out.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]);
+    }
+    return ps;
+  };
+  // Candidates around a marker: right, left, above, below, then the same farther out
+  const around = (x, y, w, r) => [0, 14, 28].flatMap(d => [[x + r + 3 + d, y - r - d, "start", w], [x - r - 3 - d, y - r - d, "end", w], [x + r + 3 + d, y + r + 13 + d, "start", w],
+    [x - r - 3 - d, y + r + 13 + d, "end", w], [x, y - r - 6 - d, "middle", w], [x, y + r + 17 + d, "middle", w], [x + r + 5 + d, y + 5, "start", w], [x - r - 5 - d, y + 5, "end", w]]);
+  // Candidates beside a curve (a list of points at most 3 units apart): at fractions of its length, the label box on either side,
+  // centered on the normal just far enough to clear the local direction of the curve
+  function beside(ps, w, fracs) {
+    const out = [];
+    for (const f of fracs) {
+      const j = Math.min(ps.length - 2, Math.max(0, Math.round(f * (ps.length - 1)))), [x, y] = ps[j];
+      const dx = ps[j + 1][0] - x, dy = ps[j + 1][1] - y, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+      const d = w / 2 * Math.abs(nx) + 9 * Math.abs(ny) + 4;
+      for (const g of [-1, 1]) out.push([x + g * nx * d, y + g * ny * d + 4, "middle", w]);
+    }
+    return out;
+  }
+
+  // Axes of (a) fit the whole run: every iterate, every point of linearization, and v*, with room for the knee of the diode left
+  // of v*. Diode currents far above the load line are left out (their tangent gets an arrow at the top).
+  function fitA(run) {
+    const us = run.it.slice(0, -1).map(r => r.u), xs = [VSOL, ...run.it.map(r => r.v), ...us], hi0 = Math.max(...xs);
+    const lo0 = Math.min(...xs, VSOL - 0.15 * (hi0 - Math.min(...xs))), mid = (lo0 + hi0) / 2, span = Math.max(hi0 - lo0, 0.03) * 1.12;
+    const lo = mid - span / 2, iMax = (VS - lo) / R;
+    const top = Math.max(iMax, ...us.map(iD).filter(i => i <= 2.5 * iMax)) * 1.12 * 1e3, t = ticks(0, top, 6).out;
+    return {lo, hi: mid + span / 2, yhi: Math.ceil(top / (t[1] - t[0]) - 1e-9) * (t[1] - t[0]) / 1e3};
+  }
+  const fitB = run => [5, 10, 20, 50, 100].find(m => m >= run.N);
+
+  // (a) I/V plane at step k: the companion model of iteration k at the voltage it[k - 1].u, and the new estimate v_k
+  const A = {W: 600, H: 372, X0: 64, X1: 588, Y0: 54, Y1: 318};
+  const DESC_A = "Diode current and load line against the node voltage. The tangent to the diode curve at the voltage of linearization is the " +
+    "companion model of the present iteration, it crosses the load line at the new estimate. Earlier estimates are dots on the load line.";
+  function drawA() {
+    const {lo, hi, yhi} = axA, ylo = -0.1 * yhi, k = st.k, it = run.it, kx = (A.X1 - A.X0) / (hi - lo), ky = (A.Y1 - A.Y0) / (yhi - ylo);
+    const X = v => A.X0 + (v - lo) * kx, Y = i => A.Y1 - (i - ylo) * ky, iR = v => (VS - v) / R;
+    const pts = [], boxes = [], marks = [], fr = [A.X0 + 2, A.Y0 + 2, A.X1 - 2, A.Y1 - 2];
+    let s = text(4, 18, "(a) I/V plane", "start", "black", FS), c = "", m = "", lab = "";
+    const tx = ticks(lo, hi, 7), ty = ticks(0, yhi * 1e3, 6);
+    for (const t of tx.out) s += line(X(t), A.Y0, X(t), A.Y1, GRID) + line(X(t), A.Y1, X(t), A.Y1 + 4, "black") + text(X(t), A.Y1 + 19, num(t, tx.d), "middle", "black", FT);
+    for (const t of ty.out) s += line(A.X0, Y(t / 1e3), A.X1, Y(t / 1e3), t ? GRID : "#a6a6a6") + text(A.X0 - 7, Y(t / 1e3) + 4.5, num(t, ty.d), "end", "black", FT);
+    s += text((A.X0 + A.X1) / 2, A.Y1 + 44, `${mi("v")} (V)`, "middle", "black", FS) +
+      `<text transform="translate(20 ${(A.Y0 + A.Y1) / 2}) rotate(-90)" text-anchor="middle" font-size="${FS}">${mi("i")} (mA)</text>`;
+    // Diode curve up to the top of the plot, in steps of at most 2 units along both axes, and the load line
+    const vEnd = Math.min(hi, VT * Math.log(yhi / IS + 1)), dP = [], lP = [];
+    for (let v = lo; ; v = Math.min(vEnd, v + 2 / Math.max(kx, gD(v) * ky))) { dP.push([X(v), Y(iD(v))]); if (v >= vEnd) break; }
+    c += poly(dP, BLUE, 2.2) + poly(track([[X(lo), Y(iR(lo))], [X(hi), Y(iR(hi))]], lP), ORANGE, 2.2);
+    pts.push(...dP, ...lP);
+    // Markers, each an obstacle for the labels
+    const ring = (x, y, r, fill, stroke, w) => { m += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`; boxes.push([x - r - 1, y - r - 1, x + r + 1, y + r + 1]); };
+    // The touch point of the companion model on the diode curve, or, where it lies far above the plot, an arrow at the top along
+    // the tangent (straight up before the first iteration) with the diode current printed above it
+    function touch(u, name, g) {
+      const x = X(u), i = iD(u);
+      if (i <= yhi) { ring(x, Y(i), 5, "white", BLUE, 2); if (name) marks.push({pr: 5, x, y: Y(i), r: 6, s: name, w: 17, col: BLUE}); return; }
+      const xe = g ? X(u + (yhi - i) / g) : x, sl = g ? g * ky / kx : Infinity, ux = 1 / Math.sqrt(1 + sl * sl), uy = -Math.sqrt(1 - ux * ux);
+      m += head(xe + 9 * ux, A.Y0 + 9 * uy, ux, uy, g ? GREEN : BLUE);
+      const val = si(i, "A", 3, true), w = (name ? 30 : 0) + 34 + 7.5 * val.replace(/<[^>]+>/g, "").length;
+      lab += text(Math.min(Math.max(xe, A.X0 + w / 2), A.X1 - w / 2), A.Y0 - 13, sym("i", "D") + (name ? mr("(") + name + mr(")") : "") + ` = ${val}`, "middle", "black", FS);
+    }
+    let aria;
+    if (k === 0) {
+      aria = `I/V plane before the first iteration: start guess v0 = ${num(it[0].v, 2)} V`;
+      // a dotted line from i = 0 up to the start point on the diode curve, or up to the top of the plot
+      const x0 = X(it[0].v), yTop = Math.max(Y(iD(it[0].v)), A.Y0);
+      c += line(x0, Y(0), x0, yTop, BLUE, 1.4, "2 3");
+      track([[x0, Y(0)], [x0, yTop]], pts);
+      touch(it[0].u, sym("v", "0"), 0);
+    } else {
+      const p = it[k - 1], r = it[k], u = p.u, i0 = iD(u), g = r.g;
+      aria = `I/V plane, iteration ${k}: companion model at ${fv(u)} V, new estimate v${k} = ${fv(r.v)} V`;
+      // Tangent from the bottom to the top of the plot: v at a given current stays exact even where g is huge
+      const vAt = i => u + (i - i0) / g, iAt = v => i0 + g * (v - u);
+      const a = vAt(ylo) >= lo ? [vAt(ylo), ylo] : [lo, iAt(lo)], b = vAt(yhi) <= hi ? [vAt(yhi), yhi] : [hi, iAt(hi)], tP = [];
+      c += poly(track([[X(a[0]), Y(a[1])], [X(b[0]), Y(b[1])]], tP), GREEN, 2);
+      pts.push(...tP);
+      const xv = X(r.v), yv = Y(iR(r.v));
+      marks.push({pr: 0, x: xv, y: yv, r: 6, s: sym("v", k), w: 10 + 7 * String(k).length});
+      for (let n = 1; n < k - 1; n++) ring(X(it[n].v), Y(iR(it[n].v)), 2.5, "#8c8c8c", "none", 0);
+      touch(u, k === 1 ? sym("v", "0") : "", g);
+      if (k > 1) {
+        const xp = X(p.v), yp = Y(iR(p.v));
+        ring(xp, yp, 4.5, "white", "black", 1.5);
+        marks.push({pr: 4, x: xp, y: yp, r: 5.5, s: sym("v", k - 1), w: 10 + 7 * String(k - 1).length});
+        // pnjlim moved the diode voltage: an arrow in the strip below i = 0
+        if (p.lim) {
+          const ya = (A.Y1 + Y(0)) / 2, xu = X(u), dir = Math.sign(xu - xp);
+          m += line(xp, ya, xu - 6 * dir, ya, RED, 1.8) + head(xu, ya, dir, 0, RED);
+          // its label sits on a long arrow (the halo cuts the line), so the arrow is no obstacle for it, but for every other label
+          const own = pts.slice(), at = f => xp + (xu - xp) * f;
+          track([[xp, ya], [xu, ya]], pts);
+          const on = Math.abs(xu - xp) > 70 ? [0.5, 0.25, 0.75].map(f => [at(f), ya + 5, "middle", 40]) : [];
+          marks.push({pr: 6, s: "pnjlim", col: RED, pts: own, cands: [...on, [at(0.5), ya - 7, "middle", 40], [Math.max(xp, xu) + 8, ya + 5, "start", 40], [Math.min(xp, xu) - 8, ya + 5, "end", 40]]});
+        }
+      }
+      ring(xv, yv, 5, "black", "white", 1.5);
+      marks.push({pr: 1, s: "companion model", col: GREEN, cands: beside(tP, 108, [0.5, 0.3, 0.7, 0.15, 0.85, 0.05, 0.95])});
+    }
+    // The two curves, the diode preferably on its steep part
+    marks.push({pr: 2, s: "diode", col: BLUE, cands: beside(dP, 38, [0.9, 0.8, 0.7, 0.6, 0.95, 0.5, 0.4, 0.3, 0.2, 0.1, 0.85, 0.75, 0.65, 0.55, 0.45, 0.35, 0.25, 0.15])},
+      {pr: 3, s: "load line", col: ORANGE, cands: beside(lP, 60, [0.75, 0.6, 0.45, 0.88, 0.3, 0.15, 0.95, 0.05, 0.1, 0.2, 0.25, 0.35, 0.4, 0.5, 0.55, 0.65, 0.7, 0.8, 0.85, 0.9])});
+    // Labels by priority, a label without a free place is left out
+    for (const q of marks.sort((a, b) => a.pr - b.pr)) {
+      const ok = place(q.cands || around(q.x, q.y, q.w, q.r), q.pts || pts, boxes, fr);
+      if (ok) lab += text(ok[0], ok[1], q.s, ok[2], q.col || "black", FS, true);
+    }
+    s += `<defs><clipPath id="nwr-clip"><rect x="${A.X0}" y="${A.Y0}" width="${A.X1 - A.X0}" height="${A.Y1 - A.Y0}"/></clipPath></defs>` +
+      `<g clip-path="url(#nwr-clip)">${c}</g>${m}<rect x="${A.X0}" y="${A.Y0}" width="${A.X1 - A.X0}" height="${A.Y1 - A.Y0}" fill="none" stroke="black"/>${lab}`;
+    return svg(A.W, A.H, aria, DESC_A, s);
+  }
+
+  // (b) error, step and voltage tolerance per iteration on a log axis, up to step k
+  const B = {W: 560, H: 228, X0: 64, X1: 548, Y0: 54, Y1: 186}, LMIN = -14, LMAX = 1.5;
+  const DESC_B = "Error of each estimate against the exact solution, step from the estimate before, and the tolerance of the voltage test, " +
+    "on a logarithmic axis against the iteration number.";
+  function drawB() {
+    const k = st.k, it = run.it, X = n => B.X0 + (n + 0.5) / (nAx + 1) * (B.X1 - B.X0);
+    const Y = x => B.Y1 - (Math.min(LMAX, Math.max(LMIN, Math.log10(x))) - LMIN) / (LMAX - LMIN) * (B.Y1 - B.Y0);
+    let s = text(4, 18, "(b) error and step per iteration", "start", "black", FS);
+    for (let e = 0; e >= -12; e -= 3) s += line(B.X0, Y(10 ** e), B.X1, Y(10 ** e), GRID) + text(B.X0 - 7, Y(10 ** e) + 4.5, `10<tspan dy="-6" font-size="75%">${String(e).replace("-", "−")}</tspan>`, "end", "black", FT);
+    for (let n = 0; n <= nAx; n += nAx / 5) s += line(X(n), B.Y1, X(n), B.Y1 + 4, "black") + text(X(n), B.Y1 + 19, String(n), "middle", "black", FT);
+    s += text(B.X1, B.Y1 + 38, `iteration ${mi("n")}`, "end", "black", FS) +
+      `<text transform="translate(20 ${(B.Y0 + B.Y1) / 2}) rotate(-90)" text-anchor="middle" font-size="${FS}">voltage (V)</text>`;
+    // Legend row above the plot
+    const bar = t => mr("|") + t + mr("|"), vn = mi("v") + `<tspan ${TI} dy="4" font-size="85%">n</tspan><tspan dy="-4">\u200b</tspan>`;
+    s += `<circle cx="70" cy="36" r="3.5" fill="black"/>` + text(79, 41, "error " + bar(vn + mr("\u2009−\u2009") + mi("v") + mr("*")), "start", "black", FS) +
+      `<circle cx="226" cy="36" r="3.5" fill="white" stroke="${BLUE}" stroke-width="1.6"/>` + text(235, 41, "step " + bar(mr("Δ") + mi("v")), "start", BLUE, FS) +
+      line(336, 36, 360, 36, DARK, 1.6, "5 3") + text(366, 41, "tolerance of the voltage test", "start", DARK, FS);
+    const r = nAx >= 50 ? 2.2 : 3.5, eP = [], sP = [], tP = [];
+    let mE = "", mS = "";
+    for (let n = 0; n <= k; n++) {
+      const e = Math.abs(it[n].v - VSOL), x = X(n);
+      eP.push([x, Y(e)]);
+      mE += e < 10 ** LMIN ? `<polygon points="${f1(x - 4)},${f1(B.Y1 - 7)} ${f1(x + 4)},${f1(B.Y1 - 7)} ${f1(x)},${f1(B.Y1 - 1)}" fill="black"/>` :
+        `<circle cx="${f1(x)}" cy="${f1(Y(e))}" r="${n === k ? r + 1.5 : r}" fill="black"/>`;
+      if (n) {
+        sP.push([x, Y(it[n].dv)]); tP.push([x, Y(it[n].tv)]);
+        mS += `<circle cx="${f1(x)}" cy="${f1(Y(it[n].dv))}" r="${n === k ? r + 2.5 : r + 1}" fill="white" stroke="${BLUE}" stroke-width="1.6"/>`;
+      }
+    }
+    // the step circles under the error dots, so that an error close to the step stays visible inside its circle
+    s += (tP.length > 1 ? poly(tP, DARK, 1.6, "5 3") : tP.length ? line(tP[0][0] - 8, tP[0][1], tP[0][0] + 8, tP[0][1], DARK, 1.6, "5 3") : "") +
+      poly(sP, BLUE, 1) + poly(eP, "black", 1.2) + mS + mE;
+    s += `<rect x="${B.X0}" y="${B.Y0}" width="${B.X1 - B.X0}" height="${B.Y1 - B.Y0}" fill="none" stroke="black"/>`;
+    const e = Math.abs(it[k].v - VSOL);
+    return svg(B.W, B.H, `Error per iteration on a log axis up to iteration ${k}: error ${e.toExponential(1).replace("-", "\u2212")} V`, DESC_B, s);
+  }
+
+  // Table of the last six steps: the verdict next to v_n (so it stays in view on a phone), then the two tests of ngspice
+  const ok = (good, t) => `<span class="nwr-${good ? "ok" : "bad"}">${t}</span>`;
+  const absD = s => `<span class="nwr-tm">|Δ</span><i>${s}</i><span class="nwr-tm">|</span>`;
+  function drawTable() {
+    const k = st.k, it = run.it, n0 = Math.max(0, k - 5);
+    let h = `<table class="nwr-table" aria-label="The last six iterations with the voltage test and the current test of ngspice"><thead><tr>` +
+      `<th><i>n</i></th><th><i>v</i><sub><i>n</i></sub> (V)</th><th>converged</th><th>${absD("v")}</th><th>tolerance</th><th>${absD("i")}</th><th>tolerance</th></tr></thead><tbody>`;
+    for (let n = n0; n < n0 + 6; n++) {
+      const r = it[n];
+      if (!r || n > k) { h += `<tr><td>\u00a0</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`; continue; }
+      h += `<tr${n === k ? ` class="nwr-now"` : ""}><td>${n}</td><td>${fv(r.v)}</td>`;
+      if (!n) { h += `<td>start</td><td></td><td></td><td></td><td></td></tr>`; continue; }
+      const dV = digits(r.dv, r.tv), dI = digits(r.di, r.ti);
+      h += `<td>${r.conv ? ok(true, "yes") : ok(false, n === 1 ? "no, first" : r.limited ? "no, limited" : "no")}</td>` +
+        `<td>${ok(r.okV, si(r.dv, "V", dV))}</td><td>${si(r.tv, "V", dV)}</td><td>${ok(r.okI, si(r.di, "A", dI))}</td><td>${si(r.ti, "A", dI)}</td></tr>`;
+    }
+    return h + "</tbody></table>";
+  }
+
+  // State: start guess, limiting, RELTOL, the step shown, and the axes (held while a slider is dragged)
+  const st = {v0: 0, lim: false, rt: 0.001, k: 1};
+  let run, axA, nAx;
+  function compute(hold) {
+    const atEnd = run && st.k === run.N;
+    run = runNR(st.v0, st.lim, st.rt);
+    const a = fitA(run), b = fitB(run);
+    if (hold && axA) {
+      // widen only where the run leaves the held axis, then with a fifth of the span as headroom
+      const sp = Math.max(axA.hi, a.hi) - Math.min(axA.lo, a.lo);
+      axA = {lo: a.lo < axA.lo ? a.lo - 0.2 * sp : axA.lo, hi: a.hi > axA.hi ? a.hi + 0.2 * sp : axA.hi, yhi: Math.max(axA.yhi, a.yhi)};
+      nAx = Math.max(nAx, b);
+    } else { axA = a; nAx = b; }
+    st.k = atEnd ? run.N : Math.min(st.k, run.N);
+    draw();
+  }
+  const runText = () => run.conv ? ok(true, `converged after ${run.N} iterations`) :
+    ok(false, `no convergence within ${ITL1} iterations (the limit <code>itl1</code> of ngspice)`);
+  function draw() {
+    const k = st.k, it = run.it, r = it[k];
+    root.querySelector(".nwr-a").innerHTML = drawA();
+    root.querySelector(".nwr-b").innerHTML = drawB();
+    root.querySelector(".nwr-tbl").innerHTML = drawTable();
+    root.querySelector(".nwr-count").innerHTML = `Iteration ${k} of ${run.N}: ${runText()}`;
+    const v = (n, x) => `<i>v</i><sub>${n}</sub> = ${x}${U}V`;
+    let t;
+    if (!k) t = `Start guess ${v(0, num(st.v0, 2))}, the value a <code>.nodeset</code> would set. Next linearizes the diode there.`;
+    else {
+      const p = it[k - 1], lim = p.lim ? ` (limited by <code>pnjlim</code> from ${v(k - 1, fv(p.v))})` : "";
+      t = `Iteration ${k} linearizes the diode at ${fv(p.u)}${U}V${lim}: <i>i</i><sub>D</sub> = ${si(iD(p.u), "A")}, ` +
+        `<i>G</i><sub>eq</sub> = ${si(r.g, "S")}, <i>I</i><sub>eq</sub> = ${si(r.ieq, "A")}. The linear circuit gives ${v(k, fv(r.v))}.`;
+    }
+    root.querySelector(".nwr-readout").innerHTML = t;
+    root.querySelector(".nwr-live").textContent = `Iteration ${k} of ${run.N}: v${k} = ${fv(r.v)} V` +
+      (k ? `, step ${si(r.dv, "V")}, ${r.conv ? "converged" : "not converged"}` : "") + `. The run ${run.conv ? `converges after ${run.N} iterations` : `does not converge within ${ITL1} iterations`}.`;
+    for (const b of root.querySelectorAll("[data-step]")) {
+      const end = b.dataset.step === "start" || b.dataset.step === "back" ? k === 0 : k === run.N;
+      b.setAttribute("aria-disabled", String(end));
+    }
+  }
+
+  // Controls: the range input holds v_0, the number box mirrors it, both on the 0.01 V grid
+  const ctl = root.querySelector(".nwr-controls"), steps = root.querySelector(".nwr-steps");
+  const btn = (cls, attrs, label) => `<button type="button" class="btn btn-sm btn-outline-secondary${cls}" ${attrs}>${label}</button>`;
+  ctl.innerHTML = `<label for="nwr-v0">Start guess <i>v</i><sub>0</sub> (V)</label>` +
+    `<input type="range" class="form-range" id="nwr-v0" min="0" max="${VS}" step="0.01" value="0">` +
+    `<input type="number" class="form-control form-control-sm" id="nwr-v0n" min="0" max="${VS}" step="0.01" value="0.00" aria-label="Start guess v0 in V">` +
+    `<span class="nwr-opts">${btn(" nwr-lim", `aria-pressed="false"`, "Junction limiting (<code>pnjlim</code>)")}` +
+    `<span role="group" aria-label="RELTOL" class="nwr-gap"><code>RELTOL</code> ` +
+    RELTOLS.map(x => btn(x === st.rt ? " active" : "", `data-rt="${x}" aria-pressed="${x === st.rt}"`, String(x))).join(" ") + `</span></span>`;
+  steps.innerHTML = btn("", `data-step="start"`, "Start") + btn("", `data-step="back"`, "Back") + btn("", `data-step="next"`, "Next") +
+    btn("", `data-step="end"`, "Run to end") + `<span class="nwr-count nwr-gap"></span>`;
+  const range = ctl.querySelector("#nwr-v0"), box = ctl.querySelector("#nwr-v0n");
+  const snap = x => Math.round(Math.min(Math.max(x, 0), VS) * 100) / 100;
+  function setV0(x, src, hold) {
+    st.v0 = snap(x);
+    if (src !== range) range.value = st.v0;
+    if (src !== box) box.value = st.v0.toFixed(2);
+    range.setAttribute("aria-valuetext", `${st.v0.toFixed(2)} V`);
+    compute(hold);
+  }
+  range.addEventListener("input", () => setV0(parseFloat(range.value), range, true));
+  range.addEventListener("change", () => compute(false));
+  box.addEventListener("input", () => { const x = parseFloat(box.value); if (Number.isFinite(x)) setV0(x, box, true); });
+  box.addEventListener("change", () => { box.value = st.v0.toFixed(2); compute(false); });
+  ctl.addEventListener("click", ev => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    if (b.classList.contains("nwr-lim")) { st.lim = !st.lim; b.classList.toggle("active", st.lim); b.setAttribute("aria-pressed", String(st.lim)); }
+    else { st.rt = +b.dataset.rt; for (const o of ctl.querySelectorAll("[data-rt]")) { const on = o === b; o.classList.toggle("active", on); o.setAttribute("aria-pressed", String(on)); } }
+    compute(false);
+  });
+  const go = k => { const n = Math.min(Math.max(k, 0), run.N); if (n !== st.k) { st.k = n; draw(); } };
+  const act = {start: () => go(0), back: () => go(st.k - 1), next: () => go(st.k + 1), end: () => go(run.N)};
+  steps.addEventListener("click", ev => { const b = ev.target.closest("[data-step]"); if (b) act[b.dataset.step](); });
+  // Keys that reveal.js uses stay with the inputs, which handle them, Space and Enter stay with the buttons, and the arrow keys step
+  // through the iterations on any focused button of the figure
+  const NAV = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
+  root.addEventListener("keydown", ev => {
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    const t = ev.target;
+    if (t.tagName === "INPUT" && NAV.includes(ev.key)) ev.stopPropagation();
+    else if (t.tagName === "BUTTON" && (ev.key === " " || ev.key === "Enter")) ev.stopPropagation();
+    else if (t.tagName === "BUTTON" && (ev.key === "ArrowLeft" || ev.key === "ArrowRight")) {
+      ev.stopPropagation(); ev.preventDefault();
+      go(st.k + (ev.key === "ArrowRight" ? 1 : -1));
+    }
+  });
+  compute(false);
+})();
+</script>
+```
+
+::: {.content-hidden when-format="revealjs"}
+The figure solves the node equation of a voltage source $V_\mathrm{s}$ that drives a diode through a resistor $R$, $f(v) = (V_\mathrm{s} - v)/R - I_\mathrm{S} (e^{v/\VT} - 1) = 0$, which is @eq-dc-nonlinear with the diode voltage $v$ as the only unknown. The diode follows the ideal exponential law with the saturation current $I_\mathrm{S}$ (the diode of SPICE with emission coefficient 1 and no series resistance). $V_\mathrm{s} = 5\,\text{V}$, $R = 1\,\text{k}\Omega$, and $I_\mathrm{S} = 10\,\text{fA}$ (the default of the ngspice diode model) are illustrative, $\VT = 25.8\,\text{mV}$ is the thermal voltage at 300 K of @sec-mosfet-subthreshold, and the solution is $v^* = 0.6912\,\text{V}$. Iteration $n$ replaces the diode by its companion model at a voltage $u$, the conductance $G_\mathrm{eq} = (I_\mathrm{S}/\VT)\, e^{u/\VT}$ in parallel with the current source $I_\mathrm{eq} = i_\mathrm{D}(u) - G_\mathrm{eq} u$, and the linear circuit gives $v_n$. Without limiting, $u = v_{n-1}$, and this is the Newton step $v_n = v_{n-1} - f(v_{n-1})/f'(v_{n-1})$ of the text.
+
+The slider sets the start guess $v_0$, the guess that a `.nodeset` provides, the toggle switches the junction limiting on, and the `RELTOL` buttons choose the relative tolerance. Start, Back, Next, and Run to end move through the iterations of the run, and on a focused button of the figure, the arrow keys do the same.
+
+Panel (a) shows the diode characteristic $i_\mathrm{D}(v)$ (blue) and the load line $(V_\mathrm{s} - v)/R$ (orange), which cross at $v^*$. The companion model of the present iteration is the tangent to the diode characteristic at $u$ (green, its touch point as a blue ring), and it crosses the load line at the new estimate $v_n$ (black dot, the one before as a circle, older ones in gray). Where the touch point lies far above the plot, an arrow at the top marks where the tangent leaves the plot, and the diode current at $u$ is printed above it. Before the first iteration, a dotted blue line rises from $i = 0$ to the start point $v_0$ on the diode characteristic, with such an arrow where its diode current lies above the plot. The red arrow below $i = 0$ shows how the limiting moved the diode voltage from $v_{n-1}$ to $u$. The readout prints $u$, $i_\mathrm{D}(u)$, $G_\mathrm{eq}$, $I_\mathrm{eq}$, and $v_n$.
+
+Junction limiting follows `DEVpnjlim` of ngspice with $V_\mathrm{crit} = \VT \ln\!\big(\VT/(\sqrt{2}\, I_\mathrm{S})\big) = 0.728\,\text{V}$: when $v_{n-1}$ lies above $V_\mathrm{crit}$ and more than $2\VT$ above the last linearization voltage $u'$, the diode is linearized at $u = u' + \VT \big(2 + \ln((v_{n-1} - u')/\VT - 2)\big)$ instead (at $u = \VT \ln(v_{n-1}/\VT)$ after $u' = 0$), so its current rises by the factor $e^2 \big((v_{n-1} - u')/\VT - 2\big)$ instead of $e^{(v_{n-1} - u')/\VT}$. ngspice always applies this limiting, the off position shows the plain iteration of the text.
+
+Panel (b) shows on a log axis the error $|v_n - v^*|$ (black), which the simulator does not know, the step $|\Delta v| = |v_n - v_{n-1}|$, which it tests (blue), and the tolerance of the voltage test (dashed). Close to the solution, the error roughly squares from one iteration to the next, $|v_{n} - v^*| \approx |v_{n-1} - v^*|^2/(2\VT)$, which is the quadratic convergence of the text. Errors below $10^{-14}\,\text{V}$ sit on the bottom edge as triangles. The table lists the last six iterations with the two tests of ngspice. The node voltage passes if $|\Delta v| \le \mathtt{RELTOL} \cdot \max(|v_{n-1}|, |v_n|) + \mathtt{VNTOL}$, and the current $i = (V_\mathrm{s} - v)/R$ through the source, an unknown of the MNA, passes if $|\Delta i| = |i_n - i_{n-1}|$ is at most $\mathtt{RELTOL} \cdot \max(|i_{n-1}|, |i_n|) + \mathtt{ABSTOL}$, with `VNTOL` and `ABSTOL` at their defaults. With $\mathtt{RELTOL} = 0.01$, a step of $\VT$ passes the voltage test above about 2.6 V, and it is the current test that keeps the iteration going. As in ngspice, neither the first iteration nor one whose diode voltage was limited counts as converged, and the run stops after $\mathtt{itl1} = 100$ iterations, the default of ngspice for the operating point.
+
+The figure runs a plain Newton iteration from $v_0$. ngspice holds a node with a `.nodeset` at its value for at least the first two iterations, which for a start up to about $V_\mathrm{crit}$ adds two iterations to the count of the figure with limiting on. Without a `.nodeset`, ngspice linearizes the diode at $V_\mathrm{crit}$ in the first iteration, which comes close to a start at $v_0 = 0.73\,\text{V}$ with limiting on. `GMIN` in parallel with the diode is left out, at $10^{-12}\,\text{S}$ it hardly matters here.
+:::
+:::
+
+::: {.content-hidden when-format="html"}
+::: {#fig-newton-raphson-explorer}
+The interactive version of this figure is part of the HTML version of this book: <https://iic-jku.github.io/design-complex-ic/dcic.html#fig-newton-raphson-explorer>.
+
+Interactive Newton-Raphson iteration for a diode in series with a resistor, with a slider for the start guess, a switch for the junction limiting, a choice of `RELTOL`, the companion models in the I/V plane, and the error per iteration.
+:::
+:::

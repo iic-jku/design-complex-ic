@@ -208,6 +208,10 @@ When the tapeout date is fixed by a shuttle, the schedule is best built **backwa
 - The critical path can move; CPM assumes unlimited resources
 :::
 
+@fig-critical-path-explorer steps through the forward and the backward pass of @tbl-project-cpm task by task. The durations can be changed. A tapeout deadline starts the backward pass from the shuttle date, and a deadline that comes too early shows up as negative float. One designer for B and C shows how the critical path moves.
+
+{{< include /content/project/_fig_critical_path_explorer.qmd >}}
+
 ## Roles and Responsibilities {#sec-project-raci}
 
 Each work package needs exactly *one* person who is accountable for its completion. A **responsibility assignment matrix**, also called [**RACI matrix**](https://en.wikipedia.org/wiki/Responsibility_assignment_matrix), maps the work packages to the team members, stating who is *responsible* (does the work), *accountable* (owns the result and approves it; exactly one per task), *consulted* (gives input before), and *informed* (is notified after). @tbl-project-raci shows an example.
