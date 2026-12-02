@@ -119,17 +119,19 @@ Interactive DRC run of the run set fragment of this section, extended by two rul
   const root = document.getElementById("drx-root");
   const TH = "\u202f";
   const hi = s => `<i>${s}</i>`;
-  // The cell in nm, every coordinate on a 5 nm grid (illustrative): width, RX margin to the cell boundary, NMOS and PMOS RX height,
-  // NW beyond the cell boundary and above the PMOS RX, BP around the PMOS RX. The PMOS RX sits at y = 0 ... WP, the NMOS moves down.
+  // The cell in nm, every coordinate on a 5 nm grid (illustrative): width, NMOS and PMOS RX height, NW beyond the cell boundary and
+  // above the PMOS RX, BP beyond the PMOS RX. The PMOS RX sits at y = 0 ... WP, the NMOS moves down. The RX margin m to the cell
+  // boundary is a slider: negative, RX reaches past the boundary and overlaps the RX of an abutted copy (shared diffusion).
   // KLayout checks the raw shapes of the first layer of a two-layer check. With NWX = 150, each n-well box of two abutted cells ends
   // at least 0.316 um from the other cell's PMOS gate, so the raw boxes give the same NW.c markers as the merged n-well drawn here.
-  const CW = 1200, M = 80, WN = 400, WP = 700, NWX = 150, NWT = 400, BPE = 80;
+  const CW = 1200, WN = 400, WP = 700, NWX = 150, NWT = 400, BPE = 80;
   // The sliders in µm with steps of 0.01 µm, the state in nm
   const CTL = [
     {k: "L", label: `Gate length ${hi("L")}`, name: "Gate length L, the PC width", lo: 80, hi: 300, v: 130},
-    {k: "x", label: `Endcap ${hi("x")}`, name: "Endcap x, the PC extension beyond RX", lo: 50, hi: 300, v: 200},
+    {k: "x", label: `Endcap ${hi("x")}`, name: "Endcap x, the PC extension beyond RX", lo: 0, hi: 300, v: 200},
     {k: "e", label: `NW enclosure ${hi("e")}`, name: "NW enclosure e of the PMOS gate", lo: 100, hi: 400, v: 350},
-    {k: "s", label: `NMOS RX to NW ${hi("s")}`, name: "Space s from the NMOS RX to the NW", lo: 100, hi: 600, v: 500}
+    {k: "s", label: `NMOS RX to NW ${hi("s")}`, name: "Space s from the NMOS RX to the NW", lo: 100, hi: 600, v: 500},
+    {k: "m", label: `RX to cell edge ${hi("m")}`, name: "Margin m from RX to the cell boundary, negative past it", lo: -100, hi: 150, v: 80}
   ];
   const snap = (c, v) => Math.round(Math.min(Math.max(v, c.lo / 1000), c.hi / 1000) * 100) * 10;
   const state = Object.fromEntries(CTL.map(c => [c.k, c.v]));
@@ -164,12 +166,13 @@ Interactive DRC run of the run set fragment of this section, extended by two rul
 
   // ---------- geometry: layers are lists of rectangles [x0, y0, x1, y1] in nm ----------
   function layout(p) {
-    const yn1 = -p.e - p.s, yn0 = yn1 - WN, c = CW / 2, L = {nw: [], bp: [], rx: [], pc: []};
+    // BP ends at the cell boundary, or BPE beyond an RX that reaches past it
+    const yn1 = -p.e - p.s, yn0 = yn1 - WN, c = CW / 2, b = Math.min(0, p.m - BPE), L = {nw: [], bp: [], rx: [], pc: []};
     for (let k = 0; k < (p.copy ? 2 : 1); k++) {
       const o = k * CW;
       L.nw.push([o - NWX, -p.e, o + CW + NWX, WP + NWT]);
-      L.bp.push([o, -BPE, o + CW, WP + BPE]);
-      L.rx.push([o + M, 0, o + CW - M, WP], [o + M, yn0, o + CW - M, yn1]);
+      L.bp.push([o + b, -BPE, o + CW - b, WP + BPE]);
+      L.rx.push([o + p.m, 0, o + CW - p.m, WP], [o + p.m, yn0, o + CW - p.m, yn1]);
       L.pc.push([o + c - p.L / 2, yn0 - p.x, o + c + p.L / 2, WP + p.x]);
     }
     L.gate = and(L.rx, L.pc);
@@ -238,16 +241,18 @@ Interactive DRC run of the run set fragment of this section, extended by two rul
   // A check compares parallel edges, never edges at right angles. Width: two edges of one shape, the shape between them. Space and
   // separation: the outsides face each other. Enclosing: the outside of an edge q of the inner layer faces an edge p of the outer
   // layer, whose inside faces q. Euclidean distance: a pair closer than d is a violation, and its marker holds the parts of both
-  // edges that are closer than d to the other edge.
+  // edges that are closer than d to the other edge. Coincident edges of an enclosure (zero enclosure, e.g. an endcap of 0) are a
+  // violation at distance 0, as in KLayout; edges of one merged layer never coincide.
   function check(rule, L) {
     const A = edges(L[rule.a]).edges, B = rule.b ? edges(L[rule.b]).edges : null, d2 = rule.d * rule.d, marks = [];
     let min = Infinity, closest = null;
     const pair = (p, q) => {
       const g = q.c - p.c;
-      if (p.o !== q.o || g === 0) return;
+      if (p.o !== q.o) return;
+      if (g === 0 && !(rule.kind === "enclosing" && p.n === q.n && q.a < p.b && p.a < q.b)) return;
       const lo = g > 0 ? p : q, up = g > 0 ? q : p;
       const ok = rule.kind === "width" ? p.poly === q.poly && lo.n > 0 && up.n < 0
-        : rule.kind === "enclosing" ? p.n === q.n && (g > 0) === (p.n > 0) : lo.n < 0 && up.n > 0;
+        : rule.kind === "enclosing" ? p.n === q.n && (g === 0 || (g > 0) === (p.n > 0)) : lo.n < 0 && up.n > 0;
       if (!ok) return;
       const dx = Math.max(0, q.a - p.b, p.a - q.b), dd = g * g + dx * dx;
       if (dd < min) { min = dd; closest = [p, q]; }
@@ -506,6 +511,10 @@ The steps follow the run set from top to bottom: the input layers, the derived l
 Distances are Euclidean, the default of KLayout: between facing parallel edges, the perpendicular distance where they overlap and the distance of the nearest corners where they do not. A marker edge covers the part of an edge that is closer than the limit to the other edge, so it can reach past the end of the other edge, as in `PC.c` and `NW.d`.
 
 The sliders set the gate length $L$ (the `PC` width), the endcap $x$ of `PC` beyond `RX` at both ends, the `NW` enclosure $e$ of the PMOS gate on the side of the NMOS, and the space $s$ from the NMOS `RX` to the `NW`, in µm. They move in steps of 0.01 µm, so that every edge, also of the centered gate, lies on an illustrative manufacturing grid of 0.005 µm. The default layout is DRC clean. The copy button abuts a second copy of the cell, as in a row of standard cells, and every check then also sees the shapes of the neighbor.
+
+The last slider sets the margin $m$ from `RX` to the cell boundary. With the copy abutted, the `RX` of the two cells are $2m$ apart: a cell that is clean on its own violates `RX.b` for $0 < m < 0.105$ µm. Two ways out are common in standard-cell libraries. A half-rule margin, $m \geq 0.11$ µm here, keeps every shape at least half of its spacing rule from the boundary, so any two cells abut cleanly, at the cost of narrower transistors. Or the `RX` runs up to the boundary ($m = 0$) or past it ($m < 0$, `BP` follows), and the diffusions of neighbors touch or overlap. Merged, they form one shape with no space to check, and DRC is clean again. Such a shared diffusion is one electrical node, which is only correct if both sides are the same net, for example two sources at the same rail. Here the inverter's output drain of one cell would meet the source of its neighbor and short it to the rail. DRC does not see nets; LVS, described next, does.
+
+At an endcap $x = 0$, `PC` ends flush with `RX`: the edges coincide, and KLayout reports this zero enclosure as a `PC.c` violation with distance 0.
 :::
 :::
 
