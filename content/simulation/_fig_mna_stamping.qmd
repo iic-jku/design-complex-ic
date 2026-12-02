@@ -36,17 +36,18 @@ limitations under the License.
 #mna-root .mna-bar .btn[aria-disabled=true] { opacity: 0.45; cursor: default; }
 /* Schematic next to the equation, sliders next to the explanation, one column on a phone */
 #mna-root .mna-grid { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "sch" "eq" "text" "ctl"; gap: 0.6em 1.2em; align-items: start; }
-#mna-root .mna-sch { grid-area: sch; }
+/* One box in the proportions of the example for all three circuits: the wider loop circuit scales into it, so the figure keeps its height */
+#mna-root .mna-sch { grid-area: sch; justify-self: center; width: 100%; max-width: 440px; aspect-ratio: 362 / 210; background: white; }
 #mna-root .mna-eqbox { grid-area: eq; align-self: center; overflow-x: auto; min-width: 0; }
 #mna-root .mna-text { grid-area: text; }
 #mna-root .mna-ctl { grid-area: ctl; }
-#mna-root .mna-sch svg { display: block; width: 100%; height: auto; max-width: 440px; margin: 0 auto; }
+#mna-root .mna-sch svg { display: block; width: 100%; height: 100%; }
 #mna-root svg text { font-family: Arial, Helvetica, sans-serif; }
 /* The equation is a white panel in both themes, laid out as one grid so that the rows of the matrix and both vectors line up */
 #mna-root .mna-eq { display: grid; width: max-content; margin: 0 auto; padding: 0.5em 0.8em; background: white; color: black; align-items: center; justify-items: center; }
 #mna-root .mna-c, #mna-root .mna-op { font-family: "Fig TeX Main", serif; font-size: 1.1em; }
 /* The final entry sits invisibly under the present one, so the columns keep their width from step to step */
-#mna-root .mna-c { display: grid; padding: 0.2em 0.45em; border-radius: 0.25em; transition: background-color 0.25s; }
+#mna-root .mna-c { display: grid; padding: 0.2em 0.45em; border-radius: 0.25em; }
 #mna-root .mna-c > span { grid-area: 1 / 1; justify-self: center; align-self: center; white-space: nowrap; line-height: 0; }
 /* With line-height 0, a glyph of the TeX fonts stands on top of its line box: the padding gives an entry without a fraction its height */
 #mna-root .mna-c > .mna-pl, #mna-root .mna-op { padding-top: 0.68em; line-height: 0; }
@@ -76,6 +77,7 @@ body.quarto-dark #mna-root .mna-bar .btn:not(.active) { color: #adb5bd; border-c
 #mna-root .mna-controls label { margin: 0; }
 #mna-root .mna-controls input[type=number] { padding: 0.1em 0.3em; font: inherit; width: 100%; box-sizing: border-box; }
 #mna-root .mna-off { opacity: 0.45; }
+#mna-root .mna-nw { white-space: nowrap; }
 /* Bootstrap's visually-hidden is missing in the reveal.js deck */
 #mna-root .mna-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 /* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, with an upright subscript */
@@ -87,12 +89,12 @@ body.quarto-dark #mna-root .mna-bar .btn:not(.active) { color: #adb5bd; border-c
 #mna-root .mna-c i, #mna-root .mna-c .mna-tm { font-size: 1em; }
 @container (min-width: 720px) {
   #mna-root .mna-grid { grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); grid-template-areas: "sch eq" "ctl text"; }
+  /* room for the longest explanation, the solve step of the example, so that the figure keeps its height from step to step */
+  #mna-root .mna-text { min-height: 11em; }
   /* the equation shrinks with its column, so that the four-row system of the loop case fits without a scroll bar */
   #mna-root .mna-eq { font-size: min(1em, 1.85cqi); }
 }
 @container (max-width: 480px) {
-  #mna-root .mna-controls { grid-template-columns: minmax(6em, 1fr) 5em; }
-  #mna-root .mna-controls label { grid-column: 1 / -1; margin-top: 0.3em; }
   #mna-root .mna-circ { margin-left: 0; }
   #mna-root .mna-eq { font-size: 0.85em; padding: 0.5em 0.3em; }
   #mna-root .mna-c { padding: 0.2em 0.3em; }
@@ -104,12 +106,11 @@ body.quarto-dark #mna-root .mna-bar .btn:not(.active) { color: #adb5bd; border-c
 .reveal #mna-root input, .reveal #mna-root button { font-size: 16px; }
 .reveal #mna-root .mna-text { min-height: 7.2em; }
 /* a fixed height scales both schematics (the loop one is wider) about alike, and the equation gets the room the slide has */
-.reveal #mna-root .mna-sch svg { max-width: none; height: 250px; }
+.reveal #mna-root .mna-sch { max-width: none; aspect-ratio: auto; height: 250px; }
 .reveal #mna-root .mna-eq { font-size: 1.05em; }
 /* the deck has no Bootstrap: outline buttons, the pressed circuit filled */
 .reveal #mna-root .mna-bar .btn { border: 1px solid #6c757d; border-radius: 0.25em; background: white; color: #343a40; cursor: pointer; }
 .reveal #mna-root .mna-bar .btn.active { background: #5f5f5f; border-color: #5f5f5f; color: white; }
-@media (prefers-reduced-motion: reduce) { #mna-root * { transition: none !important; } }
 </style>
 ```
 
@@ -138,7 +139,7 @@ Interactive assembly of @eq-mna-result for the circuit of @fig-mna-circuit, one 
 <script>
 (() => {
   const root = document.getElementById("mna-root");
-  const TH = "\u2009", MINUS = "\u2212";
+  const TH = "\u202f", MINUS = "\u2212";   // a narrow no-break space before units, a real minus sign
   // Symbols in HTML: italic with an upright subscript, upright math, a stacked fraction 1/x for the matrix, a slashed one for text
   const hi = (s, sub) => `<i>${s}</i>` + (sub ? `<sub>${sub}</sub>` : "");
   const ht = s => `<span class="mna-tm">${s}</span>`;
@@ -192,6 +193,11 @@ Interactive assembly of @eq-mna-result for the circuit of @fig-mna-circuit, one 
   // one rounding for slider values, typed values and the number boxes, and one for every printed result
   const snap = (c, v) => Number((Math.round(Math.min(Math.max(v, c.lo), c.hi) / c.step) * c.step).toFixed(1));
   const fx = (v, d) => (Math.abs(v) < 0.5 * 10 ** -d ? 0 : v).toFixed(d).replace("-", MINUS);
+  // Results to 1e-3, half to even, after the float noise below 1e-7 is stripped. Rounded alone with toFixed, exact ties
+  // (3.1875) went both ways, and the printed terms of a KCL line did not add up. Half to even keeps them adding up, as I_g is
+  // a whole number of 0.1 mA.
+  const r3 = v => { const n = Math.round(v * 1e7), q = Math.floor(n / 1e4), r = n - q * 1e4; return (r > 5000 || (r === 5000 && q % 2 !== 0) ? q + 1 : q) / 1e3; };
+  const f3 = v => fx(r3(v), 3), nw = h => `<span class="mna-nw">${h}</span>`;
 
   // The numeric system with the same stamps, solved by Gaussian elimination with partial pivoting (a simulator uses sparse LU).
   // V_h has no value: the loop case is singular for any V_h, so it is never needed.
@@ -342,25 +348,25 @@ Interactive assembly of @eq-mna-result for the circuit of @fig-mna-circuit, one 
       `of the source vector. The equation subtracts it, which gives the term ${MINUS}${IG} = ${MINUS}${ID} of the KCL at node ${V2}.</p>`;
     if (key === "Vg") return `<p>${head}Voltage-source stamp: the current ${IA} of ${VG} is the unknown of column 3, its equation fills row 3. ` +
       `The 1 at ${pos([[1, 3]])} adds ${IA} to the KCL at node ${V1}, the 1 at ${pos([[3, 1]])} with +${VG} in the source vector gives the ` +
-      `compensating equation ${V1} ${MINUS} ${VG} = 0. The ${MINUS} terminal sits on node 0, so its ${MINUS}1 entries drop out.` +
+      `compensating equation ${V1} ${MINUS} ${VG} = 0. The minus terminal sits on node 0, so its ${MINUS}1 entries drop out.` +
       (st.mode === "ex" ? " The matrix equation of the example is complete." : st.mode === "cap" ? ` Row 2 and column 2 stay zero: nothing ties ${V2} to the other nodes.` : "") + `</p>`;
     return `<p>${head}Voltage-source stamp of ${VH}, in parallel with ${VG}: its current ${IE} is the unknown of column 4, its equation ` +
       `${V1} ${MINUS} ${VH} = 0 fills row 4. Rows 3 and 4 of the matrix are now equal.</p>`;
   }
-  // Terms of a KCL sum with their signs, from unrounded values
-  const sum = t => t.map((v, j) => { const f = fx(v, 3), neg = f.startsWith(MINUS); return j === 0 ? f : ` ${neg ? MINUS : "+"} ${neg ? f.slice(1) : f}`; }).join("");
+  // The currents of a KCL line under the operators of its symbolic line, a negative value in parentheses
+  const vals = (ops, v) => v.map((x, j) => { const f = f3(x), t = f.startsWith(MINUS) ? `(${f})` : f; return (j ? ` ${ops[j]} ` : ops[0]) + t; }).join("");
   function solveHtml() {
     const N = lastStep(), r = solve(st.mode), head = `<b>Step ${N} of ${N}, solve.</b> `;
     if (st.mode === "cap") return `<p>${head}Determinant 0: the matrix has no inverse. Row 2 reads 0 = ${IG} = ${fx(st.Ig, 1)}${TH}mA, ` +
       (st.Ig !== 0 ? `<span class="mna-bad">so the KCL at node ${V2} cannot hold, and no solution exists.</span>` : `<span class="mna-bad">so any ${V2} fits it, and the solution is not unique.</span>`) + `</p>`;
-    if (st.mode === "loop") return `<p>${head}Determinant 0: the matrix has no inverse. Rows 3 and 4 demand ${V1} = ${VG} and ${V1} = ${VH}. ` +
-      `<span class="mna-bad">For ${VG} ≠ ${VH}, no solution exists. For ${VG} = ${VH}, the two sources share the current in any ratio, and the solution is not unique.</span></p>`;
+    if (st.mode === "loop") return `<p>${head}Determinant 0: the matrix has no inverse. Rows 3 and 4 demand ${nw(`${V1} = ${VG}`)} and ${nw(`${V1} = ${VH}`)}. ` +
+      `<span class="mna-bad">For ${nw(`${VG} ≠ ${VH}`)}, no solution exists. For ${nw(`${VG} = ${VH}`)}, the two sources share the current in any ratio, and the solution is not unique.</span></p>`;
     const [v1, v2, ia] = r.x, ib = (v1 - v2) / st.R1, ic = v2 / st.R2, id = st.Ig, k1 = ia + ib, k2 = -ib + ic - id;
-    const ok = v => Math.abs(v) < 1e-9 ? `<span class="mna-ok">${fx(v, 3)}${TH}mA ✓</span>` : `<span class="mna-bad">${fx(v, 3)}${TH}mA</span>`;
-    return `<p>${head}Determinant ${MINUS}(${sl("R", "1")} + ${sl("R", "2")}) = ${fx(r.det, 3)}${TH}mS, so the matrix has an inverse: ` +
-      `${V1} = ${fx(v1, 3)}${TH}V, ${V2} = ${fx(v2, 3)}${TH}V, ${IA} = ${fx(ia, 3)}${TH}mA.</p>` +
-      `<p>KCL at ${V1}: ${IA} + ${IB} = ${sum([ia, ib])} = ${ok(k1)}</p>` +
-      `<p>KCL at ${V2}: ${MINUS}${IB} + ${IC} ${MINUS} ${ID} = ${sum([-ib, ic, -id])} = ${ok(k2)}</p>` +
+    const ok = v => `<span class="mna-ok">${nw(`${f3(v)}${TH}mA ✓`)}</span>`;
+    return `<p>${head}Determinant ${MINUS}(${sl("R", "1")} + ${sl("R", "2")}) = ${nw(`${f3(r.det)}${TH}mS`)}, so the matrix has an inverse: ` +
+      `${nw(`${V1} = ${f3(v1)}${TH}V`)}, ${nw(`${V2} = ${f3(v2)}${TH}V`)}, ${nw(`${IA} = ${f3(ia)}${TH}mA`)}.</p>` +
+      `<p>KCL at ${V1}: ${IA} + ${IB} = ${vals(["", "+"], [ia, ib])} = ${ok(k1)}</p>` +
+      `<p>KCL at ${V2}: ${MINUS}${IB} + ${IC} ${MINUS} ${ID} = ${vals([MINUS, "+", MINUS], [ib, ic, id])} = ${ok(k2)}</p>` +
       `<p>with ${IB} = (${V1} ${MINUS} ${V2})/${R1}, ${IC} = ${V2}/${R2}, ${ID} = ${IG}.</p>`;
   }
   function announce() {
@@ -369,8 +375,9 @@ Interactive assembly of @eq-mna-result for the circuit of @fig-mna-circuit, one 
     if (s < N) { const k = m.els[s - 1], e = EL[k], list = stamp(k);
       return `Step ${s} of ${N}: ${e.s} ${e.sub} adds ` + (list.length ? list.map(q => `${q.sg < 0 ? "minus " : ""}${termA(q)} at ${q.c === "w" ? `row ${q.r} of the source vector` : `row ${q.r}, column ${q.c}`}`).join(", ") : "no entry") + "."; }
     const r = solve(st.mode);
-    if (!r.x) return `Step ${N} of ${N}: determinant 0, no unique solution.`;
-    return `Step ${N} of ${N}: v1 = ${fx(r.x[0], 3)} V, v2 = ${fx(r.x[1], 3)} V, ia = ${fx(r.x[2], 3)} mA. KCL holds at both nodes.`;
+    if (!r.x) return `Step ${N} of ${N}: determinant 0, ` + (st.mode === "loop" ? "no solution for V g not equal to V h, not unique for V g equal to V h." :
+      st.Ig !== 0 ? "no solution exists." : "the solution is not unique.");
+    return `Step ${N} of ${N}: v1 = ${f3(r.x[0])} V, v2 = ${f3(r.x[1])} V, ia = ${f3(r.x[2])} mA. KCL holds at both nodes.`;
   }
 
   // Buttons and sliders
@@ -396,10 +403,11 @@ Interactive assembly of @eq-mna-result for the circuit of @fig-mna-circuit, one 
     root.querySelector(".mna-back").setAttribute("aria-disabled", String(st.step === 0));
     root.querySelector(".mna-reset").setAttribute("aria-disabled", String(st.step === 0));
     root.querySelector(".mna-next").setAttribute("aria-disabled", String(st.step === N));
-    // the resistors play no part at dc in the capacitor case
-    for (const el of box.querySelectorAll(`[data-k="R1"], [data-k="R2"]`)) {
-      el.classList.toggle("mna-off", st.mode === "cap");
-      if (el.tagName === "INPUT") el.disabled = st.mode === "cap";
+    // Sliders that change nothing are dimmed and disabled: all in the loop case (singular for any value), all but I_g at dc
+    const off = st.mode === "loop" ? ["Vg", "R1", "R2", "Ig"] : st.mode === "cap" ? ["Vg", "R1", "R2"] : [];
+    for (const el of box.querySelectorAll("[data-k]")) {
+      el.classList.toggle("mna-off", off.includes(el.dataset.k));
+      if (el.tagName === "INPUT") el.disabled = off.includes(el.dataset.k);
     }
     root.querySelector(".mna-live").textContent = announce();
   }
@@ -443,13 +451,13 @@ Interactive assembly of @eq-mna-result for the circuit of @fig-mna-circuit, one 
 ```
 
 ::: {.content-hidden when-format="revealjs"}
-The Next button steps through the elements in the order the example uses them: $R_1$, $R_2$, $I_\mathrm{g}$, then $V_\mathrm{g}$. Each step adds the element's stamp to the matrix $\mathbf{G}$ and the source vector $\mathbf{w}$ of $\mathbf{G}\mathbf{x} - \mathbf{w} = 0$, with $\mathbf{x} = [v_1, v_2, i_\mathrm{a}]$ as in @eq-mna-result. A conductance $1/R$ between nodes $a$ and $b$ adds $+1/R$ at $(a, a)$ and $(b, b)$ and $-1/R$ at $(a, b)$ and $(b, a)$ (row, column). A current source that drives $I$ from node $a$ into node $b$ adds $-I$ to row $a$ and $+I$ to row $b$ of $\mathbf{w}$. A voltage source $V$ with its + terminal at node $a$, its − terminal at node $b$, and its branch current as unknown $k$ adds $+1$ at $(a, k)$ and $(k, a)$, $-1$ at $(b, k)$ and $(k, b)$, and $+V$ to row $k$ of $\mathbf{w}$. Entries for node 0 drop out, as the reference node has no row and no column. After the last element, the matrix equation equals @eq-mna-result.
+The Next button steps through the elements in the order the example uses them: $R_1$, $R_2$, $I_\mathrm{g}$, then $V_\mathrm{g}$. Each step adds the element's stamp to the matrix $\mathbf{G}$ and the source vector $\mathbf{w}$ of $\mathbf{G}\mathbf{x} - \mathbf{w} = 0$, with $\mathbf{x} = [v_1, v_2, i_\mathrm{a}]$ as in @eq-mna-result. A conductance $1/R$ between nodes $m$ and $n$ adds $+1/R$ at $(m, m)$ and $(n, n)$ and $-1/R$ at $(m, n)$ and $(n, m)$ (row, column). A current source that drives $I$ from node $m$ into node $n$ adds $-I$ to row $m$ and $+I$ to row $n$ of $\mathbf{w}$. A voltage source $V$ with its + terminal at node $m$ and its − terminal at node $n$, whose branch current is the unknown $k$ and flows into the + terminal as $i_\mathrm{a}$ does in @fig-mna-circuit, adds $+1$ at $(m, k)$ and $(k, m)$, $-1$ at $(n, k)$ and $(k, n)$, and $+V$ to row $k$ of $\mathbf{w}$. Entries for node 0 drop out, as the reference node has no row and no column. After the last element, the matrix equation equals @eq-mna-result.
 
 Back and Reset go one step back and to the empty matrix. The circuit buttons switch to the variants described below and keep the present step. In the schematic, the element of the present step is orange, the elements already stamped are black, and the others gray. In the equation, the entries the step touches have an orange background and their new terms orange text. Zeros are gray, the row labels name the node of each KCL row and the source of each extra row.
 
-The solve step uses the values set with the sliders, which are illustrative: the example in the text is symbolic. It solves $\mathbf{G}\mathbf{x} = \mathbf{w}$ by Gaussian elimination with partial pivoting, which is the dense form of the LU factorization a simulator uses, and checks the KCL at both nodes with $i_\mathrm{b} = (v_1 - v_2)/R_1$, $i_\mathrm{c} = v_2/R_2$, and $i_\mathrm{d} = I_\mathrm{g}$. All values are rounded to three decimals for display only.
+The solve step uses the values set with the sliders, which are illustrative: the example in the text is symbolic. It solves $\mathbf{G}\mathbf{x} = \mathbf{w}$ by Gaussian elimination with partial pivoting, which is the dense form of the LU factorization a simulator uses, and checks the KCL at both nodes with $i_\mathrm{b} = (v_1 - v_2)/R_1$, $i_\mathrm{c} = v_2/R_2$, and $i_\mathrm{d} = I_\mathrm{g}$. The values are rounded half to even to three decimals for display, which keeps the printed terms of each KCL line adding up to the printed sum. In the KCL lines, the currents stand under the operators of the symbolic line, a negative current in parentheses.
 
-The two other circuits show the causes of a singular $\mathbf{G}$ named in the example. With $C_1$ and $C_2$ in place of $R_1$ and $R_2$, both capacitors are open at dc (see @sec-simulation-dc), node $v_2$ has no dc path, and row 2 and column 2 of $\mathbf{G}$ stay zero. With a second ideal source $V_\mathrm{h}$ in parallel with $V_\mathrm{g}$, the two sources form a loop, the system gains the unknown $i_\mathrm{e}$, and rows 3 and 4 of $\mathbf{G}$ are equal. In both cases $\det \mathbf{G} = 0$. $V_\mathrm{h}$ needs no value, as the matrix is singular for any $V_\mathrm{h}$, and the resistor sliders have no effect in the capacitor case.
+The two other circuits show the causes of a singular $\mathbf{G}$ named in the example. With $C_1$ and $C_2$ in place of $R_1$ and $R_2$, both capacitors are open at dc (see @sec-simulation-dc), node $v_2$ has no dc path, and row 2 and column 2 of $\mathbf{G}$ stay zero. With a second ideal source $V_\mathrm{h}$ in parallel with $V_\mathrm{g}$, the two sources form a loop, the system gains the unknown $i_\mathrm{e}$, and rows 3 and 4 of $\mathbf{G}$ are equal. In both cases $\det \mathbf{G} = 0$. $V_\mathrm{h}$ needs no value, as the matrix is singular for any $V_\mathrm{h}$. Sliders that change nothing are dimmed and disabled: all four in the loop case, and all but $I_\mathrm{g}$ in the capacitor case, where $I_\mathrm{g}$ decides between no solution and infinitely many.
 :::
 :::
 
