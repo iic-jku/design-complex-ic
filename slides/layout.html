@@ -1180,7 +1180,7 @@ Figure&nbsp;54: Precisely matched capacitor pair with <span class="math inline">
 <li><strong>LVS (layout versus schematic):</strong> a netlist extracted from the layout data is compared against the schematic netlist, checking connectivity of signals and power as well as device sizes (<span class="math inline">\(W\)</span> and <span class="math inline">\(L\)</span> of transistors, dimensions of <span class="math inline">\(R\)</span> and <span class="math inline">\(C\)</span>). Usually, all flagged errors must be corrected.</li>
 </ul>
 <aside class="notes">
-<p>Before tapeout, the layout must pass a set of automated checks. Three of them form the core of every verification flow (see <a href="../dcic.html#fig-custom-flow">Figure&nbsp;82</a> and <a href="../dcic.html#fig-pnr-flow">Figure&nbsp;81</a>):</p>
+<p>Before tapeout, the layout must pass a set of automated checks. Three of them form the core of every verification flow (see <a href="../dcic.html#fig-custom-flow">Figure&nbsp;83</a> and <a href="../dcic.html#fig-pnr-flow">Figure&nbsp;82</a>):</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1258,6 +1258,511 @@ Figure&nbsp;54: Precisely matched capacitor pair with <span class="math inline">
 <aside class="notes">
 <p>In practice, DRC is run <strong>early and often</strong>: on each cell while it is being drawn (Magic even checks interactively in the background), on each block when it is assembled, and on the full chip at the end. A DRC-clean cell is not automatically clean in its context; abutting cells, routing over cells, fill structures, and the pad ring create new interactions that only the full-chip run reveals. The IHP open-source PDK ships KLayout DRC decks with different rule coverage (a regular deck for fast iterations and a maximal deck for sign-off, see <a href="../dcic.html#sec-latchup">Section&nbsp;9.2</a>); MPW shuttle providers typically run their own <strong>precheck</strong> on the submitted GDSII and reject the data if it fails.</p>
 <p>Flagged errors that are known to be harmless (e.g., in a foundry-supplied device template, a seal ring, or an ESD structure) can be <strong>waived</strong>. Every waiver must be documented and approved by the foundry, as the responsibility for a resulting manufacturing problem then lies with the designer (see <a href="../dcic.html#sec-project-reviews">Section&nbsp;12.9</a>).</p>
+<p><a href="#/fig-drc-explorer" class="quarto-xref">Figure&nbsp;55</a> runs the fragment above, extended by an endcap rule and an <code>RX</code> to <code>NW</code> spacing rule, step by step on the two transistors of an inverter. The sliders change the drawn dimensions, and a copy of the cell abutted to the first shows how a DRC-clean cell can fail in its context.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Design Rule Check</h3>
+<!--| quarto-html-table-processing: none -->
+<style>
+/* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
+   Without a network they fall back to a serif. */
+@font-face { font-family: "Fig TeX Math"; font-style: italic; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff"); }
+@font-face { font-family: "Fig TeX Main"; font-style: normal; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff"); }
+/* Style and script sit outside the figure div, so that slides/_tools/check_numbers.py finds the figure number close to its label */
+/* a tint behind figure and caption sets the interactive figure apart from the text of the book; a translucent grey suits the light and the dark theme */
+#fig-drc-explorer { padding: 0.8em 1em 0.2em; border-radius: 0.4em; background: rgba(128, 128, 128, 0.08); }
+/* a slide shows the figure alone, and has no room to spare */
+.reveal #fig-drc-explorer { padding: 0; background: none; }
+#drx-root { --drx-ok: #4a7a2c; --drx-bad: #b04a46; --drx-muted: #535d69; --drx-line: rgba(128, 128, 128, 0.4); --drx-code: rgba(128, 128, 128, 0.1);
+  --drx-hl: rgba(253, 216, 53, 0.1); --drx-hlb: #a68500; text-align: left; container-type: inline-size; }
+body.quarto-dark #drx-root { --drx-ok: #93c572; --drx-bad: #f08a80; --drx-muted: #a9b3be; --drx-hl: rgba(253, 216, 53, 0.08); --drx-hlb: #d9b800; }
+/* One column: drawing, controls, run. Book: drawing and controls side by side, then the run. Slide: drawing left, controls and run right.
+   The markup has the same order, so that the tab order follows what the reader sees. */
+#drx-root .drx-grid { display: grid; gap: 0.5em 1.2em; grid-template-columns: minmax(0, 1fr); grid-template-areas: "draw" "ctl" "nav" "code" "rep"; align-items: start; }
+#drx-root .drx-draw { grid-area: draw; overflow-x: auto; }
+#drx-root .drx-draw svg { display: block; width: 100%; max-width: 446px; min-width: 420px; height: auto; }
+#drx-root .drx-nav { grid-area: nav; }
+#drx-root .drx-code { grid-area: code; overflow-x: auto; background: var(--drx-code); border-radius: 0.3em; }
+#drx-root .drx-rep { grid-area: rep; overflow-x: auto; }
+#drx-root .drx-ctl { grid-area: ctl; display: grid; grid-template-columns: minmax(6em, 1fr) 5em; gap: 0.15em 0.6em; align-items: center; font-size: 0.9em; }
+#drx-root .drx-ctl label { grid-column: 1 / -1; margin: 0.3em 0 0; }
+#drx-root .drx-ctl input[type=number] { padding: 0.1em 0.3em; font: inherit; width: 100%; box-sizing: border-box; }
+#drx-root .drx-ctl .drx-btns { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3em 0.4em; margin-top: 0.4em; }
+#drx-root .drx-unit { color: var(--drx-muted); font-size: 0.9em; }
+@container (min-width: 700px) {
+  #drx-root .drx-grid { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "draw ctl" "nav nav" "code code" "rep rep"; }
+  #drx-root .drx-draw svg { width: 446px; }
+}
+@container (min-width: 1000px) {
+  #drx-root .drx-grid { grid-template-areas: "draw ctl" "draw nav" "draw code" "draw rep"; grid-template-rows: auto auto auto 1fr; }
+  #drx-root .drx-ctl { grid-template-columns: max-content minmax(4em, 1fr) 4.4em max-content minmax(4em, 1fr) 4.4em; }
+  #drx-root .drx-ctl label { grid-column: auto; margin: 0; }
+}
+#drx-root .drx-steps { display: flex; flex-wrap: wrap; gap: 0.25em; font-size: 0.9em; }
+#drx-root .drx-steps .btn, #drx-root .drx-btns .btn { padding: 0.05em 0.45em; }
+/* Bootstrap fills a focused outline button, which would look pressed: an unpressed one gets a focus ring only */
+#drx-root .btn:not(.active):focus-visible { color: var(--bs-btn-color); background-color: transparent; border-color: var(--bs-btn-border-color); box-shadow: 0 0 0 0.2rem rgba(108, 117, 125, 0.5); }
+#drx-root .btn[aria-disabled="true"] { opacity: 0.45; cursor: default; }
+body.quarto-dark #drx-root .btn:not(.active) { color: #adb5bd; border-color: #adb5bd; }
+#drx-root .drx-status { margin: 0.3em 0 0; font-size: 0.9em; }
+#drx-root code { background: transparent; color: inherit; padding: 0; font-size: 0.95em; }
+#drx-root .drx-pre { font-family: SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 0.78em; line-height: 1.4; padding: 0.3em 0; white-space: pre; }
+#drx-root .drx-ln { padding: 0 0.6em; border-left: 3px solid transparent; }
+#drx-root .drx-ln.drx-gap { margin-top: 0.45em; }
+#drx-root .drx-ln.drx-on { background: var(--drx-hl); border-left-color: var(--drx-hlb); }
+#drx-root .drx-cm { color: var(--drx-muted); }
+#drx-root .drx-table { width: 100%; margin: 0; border-collapse: collapse; font-size: 0.85em; }
+#drx-root .drx-table th, #drx-root .drx-table td { padding: 0.12em 0.45em; border-bottom: 1px solid var(--drx-line); text-align: left; white-space: nowrap; }
+#drx-root .drx-table th { font-weight: 600; }
+/* the highlight stays faint, so that the status colors keep their contrast, and a bar on the left marks it */
+#drx-root .drx-table tr.drx-cur td { background: var(--drx-hl); }
+#drx-root .drx-table tr.drx-cur td:first-child { box-shadow: inset 3px 0 0 var(--drx-hlb); }
+#drx-root .drx-ok { color: var(--drx-ok); }
+#drx-root .drx-bad { color: var(--drx-bad); font-weight: 600; }
+#drx-root .drx-na { color: var(--drx-muted); }
+#drx-root svg text { font-family: Arial, Helvetica, sans-serif; }
+/* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does */
+/* line-height 0: the TeX woff files declare almost no ascent and descent, so with 1 a symbol would push its line apart */
+#drx-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 0; }
+/* Bootstrap's visually-hidden is missing in the reveal.js deck */
+#drx-root .drx-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.reveal #drx-root { font-size: 17px; }
+.reveal #drx-root i { font-style: italic; }
+.reveal #drx-root .drx-grid { gap: 0.4em 1em; }
+.reveal #drx-root .drx-draw svg { width: 490px; max-width: none; min-width: 0; }
+.reveal #drx-root .drx-pre { font-size: 0.84em; line-height: 1.3; }
+.reveal #drx-root input, .reveal #drx-root button { font-size: 15px; }
+/* the deck has no Bootstrap: outline buttons, the current step and a pressed toggle filled */
+.reveal #drx-root .btn { border: 1px solid #6c757d; border-radius: 0.25em; background: white; color: #343a40; cursor: pointer; }
+.reveal #drx-root .btn.active { background: #5f5f5f; border-color: #5f5f5f; color: white; }
+</style>
+<div id="fig-drc-explorer" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-drc-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<!--| quarto-html-table-processing: none -->
+<div id="drx-root">
+<div class="drx-grid">
+<div class="drx-draw"></div>
+<div class="drx-ctl"></div>
+<div class="drx-nav"></div>
+<div class="drx-code"></div>
+<div class="drx-rep"></div>
+</div>
+<p class="drx-live" aria-live="polite"></p>
+<noscript>This figure needs JavaScript.</noscript>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-drc-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;55: Interactive DRC run of the run set fragment of this section, extended by two rules, on the transistors of an inverter. The layout is illustrative, and the added rules use the values of the corresponding SG13CMOS5L rules.
+</figcaption>
+</figure>
+</div>
+<!--| quarto-html-table-processing: none -->
+<script>
+(() => {
+  const root = document.getElementById("drx-root");
+  const TH = "\u202f";
+  const hi = s => `<i>${s}</i>`;
+  // The cell in nm, every coordinate on a 5 nm grid (illustrative): width, NMOS and PMOS RX height, NW beyond the cell boundary and
+  // above the PMOS RX, BP beyond the PMOS RX. The PMOS RX sits at y = 0 ... WP, the NMOS moves down. The RX margin m to the cell
+  // boundary is a slider: negative, RX reaches past the boundary and overlaps the RX of an abutted copy (shared diffusion).
+  // KLayout checks the raw shapes of the first layer of a two-layer check. With NWX = 150, each n-well box of two abutted cells ends
+  // at least 0.316 um from the other cell's PMOS gate, so the raw boxes give the same NW.c markers as the merged n-well drawn here.
+  const CW = 1200, WN = 400, WP = 700, NWX = 150, NWT = 400, BPE = 80;
+  // The sliders in µm with steps of 0.01 µm, the state in nm
+  const CTL = [
+    {k: "L", label: `Gate length ${hi("L")}`, name: "Gate length L, the PC width", lo: 80, hi: 300, v: 130},
+    {k: "x", label: `Endcap ${hi("x")}`, name: "Endcap x, the PC extension beyond RX", lo: 0, hi: 300, v: 200},
+    {k: "e", label: `NW enclosure ${hi("e")}`, name: "NW enclosure e of the PMOS gate", lo: 100, hi: 400, v: 350},
+    {k: "s", label: `NMOS RX to NW ${hi("s")}`, name: "Space s from the NMOS RX to the NW", lo: 100, hi: 600, v: 500},
+    {k: "m", label: `RX to cell edge ${hi("m")}`, name: "Margin m from RX to the cell boundary, negative past it", lo: -100, hi: 150, v: 80}
+  ];
+  const snap = (c, v) => Math.round(Math.min(Math.max(v, c.lo / 1000), c.hi / 1000) * 100) * 10;
+  const state = Object.fromEntries(CTL.map(c => [c.k, c.v]));
+  state.copy = false;
+  // The fragment's three rules and two added ones with the values of SG13CMOS5L Gat.c and NW.d. PC.c is written as rx.enclosed(pc),
+  // the same check as pc.enclosing(rx).
+  const RULES = [
+    {id: "PC.a", desc: "Min. PC width 0.13 um", d: 130, kind: "width", a: "pc", on: ["pc"]},
+    {id: "RX.b", desc: "Min. RX space 0.21 um", d: 210, kind: "space", a: "rx", on: ["rx"]},
+    {id: "NW.c", desc: "Min. NW enclosure of PMOS gate", d: 310, kind: "enclosing", a: "nw", b: "pgate", on: ["nw", "pgate"]},
+    {id: "PC.c", desc: "Min. PC extension beyond RX 0.18 um", d: 180, kind: "enclosing", a: "pc", b: "rx", on: ["rx", "pc"]},
+    {id: "NW.d", desc: "Min. NW space to RX 0.31 um", d: 310, kind: "separation", a: "rx", b: "nw", on: ["rx", "nw"]}
+  ];
+  const STEPS = [
+    {name: "input", on: ["rx", "pc", "bp", "nw"]},
+    {name: "gate", on: ["rx", "pc"], show: "gate"},
+    {name: "pgate", on: ["bp", "nw"], show: "pgate"},
+    ...RULES.map((r, i) => ({name: r.id, on: r.on, rule: i})),
+    {name: "report", on: ["rx", "pc", "bp", "nw"], all: true}
+  ];
+  const CODE = [
+    ["rx  = input(1, 0)          ", "# active area", 0], ["pc  = input(5, 0)          ", "# gate poly", 0],
+    ["bp  = input(14, 0)         ", "# p-implant marker", 0], ["nw  = input(31, 0)         ", "# n-well", 0],
+    ["gate  = rx & pc            ", "# every MOSFET channel", 1, true], ["pgate = gate & bp & nw     ", "# PMOS channels", 2],
+    ['pc.width(0.13.um).output("PC.a", "Min. PC width 0.13 um")', "", 3, true],
+    ['rx.space(0.21.um).output("RX.b", "Min. RX space 0.21 um")', "", 4],
+    ['nw.enclosing(pgate, 0.31.um).output("NW.c", "Min. NW enclosure of PMOS gate")', "", 5],
+    ["", "# two more rules, values from SG13CMOS5L", -1],
+    ['rx.enclosed(pc, 0.18.um).output("PC.c", "Min. PC extension beyond RX 0.18 um")', "", 6],
+    ['rx.separation(nw, 0.31.um).output("NW.d", "Min. NW space to RX 0.31 um")', "", 7]
+  ];
+
+  // ---------- geometry: layers are lists of rectangles [x0, y0, x1, y1] in nm ----------
+  function layout(p) {
+    // BP ends at the cell boundary, or BPE beyond an RX that reaches past it
+    const yn1 = -p.e - p.s, yn0 = yn1 - WN, c = CW / 2, b = Math.min(0, p.m - BPE), L = {nw: [], bp: [], rx: [], pc: []};
+    for (let k = 0; k < (p.copy ? 2 : 1); k++) {
+      const o = k * CW;
+      L.nw.push([o - NWX, -p.e, o + CW + NWX, WP + NWT]);
+      L.bp.push([o + b, -BPE, o + CW - b, WP + BPE]);
+      L.rx.push([o + p.m, 0, o + CW - p.m, WP], [o + p.m, yn0, o + CW - p.m, yn1]);
+      L.pc.push([o + c - p.L / 2, yn0 - p.x, o + c + p.L / 2, WP + p.x]);
+    }
+    L.gate = and(L.rx, L.pc);
+    L.pgate = and(L.gate, L.bp, L.nw);
+    return L;
+  }
+  // Booleans and merging on the grid of all x and y coordinates of the operands: a grid cell is covered or not
+  const coords = (layers, k) => [...new Set(layers.flat().flatMap(r => [r[k], r[k + 2]]))].sort((a, b) => a - b);
+  function cover(rects, xs, ys) {
+    const g = xs.slice(1).map(() => new Uint8Array(ys.length - 1));
+    for (const [x0, y0, x1, y1] of rects)
+      for (let i = xs.indexOf(x0); i < xs.indexOf(x1); i++) for (let j = ys.indexOf(y0); j < ys.indexOf(y1); j++) g[i][j] = 1;
+    return g;
+  }
+  // The AND of layers, as rectangles: runs of covered cells per row, joined with the same run of the row below
+  function and(...layers) {
+    const xs = coords(layers, 0), ys = coords(layers, 1), gs = layers.map(l => cover(l, xs, ys)), out = [];
+    let open = new Map();
+    for (let j = 0; j < ys.length - 1; j++) {
+      const next = new Map();
+      for (let i = 0; i < xs.length - 1; i++) {
+        if (!gs.every(g => g[i][j])) continue;
+        let i1 = i; while (i1 + 1 < xs.length - 1 && gs.every(g => g[i1 + 1][j])) i1++;
+        const key = i + "," + i1, r = open.get(key) || [xs[i], ys[j], xs[i1 + 1], ys[j + 1]];
+        r[3] = ys[j + 1]; next.set(key, r); if (!open.has(key)) out.push(r);
+        i = i1;
+      }
+      open = next;
+    }
+    return out;
+  }
+  // The edges of the merged shapes of a layer: o "h" or "v", c the coordinate, a ... b the extent, n the direction (+1 or -1) of the
+  // inside along the normal, poly the merged shape it belongs to
+  function edges(rects) {
+    const xs = coords([rects], 0), ys = coords([rects], 1), g = cover(rects, xs, ys), nx = xs.length - 1, ny = ys.length - 1;
+    const at = (i, j) => i >= 0 && j >= 0 && i < nx && j < ny && g[i][j] === 1;
+    const id = g.map(col => new Int32Array(col.length).fill(-1));
+    let np = 0;
+    for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
+      if (!at(i, j) || id[i][j] >= 0) continue;
+      const st = [[i, j]]; id[i][j] = np;
+      while (st.length) {
+        const [a, b] = st.pop();
+        for (const [u, v] of [[a + 1, b], [a - 1, b], [a, b + 1], [a, b - 1]]) if (at(u, v) && id[u][v] < 0) { id[u][v] = np; st.push([u, v]); }
+      }
+      np++;
+    }
+    const out = [];
+    const scan = (o, nOuter, nInner, cAt, lo, hi, cell) => {
+      for (let k = 0; k <= nOuter; k++) {
+        let cur = null;
+        for (let m = 0; m < nInner; m++) {
+          const [p, q] = cell(k, m), n = at(...q) && !at(...p) ? 1 : at(...p) && !at(...q) ? -1 : 0;
+          const poly = n ? id[(n > 0 ? q : p)[0]][(n > 0 ? q : p)[1]] : -1;
+          if (cur && n === cur.n && poly === cur.poly) { cur.b = hi[m + 1]; continue; }
+          if (cur) out.push(cur);
+          cur = n ? {o, c: cAt[k], a: lo[m], b: hi[m + 1], n, poly} : null;
+        }
+        if (cur) out.push(cur);
+      }
+    };
+    scan("h", ny, nx, ys, xs, xs, (j, i) => [[i, j - 1], [i, j]]);
+    scan("v", nx, ny, xs, ys, ys, (i, j) => [[i - 1, j], [i, j]]);
+    return {edges: out, shapes: np};
+  }
+  // A check compares parallel edges, never edges at right angles. Width: two edges of one shape, the shape between them. Space and
+  // separation: the outsides face each other. Enclosing: the outside of an edge q of the inner layer faces an edge p of the outer
+  // layer, whose inside faces q. Euclidean distance: a pair closer than d is a violation, and its marker holds the parts of both
+  // edges that are closer than d to the other edge. Coincident edges of an enclosure (zero enclosure, e.g. an endcap of 0) are a
+  // violation at distance 0, as in KLayout; edges of one merged layer never coincide.
+  function check(rule, L) {
+    const A = edges(L[rule.a]).edges, B = rule.b ? edges(L[rule.b]).edges : null, d2 = rule.d * rule.d, marks = [];
+    let min = Infinity, closest = null;
+    const pair = (p, q) => {
+      const g = q.c - p.c;
+      if (p.o !== q.o) return;
+      if (g === 0 && !(rule.kind === "enclosing" && p.n === q.n && q.a < p.b && p.a < q.b)) return;
+      const lo = g > 0 ? p : q, up = g > 0 ? q : p;
+      const ok = rule.kind === "width" ? p.poly === q.poly && lo.n > 0 && up.n < 0
+        : rule.kind === "enclosing" ? p.n === q.n && (g === 0 || (g > 0) === (p.n > 0)) : lo.n < 0 && up.n > 0;
+      if (!ok) return;
+      const dx = Math.max(0, q.a - p.b, p.a - q.b), dd = g * g + dx * dx;
+      if (dd < min) { min = dd; closest = [p, q]; }
+      if (dd >= d2) return;
+      const r = Math.sqrt(d2 - g * g);
+      marks.push({o: p.o, p: [p.c, Math.max(p.a, q.a - r), Math.min(p.b, q.b + r)], q: [q.c, Math.max(q.a, p.a - r), Math.min(q.b, p.b + r)], dist: Math.sqrt(dd)});
+    };
+    if (B) { for (const p of A) for (const q of B) pair(p, q); }
+    else for (let i = 0; i < A.length; i++) for (let j = i + 1; j < A.length; j++) pair(A[i], A[j]);
+    return {marks, min: Math.sqrt(min), closest};
+  }
+  // Distances in µm: whole nm first (down, so that a violation never prints as the limit), then two decimals or three where needed
+  const um = nm => { const v = Math.floor(nm + 1e-9); return (v / 1000).toFixed(v % 10 ? 3 : 2); };
+
+  // ---------- drawing ----------
+  const S = 0.13, VX0 = -350, VY1 = 1160, VY0 = -1760, PT = 24, W = 446, LEG = PT + (VY1 - VY0) * S + 6;
+  const X = x => (x - VX0) * S, Y = y => PT + (VY1 - y) * S, f1 = v => v.toFixed(1);
+  const LAY = {
+    nw: {fill: "#dce9f5", stroke: "#7a9cbf", dash: "5 3"}, bp: {fill: "url(#drx-bp)", stroke: "#d1862c"},
+    rx: {fill: "#9fd6a1", stroke: "#2e7d32"}, pc: {fill: "#e57373", stroke: "#b71c1c", op: 0.9}
+  };
+  const MK = "#c2185b", MKT = "#9c1450", DER = "#fdd835", DERS = "#806600", DIM = "#4d4d4d";
+  const ctx = document.createElement("canvas").getContext("2d");
+  const tw = (s, size) => { ctx.font = `${size}px Arial, Helvetica, sans-serif`; return ctx.measureText(s).width; };
+  // The white halo is a separate copy underneath, so it cannot paint over a neighboring label
+  const text = (x, y, s, col, anchor, size, halo) => {
+    const a = `x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor || "start"}" font-size="${size || 13}"`;
+    return (halo ? `<text ${a} fill="none" stroke="white" stroke-width="3.5" stroke-linejoin="round">${s}</text>` : "") + `<text ${a} fill="${col || "black"}">${s}</text>`;
+  };
+  const line = (x1, y1, x2, y2, col, w, extra) => `<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="${col}" stroke-width="${w}"${extra || ""}/>`;
+  const rect = (r, fill, extra) => `<rect x="${f1(X(r[0]))}" y="${f1(Y(r[3]))}" width="${f1((r[2] - r[0]) * S)}" height="${f1((r[3] - r[1]) * S)}" fill="${fill}"${extra || ""}/>`;
+  const seg = (e, col, w, extra) => e.o === "h" ? line(X(e.a), Y(e.c), X(e.b), Y(e.c), col, w, extra) : line(X(e.c), Y(e.a), X(e.c), Y(e.b), col, w, extra);
+  // A merged layer: the fill of its rectangles, then the outline of the merged shapes
+  function drawLayer(k, rects) {
+    const st = LAY[k], dash = st.dash ? ` stroke-dasharray="${st.dash}"` : "";
+    return `<g${st.op ? ` opacity="${st.op}"` : ""}>` + rects.map(r => rect(r, st.fill)).join("") +
+      edges(rects).edges.map(e => seg(e, st.stroke, 1.2, dash)).join("") + "</g>";
+  }
+  // Legend below the drawing, wrapped into rows, drawn once. It sets the height of the drawing.
+  const rect0 = (x, fill, stroke, extra) => `<rect x="${x}" y="-6" width="14" height="12" fill="${fill}" stroke="${stroke}" stroke-width="1"${extra || ""}/>`;
+  const LEGEND = (() => {
+    const items = [
+      ["RX", x => rect0(x, LAY.rx.fill, LAY.rx.stroke)], ["PC", x => rect0(x, LAY.pc.fill, LAY.pc.stroke)],
+      ["BP", x => rect0(x, "url(#drx-bp)", LAY.bp.stroke)], ["NW", x => rect0(x, LAY.nw.fill, LAY.nw.stroke, ` stroke-dasharray="3 2"`)],
+      ["derived", x => rect0(x, DER, DERS)], ["marker", x => rect0(x, MK, MK, ` fill-opacity="0.3" stroke-width="2"`)],
+      ["closest pair", x => line(x, 0, x + 14, 0, DIM, 1.3, ` marker-start="url(#drx-arr)" marker-end="url(#drx-arr)"`)]
+    ];
+    let s = "", x = 6, y = LEG + 14;
+    for (const [t, sw] of items) {
+      const w = 20 + tw(t, 13);
+      if (x + w > W - 4) { x = 6; y += 20; }
+      s += `<g transform="translate(0, ${f1(y - 4.5)})">${sw(x)}</g>` + text(x + 19, y, t);
+      x += w + 12;
+    }
+    return {svg: s, bottom: y + 8};
+  })();
+  const H = Math.round(LEGEND.bottom);
+  // Label placer: the first candidate box inside the drawing that is clear of every box taken so far
+  const hit = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+  function place(box, s, size, col, taken) {
+    const w = tw(s, size), h = size, cx = (box[0] + box[2]) / 2, cy = (box[1] + box[3]) / 2, c = [];
+    for (const d of [5, 16, 30, 46, 64]) for (const sh of [0, 12, -12, 26, -26, 42, -42, 60, -60, 80, -80]) {
+      c.push([box[2] + d, cy + 0.35 * h + sh, d + Math.abs(sh)], [box[0] - d - w, cy + 0.35 * h + sh, d + Math.abs(sh)]);
+      c.push([cx - w / 2 + 1.5 * sh, box[1] - d, d + Math.abs(sh)], [cx - w / 2 + 1.5 * sh, box[3] + d + 0.75 * h, d + Math.abs(sh)]);
+    }
+    c.sort((a, b) => a[2] - b[2]);
+    for (const [x, y] of c) {
+      const b = [x - 2, y - 0.93 * h - 1.5, x + w + 2, y + 0.22 * h + 1.5];
+      if (b[0] < 1 || b[2] > W - 1 || b[1] < PT - 2 || b[3] > LEG - 2 || taken.some(t => hit(t, b))) continue;
+      taken.push(b);
+      return text(x, y, s, col, "start", size, true);
+    }
+    return "";
+  }
+  const markBox = m => {
+    const pts = m.o === "h" ? [[m.p[1], m.p[0]], [m.p[2], m.p[0]], [m.q[2], m.q[0]], [m.q[1], m.q[0]]] : [[m.p[0], m.p[1]], [m.p[0], m.p[2]], [m.q[0], m.q[2]], [m.q[0], m.q[1]]];
+    const px = pts.map(([x, y]) => [X(x), Y(y)]);
+    return {px, box: [Math.min(...px.map(q => q[0])) - 1.5, Math.min(...px.map(q => q[1])) - 1.5, Math.max(...px.map(q => q[0])) + 1.5, Math.max(...px.map(q => q[1])) + 1.5]};
+  };
+  function drawMark(m) {
+    const {px} = markBox(m);
+    return `<polygon points="${px.map(q => f1(q[0]) + "," + f1(q[1])).join(" ")}" fill="${MK}" fill-opacity="0.3" stroke="none"/>` +
+      line(px[0][0], px[0][1], px[1][0], px[1][1], MK, 3) + line(px[2][0], px[2][1], px[3][0], px[3][1], MK, 3);
+  }
+  // One of the closest edge pairs of a clean check, as a dimension line across the gap at 30 % of the common extent
+  function dimension(pq) {
+    const [p, q] = pq, a = Math.max(p.a, q.a), b = Math.min(p.b, q.b);
+    const t = a <= b ? a + 0.3 * (b - a) : (p.b < q.a ? p.b : p.a), u = a <= b ? t : (p.b < q.a ? q.a : q.b);
+    const [x1, y1, x2, y2] = p.o === "h" ? [X(t), Y(p.c), X(u), Y(q.c)] : [X(p.c), Y(t), X(q.c), Y(u)];
+    const arr = `marker-start="url(#drx-arr)" marker-end="url(#drx-arr)"`;
+    return {svg: line(x1, y1, x2, y2, "white", 3.5) + line(x1, y1, x2, y2, DIM, 1.3, ` ${arr}`),
+      box: [Math.min(x1, x2) - 3, Math.min(y1, y2) - 3, Math.max(x1, x2) + 3, Math.max(y1, y2) + 3]};
+  }
+  const DESC = "Top view of the NMOS transistor at the bottom and the PMOS transistor inside the n-well at the top of an inverter, with a " +
+    "common poly gate, in the layers RX, PC, BP and NW, optionally next to an abutted copy. Derived layers are drawn yellow, violations " +
+    "as magenta edge pairs with their distance, and the closest edge pair of a clean check as a gray dimension line.";
+  function draw(step, L, res) {
+    const st = STEPS[step], dimmed = k => !st.on.includes(k) && !st.all;
+    let s = `<defs><pattern id="drx-bp" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">` +
+      `<line x1="0" y1="0" x2="0" y2="7" stroke="#d1862c" stroke-width="1.1"/></pattern>` +
+      `<marker id="drx-arr" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">` +
+      `<path d="M0,0.5 L8,4 L0,7.5 z" fill="${DIM}"/></marker></defs><rect x="0" y="0" width="${W}" height="${H}" fill="white"/>`;
+    for (const k of ["nw", "bp", "rx", "pc"]) s += `<g opacity="${dimmed(k) ? 0.25 : 1}">${drawLayer(k, L[k])}</g>`;
+    // Cell boundaries and the fixed labels, which every placed label keeps clear of
+    const taken = [], n = state.copy ? 2 : 1;
+    for (let k = 0; k <= n; k++) s += line(X(k * CW), PT - 4, X(k * CW), LEG - 4, "#808080", 1, ` stroke-dasharray="2 3"`);
+    ["cell", "copy"].slice(0, n).forEach((t, k) => {
+      const x = X((k + 0.5) * CW), w = tw(t, 13);
+      s += text(x, PT - 8, t, "#404040", "middle"); taken.push([x - w / 2 - 2, PT - 22, x + w / 2 + 2, PT - 3]);
+    });
+    const yn = -state.e - state.s - WN / 2;
+    [["PMOS", WP / 2], ["NMOS", yn]].forEach(([t, y]) => {
+      const x = X(n * CW + NWX + 60), w = tw(t, 13);
+      s += text(x, Y(y) + 4.5, t); taken.push([x - 2, Y(y) - 9.5, x + w + 2, Y(y) + 9]);
+    });
+    // Derived layers of the Boolean steps: pgate filled, the gates it drops dashed
+    const der = st.show || (st.rule === 2 ? "pgate" : null);
+    if (st.show === "pgate") for (const r of L.gate) if (!L.pgate.some(q => q[0] === r[0] && q[1] === r[1])) s += rect(r, "none", ` stroke="${DERS}" stroke-width="1.5" stroke-dasharray="3 2"`);
+    if (der) for (const r of L[der]) s += rect(r, DER, ` fill-opacity="0.9" stroke="${DERS}" stroke-width="1.2"`);
+    // Markers of the current check, or of all checks in the report, then their labels
+    const shown = st.all ? res.flatMap((r, i) => r.marks.map(m => [m, RULES[i].id])) : st.rule !== undefined ? res[st.rule].marks.map(m => [m, um(m.dist)]) : [];
+    const boxes = shown.map(([m]) => markBox(m).box);
+    shown.forEach(([m]) => { s += drawMark(m); });
+    taken.push(...boxes);
+    let dimLabel = null;
+    if (st.rule !== undefined && !shown.length && res[st.rule].closest) {
+      const dm = dimension(res[st.rule].closest);
+      s += dm.svg; taken.push(dm.box); dimLabel = [dm.box, um(res[st.rule].min)];
+    }
+    shown.forEach(([, lab], i) => { s += place(boxes[i], lab, 13, MKT, taken); });
+    if (dimLabel) s += place(dimLabel[0], dimLabel[1], 13, DIM, taken);
+    s += LEGEND.svg;
+    const total = shown.length, what = st.all ? "all checks" : st.rule !== undefined ? RULES[st.rule].id : st.name;
+    const aria = `Layout of the inverter transistors${state.copy ? " and an abutted copy" : ""}, step ${step + 1} of ${STEPS.length} (${what})` +
+      (st.rule !== undefined || st.all ? `: ${total} ${total === 1 ? "marker" : "markers"}.` : ".");
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria}"><desc>${DESC}</desc>${s}</svg>`;
+  }
+  // ---------- report, run set listing, status ----------
+  const ranAt = i => 3 + i;
+  function report(step, res) {
+    const rows = RULES.map((r, i) => {
+      const ran = step >= ranAt(i), cur = STEPS[step].rule === i, x = res[i], bad = x.marks.length > 0;
+      const val = !ran ? `<td class="drx-na">not run yet</td><td class="drx-na">–</td>` :
+        `<td class="${bad ? "drx-bad" : "drx-ok"}">${um(x.min)}${TH}µm ${bad ? "&lt;" : "≥"} ${um(r.d)}${TH}µm</td><td class="${bad ? "drx-bad" : "drx-ok"}">${x.marks.length}</td>`;
+      return `<tr${cur ? ` class="drx-cur"` : ""}><td><code>${r.id}</code></td><td>${r.desc}</td>${val}</tr>`;
+    });
+    return `<table class="drx-table"><thead><tr><th>Rule</th><th>Description</th><th>Smallest vs. limit</th><th>Markers</th></tr></thead><tbody>${rows.join("")}</tbody></table>`;
+  }
+  const code = step => `<div class="drx-pre">` + CODE.map(([c, cm, s, gap]) => {
+    const on = s === step || (STEPS[step].all && s >= 3);
+    return `<div class="drx-ln${gap ? " drx-gap" : ""}${on ? " drx-on" : ""}">${c.replace(/&/g, "&amp;")}<span class="drx-cm">${cm}</span></div>`;
+  }).join("") + `</div>`;
+  const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+  function status(step, L, res) {
+    const st = STEPS[step], head = `Step ${step + 1} of ${STEPS.length}: `;
+    if (step === 0) return head + "input layers " + ["rx", "pc", "bp", "nw"].map(k => `<code>${k}</code> ${plural(edges(L[k]).shapes, "shape")}`).join(", ") + ", merged per layer";
+    if (st.show === "gate") return head + `<code>gate = rx &amp; pc</code> gives ${plural(edges(L.gate).shapes, "shape")}, one per MOSFET channel`;
+    if (st.show) return head + `<code>pgate = gate &amp; bp &amp; nw</code> keeps ${plural(edges(L.pgate).shapes, "shape")}, the NMOS ${state.copy ? "channels (dashed) drop" : "channel (dashed) drops"} out`;
+    if (st.rule !== undefined) {
+      const x = res[st.rule];
+      return head + `<code>${RULES[st.rule].id}</code> ` + (x.marks.length ? plural(x.marks.length, "marker") : "clean, the gray line shows the closest edge pair");
+    }
+    const bad = res.map((x, i) => [RULES[i].id, x.marks.length]).filter(q => q[1]);
+    return head + (bad.length ? `report, ${plural(bad.reduce((a, q) => a + q[1], 0), "marker")} of ${plural(bad.length, "rule")}` : "report, DRC clean");
+  }
+  function live(step, res) {
+    const st = STEPS[step], head = `Step ${step + 1} of ${STEPS.length}, `;
+    if (st.rule !== undefined) {
+      const x = res[st.rule], r = RULES[st.rule];
+      return head + `${r.id}: ${x.marks.length ? plural(x.marks.length, "marker") : "clean"}, smallest distance ${um(x.min)} µm, limit ${um(r.d)} µm.`;
+    }
+    if (st.all) {
+      const bad = res.map((x, i) => [RULES[i].id, x.marks.length]).filter(q => q[1]);
+      return head + "report: " + (bad.length ? bad.map(q => `${q[0]} ${plural(q[1], "marker")}`).join(", ") + "." : "DRC clean.");
+    }
+    return head + st.name + ".";
+  }
+
+  // ---------- controls and stepper ----------
+  let step = 0;
+  const nav = root.querySelector(".drx-nav"), box = root.querySelector(".drx-ctl");
+  nav.innerHTML = `<div class="drx-steps" role="group" aria-label="Steps of the run set">` +
+    `<button type="button" class="btn btn-sm btn-outline-secondary drx-back" aria-label="Previous step">← Back</button>` +
+    STEPS.map((t, i) => `<button type="button" class="btn btn-sm btn-outline-secondary" data-s="${i}">${t.name}</button>`).join("") +
+    `<button type="button" class="btn btn-sm btn-outline-secondary drx-next" aria-label="Next step">Next →</button></div><p class="drx-status"></p>`;
+  box.innerHTML = CTL.map(c => {
+    const attr = `data-k="${c.k}" min="${c.lo / 1000}" max="${c.hi / 1000}" step="0.01" value="${(c.v / 1000).toFixed(2)}" aria-label="${c.name} in µm"`;
+    return `<label for="drx-${c.k}">${c.label}</label><input type="range" class="form-range" id="drx-${c.k}" ${attr}>` +
+      `<input type="number" class="form-control form-control-sm" ${attr}>`;
+  }).join("") + `<div class="drx-btns"><button type="button" class="btn btn-sm btn-outline-secondary drx-copy" aria-pressed="false">Abut a copy of the cell</button>` +
+    `<button type="button" class="btn btn-sm btn-outline-secondary drx-reset">Reset</button>` +
+    `<span class="drx-unit">All values in µm, in steps of 0.01 µm on a 0.005 µm grid</span></div>`;
+  const input = (k, type) => box.querySelector(`input[type=${type}][data-k="${k}"]`);
+  function render() {
+    const L = layout(state), res = RULES.map(r => check(r, L));
+    root.querySelector(".drx-draw").innerHTML = draw(step, L, res);
+    root.querySelector(".drx-code").innerHTML = code(step);
+    root.querySelector(".drx-rep").innerHTML = report(step, res);
+    nav.querySelector(".drx-status").innerHTML = status(step, L, res);
+    for (const b of nav.querySelectorAll("[data-s]")) {
+      const on = +b.dataset.s === step;
+      b.classList.toggle("active", on);
+      if (on) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+    }
+    nav.querySelector(".drx-back").setAttribute("aria-disabled", String(step === 0));
+    nav.querySelector(".drx-next").setAttribute("aria-disabled", String(step === STEPS.length - 1));
+    for (const c of CTL) input(c.k, "range").setAttribute("aria-valuetext", `${(state[c.k] / 1000).toFixed(2)} µm`);
+    root.querySelector(".drx-live").textContent = live(step, res);
+  }
+  const go = s => { if (s >= 0 && s < STEPS.length && s !== step) { step = s; render(); } };
+  box.addEventListener("input", ev => {
+    const src = ev.target, c = CTL.find(q => q.k === src.dataset.k), v = parseFloat(src.value);
+    if (!c || !Number.isFinite(v)) return;
+    state[c.k] = snap(c, v);
+    input(c.k, src.type === "range" ? "number" : "range").value = (state[c.k] / 1000).toFixed(2);
+    render();
+  });
+  // A committed number box shows the clamped value on the grid
+  box.addEventListener("change", ev => { if (ev.target.type === "number") ev.target.value = (state[ev.target.dataset.k] / 1000).toFixed(2); });
+  box.addEventListener("click", ev => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    if (b.classList.contains("drx-copy")) state.copy = !state.copy;
+    else { for (const c of CTL) { state[c.k] = c.v; input(c.k, "range").value = input(c.k, "number").value = (c.v / 1000).toFixed(2); } state.copy = false; }
+    const cp = box.querySelector(".drx-copy");
+    cp.setAttribute("aria-pressed", String(state.copy)); cp.classList.toggle("active", state.copy);
+    render();
+  });
+  nav.addEventListener("click", ev => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    if (b.dataset.s) go(+b.dataset.s);
+    else go(step + (b.classList.contains("drx-next") ? 1 : -1));
+  });
+  // Keys that reveal.js uses never leave the figure from an input, which handles them. On a button only Space and Enter (press),
+  // the left and right arrows (step on the step buttons) and Home and End stay in the figure, so a clicker's page keys still work.
+  const KEYS = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " ", "Enter"];
+  const BTNKEYS = ["ArrowLeft", "ArrowRight", "Home", "End", " ", "Enter"];
+  const STEPKEY = {ArrowLeft: () => step - 1, ArrowRight: () => step + 1, Home: () => 0, End: () => STEPS.length - 1};
+  root.addEventListener("keydown", ev => {
+    const t = ev.target.tagName;
+    if (ev.altKey || ev.ctrlKey || ev.metaKey || !(t === "INPUT" ? KEYS : t === "BUTTON" ? BTNKEYS : []).includes(ev.key)) return;
+    ev.stopPropagation();
+    if (ev.target.tagName === "BUTTON" && nav.contains(ev.target) && STEPKEY[ev.key]) { ev.preventDefault(); go(STEPKEY[ev.key]()); }
+  });
+  render();
+})();
+</script>
+<aside class="notes">
+<p>The layout shows the NMOS transistor (bottom) and the PMOS transistor (top, inside the <code>NW</code>) of an inverter with a common <code>PC</code> gate, in the generic layers of <a href="#/tbl-layers" class="quarto-xref">Table&nbsp;8</a> and the colors of <a href="#/fig-layout-mosfets" class="quarto-xref">Figure&nbsp;42</a>, but without contacts and metal, which the run set does not read. The dotted vertical lines are the cell boundaries. The layout is illustrative. The layer numbers and the rules <code>PC.a</code>, <code>RX.b</code>, and <code>NW.c</code> are those of the fragment above, and the added endcap rule <code>PC.c</code> (the minimum extension of <a href="#/fig-layout-drc" class="quarto-xref">Figure&nbsp;47</a>) and <code>RX</code> to <code>NW</code> spacing rule <code>NW.d</code> (see <a href="#/sec-layout-drc" class="quarto-xref">Section&nbsp;4.4</a>) use the values of the SG13CMOS5L rules <code>Gat.c</code> and <code>NW.d</code>. A production run set has hundreds to thousands of rules.</p>
+<p>The steps follow the run set from top to bottom: the input layers, the derived layers <code>gate</code> and <code>pgate</code> (yellow), computed with Booleans on the merged rectangles of the layers, one check per step, and a report of all checks. In the step of <code>pgate</code>, the dashed outlines mark the NMOS channels that the AND with <code>BP</code> and <code>NW</code> drops. Layers that a step does not read are drawn pale. A check reports each violation as an edge pair, as the marker browser of KLayout does: the parts of two facing edges that are closer than the limit (magenta lines) and the area between them, labeled with the distance in µm, and in the report with the rule name. A clean check draws one of its closest edge pairs as a gray dimension line instead. The report lists for each rule the description from the run set, the smallest distance against the limit, and the number of markers. A real run set reports only the markers. The smallest distance of a clean rule is shown here to see the margin.</p>
+<p>Distances are Euclidean, the default of KLayout: between facing parallel edges, the perpendicular distance where they overlap and the distance of the nearest corners where they do not. A marker edge covers the part of an edge that is closer than the limit to the other edge, so it can reach past the end of the other edge, as in <code>PC.c</code> and <code>NW.d</code>.</p>
+<p>The sliders set the gate length <span class="math inline">\(L\)</span> (the <code>PC</code> width), the endcap <span class="math inline">\(x\)</span> of <code>PC</code> beyond <code>RX</code> at both ends, the <code>NW</code> enclosure <span class="math inline">\(e\)</span> of the PMOS gate on the side of the NMOS, and the space <span class="math inline">\(s\)</span> from the NMOS <code>RX</code> to the <code>NW</code>, in µm. They move in steps of 0.01 µm, so that every edge, also of the centered gate, lies on an illustrative manufacturing grid of 0.005 µm. The default layout is DRC clean. The copy button abuts a second copy of the cell, as in a row of standard cells, and every check then also sees the shapes of the neighbor.</p>
+<p>The last slider sets the margin <span class="math inline">\(m\)</span> from <code>RX</code> to the cell boundary. With the copy abutted, the <code>RX</code> of the two cells are <span class="math inline">\(2m\)</span> apart: a cell that is clean on its own violates <code>RX.b</code> for <span class="math inline">\(0 &lt; m &lt; 0.105\)</span> µm. Two ways out are common in standard-cell libraries. A half-rule margin, <span class="math inline">\(m \geq 0.11\)</span> µm here, keeps every shape at least half of its spacing rule from the boundary, so any two cells abut cleanly, at the cost of narrower transistors. Or the <code>RX</code> runs up to the boundary (<span class="math inline">\(m = 0\)</span>) or past it (<span class="math inline">\(m &lt; 0\)</span>, <code>BP</code> follows), and the diffusions of neighbors touch or overlap. Merged, they form one shape with no space to check, and DRC is clean again. Such a shared diffusion is one electrical node, which is only correct if both sides are the same net, for example two sources at the same rail. Here the inverter’s output drain of one cell would meet the source of its neighbor and short it to the rail. DRC does not see nets; LVS, described next, does.</p>
+<p>At an endcap <span class="math inline">\(x = 0\)</span>, <code>PC</code> ends flush with <code>RX</code>: the edges coincide, and KLayout reports this zero enclosure as a <code>PC.c</code> violation with distance 0.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1350,7 +1855,7 @@ Figure&nbsp;54: Precisely matched capacitor pair with <span class="math inline">
 <li><strong>Voltage-domain checks:</strong> a thin-oxide core device whose gate or drain connects to a 3.3 V net is overstressed (see <a href="../dcic.html#sec-robust-circuits">Section&nbsp;10.1</a>); signals crossing between supply domains need level shifters.</li>
 </ul>
 <aside class="notes">
-<p>The ERC looks for circuit topologies that are electrically questionable although the layout is DRC and LVS clean. It can be run on the schematic (e.g., <code>xschem</code> flags unconnected pins and conflicting drivers, see <a href="../dcic.html#fig-custom-flow">Figure&nbsp;82</a>) as well as on the extracted layout netlist. Typical checks are:</p>
+<p>The ERC looks for circuit topologies that are electrically questionable although the layout is DRC and LVS clean. It can be run on the schematic (e.g., <code>xschem</code> flags unconnected pins and conflicting drivers, see <a href="../dcic.html#fig-custom-flow">Figure&nbsp;83</a>) as well as on the extracted layout netlist. Typical checks are:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;

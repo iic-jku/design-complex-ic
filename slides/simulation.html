@@ -252,7 +252,7 @@ i_\mathrm{C} = C \frac{ d( v_1 - v_2 )}{dt}, \qquad
 <p><strong>Note&nbsp;7: MNA Example</strong></p>
 </div>
 <div class="callout-content">
-<p>Let us perform the modified nodal analysis for the simple circuit in <a href="#/fig-mna-circuit" class="quarto-xref">Figure&nbsp;93</a>. As a first step, the voltage nodes are numbered, and the directions of the branch currents are fixed. The KCL equations are formulated for each node except the reference node (current flowing out counts positive):</p>
+<p>Let us perform the modified nodal analysis for the simple circuit in <a href="#/fig-mna-circuit" class="quarto-xref">Figure&nbsp;94</a>. As a first step, the voltage nodes are numbered, and the directions of the branch currents are fixed. The KCL equations are formulated for each node except the reference node (current flowing out counts positive):</p>
 <p>Node <span class="math inline">\(v_1\)</span>: <span class="math inline">\(i_\mathrm{a} + i_\mathrm{b} = 0\)</span>, and node <span class="math inline">\(v_2\)</span>: <span class="math inline">\(-i_\mathrm{b} + i_\mathrm{c} - i_\mathrm{d} = 0\)</span>.</p>
 <p>Next, the currents are expressed through the element equations. For node <span class="math inline">\(v_1\)</span>:</p>
 <p><span class="math display">\[
@@ -336,7 +336,7 @@ v_1 \\ v_2 \\ i_\mathrm{a}
 <img data-src="simulation_files/figure-revealjs/fig-mna-circuit-output-1.svg">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mna-circuit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;93: Example circuit for the modified nodal analysis: a voltage source <span class="math inline">\(V_\mathrm{g}\)</span>, two resistors, and a current source <span class="math inline">\(I_\mathrm{g}\)</span>.
+Figure&nbsp;94: Example circuit for the modified nodal analysis: a voltage source <span class="math inline">\(V_\mathrm{g}\)</span>, two resistors, and a current source <span class="math inline">\(I_\mathrm{g}\)</span>.
 </figcaption>
 </figure>
 </div>
@@ -651,7 +651,7 @@ Table&nbsp;14: Discrete-time integration methods used in circuit simulation
 </ul>
 <aside class="notes">
 <p>Overall, <code>Gear2</code> is a robust choice for most circuits. Note that simulator defaults differ: <code>ngspice</code>, for example, uses <code>TR</code> by default, and switches to Gear integration with <code>.options method=gear</code> (the order is set by <code>maxord</code>).</p>
-<p><a href="#/fig-integration-explorer" class="quarto-xref">Figure&nbsp;94</a> applies the four methods of <a href="#/tbl-integration" class="quarto-xref">Table&nbsp;14</a> with a fixed time step to an RC circuit and to a lossless LC tank. The interactive figure shows at which step each method becomes unstable or rings on the RC circuit, and how much the oscillation of the tank grows or decays per period, with <code>FE</code> growing at any step. A table lists the error factor per step and the amplitude ratio per period.</p>
+<p><a href="#/fig-integration-explorer" class="quarto-xref">Figure&nbsp;95</a> applies the four methods of <a href="#/tbl-integration" class="quarto-xref">Table&nbsp;14</a> with a fixed time step to an RC circuit and to a lossless LC tank. The interactive figure shows at which step each method becomes unstable or rings on the RC circuit, and how much the oscillation of the tank grows or decays per period, with <code>FE</code> growing at any step. A table lists the error factor per step and the amplitude ratio per period.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -753,7 +753,7 @@ body.quarto-dark #itg-root .itg-tg:focus-visible { outline-color: #93b5e0; }
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-integration-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;94: Interactive comparison of the integration methods of <a href="#/tbl-integration" class="quarto-xref">Table&nbsp;14</a> at a fixed time step <span class="math inline">\(\Delta T\)</span>, normalized to the time constant <span class="math inline">\(\tau\)</span>: (a) step response of an RC circuit with <span class="math inline">\(\tau = RC\)</span>, (b) lossless LC tank released from <span class="math inline">\(v = V_0\)</span> with <span class="math inline">\(\tau = 1/\omega_0\)</span>, each against its exact solution (gray).
+Figure&nbsp;95: Interactive comparison of the integration methods of <a href="#/tbl-integration" class="quarto-xref">Table&nbsp;14</a> at a fixed time step <span class="math inline">\(\Delta T\)</span>, normalized to the time constant <span class="math inline">\(\tau\)</span>: (a) step response of an RC circuit with <span class="math inline">\(\tau = RC\)</span>, (b) lossless LC tank released from <span class="math inline">\(v = V_0\)</span> with <span class="math inline">\(\tau = 1/\omega_0\)</span>, each against its exact solution (gray).
 </figcaption>
 </figure>
 </div>
