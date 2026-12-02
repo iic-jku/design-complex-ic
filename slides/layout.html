@@ -1180,7 +1180,7 @@ Figure&nbsp;54: Precisely matched capacitor pair with <span class="math inline">
 <li><strong>LVS (layout versus schematic):</strong> a netlist extracted from the layout data is compared against the schematic netlist, checking connectivity of signals and power as well as device sizes (<span class="math inline">\(W\)</span> and <span class="math inline">\(L\)</span> of transistors, dimensions of <span class="math inline">\(R\)</span> and <span class="math inline">\(C\)</span>). Usually, all flagged errors must be corrected.</li>
 </ul>
 <aside class="notes">
-<p>Before tapeout, the layout must pass a set of automated checks. Three of them form the core of every verification flow (see <a href="../dcic.html#fig-custom-flow">Figure&nbsp;81</a> and <a href="../dcic.html#fig-pnr-flow">Figure&nbsp;80</a>):</p>
+<p>Before tapeout, the layout must pass a set of automated checks. Three of them form the core of every verification flow (see <a href="../dcic.html#fig-custom-flow">Figure&nbsp;82</a> and <a href="../dcic.html#fig-pnr-flow">Figure&nbsp;81</a>):</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1350,7 +1350,7 @@ Figure&nbsp;54: Precisely matched capacitor pair with <span class="math inline">
 <li><strong>Voltage-domain checks:</strong> a thin-oxide core device whose gate or drain connects to a 3.3 V net is overstressed (see <a href="../dcic.html#sec-robust-circuits">Section&nbsp;10.1</a>); signals crossing between supply domains need level shifters.</li>
 </ul>
 <aside class="notes">
-<p>The ERC looks for circuit topologies that are electrically questionable although the layout is DRC and LVS clean. It can be run on the schematic (e.g., <code>xschem</code> flags unconnected pins and conflicting drivers, see <a href="../dcic.html#fig-custom-flow">Figure&nbsp;81</a>) as well as on the extracted layout netlist. Typical checks are:</p>
+<p>The ERC looks for circuit topologies that are electrically questionable although the layout is DRC and LVS clean. It can be run on the schematic (e.g., <code>xschem</code> flags unconnected pins and conflicting drivers, see <a href="../dcic.html#fig-custom-flow">Figure&nbsp;82</a>) as well as on the extracted layout netlist. Typical checks are:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;

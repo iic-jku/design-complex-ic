@@ -455,6 +455,370 @@ Figure&nbsp;72: Good dice per wafer versus die size for a 300 mm wafer (2 mm edg
 </div>
 </div>
 </section>
+<section class="slide level3 unnumbered">
+<h3>Yield</h3>
+<!--| quarto-html-table-processing: none -->
+<style>
+/* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
+   Without a network they fall back to a serif. */
+@font-face { font-family: "Fig TeX Math"; font-style: italic; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff"); }
+@font-face { font-family: "Fig TeX Main"; font-style: normal; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff"); }
+/* Style and script sit outside the figure div, so that slides/_tools/check_numbers.py finds the figure number close to its label */
+/* a tint behind figure and caption sets the interactive figure apart from the text of the book; a translucent grey suits the light and the dark theme */
+#fig-wafer-map-explorer { padding: 0.8em 1em 0.2em; border-radius: 0.4em; background: rgba(128, 128, 128, 0.08); }
+/* a slide shows the figure alone, and has no room to spare */
+.reveal #fig-wafer-map-explorer { padding: 0; background: none; }
+#wfm-root { text-align: left; container-type: inline-size; }
+/* Controls, map and table one below the other, map left of controls and table on a wide container (the slide) */
+#wfm-root .wfm-grid { display: grid; gap: 0.6em 1.2em; grid-template-columns: minmax(0, 1fr); grid-template-areas: "controls" "map" "readout"; }
+#wfm-root .wfm-controls { grid-area: controls; display: flex; flex-direction: column; gap: 0.4em; font-size: 0.9em; }
+#wfm-root .wfm-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3em 0.5em; }
+#wfm-root .wfm-buttons .btn { padding: 0.1em 0.6em; }
+#wfm-root .wfm-gap { margin-left: 0.8em; }
+/* Bootstrap fills a focused outline button, which would look pressed: an unpressed one gets a focus ring only */
+#wfm-root .wfm-buttons .btn:not(.active):focus-visible { color: var(--bs-btn-color); background-color: transparent; border-color: var(--bs-btn-border-color); box-shadow: 0 0 0 0.2rem rgba(108, 117, 125, 0.5); }
+#wfm-root .wfm-sliders { display: grid; grid-template-columns: max-content minmax(8em, 1fr) 5.5em; gap: 0.25em 0.8em; align-items: center; }
+#wfm-root .wfm-sliders label { margin: 0; }
+#wfm-root .wfm-sliders input[type=number] { padding: 0.1em 0.3em; font: inherit; width: 100%; box-sizing: border-box; }
+/* The map is a white panel in both themes: the wafer, and its key right of it or, on a narrow container, below it */
+#wfm-root .wfm-map { grid-area: map; display: flex; align-items: center; gap: 0.5em; width: 100%; max-width: 660px; margin-inline: auto; box-sizing: border-box; padding: 0.3em 0.6em 0.3em 0.3em; background: white; color: black; }
+#wfm-root .wfm-map svg { display: block; flex: 1 1 0; min-width: 0; aspect-ratio: 1; height: auto; }
+#wfm-root .wfm-key { flex: none; display: flex; flex-direction: column; gap: 0.45em; font-size: 0.85em; line-height: 1.25; }
+#wfm-root .wfm-key > div { display: flex; align-items: flex-start; gap: 0.45em; }
+#wfm-root .wfm-sw { flex: none; width: 0.95em; height: 0.95em; margin-top: 0.12em; box-sizing: border-box; }
+#wfm-root .wfm-sw-good { background: #a3cf8c; }
+#wfm-root .wfm-sw-bad { background: #b04a46; }
+#wfm-root .wfm-sw-part { background: white; border: 1px solid #8c8c8c; }
+#wfm-root .wfm-sw-dot { background: radial-gradient(circle, black 0 28%, transparent 32%); }
+#wfm-root .wfm-sw-ring { background: #d1d1d1; border: 1px solid #595959; }
+#wfm-root .wfm-sw-circ { height: 0.6em; border-bottom: 1.5px dashed black; }
+#wfm-root svg text { font-family: Arial, Helvetica, sans-serif; }
+#wfm-root .wfm-readout { grid-area: readout; overflow-x: auto; font-size: 0.9em; }
+#wfm-root .wfm-table { width: 100%; margin: 0; border-collapse: collapse; font-size: 1em; }
+#wfm-root .wfm-table th, #wfm-root .wfm-table td { padding: 0.15em 0.5em; border-bottom: 1px solid rgba(128, 128, 128, 0.35); text-align: left; }
+#wfm-root .wfm-table th { font-weight: 600; }
+#wfm-root .wfm-table td + td, #wfm-root .wfm-table th + th { text-align: right; white-space: nowrap; }
+#wfm-root .wfm-table tr:last-child td { border-bottom: none; }
+#wfm-root .wfm-nw { white-space: nowrap; }
+#wfm-root .wfm-good { color: #4a7a2c; }
+#wfm-root .wfm-bad { color: #b04a46; }
+body.quarto-dark #wfm-root .wfm-good { color: #93c572; }
+body.quarto-dark #wfm-root .wfm-bad { color: #f08a80; }
+body.quarto-dark #wfm-root .wfm-buttons .btn:not(.active) { color: #adb5bd; border-color: #adb5bd; }
+/* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, with an upright subscript */
+/* line-height 0: the TeX woff files declare almost no ascent and descent, so with 1 a symbol or its subscript would push its line apart */
+#wfm-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 0; }
+#wfm-root i + sub, #wfm-root .wfm-tm { font-family: "Fig TeX Main", serif; font-weight: normal; line-height: 0; }
+#wfm-root .wfm-tm { font-size: 1.1em; }
+/* Bootstrap's visually-hidden is missing in the reveal.js deck */
+#wfm-root .wfm-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@container (max-width: 575.98px) {
+  #wfm-root .wfm-sliders { grid-template-columns: 1fr 5.5em; }
+  #wfm-root .wfm-sliders label { grid-column: 1 / -1; margin-top: 0.3em; }
+  #wfm-root .wfm-table th, #wfm-root .wfm-table td { padding: 0.15em 0.25em; }
+  #wfm-root .wfm-map { flex-direction: column; align-items: stretch; padding: 0.3em; }
+  #wfm-root .wfm-map svg { flex: none; width: 100%; }
+  #wfm-root .wfm-key { display: grid; grid-template-columns: 1fr 1fr; padding: 0 0.3em 0.3em; }
+}
+@container (min-width: 1000px) {
+  #wfm-root .wfm-grid { grid-template-columns: minmax(0, 660fr) minmax(0, 560fr); grid-template-rows: auto 1fr; grid-template-areas: "map controls" "map readout"; }
+  #wfm-root .wfm-map { max-width: none; }
+}
+.reveal #wfm-root { font-size: 17px; }
+.reveal #wfm-root i { font-style: italic; }   /* reset by reveal.js */
+.reveal #wfm-root input, .reveal #wfm-root button { font-size: 16px; }
+.reveal #wfm-root .wfm-table th, .reveal #wfm-root .wfm-table td { padding: 0.12em 0.4em; }
+.reveal #wfm-root .wfm-key { font-size: 15px; }
+/* a wafer of 490 px leaves the caption room on the slide */
+.reveal #wfm-root .wfm-map { justify-content: center; }
+.reveal #wfm-root .wfm-map svg { flex: 0 1 490px; }
+/* the deck has no Bootstrap: outline buttons, the selected wafer filled */
+.reveal #wfm-root .wfm-buttons .btn { border: 1px solid #6c757d; border-radius: 0.25em; background: white; color: #343a40; cursor: pointer; }
+.reveal #wfm-root .wfm-buttons .btn.active { background: #5f5f5f; border-color: #5f5f5f; color: white; }
+</style>
+<div id="fig-wafer-map-explorer" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-wafer-map-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<!--| quarto-html-table-processing: none -->
+<div id="wfm-root">
+<div class="wfm-grid">
+<div class="wfm-controls"></div>
+<div class="wfm-map"></div>
+<div class="wfm-readout"></div>
+</div>
+<p class="wfm-live" aria-live="polite"></p>
+<noscript>This figure needs JavaScript.</noscript>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-wafer-map-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;73: Interactive wafer map with dice of stepping area <span class="math inline">\(A\)</span> and random defects of density <span class="math inline">\(D_0\)</span>: counted dice, yield, and cost per good die against <a href="#/eq-dice-per-wafer" class="quarto-xref">Equation&nbsp;62</a>, <a href="#/eq-murphy-yield" class="quarto-xref">Equation&nbsp;63</a>, and <a href="#/eq-die-cost" class="quarto-xref">Equation&nbsp;61</a>, starting at the wafer of <a href="#/nte-ic-cost" class="quarto-xref">Note&nbsp;6</a> with an illustrative <span class="math inline">\(D_0\)</span>.
+</figcaption>
+</figure>
+</div>
+<!--| quarto-html-table-processing: none -->
+<script>
+(() => {
+  const root = document.getElementById("wfm-root");
+  const TH = "\u202f";                     // a narrow no-break space before units
+  // Slider lists. The smallest die of 2 mm² gives 34,000 dice on a 300 mm wafer, where a die with a defect still shows red.
+  // D0 spans the chapter's 0.01 to 1 per cm², W its $500 to $30,000.
+  const AS = [2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 80, 100, 120, 150, 200, 250, 300, 400];
+  const DS = [0.01, 0.015, 0.02, 0.03, 0.05, 0.07, 0.1, 0.15, 0.2, 0.3, 0.5, 0.7, 1];
+  const WS = [500, 700, 1000, 1500, 2000, 3000, 5000, 7000, 10000, 15000, 20000, 30000];
+  const WAFERS = [150, 200, 300];
+  // Wafer, edge exclusion, A and W of nte-ic-cost. The example assumes Y = 95 %, which the illustrative D0 = 0.343 per cm² gives.
+  const controls = [
+    {k: "ee", label: "Edge exclusion (mm)", name: "Edge exclusion", unit: "millimeters", lo: 0, hi: 5, step: 0.1, v: 2},
+    {k: "A", label: `Die area <i>A</i> (mm²)`, name: "Die area A", unit: "square millimeters", lo: 2, hi: 400, step: 0.1, v: 15, list: AS},
+    {k: "D0", label: `Defect density <i>D</i><sub>0</sub> (cm<sup>−2</sup>)`, name: "Defect density D0", unit: "per square centimeter", lo: 0.01, hi: 1, step: 0.001, v: 0.343, list: DS},
+    {k: "W", label: `Wafer cost <i>W</i> ($)`, name: "Wafer cost W", unit: "dollars", lo: 500, hi: 30000, step: 10, v: 1500, list: WS}
+  ];
+  const state = {D: 200, seed: 1, ...Object.fromEntries(controls.map(c => [c.k, c.v]))};
+  // One rounding for slider values, typed values and every value the figure prints
+  const snap = (c, v) => Number((Math.round(Math.min(Math.max(v, c.lo), c.hi) / c.step) * c.step).toFixed(3));
+
+  // Defects: one Poisson field of 1 per cm² over a 300 mm disk per sample, from a seeded generator (mulberry32). Each defect
+  // carries a uniform mark u and is kept for u < D0, which thins the field to a Poisson field of density D0. A smaller wafer
+  // keeps the defects inside its disk. So the defects stay in place when A or the edge exclusion change, and a higher D0 adds some.
+  const RF = 150, LF = 0.01 * Math.PI * RF * RF;          // field radius (mm), mean count of the field (1 per cm² = 0.01 per mm²)
+  function rng(a) {
+    return () => {
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  let field = {seed: 0, pts: []};             // the field of the current sample
+  function defectField(seed) {
+    if (field.seed !== seed) {
+      const rnd = rng(seed), pts = [];
+      // exponential gaps on the mean count give a Poisson number of points, each uniform on the disk
+      for (let t = -Math.log(1 - rnd()); t <= LF; t -= Math.log(1 - rnd())) {
+        const r = RF * Math.sqrt(rnd()), phi = 2 * Math.PI * rnd();
+        pts.push([r * Math.cos(phi), r * Math.sin(phi), rnd()]);
+      }
+      field = {seed, pts};
+    }
+    return field.pts;
+  }
+
+  // Dice on the usable circle of diameter d: square dice of side s = sqrt(A) on a grid with a die corner or a die center on the
+  // wafer center, in x and in y. Of these four placements, the one with the most whole dice wins (the first one on a tie).
+  // A die is whole if its four corners lie on the usable circle, partial if it crosses the circle. In each row of the grid, the
+  // whole dice and the dice that meet the circle form runs, found from the circle and then checked corner by corner at their ends.
+  function wafer(p) {
+    const d = p.D - 2 * p.ee, r2 = d * d / 4, s = Math.sqrt(p.A), n = Math.ceil(d / 2 / s) + 1;
+    const sq = v => v * v, near = v => v > 0 ? v : (v + s < 0 ? -(v + s) : 0);
+    const whole = (x0, y0) => Math.max(sq(x0), sq(x0 + s)) + Math.max(sq(y0), sq(y0 + s)) <= r2 * (1 + 1e-12);   // a corner on the circle counts
+    const meets = (x0, y0) => sq(near(x0)) + sq(near(y0)) < r2;
+    const run = (ok, o, y0, lo, hi) => {
+      while (lo <= hi && !ok(o + lo * s, y0)) lo++;
+      while (lo <= hi && !ok(o + hi * s, y0)) hi--;
+      while (ok(o + (lo - 1) * s, y0)) lo--;
+      while (ok(o + (hi + 1) * s, y0)) hi++;
+      return lo <= hi ? [lo, hi] : null;
+    };
+    const rows = (ox, oy) => {
+      const out = [];
+      for (let j = -n; j < n; j++) {
+        const y0 = oy + j * s, hw = Math.sqrt(Math.max(r2 - Math.max(sq(y0), sq(y0 + s)), 0)), hm = Math.sqrt(Math.max(r2 - sq(near(y0)), 0));
+        out.push({j, w: run(whole, ox, y0, Math.ceil((-hw - ox) / s), Math.floor((hw - s - ox) / s)),
+          m: run(meets, ox, y0, Math.floor((-hm - ox) / s), Math.ceil((hm - ox) / s) - 1)});
+      }
+      return out;
+    };
+    let best = null;
+    for (const [ox, oy] of [[0, 0], [s / 2, 0], [0, s / 2], [s / 2, s / 2]]) {
+      const rs = rows(ox, oy), N = rs.reduce((a, r) => a + (r.w ? r.w[1] - r.w[0] + 1 : 0), 0);
+      if (!best || N > best.N) best = {N, ox, oy, rs};
+    }
+    const {N, ox, oy, rs} = best;
+    const R = p.D / 2, defects = defectField(p.seed).filter(q => q[0] * q[0] + q[1] * q[1] <= R * R && q[2] < p.D0);
+    for (const r of rs) r.bad = new Set();
+    let bad = 0;
+    for (const [x, y] of defects) {
+      const i = Math.floor((x - ox) / s), r = rs[Math.floor((y - oy) / s) + n];
+      if (r && r.w && i >= r.w[0] && i <= r.w[1] && !r.bad.has(i)) { r.bad.add(i); bad++; }
+    }
+    // The book's equations, with A D0 in consistent units (A in cm²)
+    const x = p.A * p.D0 / 100;
+    const Neq = d * Math.PI * (d / (4 * p.A) - 1 / Math.sqrt(2 * p.A));                       // eq-dice-per-wafer
+    const Ym = (-Math.expm1(-x) / x) ** 2, Yp = Math.exp(-x);                                  // eq-murphy-yield
+    return {d, s, ox, oy, rs, defects, N, bad, good: N - bad, Neq, Ym, Yp, mean: p.D0 * Math.PI * R * R / 100};
+  }
+
+  // Printed values
+  const trim = v => String(Number(v.toFixed(1)));
+  const pct = v => (100 * v).toFixed(1) + TH + "%";
+  // Dollars as the chapter writes them ($1500, $30,000): whole dollars from $100, cents from $0.10, else two significant digits
+  const usd = v => !Number.isFinite(v) ? "no good die" : "$" + (v >= 100 ? (v >= 9999.5 ? Math.round(v).toLocaleString("en-US") : String(Math.round(v)))
+    : v >= 0.0995 ? v.toFixed(2) : v.toPrecision(2));
+  const big = v => v >= 9999.5 ? Math.round(v).toLocaleString("en-US") : String(Math.round(v));
+  const eqGood = v => v < 99.95 ? v.toFixed(1) : big(v);   // the equations give a fraction of a die, which matters below 100
+
+  // SVG helpers
+  const GOOD = "#a3cf8c", BAD = "#b04a46", USABLE = "#efefef", DARK = "#595959";
+  const f1 = v => v.toFixed(1), f2 = v => v.toFixed(2);
+  const text = (x, y, s, anchor) => `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor || "start"}" font-size="15" fill="black">${s}</text>`;
+  const DESC = "A wafer map: the wafer disk with the edge exclusion ring in gray and the usable circle dashed, a grid of square dice on it, " +
+    "whole dice without a defect in green, whole dice with at least one defect in red, partial dice at the edge as gray outlines, and the defects as black dots. " +
+    "The top left corner names the wafer diameter, and a scale bar of 50 mm sits in the bottom left corner.";
+  const V = 480, CX = 240, CY = 240, RW = 230;   // viewBox size, wafer center and radius in the drawing
+
+  function draw(p, w) {
+    // Good dice as one rectangle per run, bad and partial dice as squares. Where a die is large enough to show a gap, the gaps are
+    // one line per row and column boundary over the whole dice (a dash per die repainted slowly with 34,000 dice).
+    const k = RW / (p.D / 2), pitch = w.s * k, g = pitch >= 4 ? Math.min(1, 0.1 * pitch) : 0, P = f2(pitch), e = f2(pitch - g);
+    const X = i => CX + (w.ox + i * w.s) * k, Y = j => CY + (w.oy + j * w.s) * k;
+    let part = "", good = "", bad = "", gaps = "", prev = null;
+    const run = (j, a, b) => { if (b >= a) { const L = f2((b - a + 1) * pitch); good += `M${f2(X(a))} ${f2(Y(j))}h${L}v${P}h-${L}z`; } };
+    const col = new Map();                       // column boundary i: first and last row with a whole die beside it
+    for (const r of w.rs) {
+      if (r.m) for (let i = r.m[0]; i <= r.m[1]; i++) if (!r.w || i < r.w[0] || i > r.w[1]) part += `M${f2(X(i) + g / 2)} ${f2(Y(r.j) + g / 2)}h${e}v${e}h-${e}z`;
+      if (r.w) {
+        let a = r.w[0];
+        for (const i of [...r.bad].sort((u, v) => u - v)) { run(r.j, a, i - 1); bad += `M${f2(X(i))} ${f2(Y(r.j))}h${P}v${P}h-${P}z`; a = i + 1; }
+        run(r.j, a, r.w[1]);
+      }
+      if (g) {
+        // the row boundary above this row, over the whole dice of this row and the one before
+        const lo = Math.min(r.w ? r.w[0] : Infinity, prev ? prev[0] : Infinity), hi = Math.max(r.w ? r.w[1] : -Infinity, prev ? prev[1] : -Infinity);
+        if (lo <= hi) gaps += `M${f2(X(lo))} ${f2(Y(r.j))}H${f2(X(hi + 1))}`;
+        if (r.w) for (let i = r.w[0]; i <= r.w[1] + 1; i++) { const c = col.get(i); if (c) c[1] = r.j; else col.set(i, [r.j, r.j]); }
+      }
+      prev = r.w;
+    }
+    for (const [i, c] of col) gaps += `M${f2(X(i))} ${f2(Y(c[0]))}V${f2(Y(c[1] + 1))}`;
+    // A defect dot shrinks with small dice so that the red die around it still shows, and loses its white halo
+    const rd = Math.min(1.8, 0.25 * pitch), R2 = f2(2 * rd), R1 = f2(rd);
+    const dots = w.defects.map(([x, y]) => `M${f2(CX + x * k - rd)} ${f2(CY + y * k)}a${R1} ${R1} 0 1 0 ${R2} 0a${R1} ${R1} 0 1 0 -${R2} 0`).join("");
+    // Dice clipped to the wafer, the exclusion ring on top of the partial dice, so it stays visible also under large dice
+    const ru = w.d / 2 * k, circ = r => `M${f2(CX - r)} ${CY}a${f2(r)} ${f2(r)} 0 1 0 ${f2(2 * r)} 0a${f2(r)} ${f2(r)} 0 1 0 ${f2(-2 * r)} 0z`;
+    let s = `<rect x="0" y="0" width="${V}" height="${V}" fill="white"/>` +
+      `<clipPath id="wfm-clip"><circle cx="${CX}" cy="${CY}" r="${RW}"/></clipPath><g clip-path="url(#wfm-clip)">` +
+      `<circle cx="${CX}" cy="${CY}" r="${RW}" fill="${USABLE}"/>` +
+      `<path d="${part}" fill="white" stroke="#8c8c8c" stroke-width="0.6"/><path d="${good}" fill="${GOOD}"/><path d="${bad}" fill="${BAD}"/>` +
+      (g ? `<path class="wfm-gaps" d="${gaps}" fill="none" stroke="${USABLE}" stroke-width="${f2(g)}"/>` : "") +
+      `<path d="${circ(RW)}${circ(ru)}" fill="#bdbdbd" fill-opacity="0.7" fill-rule="evenodd"/></g>` +
+      `<circle cx="${CX}" cy="${CY}" r="${RW}" fill="none" stroke="${DARK}" stroke-width="1"/>` +
+      `<circle cx="${CX}" cy="${CY}" r="${f2(ru)}" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="5 3"/>` +
+      `<path class="wfm-dots" d="${dots}" fill="black"${pitch >= 4 ? ` stroke="white" stroke-width="1" paint-order="stroke"` : ""}/>`;
+    // Wafer name top left, a 50 mm scale bar bottom left, both in the free corners of the square around the wafer
+    s += text(10, 24, `${p.D}${TH}mm wafer`);
+    s += `<path d="M10 464v8h${f1(50 * k)}v-8" fill="none" stroke="black" stroke-width="1.2"/>` + text(10 + 25 * k, 457, `50${TH}mm`, "middle");
+    const aria = `Map of a ${p.D} mm wafer with ${w.N} whole dice of ${trim(p.A)} square millimeters, ${w.bad} of them with a defect, ` +
+      `and ${w.defects.length} defects on the wafer.`;
+    const item = (cl, txt) => `<div><span class="wfm-sw wfm-sw-${cl}"></span><span>${txt}</span></div>`;
+    return `<svg viewBox="0 0 ${V} ${V}" role="img" aria-label="${aria}"><desc>${DESC}</desc>${s}</svg>` +
+      `<div class="wfm-key">${item("good", "good die") + item("bad", "die with a defect") + item("part", "partial die,<br>not counted") + item("dot", "defect") +
+        item("ring", `edge exclusion<br>${trim(p.ee)}${TH}mm wide`) + item("circ", `usable circle<br><i>d</i> = ${trim(w.d)}${TH}mm`)}</div>`;
+  }
+
+  function readout(p, w, m) {
+    const tm = s => `<span class="wfm-tm">${s}</span>`, dot = tm("\u2009·\u2009");
+    const row = (a, b, c, cl) => `<tr><td>${a}</td><td${cl ? ` class="${cl}"` : ""}>${b}</td><td>${c}</td></tr>`;
+    return `<table class="wfm-table"><thead><tr><th></th><th>On the map</th><th>By the equations</th></tr></thead><tbody>` +
+      row(`Whole dice per wafer <i>N</i>`, big(w.N), big(w.Neq)) +
+      row("Defects on the wafer", big(w.defects.length), `mean ${w.mean.toFixed(1)}`) +
+      row("Dice with a defect", big(w.bad), "", "wfm-bad") +
+      row(`Yield <i>Y</i>`, pct(w.good / w.N), `Murphy ${pct(w.Ym)}<br>Poisson ${pct(w.Yp)}`) +
+      row(`Mean yield over ${m.n} wafer${m.n > 1 ? "s" : ""}`, pct(m.sum / m.n), "") +
+      row(`Good dice <span class="wfm-nw"><i>N</i>${dot}<i>Y</i></span>`, big(w.good), eqGood(w.Neq * w.Ym), "wfm-good") +
+      row(`Cost per good die <span class="wfm-nw"><i>W</i>${tm("/(")}<i>N</i>${dot}<i>Y</i>${tm(")")}</span>`, usd(p.W / w.good), usd(p.W / (w.Neq * w.Ym))) +
+      `</tbody></table>`;
+  }
+
+  // Controls: the wafer buttons and New defects in one row, then a range input and a mirrored number input per parameter
+  const box = root.querySelector(".wfm-controls");
+  box.innerHTML = `<div class="wfm-buttons" role="group" aria-label="Wafer diameter and defects"><span>Wafer</span>` +
+    WAFERS.map(D => `<button type="button" class="btn btn-sm btn-outline-secondary" data-d="${D}">${D}${TH}mm</button>`).join("") +
+    `<button type="button" class="btn btn-sm btn-outline-secondary wfm-gap wfm-new">New defects</button><span class="wfm-seed"></span></div>` +
+    `<div class="wfm-sliders">` + controls.map(c => {
+      const attr = `data-k="${c.k}" aria-label="${c.name} in ${c.unit}"`;
+      const range = c.list ? `min="0" max="${c.list.length - 1}" step="1"` : `min="${c.lo}" max="${c.hi}" step="${c.step}"`;
+      return `<label for="wfm-${c.k}">${c.label}</label><input type="range" class="form-range" id="wfm-${c.k}" ${range} ${attr}>` +
+        `<input type="number" class="form-control form-control-sm" min="${c.lo}" max="${c.hi}" step="${c.step}" value="${c.v}" ${attr}>`;
+    }).join("") + `</div>`;
+  const input = (k, type) => box.querySelector(`input[type=${type}][data-k="${k}"]`);
+  // A range input over a list indexes the list, at the entry nearest to the state on a logarithmic scale
+  const nearest = (list, v) => list.reduce((b, x, i) => Math.abs(Math.log(x / v)) < Math.abs(Math.log(list[b] / v)) ? i : b, 0);
+  const setRange = c => { input(c.k, "range").value = c.list ? nearest(c.list, state[c.k]) : state[c.k]; };
+
+  let mean = null;
+  function update() {
+    for (const c of controls) input(c.k, "range").setAttribute("aria-valuetext", `${state[c.k]} ${c.unit}`);
+    for (const b of box.querySelectorAll("button[data-d]")) {
+      const on = +b.dataset.d === state.D;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", String(on));
+    }
+    box.querySelector(".wfm-seed").textContent = `sample ${state.seed}`;
+    const w = wafer(state), Y = w.good / w.N, key = [state.D, state.ee, state.A, state.D0].join();
+    // The mean of the counted yield adds every new sample and starts again when the wafer, the edge exclusion, A or D0 change
+    if (!mean || mean.key !== key) mean = {key, seed: state.seed, n: 1, sum: Y};
+    else if (mean.seed !== state.seed) mean = {key, seed: state.seed, n: mean.n + 1, sum: mean.sum + Y};
+    root.querySelector(".wfm-map").innerHTML = draw(state, w);
+    root.querySelector(".wfm-readout").innerHTML = readout(state, w, mean);
+    const eqCost = usd(state.W / (w.Neq * w.Ym));
+    root.querySelector(".wfm-live").textContent = `${w.N} whole dice, ${big(w.Neq)} by the equation. ${w.defects.length} defects, ${w.bad} dice with a defect. ` +
+      `Yield ${pct(Y)} counted, ${pct(w.Ym)} by Murphy, ${pct(w.Yp)} Poisson, mean ${pct(mean.sum / mean.n)} over ${mean.n} wafer${mean.n > 1 ? "s" : ""}. ` +
+      (w.good ? `Cost per good die ${usd(state.W / w.good)} on the map, ${eqCost} by the equations.` : `No good die on the map, cost per good die ${eqCost} by the equations.`);
+  }
+  // The source element is never rewritten on input, so a typed value stays as typed. The number box is normalized on change.
+  box.addEventListener("input", ev => {
+    const src = ev.target, c = controls.find(q => q.k === src.dataset.k), v = parseFloat(src.value);
+    if (!c || !Number.isFinite(v)) return;
+    if (src.type === "range") { state[c.k] = c.list ? c.list[v] : snap(c, v); input(c.k, "number").value = state[c.k]; }
+    else { state[c.k] = snap(c, v); setRange(c); }
+    update();
+  });
+  box.addEventListener("change", ev => { if (ev.target.type === "number" && ev.target.dataset.k) ev.target.value = state[ev.target.dataset.k]; });
+  box.addEventListener("click", ev => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    if (b.dataset.d) state.D = +b.dataset.d;
+    else state.seed += 1;
+    update();
+  });
+  // A list slider steps from the state to the next list entry, also after a typed value between two entries. The inputs handle
+  // their other keys themselves, but in the reveal.js deck these keys and Space or Enter on a button must not reach the slides.
+  const UP = ["ArrowRight", "ArrowUp", "PageUp"], DOWN = ["ArrowLeft", "ArrowDown", "PageDown"];
+  root.addEventListener("keydown", ev => {
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    const t = ev.target, c = t.type === "range" && controls.find(q => q.k === t.dataset.k);
+    if (c && c.list && [...UP, ...DOWN, "Home", "End"].includes(ev.key)) {
+      const v = state[c.k], L = c.list;
+      const next = ev.key === "Home" ? L[0] : ev.key === "End" ? L[L.length - 1]
+        : UP.includes(ev.key) ? (L.find(x => x > v * 1.0001) ?? v) : ([...L].reverse().find(x => x < v / 1.0001) ?? v);
+      ev.preventDefault();
+      ev.stopPropagation();
+      if (next !== v) { state[c.k] = next; input(c.k, "number").value = next; setRange(c); update(); }
+    } else if (t.tagName === "INPUT" && [...UP, ...DOWN, "Home", "End", " ", "Enter"].includes(ev.key)) ev.stopPropagation();
+    else if (t.tagName === "BUTTON" && (ev.key === " " || ev.key === "Enter")) ev.stopPropagation();
+  });
+  controls.forEach(setRange);
+  update();
+})();
+</script>
+<aside class="notes">
+<p>In <a href="#/fig-wafer-map-explorer" class="quarto-xref">Figure&nbsp;73</a>, we can place the dice on a wafer, scatter random defects over it, and compare the counted dice, yield, and cost per good die with <a href="#/eq-dice-per-wafer" class="quarto-xref">Equation&nbsp;62</a>, <a href="#/eq-murphy-yield" class="quarto-xref">Equation&nbsp;63</a>, and <a href="#/eq-die-cost" class="quarto-xref">Equation&nbsp;61</a>.</p>
+<p>The map shows the wafer with its edge exclusion ring (gray) and the usable circle of diameter <span class="math inline">\(d\)</span> (dashed), drawn at the same size for every wafer, with a 50 mm scale bar. Square dice of side <span class="math inline">\(\sqrt{A}\)</span> sit on a regular grid: green for a whole die inside the usable circle without a defect, red for a whole die with at least one defect, and gray outlines for partial dice that cross the usable circle and do not count. The thin gaps between the dice only make them visible, as the stepping area <span class="math inline">\(A\)</span> already includes the seal ring and the die’s share of the scribe lane. The grid takes the best of four placements, with a die corner or a die center on the wafer center in <span class="math inline">\(x\)</span> and in <span class="math inline">\(y\)</span>, whichever fits the most whole dice, and a finer search can fit a few more. <a href="#/eq-dice-per-wafer" class="quarto-xref">Equation&nbsp;62</a> approximates this count of whole dice: the area ratio minus the dice lost along the edge. Over the slider range, the count is always a little higher, by about 1 % at the start values and by up to about 29 % for the largest dice. The smallest die area is 2 mm², about 34,000 dice on a 300 mm wafer: for such small dice, the map leaves out the gaps and shrinks the defect dots, so that a die with a defect still shows red.</p>
+<p>The black dots are random point defects. Their number is Poisson distributed with the mean <span class="math inline">\(D_0\)</span> times the wafer area, their positions are uniform over the wafer, and they come from a seeded random generator, so each sample always gives the same map. New defects draws the next sample, numbered next to the button. A change of the die area or the edge exclusion keeps the defects in place, and a higher <span class="math inline">\(D_0\)</span> adds defects to those already there. A dot is drawn much larger than the defect it marks, and its center decides the die: a whole die with at least one defect is bad, while defects in the exclusion ring or on partial dice do not count.</p>
+<p>The counted yield is the share of whole dice without a defect, next to Murphy’s model and the Poisson model of <a href="#/eq-murphy-yield" class="quarto-xref">Equation&nbsp;63</a>. Uniform random defects follow Poisson statistics: each die of area <span class="math inline">\(A\)</span> stays free of defects with the probability <span class="math inline">\(e^{-A D_0}\)</span>, so the counted yield scatters around the Poisson value. Murphy’s model assumes that <span class="math inline">\(D_0\)</span> itself spreads over the dice, which gives a higher yield once <span class="math inline">\(A D_0\)</span> is no longer small. One wafer scatters by about <span class="math inline">\(\pm\sqrt{Y (1 - Y)/N}\)</span>, so several wafers have to be averaged to tell the two models apart. The row “Mean yield over <span class="math inline">\(n\)</span> wafers” adds every new sample and starts again when the wafer, the edge exclusion, <span class="math inline">\(A\)</span>, or <span class="math inline">\(D_0\)</span> change. At the start values, the two models differ by only 0.02 percentage points against a scatter of ±0.5 points for one wafer, while on a 300 mm wafer with <span class="math inline">\(A = 100\,\text{mm}^2\)</span> and <span class="math inline">\(D_0 = 1\,\text{cm}^{-2}\)</span> they differ by 3.2 points against ±1.9 points. The column “On the map” computes the good dice and the cost per good die <span class="math inline">\(W/(N \cdot Y)\)</span> of <a href="#/eq-die-cost" class="quarto-xref">Equation&nbsp;61</a> from the counted <span class="math inline">\(N\)</span> and <span class="math inline">\(Y\)</span>, the column “By the equations” from <span class="math inline">\(N\)</span> of <a href="#/eq-dice-per-wafer" class="quarto-xref">Equation&nbsp;62</a> and Murphy’s yield, as <a href="#/fig-good-die-per-wafer" class="quarto-xref">Figure&nbsp;72</a> does, with one decimal below 100 good dice.</p>
+<p>The buttons select the wafer diameter, and the sliders set the edge exclusion, the die area <span class="math inline">\(A\)</span>, the defect density <span class="math inline">\(D_0\)</span> over the chapter’s range of 0.01 to 1 cm⁻², and the wafer cost <span class="math inline">\(W\)</span>. The sliders for <span class="math inline">\(A\)</span>, <span class="math inline">\(D_0\)</span>, and <span class="math inline">\(W\)</span> step through lists of values, and the number boxes take any value in their range, rounded to 0.1 mm², 0.001 cm⁻², and $10. The figure starts at the values of <a href="#/nte-ic-cost" class="quarto-xref">Note&nbsp;6</a>: a 200 mm wafer with 2 mm edge exclusion (<span class="math inline">\(d = 196\,\text{mm}\)</span>), <span class="math inline">\(A = 15\,\text{mm}^2\)</span>, and <span class="math inline">\(W = \$1500\)</span>, for which <a href="#/eq-dice-per-wafer" class="quarto-xref">Equation&nbsp;62</a> gives <span class="math inline">\(N \approx 1900\)</span>. The example assumes the yield of 95 % rather than computing it from a defect density, and the illustrative <span class="math inline">\(D_0 = 0.343\,\text{cm}^{-2}\)</span> gives this yield by Murphy’s model.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 
 <section id="sec-economy-example" class="title-slide slide level2 center" data-number="7.4">
 <h2><span class="header-section-number">7.4</span> An Exemplary Calculation</h2>
@@ -541,7 +905,7 @@ S_\mathrm{tot} = \frac{1}{1 - m} \left( R_\mathrm{tot} + \frac{F_\mathrm{tot}}{N
 <p><strong>IC Cost and Selling Price</strong></p>
 </div>
 <div class="callout-content">
-<p>The resulting selling price versus sales volume is plotted in <a href="#/fig-cost-example" class="quarto-xref">Figure&nbsp;73</a>: in the left region (low volume), the fixed cost <span class="math inline">\(F_\mathrm{tot}\)</span> dominates the selling price, whereas for larger volumes the recurring cost <span class="math inline">\(R_\mathrm{tot}\)</span> becomes crucial.</p>
+<p>The resulting selling price versus sales volume is plotted in <a href="#/fig-cost-example" class="quarto-xref">Figure&nbsp;74</a>: in the left region (low volume), the fixed cost <span class="math inline">\(F_\mathrm{tot}\)</span> dominates the selling price, whereas for larger volumes the recurring cost <span class="math inline">\(R_\mathrm{tot}\)</span> becomes crucial.</p>
 </div>
 </div>
 </div>
@@ -565,7 +929,7 @@ S_\mathrm{tot} = \frac{1}{1 - m} \left( R_\mathrm{tot} + \frac{F_\mathrm{tot}}{N
 <img data-src="economy_files/figure-revealjs/fig-cost-example-output-1.png" width="567" height="373">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cost-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;73: Required selling price versus sales volume for this exemplary IC: at low volumes, the fixed costs dominate; at high volumes, the price approaches twice the recurring cost.
+Figure&nbsp;74: Required selling price versus sales volume for this exemplary IC: at low volumes, the fixed costs dominate; at high volumes, the price approaches twice the recurring cost.
 </figcaption>
 </figure>
 </div>
