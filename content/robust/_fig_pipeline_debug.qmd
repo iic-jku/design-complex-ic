@@ -1,0 +1,101 @@
+::: {.content-hidden}
+Copyright (C) 2017-2026 Harald Pretl and co-authors (harald.pretl@jku.at)
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+:::
+
+```{python}
+#| label: fig-pipeline-debug
+#| echo: false
+#| fig-cap: "Finding the slow stage of a pipeline with $N = 5$ stages: (a) pipeline with a slow stage 3; (b) slow clock with a single period shortened to the full-speed value, and the output data. The wrong value appears $K = 2$ cycles after the short period, so the slow stage is $n = N - K = 3$."
+
+import matplotlib.pyplot as plt
+
+N, slow = 5, 3
+T, Ts = 2.0, 0.7           # slow and short clock period
+
+# rising clock edges; the period between edge 2 and edge 3 is short
+edges = [0.0, T, 2 * T]
+edges.append(edges[-1] + Ts)
+while len(edges) < 9:
+    edges.append(edges[-1] + T)
+i_short = 3                # edge at the end of the short period
+i_bad = i_short + N - slow # edge at which the wrong value reaches the output
+
+fig, (ax0, ax1) = plt.subplots(2, 1, figsize=(8, 4.4),
+                               gridspec_kw={'height_ratios': [1, 2.1]})
+
+# (a) pipeline
+for n in range(1, N + 1):
+    x = 1.6 + (n - 1) * 2.4
+    fc = '#f2c9c0' if n == slow else '#dce8f4'
+    ax0.add_patch(plt.Rectangle((x, 0.6), 1.6, 1.0, fc=fc, ec='k', lw=1.2))
+    ax0.text(x + 0.8, 1.1, f'Stage {n}', ha='center', va='center', fontsize=9)
+    ax0.annotate('', (x, 1.1), (x - 0.8, 1.1),
+                 arrowprops=dict(arrowstyle='->', lw=1.2))
+    ax0.plot([x + 0.8, x + 0.8], [0.15, 0.6], 'k-', lw=1.0)
+x_end = 1.6 + (N - 1) * 2.4 + 1.6
+ax0.annotate('', (x_end + 0.8, 1.1), (x_end, 1.1),
+             arrowprops=dict(arrowstyle='->', lw=1.2))
+ax0.plot([0.8, 1.6 + (N - 1) * 2.4 + 0.8], [0.15, 0.15], 'k-', lw=1.0)
+ax0.text(0.7, 1.1, 'IN', ha='right', va='center', fontsize=9)
+ax0.text(0.7, 0.15, 'CLK', ha='right', va='center', fontsize=9)
+ax0.text(x_end + 0.9, 1.1, 'OUT', ha='left', va='center', fontsize=9)
+ax0.text(-0.6, 1.75, '(a)', fontsize=9)
+ax0.set_xlim(-0.7, 15.3)
+ax0.set_ylim(-0.1, 2.0)
+ax0.axis('off')
+
+# (b) clock and output data
+xs, ys = [-0.6], [0]
+for i, e in enumerate(edges):
+    w = (edges[i + 1] - e) / 2 if i + 1 < len(edges) else T / 2
+    xs += [e, e, e + w, e + w]
+    ys += [0, 1, 1, 0]
+xs.append(edges[-1] + T)
+ys.append(0)
+ax1.plot(xs, [3.0 + 0.9 * y for y in ys], 'k-', lw=1.4)
+ax1.axvspan(edges[i_short - 1], edges[i_short], color='#f2c9c0', alpha=0.6,
+            lw=0)
+ax1.text((edges[i_short - 1] + edges[i_short]) / 2, 4.25, 'short period',
+         ha='center', fontsize=9, color='#a03020')
+
+bounds = edges + [edges[-1] + T]
+for i in range(len(edges)):
+    a, b = bounds[i], bounds[i + 1]
+    s = 0.1
+    bad = i == i_bad
+    ax1.fill([a, a + s, b - s, b, b - s, a + s],
+             [1.4, 1.8, 1.8, 1.4, 1.0, 1.0],
+             fc='#f2c9c0' if bad else 'white', ec='k', lw=1.2)
+    if b - a > 1:
+        ax1.text((a + b) / 2, 1.4, 'wrong' if bad else 'ok', ha='center',
+                 va='center', fontsize=8, color='#a03020' if bad else 'k')
+
+# K cycles from the end of the short period to the wrong output value
+for i in (i_short, i_bad):
+    ax1.plot([edges[i], edges[i]], [0.35, 3.0], 'k:', lw=0.9)
+ax1.annotate('', (edges[i_bad], 0.5), (edges[i_short], 0.5),
+             arrowprops=dict(arrowstyle='<->', lw=1.0))
+ax1.text((edges[i_short] + edges[i_bad]) / 2, 0.0, f'$K = {N - slow}$ cycles',
+         ha='center', fontsize=9)
+ax1.text(-0.8, 3.4, 'CLK', ha='right', va='center', fontsize=9)
+ax1.text(-0.8, 1.4, 'OUT', ha='right', va='center', fontsize=9)
+ax1.text(-2.0, 4.25, '(b)', fontsize=9)
+ax1.set_xlim(-2.1, edges[-1] + T + 0.1)
+ax1.set_ylim(-0.3, 4.7)
+ax1.axis('off')
+
+plt.tight_layout()
+plt.show()
+```
