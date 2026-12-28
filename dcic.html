@@ -2,12 +2,12 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Harald Pretl">
-<meta name="dcterms.date" content="2026-12-02">
+<meta name="dcterms.date" content="2026-12-28">
 
 <title>Design of Complex Integrated Circuits</title>
 <style>
@@ -100,14 +100,14 @@ div.csl-indent {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-617cf3caa8875cc10634fc9bb1a184ba.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-8af7fdd94d4b5e2a6faf425b6f4c61d6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-617cf3caa8875cc10634fc9bb1a184ba.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-a0550c5be170061d0e16de5545868e32.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-57d0df113b9b0ef32f3884c140ad9372.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-a0550c5be170061d0e16de5545868e32.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -631,10 +631,15 @@ window.Quarto = {
   <li><a href="#sec-robust-failure-mode" id="toc-sec-robust-failure-mode" class="nav-link" data-scroll-target="#sec-robust-failure-mode"><span class="header-section-number">10.4</span> Failure-Mode Thinking</a></li>
   <li><a href="#sec-robust-debug" id="toc-sec-robust-debug" class="nav-link" data-scroll-target="#sec-robust-debug"><span class="header-section-number">10.5</span> Debugging of ICs</a>
   <ul class="collapse">
-  <li><a href="#the-fishbone-diagram" id="toc-the-fishbone-diagram" class="nav-link" data-scroll-target="#the-fishbone-diagram"><span class="header-section-number">10.5.1</span> The Fishbone Diagram</a></li>
-  <li><a href="#the-5-why-method" id="toc-the-5-why-method" class="nav-link" data-scroll-target="#the-5-why-method"><span class="header-section-number">10.5.2</span> The “5-Why” Method</a></li>
-  <li><a href="#focused-ion-beam-fib" id="toc-focused-ion-beam-fib" class="nav-link" data-scroll-target="#focused-ion-beam-fib"><span class="header-section-number">10.5.3</span> Focused Ion Beam (FIB)</a></li>
-  <li><a href="#failure-analysis" id="toc-failure-analysis" class="nav-link" data-scroll-target="#failure-analysis"><span class="header-section-number">10.5.4</span> Failure Analysis</a></li>
+  <li><a href="#first-power-up" id="toc-first-power-up" class="nav-link" data-scroll-target="#first-power-up"><span class="header-section-number">10.5.1</span> First Power-Up</a></li>
+  <li><a href="#mapping-the-sensitivities" id="toc-mapping-the-sensitivities" class="nav-link" data-scroll-target="#mapping-the-sensitivities"><span class="header-section-number">10.5.2</span> Mapping the Sensitivities</a></li>
+  <li><a href="#the-process-of-elimination" id="toc-the-process-of-elimination" class="nav-link" data-scroll-target="#the-process-of-elimination"><span class="header-section-number">10.5.3</span> The Process of Elimination</a></li>
+  <li><a href="#unusual-operation-as-a-diagnostic-tool" id="toc-unusual-operation-as-a-diagnostic-tool" class="nav-link" data-scroll-target="#unusual-operation-as-a-diagnostic-tool"><span class="header-section-number">10.5.4</span> Unusual Operation as a Diagnostic Tool</a></li>
+  <li><a href="#measuring-without-disturbing-the-circuit" id="toc-measuring-without-disturbing-the-circuit" class="nav-link" data-scroll-target="#measuring-without-disturbing-the-circuit"><span class="header-section-number">10.5.5</span> Measuring without Disturbing the Circuit</a></li>
+  <li><a href="#the-fishbone-diagram" id="toc-the-fishbone-diagram" class="nav-link" data-scroll-target="#the-fishbone-diagram"><span class="header-section-number">10.5.6</span> The Fishbone Diagram</a></li>
+  <li><a href="#the-5-why-method" id="toc-the-5-why-method" class="nav-link" data-scroll-target="#the-5-why-method"><span class="header-section-number">10.5.7</span> The “5-Why” Method</a></li>
+  <li><a href="#focused-ion-beam-fib" id="toc-focused-ion-beam-fib" class="nav-link" data-scroll-target="#focused-ion-beam-fib"><span class="header-section-number">10.5.8</span> Focused Ion Beam (FIB)</a></li>
+  <li><a href="#failure-analysis" id="toc-failure-analysis" class="nav-link" data-scroll-target="#failure-analysis"><span class="header-section-number">10.5.9</span> Failure Analysis</a></li>
   </ul></li>
   </ul></li>
   <li><a href="#sec-simulation" id="toc-sec-simulation" class="nav-link" data-scroll-target="#sec-simulation"><span class="header-section-number">11</span> Simulation of Integrated Circuits</a>
@@ -717,7 +722,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 2, 2026</p>
+      <p class="date">December 28, 2026</p>
     </div>
   </div>
   
@@ -8282,24 +8287,142 @@ Figure&nbsp;96: Guard rings for latch-up prevention (layout top view): the NMOS 
 <li>For complex logic functions, add <strong>spare logic gates</strong> nearby (a few NAND gates, inverters, latches, and delay elements) to allow fixing overlooked logic bugs in a metal-only redesign.</li>
 <li>If circuit sizing is uncertain, place <strong>spare elements</strong> (<span class="math inline">\(R\)</span>, <span class="math inline">\(C\)</span>, MOSFETs, logic gates) that can be connected in a metal redesign, or by FIB for a handful of repaired samples; often, dummy elements can double in this role.</li>
 <li>If the risk is very high, implement multiple <strong>design variants</strong> of a circuit on one tape-out, so the best variant (based on measurements) can be selected and refined for the next tape-out.</li>
-<li>Route internal nodes that are hard to measure (bias voltages, reference clocks, the output of a sub-block) to an <strong>analog test bus</strong> or a test multiplexer, and provide <strong>bypass</strong> and <strong>loop-back</strong> modes, so each block of a signal chain can be characterized in isolation.</li>
+<li>Route internal nodes that are hard to measure (bias voltages, reference clocks, the output of a sub-block) to an <strong>analog test bus</strong> or a test multiplexer, and provide <strong>bypass</strong> and <strong>loop-back</strong> modes, so each block of a signal chain can be characterized in isolation. Design this test access together with the signal path and include it in the simulations: every added wire and switch brings parasitics, coupling, and asymmetry to a node that is often a sensitive one. Test access added in a hurry just before tape-out can itself cause the next failure <span class="citation" data-cites="Mangelsdorf_2026">(<a href="#ref-Mangelsdorf_2026" role="doc-biblioref">Mangelsdorf 2026</a>)</span>.</li>
 <li>Make sure the circuit always reaches its intended operating point: self-biased circuits like bandgap references and current references can have a second, degenerate stable state (all currents zero) and need a <strong>start-up circuit</strong>. Power-up and power-down sequences, undefined reset states, and floating inputs of disabled blocks deserve dedicated simulations.</li>
 </ul>
 <p>For larger projects, this informal habit can be formalized as a <a href="https://en.wikipedia.org/wiki/Failure_mode_and_effects_analysis"><strong>failure mode and effects analysis (FMEA)</strong></a>, in which potential failure modes are systematically listed and ranked by severity, likelihood, and detectability; FMEA is mandatory, e.g., for automotive ICs.</p>
 </section>
 <section id="sec-robust-debug" class="level2" data-number="10.5">
 <h2 data-number="10.5" class="anchored" data-anchor-id="sec-robust-debug"><span class="header-section-number">10.5</span> Debugging of ICs</h2>
-<p>If first silicon fails, the pressure to find a quick fix is high, and the temptation is to change several things at once based on a first guess. A disciplined procedure is usually faster:</p>
+<p>If first silicon fails, the pressure to find a quick fix is high, and the temptation is to change several things at once based on a first guess. A disciplined procedure is usually faster (a very readable account of IC debugging from the practitioner’s view is <span class="citation" data-cites="Mangelsdorf_2026">(<a href="#ref-Mangelsdorf_2026" role="doc-biblioref">Mangelsdorf 2026</a>)</span>):</p>
 <ol type="1">
+<li><strong>Check the bench</strong> before suspecting the chip: supplies, bias, clock, board, socket, and instruments.</li>
 <li><strong>Reproduce</strong> the failure reliably and document the conditions (sample, supply, temperature, input signals); check whether all samples fail or only some (a design issue versus a production defect).</li>
+<li><strong>Map the sensitivities</strong>: vary everything that is easy to vary, one parameter at a time, and note what makes the failure better or worse.</li>
 <li><strong>Isolate</strong> the failing block, e.g., using the test modes, bypass paths, and observable nodes built in during the design phase.</li>
-<li>Collect potential causes and form a <strong>hypothesis</strong> (the methods below help here).</li>
+<li><strong>Collect</strong> all potential causes and <strong>eliminate</strong> them one by one with experiments, until a single <strong>hypothesis</strong> is left (the methods below help here).</li>
 <li><strong>Confirm</strong> the hypothesis by reproducing the failure in simulation, and by predicting a further observation that is then checked in the lab.</li>
 <li>Only then implement and verify the <strong>fix</strong>—first in simulation, then on silicon (e.g., by a FIB repair of a few samples) before the redesign is taped out.</li>
 </ol>
-<section id="the-fishbone-diagram" class="level3" data-number="10.5.1">
-<h3 data-number="10.5.1" class="anchored" data-anchor-id="the-fishbone-diagram"><span class="header-section-number">10.5.1</span> The Fishbone Diagram</h3>
-<p>During the root-cause analysis of a failure, a structured method of investigation helps; the <a href="https://en.wikipedia.org/wiki/Ishikawa_diagram"><strong>fishbone (Ishikawa) diagram</strong></a> shown in <a href="#fig-fishbone" class="quarto-xref">Figure&nbsp;97</a> visualizes the cause-and-effect investigation <span class="citation" data-cites="Ishikawa_QC">(<a href="#ref-Ishikawa_QC" role="doc-biblioref">Ishikawa 1976</a>)</span>. In a tree-like structure, the potential causes leading to an effect are organized, and details (branches) are added as debugging or brainstorming progresses. Causes are usually grouped into categories:</p>
+<section id="first-power-up" class="level3" data-number="10.5.1">
+<h3 data-number="10.5.1" class="anchored" data-anchor-id="first-power-up"><span class="header-section-number">10.5.1</span> First Power-Up</h3>
+<p>A chip that appears completely dead is alarming, but after a careful verification a fault of this size is more often found on the bench than on the die. Before drawing any conclusion about the silicon:</p>
+<ul>
+<li>Set a <strong>current limit</strong> on every supply, and compare the supply currents with the simulated values, first in reset or power-down, then in operation.</li>
+<li>Measure the supply voltages, bias currents, and the clock <strong>at the device</strong>, not at the instrument, and look at the waveforms with an oscilloscope.</li>
+<li>Check the polarity, orientation, and pin assignment; move the cables, the socket, and the board gently to find a loose contact.</li>
+<li>Verify the <strong>output path</strong> too: a broken level shifter, cable, or readout script looks just like a dead chip.</li>
+<li>Try the simplest function first, e.g., reading back a register or measuring a bias voltage.</li>
+<li>Repeat the test with a <strong>second sample</strong> (and, if available, a second board).</li>
+</ul>
+<p>More common, and more difficult, are <strong>parametric failures</strong>, where the chip works but misses a specification by a small amount. Large faults leave clear traces, small ones do not.</p>
+</section>
+<section id="mapping-the-sensitivities" class="level3" data-number="10.5.2">
+<h3 data-number="10.5.2" class="anchored" data-anchor-id="mapping-the-sensitivities"><span class="header-section-number">10.5.2</span> Mapping the Sensitivities</h3>
+<p>Supply voltage, temperature, clock frequency, bias settings, signal level, and the sample itself are knobs that can be turned within minutes. The dependence of the failure on them narrows down the causes before any detailed measurement is made. Precision is not needed at this stage: a hair dryer and freeze spray show whether temperature matters. <a href="#tbl-debug-clues" class="quarto-xref">Table&nbsp;14</a> lists typical observations. They are hints about where to look first, not proofs.</p>
+<div id="tbl-debug-clues" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-debug-clues-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;14: Typical observations during IC debugging and the causes to check first.
+</figcaption>
+<div aria-describedby="tbl-debug-clues-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Observation</th>
+<th>Look first at</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Only some samples fail</td>
+<td>Production defect, mismatch, contact problem</td>
+</tr>
+<tr class="even">
+<td>Disappears at a lower clock frequency</td>
+<td>Setup time, incomplete settling, slow bias or reference recovery</td>
+</tr>
+<tr class="odd">
+<td>Digital errors independent of the clock frequency, worse at high supply and low temperature</td>
+<td>Hold time</td>
+</tr>
+<tr class="even">
+<td>Disappears at a higher supply voltage</td>
+<td>Headroom of analog stages, slow logic, IR drop</td>
+</tr>
+<tr class="odd">
+<td>Appears only at high temperature</td>
+<td>Leakage, reduced headroom or speed</td>
+</tr>
+<tr class="even">
+<td>Differs from one power-up to the next</td>
+<td>Start-up circuit, missing reset, floating node</td>
+</tr>
+<tr class="odd">
+<td>High supply current after a disturbance, gone after a power cycle</td>
+<td>Latch-up (see <a href="#sec-latchup" class="quarto-xref">Section&nbsp;9.2</a>)</td>
+</tr>
+<tr class="even">
+<td>Changes when another block is switched off</td>
+<td>Coupling via supply, ground, or substrate; shared bias</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Two parameters are often varied together, e.g., supply voltage and clock frequency, with pass or fail marked for each combination. This <strong>shmoo plot</strong> shows at a glance how far the operating region extends, and whether its boundary has the expected shape.</p>
+</section>
+<section id="the-process-of-elimination" class="level3" data-number="10.5.3">
+<h3 data-number="10.5.3" class="anchored" data-anchor-id="the-process-of-elimination"><span class="header-section-number">10.5.3</span> The Process of Elimination</h3>
+<p>The core of debugging is what physicians call <strong>differential diagnosis</strong>: list all causes which can explain the symptoms, then find experiments that rule out some of them. A few rules make this efficient:</p>
+<ul>
+<li>Prefer experiments that <strong>split the chip</strong> into large parts, such as analog or digital, input or output stage. Switch off all blocks that should have no influence, and check that this is indeed the case.</li>
+<li>Do the <strong>quick experiments first</strong>, even if a more elaborate one promises a clearer answer. Most early experiments are inconclusive, but each of them adds to the picture and helps to plan the elaborate one.</li>
+<li>Write down which experiment eliminated which cause. If all causes are eliminated, one of these conclusions was wrong: <strong>go back</strong> and ask whether the experiment really showed what it seemed to show.</li>
+<li>Beware of <a href="https://en.wikipedia.org/wiki/Confirmation_bias"><strong>confirmation bias</strong></a>: designers tend to suspect the block they were worried about during the design, and to collect evidence for this suspicion only. Look for the experiment that could <em>disprove</em> the favorite hypothesis, and ask a colleague who was not involved in the design.</li>
+<li>Simulation is essential to confirm a cause (step 6), but a poor place to start: if the simulation contained the problem, it would most likely have been found before tape-out.</li>
+</ul>
+</section>
+<section id="unusual-operation-as-a-diagnostic-tool" class="level3" data-number="10.5.4">
+<h3 data-number="10.5.4" class="anchored" data-anchor-id="unusual-operation-as-a-diagnostic-tool"><span class="header-section-number">10.5.4</span> Unusual Operation as a Diagnostic Tool</h3>
+<p>Internal nodes are rarely accessible, so the chip has to reveal the fault through its regular pins. This often requires operating it in a way that makes no sense in the application. An example is a clocked pipeline (digital, or a switched-capacitor circuit) which works at a low clock frequency, but fails at full speed. Which stage is too slow? As shown in <a href="#fig-pipeline-debug" class="quarto-xref">Figure&nbsp;97</a>, the clock is run slowly, but a <strong>single period is shortened</strong> to its full-speed value <span class="citation" data-cites="Mangelsdorf_2026">(<a href="#ref-Mangelsdorf_2026" role="doc-biblioref">Mangelsdorf 2026</a>)</span>. Only a stage that is too slow makes an error in this one period, and the error then travels to the output at the slow clock. If the wrong value appears <span class="math inline">\(K\)</span> cycles after the short period, then in a pipeline of <span class="math inline">\(N\)</span> stages the slow one is</p>
+<p><span id="eq-pipeline-debug"><span class="math display">\[
+n = N - K
+\tag{66}\]</span></span></p>
+<p>If several stages are too slow, several output values are wrong. Shortening the period step by step gives the speed limit of each stage.</p>
+<div id="cell-fig-pipeline-debug" class="cell" data-execution_count="88">
+<div class="cell-output cell-output-display">
+<div id="fig-pipeline-debug" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pipeline-debug-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="dcic_files/figure-html/fig-pipeline-debug-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-88" title="Figure&nbsp;97: Finding the slow stage of a pipeline with N = 5 stages: (a) pipeline with a slow stage 3; (b) slow clock with a single period shortened to the full-speed value, and the output data. The wrong value appears K = 2 cycles after the short period, so the slow stage is n = N - K = 3."><img src="dcic_files/figure-html/fig-pipeline-debug-output-1.png" width="758" height="413" class="figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pipeline-debug-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;97: Finding the slow stage of a pipeline with <span class="math inline">\(N = 5\)</span> stages: (a) pipeline with a slow stage 3; (b) slow clock with a single period shortened to the full-speed value, and the output data. The wrong value appears <span class="math inline">\(K = 2\)</span> cycles after the short period, so the slow stage is <span class="math inline">\(n = N - K = 3\)</span>.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="measuring-without-disturbing-the-circuit" class="level3" data-number="10.5.5">
+<h3 data-number="10.5.5" class="anchored" data-anchor-id="measuring-without-disturbing-the-circuit"><span class="header-section-number">10.5.5</span> Measuring without Disturbing the Circuit</h3>
+<p>The measurement setup loads the circuit, and can create a problem that does not exist without it:</p>
+<ul>
+<li><strong>Oscilloscope probe:</strong> the long ground lead with its clip is an inductor. With roughly 1 nH/mm, a lead of 10 cm has 100 nH, and resonates with a probe capacitance of 10 pF at about 160 MHz. The ringing seen on the screen is then that of the probe. Use a short ground spring next to the signal instead.</li>
+<li><strong>Multimeter:</strong> cables and input capacitance can make a sensitive node oscillate, and the meter injects noise. For DC measurements, place a large resistor <span class="math inline">\(R_\mathrm{s}\)</span> directly at the node. With the input resistance <span class="math inline">\(R_\mathrm{in}\)</span> of the meter, the reading is reduced by the factor <span class="math inline">\(R_\mathrm{in} / (R_\mathrm{s} + R_\mathrm{in})\)</span>, i.e., by 9 % for 1 MΩ and 10 MΩ, which has to be corrected.</li>
+<li><strong>Node capacitance on the board:</strong> drive a small square wave of amplitude <span class="math inline">\(\Delta V\)</span> into the node via a known resistor <span class="math inline">\(R\)</span>. Right after the edge the full step is across the resistor, so <span class="math inline">\(C = \Delta V / (R \cdot dV/dt)\)</span>, with the initial slope <span class="math inline">\(dV/dt\)</span> of the node voltage. The result includes the capacitance of the probe.</li>
+<li><strong>Time-domain reflectometry (TDR):</strong> the reflections of a fast step show the impedance along a cable, board trace, and bond wire versus distance, and thus the location of a mismatch or an open.</li>
+</ul>
+</section>
+<section id="the-fishbone-diagram" class="level3" data-number="10.5.6">
+<h3 data-number="10.5.6" class="anchored" data-anchor-id="the-fishbone-diagram"><span class="header-section-number">10.5.6</span> The Fishbone Diagram</h3>
+<p>During the root-cause analysis of a failure, a structured method of investigation helps; the <a href="https://en.wikipedia.org/wiki/Ishikawa_diagram"><strong>fishbone (Ishikawa) diagram</strong></a> shown in <a href="#fig-fishbone" class="quarto-xref">Figure&nbsp;98</a> visualizes the cause-and-effect investigation <span class="citation" data-cites="Ishikawa_QC">(<a href="#ref-Ishikawa_QC" role="doc-biblioref">Ishikawa 1976</a>)</span>. In a tree-like structure, the potential causes leading to an effect are organized, and details (branches) are added as debugging or brainstorming progresses. Causes are usually grouped into categories:</p>
 <ul>
 <li><strong>People</strong>: anyone involved in the process.</li>
 <li><strong>Methods</strong>: policies, procedures, rules, and regulations.</li>
@@ -8308,23 +8431,23 @@ Figure&nbsp;96: Guard rings for latch-up prevention (layout top view): the NMOS 
 <li><strong>Measurements</strong>: data generated from the process, used to evaluate its quality.</li>
 <li><strong>Environment</strong>: the conditions—location, time, temperature, culture—in which the process operates.</li>
 </ul>
-<div id="cell-fig-fishbone" class="cell" data-execution_count="88">
+<div id="cell-fig-fishbone" class="cell" data-execution_count="89">
 <div class="cell-output cell-output-display">
 <div id="fig-fishbone" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-fishbone-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="dcic_files/figure-html/fig-fishbone-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-88" title="Figure&nbsp;97: Fishbone (Ishikawa) diagram for structured root-cause analysis: the effect (the observed problem) forms the head, the main bones are the cause categories, and detailed causes are added as smaller branches during the investigation."><img src="dcic_files/figure-html/fig-fishbone-output-1.png" width="758" height="394" class="figure-img"></a>
+<a href="dcic_files/figure-html/fig-fishbone-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-89" title="Figure&nbsp;98: Fishbone (Ishikawa) diagram for structured root-cause analysis: the effect (the observed problem) forms the head, the main bones are the cause categories, and detailed causes are added as smaller branches during the investigation."><img src="dcic_files/figure-html/fig-fishbone-output-1.png" width="758" height="394" class="figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fishbone-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;97: Fishbone (Ishikawa) diagram for structured root-cause analysis: the effect (the observed problem) forms the head, the main bones are the cause categories, and detailed causes are added as smaller branches during the investigation.
+Figure&nbsp;98: Fishbone (Ishikawa) diagram for structured root-cause analysis: the effect (the observed problem) forms the head, the main bones are the cause categories, and detailed causes are added as smaller branches during the investigation.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 </section>
-<section id="the-5-why-method" class="level3" data-number="10.5.2">
-<h3 data-number="10.5.2" class="anchored" data-anchor-id="the-5-why-method"><span class="header-section-number">10.5.2</span> The “5-Why” Method</h3>
+<section id="the-5-why-method" class="level3" data-number="10.5.7">
+<h3 data-number="10.5.7" class="anchored" data-anchor-id="the-5-why-method"><span class="header-section-number">10.5.7</span> The “5-Why” Method</h3>
 <p>A helpful strategy to identify causes is the <a href="https://en.wikipedia.org/wiki/Five_whys"><strong>“5-why” method</strong></a>: ask “Why…?” five times in succession (five is just a rough number—more or less, depending on complexity); the method originates from the Toyota production system <span class="citation" data-cites="Ohno_TPS">(<a href="#ref-Ohno_TPS" role="doc-biblioref">Ohno 1988</a>)</span>. An example:</p>
 <ol type="1">
 <li>“<strong>Why</strong> did the robot stop?” → The circuit overloaded, causing a fuse to blow.</li>
@@ -8335,8 +8458,8 @@ Figure&nbsp;97: Fishbone (Ishikawa) diagram for structured root-cause analysis: 
 </ol>
 <p>This may sound simple, but in a complex setting (time pressure, pressure from management or customers), analyzing an issue with simple, structured methods is an effective way to make progress.</p>
 </section>
-<section id="focused-ion-beam-fib" class="level3" data-number="10.5.3">
-<h3 data-number="10.5.3" class="anchored" data-anchor-id="focused-ion-beam-fib"><span class="header-section-number">10.5.3</span> Focused Ion Beam (FIB)</h3>
+<section id="focused-ion-beam-fib" class="level3" data-number="10.5.8">
+<h3 data-number="10.5.8" class="anchored" data-anchor-id="focused-ion-beam-fib"><span class="header-section-number">10.5.8</span> Focused Ion Beam (FIB)</h3>
 <p>The <a href="https://en.wikipedia.org/wiki/Focused_ion_beam"><strong>focused ion beam (FIB)</strong></a> is an extremely helpful technique to modify on-chip circuitry, by <strong>cutting connections</strong> and/or <strong>creating new on-chip connections</strong> (it can also create probe <strong>pads</strong> for micro-probing) <span class="citation" data-cites="Giannuzzi_FIB">(<a href="#ref-Giannuzzi_FIB" role="doc-biblioref">Giannuzzi and Stevie 2005</a>)</span>:</p>
 <ul>
 <li>A FIB machine uses ions (e.g., Ga) to <strong>remove material</strong> from a sample by sputtering/milling, with a resolution down to about 10 nm.</li>
@@ -8345,12 +8468,12 @@ Figure&nbsp;97: Fishbone (Ishikawa) diagram for structured root-cause analysis: 
 </ul>
 <p>FIB access is easiest on the top metal layers; nets that are candidates for a FIB modification should therefore be routed (at least for a short section) on top metal, away from dense wiring, and not be covered by metal fill. For flip-chip packages or dense metal stacks, FIB modifications from the backside of the thinned die are possible, but considerably more difficult.</p>
 </section>
-<section id="failure-analysis" class="level3" data-number="10.5.4">
-<h3 data-number="10.5.4" class="anchored" data-anchor-id="failure-analysis"><span class="header-section-number">10.5.4</span> Failure Analysis</h3>
+<section id="failure-analysis" class="level3" data-number="10.5.9">
+<h3 data-number="10.5.9" class="anchored" data-anchor-id="failure-analysis"><span class="header-section-number">10.5.9</span> Failure Analysis</h3>
 <p>Beyond electrical measurements at the pins, several physical failure-analysis techniques help to locate a fault on the die (a comprehensive overview is given in <span class="citation" data-cites="Gandhi_FADeskRef">(<a href="#ref-Gandhi_FADeskRef" role="doc-biblioref">Gandhi 2019</a>)</span>):</p>
 <ul>
 <li><strong>Micro-probing</strong>: fine needles (or FIB-created probe pads) contact internal nodes to measure voltages and waveforms directly.</li>
-<li><strong>Hot-spot detection</strong>: shorts, leaky junctions, and latched structures dissipate power locally, which can be localized by thermal imaging (e.g., lock-in thermography) or by <a href="https://en.wikipedia.org/wiki/Liquid_crystal">liquid-crystal</a> coatings changing their appearance with temperature.</li>
+<li><strong>Hot-spot detection</strong>: shorts, leaky junctions, and latched structures dissipate power locally, which can be localized by thermal imaging (e.g., lock-in thermography) or by <a href="https://en.wikipedia.org/wiki/Liquid_crystal">liquid-crystal</a> coatings changing their appearance with temperature. Note that a hot component is not necessarily the faulty one: a weak pre-driver, for example, heats up the output stage it drives.</li>
 <li><strong>Photon emission microscopy</strong>: forward-biased junctions, MOSFETs in saturation, and oxide breakdown emit weak light (mostly in the infrared), which can be detected, also through the backside of the die.</li>
 <li><strong>X-ray</strong> inspection and <strong>acoustic microscopy</strong> reveal package defects like broken bond wires, voids, or delamination non-destructively; afterwards, the die can be exposed by <strong>decapsulation</strong> and inspected optically or in a scanning electron microscope (SEM).</li>
 </ul>
@@ -8382,7 +8505,7 @@ Note&nbsp;7: MNA Example
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Let us perform the modified nodal analysis for the simple circuit in <a href="#fig-mna-circuit" class="quarto-xref">Figure&nbsp;98</a>. As a first step, the voltage nodes are numbered, and the directions of the branch currents are fixed. The KCL equations are formulated for each node except the reference node (current flowing out counts positive):</p>
+<p>Let us perform the modified nodal analysis for the simple circuit in <a href="#fig-mna-circuit" class="quarto-xref">Figure&nbsp;99</a>. As a first step, the voltage nodes are numbered, and the directions of the branch currents are fixed. The KCL equations are formulated for each node except the reference node (current flowing out counts positive):</p>
 <p>Node <span class="math inline">\(v_1\)</span>: <span class="math inline">\(i_\mathrm{a} + i_\mathrm{b} = 0\)</span>, and node <span class="math inline">\(v_2\)</span>: <span class="math inline">\(-i_\mathrm{b} + i_\mathrm{c} - i_\mathrm{d} = 0\)</span>.</p>
 <p>Next, the currents are expressed through the element equations. For node <span class="math inline">\(v_1\)</span>:</p>
 <p><span class="math display">\[
@@ -8407,17 +8530,17 @@ v_1 \\ v_2 \\ i_\mathrm{a}
 0 \\ I_\mathrm{g} \\ V_\mathrm{g}
 \end{bmatrix}
 = 0
-\tag{66}\]</span></span></p>
-<p><a href="#eq-mna-result" class="quarto-xref">Equation&nbsp;66</a> has the form <span class="math inline">\(\mathbf{G} \mathbf{x} - \mathbf{w} = 0\)</span>. Since the entries of <span class="math inline">\(\mathbf{G}\)</span> are constant in this example, the solution is simply <span class="math inline">\(\mathbf{x} = \mathbf{G}^{-1} \mathbf{w}\)</span>. Note that <span class="math inline">\(\mathbf{G}\)</span> must be invertible (<span class="math inline">\(\det \mathbf{G} \neq 0\)</span>), otherwise no solution can be found—and this is also true inside circuit simulators (a typical cause is a floating node without a DC path to ground, or a loop of ideal voltage sources)! Simulators never compute <span class="math inline">\(\mathbf{G}^{-1}\)</span> explicitly but solve the system by sparse LU factorization.</p>
-<div id="cell-fig-mna-circuit" class="cell" data-execution_count="89">
+\tag{67}\]</span></span></p>
+<p><a href="#eq-mna-result" class="quarto-xref">Equation&nbsp;67</a> has the form <span class="math inline">\(\mathbf{G} \mathbf{x} - \mathbf{w} = 0\)</span>. Since the entries of <span class="math inline">\(\mathbf{G}\)</span> are constant in this example, the solution is simply <span class="math inline">\(\mathbf{x} = \mathbf{G}^{-1} \mathbf{w}\)</span>. Note that <span class="math inline">\(\mathbf{G}\)</span> must be invertible (<span class="math inline">\(\det \mathbf{G} \neq 0\)</span>), otherwise no solution can be found—and this is also true inside circuit simulators (a typical cause is a floating node without a DC path to ground, or a loop of ideal voltage sources)! Simulators never compute <span class="math inline">\(\mathbf{G}^{-1}\)</span> explicitly but solve the system by sparse LU factorization.</p>
+<div id="cell-fig-mna-circuit" class="cell" data-execution_count="90">
 <div class="cell-output cell-output-display">
 <div id="fig-mna-circuit" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mna-circuit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="dcic_files/figure-html/fig-mna-circuit-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-89" title="Figure&nbsp;98: Example circuit for the modified nodal analysis: a voltage source V_\mathrm{g}, two resistors, and a current source I_\mathrm{g}. The node voltages v_1, v_2 (with node 0 as reference) and the branch currents i_\mathrm{a} to i_\mathrm{d} are annotated."><img src="dcic_files/figure-html/fig-mna-circuit-output-1.svg" class="img-fluid figure-img"></a>
+<a href="dcic_files/figure-html/fig-mna-circuit-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-90" title="Figure&nbsp;99: Example circuit for the modified nodal analysis: a voltage source V_\mathrm{g}, two resistors, and a current source I_\mathrm{g}. The node voltages v_1, v_2 (with node 0 as reference) and the branch currents i_\mathrm{a} to i_\mathrm{d} are annotated."><img src="dcic_files/figure-html/fig-mna-circuit-output-1.svg" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mna-circuit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;98: Example circuit for the modified nodal analysis: a voltage source <span class="math inline">\(V_\mathrm{g}\)</span>, two resistors, and a current source <span class="math inline">\(I_\mathrm{g}\)</span>. The node voltages <span class="math inline">\(v_1\)</span>, <span class="math inline">\(v_2\)</span> (with node 0 as reference) and the branch currents <span class="math inline">\(i_\mathrm{a}\)</span> to <span class="math inline">\(i_\mathrm{d}\)</span> are annotated.
+Figure&nbsp;99: Example circuit for the modified nodal analysis: a voltage source <span class="math inline">\(V_\mathrm{g}\)</span>, two resistors, and a current source <span class="math inline">\(I_\mathrm{g}\)</span>. The node voltages <span class="math inline">\(v_1\)</span>, <span class="math inline">\(v_2\)</span> (with node 0 as reference) and the branch currents <span class="math inline">\(i_\mathrm{a}\)</span> to <span class="math inline">\(i_\mathrm{d}\)</span> are annotated.
 </figcaption>
 </figure>
 </div>
@@ -8425,7 +8548,7 @@ Figure&nbsp;98: Example circuit for the modified nodal analysis: a voltage sourc
 </div>
 </div>
 </div>
-<p><a href="#fig-mna-stamping" class="quarto-xref">Figure&nbsp;99</a> builds <a href="#eq-mna-result" class="quarto-xref">Equation&nbsp;66</a> the way a simulator does, one element stamp per step, and then solves it for element values you choose. Two variants of the circuit, one with a floating node and one with a loop of ideal voltage sources, end with a singular <span class="math inline">\(\mathbf{G}\)</span>.</p>
+<p><a href="#fig-mna-stamping" class="quarto-xref">Figure&nbsp;100</a> builds <a href="#eq-mna-result" class="quarto-xref">Equation&nbsp;67</a> the way a simulator does, one element stamp per step, and then solves it for element values you choose. Two variants of the circuit, one with a floating node and one with a loop of ideal voltage sources, end with a singular <span class="math inline">\(\mathbf{G}\)</span>.</p>
 <!--| quarto-html-table-processing: none -->
 <style>
 /* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
@@ -8540,7 +8663,7 @@ body.quarto-dark #mna-root .mna-bar .btn:not(.active) { color: #adb5bd; border-c
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mna-stamping-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;99: Interactive assembly of <a href="#eq-mna-result" class="quarto-xref">Equation&nbsp;66</a> for the circuit of <a href="#fig-mna-circuit" class="quarto-xref">Figure&nbsp;98</a>, one element stamp per step, its solution for illustrative element values, and two variants of the circuit with a singular matrix.
+Figure&nbsp;100: Interactive assembly of <a href="#eq-mna-result" class="quarto-xref">Equation&nbsp;67</a> for the circuit of <a href="#fig-mna-circuit" class="quarto-xref">Figure&nbsp;99</a>, one element stamp per step, its solution for illustrative element values, and two variants of the circuit with a singular matrix.
 </figcaption>
 </figure>
 </div>
@@ -8856,7 +8979,7 @@ Figure&nbsp;99: Interactive assembly of <a href="#eq-mna-result" class="quarto-x
   draw();
 })();
 </script>
-<p>The Next button steps through the elements in the order the example uses them: <span class="math inline">\(R_1\)</span>, <span class="math inline">\(R_2\)</span>, <span class="math inline">\(I_\mathrm{g}\)</span>, then <span class="math inline">\(V_\mathrm{g}\)</span>. Each step adds the element’s stamp to the matrix <span class="math inline">\(\mathbf{G}\)</span> and the source vector <span class="math inline">\(\mathbf{w}\)</span> of <span class="math inline">\(\mathbf{G}\mathbf{x} - \mathbf{w} = 0\)</span>, with <span class="math inline">\(\mathbf{x} = [v_1, v_2, i_\mathrm{a}]\)</span> as in <a href="#eq-mna-result" class="quarto-xref">Equation&nbsp;66</a>. A conductance <span class="math inline">\(1/R\)</span> between nodes <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> adds <span class="math inline">\(+1/R\)</span> at <span class="math inline">\((m, m)\)</span> and <span class="math inline">\((n, n)\)</span> and <span class="math inline">\(-1/R\)</span> at <span class="math inline">\((m, n)\)</span> and <span class="math inline">\((n, m)\)</span> (row, column). A current source that drives <span class="math inline">\(I\)</span> from node <span class="math inline">\(m\)</span> into node <span class="math inline">\(n\)</span> adds <span class="math inline">\(-I\)</span> to row <span class="math inline">\(m\)</span> and <span class="math inline">\(+I\)</span> to row <span class="math inline">\(n\)</span> of <span class="math inline">\(\mathbf{w}\)</span>. A voltage source <span class="math inline">\(V\)</span> with its + terminal at node <span class="math inline">\(m\)</span> and its − terminal at node <span class="math inline">\(n\)</span>, whose branch current is the unknown <span class="math inline">\(k\)</span> and flows into the + terminal as <span class="math inline">\(i_\mathrm{a}\)</span> does in <a href="#fig-mna-circuit" class="quarto-xref">Figure&nbsp;98</a>, adds <span class="math inline">\(+1\)</span> at <span class="math inline">\((m, k)\)</span> and <span class="math inline">\((k, m)\)</span>, <span class="math inline">\(-1\)</span> at <span class="math inline">\((n, k)\)</span> and <span class="math inline">\((k, n)\)</span>, and <span class="math inline">\(+V\)</span> to row <span class="math inline">\(k\)</span> of <span class="math inline">\(\mathbf{w}\)</span>. Entries for node 0 drop out, as the reference node has no row and no column. After the last element, the matrix equation equals <a href="#eq-mna-result" class="quarto-xref">Equation&nbsp;66</a>.</p>
+<p>The Next button steps through the elements in the order the example uses them: <span class="math inline">\(R_1\)</span>, <span class="math inline">\(R_2\)</span>, <span class="math inline">\(I_\mathrm{g}\)</span>, then <span class="math inline">\(V_\mathrm{g}\)</span>. Each step adds the element’s stamp to the matrix <span class="math inline">\(\mathbf{G}\)</span> and the source vector <span class="math inline">\(\mathbf{w}\)</span> of <span class="math inline">\(\mathbf{G}\mathbf{x} - \mathbf{w} = 0\)</span>, with <span class="math inline">\(\mathbf{x} = [v_1, v_2, i_\mathrm{a}]\)</span> as in <a href="#eq-mna-result" class="quarto-xref">Equation&nbsp;67</a>. A conductance <span class="math inline">\(1/R\)</span> between nodes <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> adds <span class="math inline">\(+1/R\)</span> at <span class="math inline">\((m, m)\)</span> and <span class="math inline">\((n, n)\)</span> and <span class="math inline">\(-1/R\)</span> at <span class="math inline">\((m, n)\)</span> and <span class="math inline">\((n, m)\)</span> (row, column). A current source that drives <span class="math inline">\(I\)</span> from node <span class="math inline">\(m\)</span> into node <span class="math inline">\(n\)</span> adds <span class="math inline">\(-I\)</span> to row <span class="math inline">\(m\)</span> and <span class="math inline">\(+I\)</span> to row <span class="math inline">\(n\)</span> of <span class="math inline">\(\mathbf{w}\)</span>. A voltage source <span class="math inline">\(V\)</span> with its + terminal at node <span class="math inline">\(m\)</span> and its − terminal at node <span class="math inline">\(n\)</span>, whose branch current is the unknown <span class="math inline">\(k\)</span> and flows into the + terminal as <span class="math inline">\(i_\mathrm{a}\)</span> does in <a href="#fig-mna-circuit" class="quarto-xref">Figure&nbsp;99</a>, adds <span class="math inline">\(+1\)</span> at <span class="math inline">\((m, k)\)</span> and <span class="math inline">\((k, m)\)</span>, <span class="math inline">\(-1\)</span> at <span class="math inline">\((n, k)\)</span> and <span class="math inline">\((k, n)\)</span>, and <span class="math inline">\(+V\)</span> to row <span class="math inline">\(k\)</span> of <span class="math inline">\(\mathbf{w}\)</span>. Entries for node 0 drop out, as the reference node has no row and no column. After the last element, the matrix equation equals <a href="#eq-mna-result" class="quarto-xref">Equation&nbsp;67</a>.</p>
 <p>Back and Reset go one step back and to the empty matrix. The circuit buttons switch to the variants described below and keep the present step. In the schematic, the element of the present step is orange, the elements already stamped are black, and the others gray. In the equation, the entries the step touches have an orange background and their new terms orange text. Zeros are gray, the row labels name the node of each KCL row and the source of each extra row.</p>
 <p>The solve step uses the values set with the sliders, which are illustrative: the example in the text is symbolic. It solves <span class="math inline">\(\mathbf{G}\mathbf{x} = \mathbf{w}\)</span> by Gaussian elimination with partial pivoting, which is the dense form of the LU factorization a simulator uses, and checks the KCL at both nodes with <span class="math inline">\(i_\mathrm{b} = (v_1 - v_2)/R_1\)</span>, <span class="math inline">\(i_\mathrm{c} = v_2/R_2\)</span>, and <span class="math inline">\(i_\mathrm{d} = I_\mathrm{g}\)</span>. The values are rounded half to even to three decimals for display, which keeps the printed terms of each KCL line adding up to the printed sum. In the KCL lines, the currents stand under the operators of the symbolic line, a negative current in parentheses.</p>
 <p>The two other circuits show the causes of a singular <span class="math inline">\(\mathbf{G}\)</span> named in the example. With <span class="math inline">\(C_1\)</span> and <span class="math inline">\(C_2\)</span> in place of <span class="math inline">\(R_1\)</span> and <span class="math inline">\(R_2\)</span>, both capacitors are open at dc (see <a href="#sec-simulation-dc" class="quarto-xref">Section&nbsp;11.2</a>), node <span class="math inline">\(v_2\)</span> has no dc path, and row 2 and column 2 of <span class="math inline">\(\mathbf{G}\)</span> stay zero. With a second ideal source <span class="math inline">\(V_\mathrm{h}\)</span> in parallel with <span class="math inline">\(V_\mathrm{g}\)</span>, the two sources form a loop, the system gains the unknown <span class="math inline">\(i_\mathrm{e}\)</span>, and rows 3 and 4 of <span class="math inline">\(\mathbf{G}\)</span> are equal. In both cases <span class="math inline">\(\det \mathbf{G} = 0\)</span>. <span class="math inline">\(V_\mathrm{h}\)</span> needs no value, as the matrix is singular for any <span class="math inline">\(V_\mathrm{h}\)</span>. Sliders that change nothing are dimmed and disabled: all four in the loop case, and all but <span class="math inline">\(I_\mathrm{g}\)</span> in the capacitor case, where <span class="math inline">\(I_\mathrm{g}\)</span> decides between no solution and infinitely many.</p>
@@ -8874,7 +8997,7 @@ Figure&nbsp;99: Interactive assembly of <a href="#eq-mna-result" class="quarto-x
 <p>The simulation of the dc operating point (<code>.op</code> in SPICE) is usually the first step in any circuit simulation; the dc sweep (<code>.dc</code>) repeats it while stepping a source value (or temperature), e.g., to obtain transfer characteristics. Before the circuit equations are derived, all capacitors are replaced by open circuits, and all inductors by short circuits. Some elements are nonlinear functions of voltage or current, leading to a nonlinear system of equations,</p>
 <p><span id="eq-dc-nonlinear"><span class="math display">\[
 \mathbf{G} \mathbf{x} + \mathbf{p}(\mathbf{x}) - \mathbf{w} = 0
-\tag{67}\]</span></span></p>
+\tag{68}\]</span></span></p>
 <p>where <span class="math inline">\(\mathbf{p}(\mathbf{x})\)</span> collects all nonlinear current and voltage relationships.</p>
 <section id="solving-nonlinear-equations" class="level3" data-number="11.2.1">
 <h3 data-number="11.2.1" class="anchored" data-anchor-id="solving-nonlinear-equations"><span class="header-section-number">11.2.1</span> Solving Nonlinear Equations</h3>
@@ -8885,7 +9008,7 @@ x_{n+1} = x_n - \left[ \frac{d}{dx} f(x_n) \right]^{-1} f(x_n)
 <p>The generalization to multiple variables involves the Jacobian matrix:</p>
 <p><span id="eq-newton-raphson"><span class="math display">\[
 \mathbf{x}_{n+1} = \mathbf{x}_n - \left[ \mathbf{J}(\mathbf{x}_n) \right]^{-1} \mathbf{F}(\mathbf{x}_n)
-\tag{68}\]</span></span></p>
+\tag{69}\]</span></span></p>
 <p>In circuit terms, each Newton-Raphson iteration replaces every nonlinear element by its linearization at the present solution estimate—a <strong>companion model</strong> consisting of a conductance (the derivative) and a current source—and then solves the resulting linear MNA system. Close to the solution, the method converges quadratically; far from it, the iteration can overshoot or diverge, so simulators limit the voltage change per iteration (e.g., across <span class="math inline">\(pn\)</span> junctions).</p>
 </section>
 <section id="convergence" class="level3" data-number="11.2.2">
@@ -8903,7 +9026,7 @@ x_{n+1} = x_n - \left[ \frac{d}{dx} f(x_n) \right]^{-1} f(x_n)
 <li>Very-high-impedance nodes and strong nonlinearities (e.g., in diodes) may cause convergence issues. The simulator automatically places a conductance in parallel with such structures, controlled by the parameter <code>GMIN</code> (default <span class="math inline">\(10^{-12}\)</span>, i.e., 1 TΩ)—which itself can cause accuracy issues, e.g., in sample-and-hold circuits.</li>
 <li>Another method to achieve convergence is <strong>source stepping</strong>: slowly ramp the voltage and current sources from zero to their final values, using the result of each step as the starting point for the next (alternatively, <code>GMIN</code> stepping can be used).</li>
 </ul>
-<p><a href="#fig-newton-raphson-explorer" class="quarto-xref">Figure&nbsp;100</a> steps through the Newton-Raphson iteration for a diode in series with a resistor. Set the start guess that a <code>.nodeset</code> would provide, switch the junction limiting of SPICE on or off, and see how many iterations the convergence test with <code>RELTOL</code>, <code>VNTOL</code>, and <code>ABSTOL</code> needs.</p>
+<p><a href="#fig-newton-raphson-explorer" class="quarto-xref">Figure&nbsp;101</a> steps through the Newton-Raphson iteration for a diode in series with a resistor. Set the start guess that a <code>.nodeset</code> would provide, switch the junction limiting of SPICE on or off, and see how many iterations the convergence test with <code>RELTOL</code>, <code>VNTOL</code>, and <code>ABSTOL</code> needs.</p>
 <!--| quarto-html-table-processing: none -->
 <style>
 /* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
@@ -8995,7 +9118,7 @@ body.quarto-dark #nwr-root .btn:not(.active) { color: #adb5bd; border-color: #ad
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-newton-raphson-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;100: Interactive Newton-Raphson iteration for a diode in series with a resistor (illustrative values, <span class="math inline">\(V_\mathrm{T}\)</span> of <a href="#sec-mosfet-subthreshold" class="quarto-xref">Section&nbsp;2.3.5</a>): (a) companion models in the I/V plane, (b) error per iteration and the convergence test with <code>RELTOL</code>, <code>VNTOL</code>, and <code>ABSTOL</code>.
+Figure&nbsp;101: Interactive Newton-Raphson iteration for a diode in series with a resistor (illustrative values, <span class="math inline">\(V_\mathrm{T}\)</span> of <a href="#sec-mosfet-subthreshold" class="quarto-xref">Section&nbsp;2.3.5</a>): (a) companion models in the I/V plane, (b) error per iteration and the convergence test with <code>RELTOL</code>, <code>VNTOL</code>, and <code>ABSTOL</code>.
 </figcaption>
 </figure>
 </div>
@@ -9361,7 +9484,7 @@ Figure&nbsp;100: Interactive Newton-Raphson iteration for a diode in series with
   compute(false);
 })();
 </script>
-<p>The figure solves the node equation of a voltage source <span class="math inline">\(V_\mathrm{s}\)</span> that drives a diode through a resistor <span class="math inline">\(R\)</span>, <span class="math inline">\(f(v) = (V_\mathrm{s} - v)/R - I_\mathrm{S} (e^{v/V_\mathrm{T}} - 1) = 0\)</span>, which is <a href="#eq-dc-nonlinear" class="quarto-xref">Equation&nbsp;67</a> with the diode voltage <span class="math inline">\(v\)</span> as the only unknown. The diode follows the ideal exponential law with the saturation current <span class="math inline">\(I_\mathrm{S}\)</span> (the diode of SPICE with emission coefficient 1 and no series resistance). <span class="math inline">\(V_\mathrm{s} = 5\,\text{V}\)</span>, <span class="math inline">\(R = 1\,\text{k}\Omega\)</span>, and <span class="math inline">\(I_\mathrm{S} = 10\,\text{fA}\)</span> (the default of the ngspice diode model) are illustrative, <span class="math inline">\(V_\mathrm{T}= 25.8\,\text{mV}\)</span> is the thermal voltage at 300 K of <a href="#sec-mosfet-subthreshold" class="quarto-xref">Section&nbsp;2.3.5</a>, and the solution is <span class="math inline">\(v^* = 0.6912\,\text{V}\)</span>. Iteration <span class="math inline">\(n\)</span> replaces the diode by its companion model at a voltage <span class="math inline">\(u\)</span>, the conductance <span class="math inline">\(G_\mathrm{eq} = (I_\mathrm{S}/V_\mathrm{T})\, e^{u/V_\mathrm{T}}\)</span> in parallel with the current source <span class="math inline">\(I_\mathrm{eq} = i_\mathrm{D}(u) - G_\mathrm{eq} u\)</span>, and the linear circuit gives <span class="math inline">\(v_n\)</span>. Without limiting, <span class="math inline">\(u = v_{n-1}\)</span>, and this is the Newton step <span class="math inline">\(v_n = v_{n-1} - f(v_{n-1})/f'(v_{n-1})\)</span> of the text.</p>
+<p>The figure solves the node equation of a voltage source <span class="math inline">\(V_\mathrm{s}\)</span> that drives a diode through a resistor <span class="math inline">\(R\)</span>, <span class="math inline">\(f(v) = (V_\mathrm{s} - v)/R - I_\mathrm{S} (e^{v/V_\mathrm{T}} - 1) = 0\)</span>, which is <a href="#eq-dc-nonlinear" class="quarto-xref">Equation&nbsp;68</a> with the diode voltage <span class="math inline">\(v\)</span> as the only unknown. The diode follows the ideal exponential law with the saturation current <span class="math inline">\(I_\mathrm{S}\)</span> (the diode of SPICE with emission coefficient 1 and no series resistance). <span class="math inline">\(V_\mathrm{s} = 5\,\text{V}\)</span>, <span class="math inline">\(R = 1\,\text{k}\Omega\)</span>, and <span class="math inline">\(I_\mathrm{S} = 10\,\text{fA}\)</span> (the default of the ngspice diode model) are illustrative, <span class="math inline">\(V_\mathrm{T}= 25.8\,\text{mV}\)</span> is the thermal voltage at 300 K of <a href="#sec-mosfet-subthreshold" class="quarto-xref">Section&nbsp;2.3.5</a>, and the solution is <span class="math inline">\(v^* = 0.6912\,\text{V}\)</span>. Iteration <span class="math inline">\(n\)</span> replaces the diode by its companion model at a voltage <span class="math inline">\(u\)</span>, the conductance <span class="math inline">\(G_\mathrm{eq} = (I_\mathrm{S}/V_\mathrm{T})\, e^{u/V_\mathrm{T}}\)</span> in parallel with the current source <span class="math inline">\(I_\mathrm{eq} = i_\mathrm{D}(u) - G_\mathrm{eq} u\)</span>, and the linear circuit gives <span class="math inline">\(v_n\)</span>. Without limiting, <span class="math inline">\(u = v_{n-1}\)</span>, and this is the Newton step <span class="math inline">\(v_n = v_{n-1} - f(v_{n-1})/f'(v_{n-1})\)</span> of the text.</p>
 <p>The slider sets the start guess <span class="math inline">\(v_0\)</span>, the guess that a <code>.nodeset</code> provides, the toggle switches the junction limiting on, and the <code>RELTOL</code> buttons choose the relative tolerance. Start, Back, Next, and Run to end move through the iterations of the run, and on a focused button of the figure, the arrow keys do the same.</p>
 <p>Panel (a) shows the diode characteristic <span class="math inline">\(i_\mathrm{D}(v)\)</span> (blue) and the load line <span class="math inline">\((V_\mathrm{s} - v)/R\)</span> (orange), which cross at <span class="math inline">\(v^*\)</span>. The companion model of the present iteration is the tangent to the diode characteristic at <span class="math inline">\(u\)</span> (green, its touch point as a blue ring), and it crosses the load line at the new estimate <span class="math inline">\(v_n\)</span> (black dot, the one before as a circle, older ones in gray). Where the touch point lies far above the plot, an arrow at the top marks where the tangent leaves the plot, and the diode current at <span class="math inline">\(u\)</span> is printed above it. Before the first iteration, a dotted blue line rises from <span class="math inline">\(i = 0\)</span> to the start point <span class="math inline">\(v_0\)</span> on the diode characteristic, with such an arrow where its diode current lies above the plot. The red arrow below <span class="math inline">\(i = 0\)</span> shows how the limiting moved the diode voltage from <span class="math inline">\(v_{n-1}\)</span> to <span class="math inline">\(u\)</span>. The readout prints <span class="math inline">\(u\)</span>, <span class="math inline">\(i_\mathrm{D}(u)\)</span>, <span class="math inline">\(G_\mathrm{eq}\)</span>, <span class="math inline">\(I_\mathrm{eq}\)</span>, and <span class="math inline">\(v_n\)</span>.</p>
 <p>Junction limiting follows <code>DEVpnjlim</code> of ngspice with <span class="math inline">\(V_\mathrm{crit} = V_\mathrm{T}\ln\!\big(V_\mathrm{T}/(\sqrt{2}\, I_\mathrm{S})\big) = 0.728\,\text{V}\)</span>: when <span class="math inline">\(v_{n-1}\)</span> lies above <span class="math inline">\(V_\mathrm{crit}\)</span> and more than <span class="math inline">\(2V_\mathrm{T}\)</span> above the last linearization voltage <span class="math inline">\(u'\)</span>, the diode is linearized at <span class="math inline">\(u = u' + V_\mathrm{T}\big(2 + \ln((v_{n-1} - u')/V_\mathrm{T}- 2)\big)\)</span> instead (at <span class="math inline">\(u = V_\mathrm{T}\ln(v_{n-1}/V_\mathrm{T})\)</span> after <span class="math inline">\(u' = 0\)</span>), so its current rises by the factor <span class="math inline">\(e^2 \big((v_{n-1} - u')/V_\mathrm{T}- 2\big)\)</span> instead of <span class="math inline">\(e^{(v_{n-1} - u')/V_\mathrm{T}}\)</span>. ngspice always applies this limiting, the off position shows the plain iteration of the text.</p>
@@ -9371,10 +9494,10 @@ Figure&nbsp;100: Interactive Newton-Raphson iteration for a diode in series with
 </section>
 <section id="sec-simulation-ac" class="level2" data-number="11.3">
 <h2 data-number="11.3" class="anchored" data-anchor-id="sec-simulation-ac"><span class="header-section-number">11.3</span> AC Simulation</h2>
-<p>For the small-signal ac simulation (<code>.ac</code> in SPICE), the large-signal operating point is first calculated using the dc simulation. The circuit is then <strong>linearized</strong> around this operating point (the nonlinear elements are replaced by their small-signal conductances, which are the entries of the Jacobian from <a href="#eq-newton-raphson" class="quarto-xref">Equation&nbsp;68</a>), and the complex impedances of <span class="math inline">\(L\)</span> and <span class="math inline">\(C\)</span> are incorporated in a phasor analysis. The frequency is swept from <span class="math inline">\(f_\mathrm{min}\)</span> to <span class="math inline">\(f_\mathrm{max}\)</span>, and for each frequency the complex linear matrix equations of the form</p>
+<p>For the small-signal ac simulation (<code>.ac</code> in SPICE), the large-signal operating point is first calculated using the dc simulation. The circuit is then <strong>linearized</strong> around this operating point (the nonlinear elements are replaced by their small-signal conductances, which are the entries of the Jacobian from <a href="#eq-newton-raphson" class="quarto-xref">Equation&nbsp;69</a>), and the complex impedances of <span class="math inline">\(L\)</span> and <span class="math inline">\(C\)</span> are incorporated in a phasor analysis. The frequency is swept from <span class="math inline">\(f_\mathrm{min}\)</span> to <span class="math inline">\(f_\mathrm{max}\)</span>, and for each frequency the complex linear matrix equations of the form</p>
 <p><span id="eq-ac-matrix"><span class="math display">\[
 \left[ \mathbf{G} + j \omega \mathbf{C} \right]\mathbf{x} - \mathbf{w} = 0
-\tag{69}\]</span></span></p>
+\tag{70}\]</span></span></p>
 <p>are solved, where <span class="math inline">\(\mathbf{C}\)</span> holds the capacitances and inductances (the latter in the rows of the inductor branch currents). Due to the linearization, the ac simulation can <strong>not</strong> show effects like distortion, clipping, or frequency translation! Also, use the ac simulation with care when evaluating the stability of circuits: stability is only shown for the selected operating point—in another operating point, the circuit may behave differently. For assessing the stability of feedback loops, breaking the loop by hand is error-prone (it disturbs the loading and the operating point); dedicated loop-gain methods like the one in <span class="citation" data-cites="Tian_2001">(<a href="#ref-Tian_2001" role="doc-biblioref">Tian et al. 2001</a>)</span> (available as <code>stb</code> analysis in Spectre) measure the loop gain without opening the loop.</p>
 <section id="noise-simulation" class="level3" data-number="11.3.1">
 <h3 data-number="11.3.1" class="anchored" data-anchor-id="noise-simulation"><span class="header-section-number">11.3.1</span> Noise Simulation</h3>
@@ -9386,15 +9509,15 @@ Figure&nbsp;100: Interactive Newton-Raphson iteration for a diode in series with
 <p>In the transient analysis (<code>.tran</code> in SPICE), inductors and capacitors must be considered with their differential equations, so the circuit is described by a system of <a href="https://en.wikipedia.org/wiki/Differential-algebraic_system_of_equations">differential-algebraic equations</a> (DAEs) of the general form</p>
 <p><span id="eq-tran-dae"><span class="math display">\[
 \mathbf{C} \frac{d}{dt} \mathbf{x} + \mathbf{G} \mathbf{x} + \mathbf{p}(\mathbf{x}) - \mathbf{w}(t) = 0
-\tag{70}\]</span></span></p>
+\tag{71}\]</span></span></p>
 <p>For solving the DAEs, the time-derivative operator is replaced by a discrete-time approximation, and the resulting finite-difference equations are solved one time point at a time. At each time point, this results in a nonlinear algebraic system just like in the dc analysis, which is solved by Newton-Raphson iteration (with the solution of the previous time point as a good starting guess).</p>
 <section id="discrete-time-integration-methods" class="level3" data-number="11.4.1">
 <h3 data-number="11.4.1" class="anchored" data-anchor-id="discrete-time-integration-methods"><span class="header-section-number">11.4.1</span> Discrete-Time Integration Methods</h3>
-<p>The discrete-time approximations mostly used in circuit simulators are listed in <a href="#tbl-integration" class="quarto-xref">Table&nbsp;14</a> (with the time step <span class="math inline">\(\Delta T = t_{k+1} - t_k\)</span>).</p>
+<p>The discrete-time approximations mostly used in circuit simulators are listed in <a href="#tbl-integration" class="quarto-xref">Table&nbsp;15</a> (with the time step <span class="math inline">\(\Delta T = t_{k+1} - t_k\)</span>).</p>
 <div id="tbl-integration" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-integration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;14: Discrete-time integration methods used in circuit simulation
+Table&nbsp;15: Discrete-time integration methods used in circuit simulation
 </figcaption>
 <div aria-describedby="tbl-integration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -9441,7 +9564,7 @@ Table&nbsp;14: Discrete-time integration methods used in circuit simulation
 <li><code>BE</code>, <code>TR</code>, and <code>Gear2</code> are stable on stiff circuits, but <code>BE</code> shows strong artificial numerical damping (<code>TR</code> shows none, <code>Gear2</code> weak damping).</li>
 </ul>
 <p>Overall, <code>Gear2</code> is a robust choice for most circuits. Note that simulator defaults differ: <code>ngspice</code>, for example, uses <code>TR</code> by default, and switches to Gear integration with <code>.options method=gear</code> (the order is set by <code>maxord</code>).</p>
-<p><a href="#fig-integration-explorer" class="quarto-xref">Figure&nbsp;101</a> applies the four methods of <a href="#tbl-integration" class="quarto-xref">Table&nbsp;14</a> with a fixed time step to an RC circuit and to a lossless LC tank. The interactive figure shows at which step each method becomes unstable or rings on the RC circuit, and how much the oscillation of the tank grows or decays per period, with <code>FE</code> growing at any step. A table lists the error factor per step and the amplitude ratio per period.</p>
+<p><a href="#fig-integration-explorer" class="quarto-xref">Figure&nbsp;102</a> applies the four methods of <a href="#tbl-integration" class="quarto-xref">Table&nbsp;15</a> with a fixed time step to an RC circuit and to a lossless LC tank. The interactive figure shows at which step each method becomes unstable or rings on the RC circuit, and how much the oscillation of the tank grows or decays per period, with <code>FE</code> growing at any step. A table lists the error factor per step and the amplitude ratio per period.</p>
 <!--| quarto-html-table-processing: none -->
 <style>
 /* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
@@ -9529,7 +9652,7 @@ body.quarto-dark #itg-root .itg-tg:focus-visible { outline-color: #93b5e0; }
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-integration-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;101: Interactive comparison of the integration methods of <a href="#tbl-integration" class="quarto-xref">Table&nbsp;14</a> at a fixed time step <span class="math inline">\(\Delta T\)</span>, normalized to the time constant <span class="math inline">\(\tau\)</span>: (a) step response of an RC circuit with <span class="math inline">\(\tau = RC\)</span>, (b) lossless LC tank released from <span class="math inline">\(v = V_0\)</span> with <span class="math inline">\(\tau = 1/\omega_0\)</span>, each against its exact solution (gray).
+Figure&nbsp;102: Interactive comparison of the integration methods of <a href="#tbl-integration" class="quarto-xref">Table&nbsp;15</a> at a fixed time step <span class="math inline">\(\Delta T\)</span>, normalized to the time constant <span class="math inline">\(\tau\)</span>: (a) step response of an RC circuit with <span class="math inline">\(\tau = RC\)</span>, (b) lossless LC tank released from <span class="math inline">\(v = V_0\)</span> with <span class="math inline">\(\tau = 1/\omega_0\)</span>, each against its exact solution (gray).
 </figcaption>
 </figure>
 </div>
@@ -9779,7 +9902,7 @@ Figure&nbsp;101: Interactive comparison of the integration methods of <a href="#
   draw();
 })();
 </script>
-<p>The slider sets the fixed time step <span class="math inline">\(\Delta T\)</span> relative to the time constant <span class="math inline">\(\tau\)</span>, with <span class="math inline">\(\tau = RC\)</span> in panel (a) and <span class="math inline">\(\tau = 1/\omega_0 = \sqrt{LC}\)</span> in panel (b), so that one value serves both circuits (<span class="math inline">\(\Delta T/\tau = \omega_0 \Delta T\)</span> for the tank). All values are normalized: in (a), the source steps from 0 to <span class="math inline">\(V\)</span> at <span class="math inline">\(t = 0\)</span>, and in (b), the capacitor starts at <span class="math inline">\(v = V_0\)</span> with no current in the inductor. Each method computes <span class="math inline">\(v(t_{k+1})\)</span> from the earlier time points by setting its approximation of the derivative from <a href="#tbl-integration" class="quarto-xref">Table&nbsp;14</a> equal to the circuit equation, <span class="math inline">\(\tau\,dv/dt = V - v\)</span> in (a), and <span class="math inline">\(C\,dv/dt = -i\)</span> with <span class="math inline">\(L\,di/dt = v\)</span> in (b). <code>Gear2</code> needs <span class="math inline">\(v(t_{k-1})\)</span>, so its first step is one <code>BE</code> step.</p>
+<p>The slider sets the fixed time step <span class="math inline">\(\Delta T\)</span> relative to the time constant <span class="math inline">\(\tau\)</span>, with <span class="math inline">\(\tau = RC\)</span> in panel (a) and <span class="math inline">\(\tau = 1/\omega_0 = \sqrt{LC}\)</span> in panel (b), so that one value serves both circuits (<span class="math inline">\(\Delta T/\tau = \omega_0 \Delta T\)</span> for the tank). All values are normalized: in (a), the source steps from 0 to <span class="math inline">\(V\)</span> at <span class="math inline">\(t = 0\)</span>, and in (b), the capacitor starts at <span class="math inline">\(v = V_0\)</span> with no current in the inductor. Each method computes <span class="math inline">\(v(t_{k+1})\)</span> from the earlier time points by setting its approximation of the derivative from <a href="#tbl-integration" class="quarto-xref">Table&nbsp;15</a> equal to the circuit equation, <span class="math inline">\(\tau\,dv/dt = V - v\)</span> in (a), and <span class="math inline">\(C\,dv/dt = -i\)</span> with <span class="math inline">\(L\,di/dt = v\)</span> in (b). <code>Gear2</code> needs <span class="math inline">\(v(t_{k-1})\)</span>, so its first step is one <code>BE</code> step.</p>
 <p>Each panel shows the exact solution as a gray band, <span class="math inline">\(v/V = 1 - e^{-t/\tau}\)</span> in (a) and <span class="math inline">\(v/V_0 = \cos \omega_0 t\)</span> in (b), and the time points of <code>FE</code> (orange circles), <code>BE</code> (blue squares), <code>TR</code> (green triangles), and <code>Gear2</code> (purple diamonds), joined by straight lines as a waveform viewer draws them. The markers appear once the time points lie far enough apart. The dashed lines mark the final value <span class="math inline">\(V\)</span> in (a) and the amplitude <span class="math inline">\(\pm V_0\)</span> in (b), the solid gray line marks zero. A curve that leaves the plot is cut at its edge, and an arrow next to its label marks a curve that ends off scale. The buttons in the table show and hide each method, and where the labels at the right edge crowd, as in (a) at small steps, the swatches in the table tell the curves apart.</p>
 <p>The table lists the factor by which each method multiplies the error <span class="math inline">\(v - V\)</span> of (a) per step: <span class="math inline">\(1 - \Delta T/\tau\)</span> for <code>FE</code>, <span class="math inline">\(1/(1 + \Delta T/\tau)\)</span> for <code>BE</code>, and <span class="math inline">\((1 - \Delta T/2\tau)/(1 + \Delta T/2\tau)\)</span> for <code>TR</code>, against <span class="math inline">\(e^{-\Delta T/\tau}\)</span> for the exact solution. A magnitude above 1 lets the error grow. A negative factor flips the sign of the error at every step, so the waveform alternates around the final value: for <code>TR</code> above <span class="math inline">\(\Delta T = 2\tau\)</span>, this is the artificial ringing that the bullets above warn about. Beyond the end of the slider, the factor of <code>TR</code> approaches <span class="math inline">\(-1\)</span>, and the ringing decays ever more slowly. Since <code>Gear2</code> uses two past time points, its error is the sum of two geometric sequences, and the table gives the larger of its two factors, with their angle where they form a complex pair. Such a pair makes the waveform overshoot the final value slightly, by at most 3 % over the slider range. Near <span class="math inline">\(\Delta T = \tau/2\)</span>, the two factors of <code>Gear2</code> nearly coincide (both are 0.5 at <span class="math inline">\(\Delta T = \tau/2\)</span>), and the larger one alone does not describe the curve, whose error decays more slowly than this factor.</p>
 <p>For (b), the table lists the ratio of the amplitudes after and before one period <span class="math inline">\(2\pi\tau\)</span> of the exact solution, which is the factor per step of the amplitude (for <code>Gear2</code> the larger one) raised to the number of steps per period, <span class="math inline">\(2\pi\tau/\Delta T\)</span>. <code>FE</code> lets the amplitude grow at every step, since <span class="math inline">\(|1 + j\omega_0 \Delta T| &gt; 1\)</span> for any step. The <code>BE</code> start step costs <code>Gear2</code> extra amplitude in the first period, so its curve in (b) loses more there than the table says: the table gives the rate once <code>Gear2</code> has started. The words next to the numbers name the behavior, in red where the error or the amplitude grows. In a stiff circuit, the time step follows the slow signals, so the fast time constants see a large <span class="math inline">\(\Delta T/\tau\)</span>, at the right end of the slider and beyond, at every step.</p>
@@ -9839,7 +9962,7 @@ I_\mathrm{D}= \frac{1}{2} K_\mathrm{p} \frac{W}{L - 2 L_\mathrm{D}} (V_\mathrm{G
 <p>The quasi-static assumption underlying most compact models is that the terminal voltages change slowly enough for the channel charge to follow instantaneously. If this assumption is violated (e.g., in RF operation), NQS effects must be considered. Following <span class="citation" data-cites="Bagheri_1985">(<a href="#ref-Bagheri_1985" role="doc-biblioref">Bagheri and Tsividis 1985</a>)</span>, a simple first-order model of the NQS effect is an additional gate resistance of</p>
 <p><span id="eq-nqs-resistance"><span class="math display">\[
 R_\mathrm{G,nqs} = \frac{1}{5 g_\mathrm{m}}
-\tag{71}\]</span></span></p>
+\tag{72}\]</span></span></p>
 </section>
 </section>
 <section id="sec-simulation-digital" class="level2" data-number="11.7">
@@ -9886,11 +10009,11 @@ R_\mathrm{G,nqs} = \frac{1}{5 g_\mathrm{m}}
 <section id="sec-project-phases" class="level2" data-number="12.2">
 <h2 data-number="12.2" class="anchored" data-anchor-id="sec-project-phases"><span class="header-section-number">12.2</span> Project Phases</h2>
 <p>The technical work of an IC project follows the <strong>V-model</strong> <span class="citation" data-cites="Forsberg_Mooz_1991">(<a href="#ref-Forsberg_Mooz_1991" role="doc-biblioref">Forsberg and Mooz 1991</a>)</span>: on the descending branch, the system is decomposed from the specification over the architecture into blocks, which are designed and laid out; on the ascending branch, the blocks are verified and integrated, and the complete chip is verified against the specification. Each level of the descending branch defines the test criteria for the same level on the ascending branch—the block specification is the reference for block verification, and the chip specification the reference for silicon characterization. In contrast to software, the tip of the V contains the tapeout and fabrication, which cannot be iterated quickly.</p>
-<p><a href="#tbl-project-phases" class="quarto-xref">Table&nbsp;15</a> lists typical phases, each concluded by a milestone that marks a decision point (a <strong>gate</strong>) at which the results are reviewed before the next phase is started.</p>
+<p><a href="#tbl-project-phases" class="quarto-xref">Table&nbsp;16</a> lists typical phases, each concluded by a milestone that marks a decision point (a <strong>gate</strong>) at which the results are reviewed before the next phase is started.</p>
 <div id="tbl-project-phases" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-project-phases-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;15: Typical phases and milestones of an IC project
+Table&nbsp;16: Typical phases and milestones of an IC project
 </figcaption>
 <div aria-describedby="tbl-project-phases-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -9968,16 +10091,16 @@ Table&nbsp;15: Typical phases and milestones of an IC project
 </section>
 <section id="sec-project-wbs" class="level2" data-number="12.4">
 <h2 data-number="12.4" class="anchored" data-anchor-id="sec-project-wbs"><span class="header-section-number">12.4</span> Work Breakdown Structure</h2>
-<p>To arrive at the individual work packages for the SOW, it is useful to employ a <a href="https://en.wikipedia.org/wiki/Work_breakdown_structure"><strong>work breakdown structure (WBS)</strong></a> to derive the tasks iteratively: the WBS breaks the project down into several deliverables; each deliverable consists of <strong>work packages (WPs)</strong>, and each work package can consist of several work units, as shown in <a href="#fig-wbs" class="quarto-xref">Figure&nbsp;102</a>.</p>
-<div id="cell-fig-wbs" class="cell" data-execution_count="90">
+<p>To arrive at the individual work packages for the SOW, it is useful to employ a <a href="https://en.wikipedia.org/wiki/Work_breakdown_structure"><strong>work breakdown structure (WBS)</strong></a> to derive the tasks iteratively: the WBS breaks the project down into several deliverables; each deliverable consists of <strong>work packages (WPs)</strong>, and each work package can consist of several work units, as shown in <a href="#fig-wbs" class="quarto-xref">Figure&nbsp;103</a>.</p>
+<div id="cell-fig-wbs" class="cell" data-execution_count="91">
 <div class="cell-output cell-output-display">
 <div id="fig-wbs" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-wbs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="dcic_files/figure-html/fig-wbs-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-90" title="Figure&nbsp;102: Work breakdown structure (WBS): the project is broken down into deliverables, each deliverable into work packages (WP), and each work package into work units."><img src="dcic_files/figure-html/fig-wbs-output-1.png" width="662" height="355" class="figure-img"></a>
+<a href="dcic_files/figure-html/fig-wbs-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-91" title="Figure&nbsp;103: Work breakdown structure (WBS): the project is broken down into deliverables, each deliverable into work packages (WP), and each work package into work units."><img src="dcic_files/figure-html/fig-wbs-output-1.png" width="662" height="355" class="figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-wbs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;102: Work breakdown structure (WBS): the project is broken down into deliverables, each deliverable into work packages (WP), and each work package into work units.
+Figure&nbsp;103: Work breakdown structure (WBS): the project is broken down into deliverables, each deliverable into work packages (WP), and each work package into work units.
 </figcaption>
 </figure>
 </div>
@@ -9999,7 +10122,7 @@ Figure&nbsp;102: Work breakdown structure (WBS): the project is broken down into
 <p>Single-value estimates hide the uncertainty. The <strong>three-point estimate</strong> of the <a href="https://en.wikipedia.org/wiki/Program_evaluation_and_review_technique">PERT</a> method <span class="citation" data-cites="Malcolm_1959">(<a href="#ref-Malcolm_1959" role="doc-biblioref">Malcolm et al. 1959</a>)</span> asks for an optimistic (<span class="math inline">\(t_o\)</span>), a most likely (<span class="math inline">\(t_m\)</span>), and a pessimistic (<span class="math inline">\(t_p\)</span>) duration, and approximates the expected duration and its standard deviation by</p>
 <p><span id="eq-project-pert"><span class="math display">\[
 t_e = \frac{t_o + 4 t_m + t_p}{6}, \qquad \sigma_t = \frac{t_p - t_o}{6}.
-\tag{72}\]</span></span></p>
+\tag{73}\]</span></span></p>
 <p>For a bandgap reference with <span class="math inline">\(t_o = 5\)</span> days, <span class="math inline">\(t_m = 8\)</span> days, and <span class="math inline">\(t_p = 17\)</span> days, the expected duration is <span class="math inline">\(t_e = 9\)</span> days with <span class="math inline">\(\sigma_t = 2\)</span> days. Note that <span class="math inline">\(t_e &gt; t_m\)</span>: the duration distribution of engineering tasks is skewed, since there are many more ways for a task to take longer than planned than to finish early. For a sequence of independent tasks, the expected durations add up, and so do the variances <span class="math inline">\(\sigma_t^2\)</span>.</p>
 <p>Estimates improve with <strong>historical data</strong> (how long did the last PLL take?), with <strong>bottom-up</strong> estimation by the people doing the work, and when the pessimistic value explicitly includes the rework after a failed review. Three well-known observations should be kept in mind:</p>
 <ul>
@@ -10019,16 +10142,16 @@ t_e = \frac{t_o + 4 t_m + t_p}{6}, \qquad \sigma_t = \frac{t_p - t_o}{6}.
 <li>Task responsibilities (who does it)</li>
 <li>Required resources</li>
 </ol>
-<p><a href="#fig-gantt" class="quarto-xref">Figure&nbsp;103</a> shows an exemplary Gantt chart with task groups, task progress, a milestone, and dependencies.</p>
-<div id="cell-fig-gantt" class="cell" data-execution_count="91">
+<p><a href="#fig-gantt" class="quarto-xref">Figure&nbsp;104</a> shows an exemplary Gantt chart with task groups, task progress, a milestone, and dependencies.</p>
+<div id="cell-fig-gantt" class="cell" data-execution_count="92">
 <div class="cell-output cell-output-display">
 <div id="fig-gantt" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-gantt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="dcic_files/figure-html/fig-gantt-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-91" title="Figure&nbsp;103: Exemplary Gantt chart of a 16-week project: bars show the task durations, dark fill the completed fraction, the diamond a milestone, and the arrows finish-to-start dependencies."><img src="dcic_files/figure-html/fig-gantt-output-1.png" width="760" height="336" class="figure-img"></a>
+<a href="dcic_files/figure-html/fig-gantt-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-92" title="Figure&nbsp;104: Exemplary Gantt chart of a 16-week project: bars show the task durations, dark fill the completed fraction, the diamond a milestone, and the arrows finish-to-start dependencies."><img src="dcic_files/figure-html/fig-gantt-output-1.png" width="760" height="336" class="figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gantt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;103: Exemplary Gantt chart of a 16-week project: bars show the task durations, dark fill the completed fraction, the diamond a milestone, and the arrows finish-to-start dependencies.
+Figure&nbsp;104: Exemplary Gantt chart of a 16-week project: bars show the task durations, dark fill the completed fraction, the diamond a milestone, and the arrows finish-to-start dependencies.
 </figcaption>
 </figure>
 </div>
@@ -10037,13 +10160,13 @@ Figure&nbsp;103: Exemplary Gantt chart of a 16-week project: bars show the task 
 <p>The Gantt chart shows <em>when</em> tasks happen, but not directly <em>which</em> tasks determine the end date. This is answered by the <a href="https://en.wikipedia.org/wiki/Critical_path_method"><strong>critical path method (CPM)</strong></a> <span class="citation" data-cites="Kelley_Walker_1959">(<a href="#ref-Kelley_Walker_1959" role="doc-biblioref">Kelley, Jr. and Walker 1959</a>)</span>. In a <strong>forward pass</strong> through the dependency network, the earliest start (ES) and earliest finish (EF <span class="math inline">\(=\)</span> ES <span class="math inline">\(+\)</span> duration) of each task are calculated, where ES is the maximum EF of all predecessors. In a <strong>backward pass</strong> from the project end, the latest finish (LF) and latest start (LS <span class="math inline">\(=\)</span> LF <span class="math inline">\(-\)</span> duration) are calculated, where LF is the minimum LS of all successors. The difference</p>
 <p><span id="eq-project-float"><span class="math display">\[
 \text{Float} = \text{LS} - \text{ES} = \text{LF} - \text{EF}
-\tag{73}\]</span></span></p>
+\tag{74}\]</span></span></p>
 <p>is the time by which a task can slip without delaying the project. Tasks with zero float form the <strong>critical path</strong>; any delay on it delays the tapeout.</p>
-<p><a href="#tbl-project-cpm" class="quarto-xref">Table&nbsp;16</a> shows a simplified mixed-signal chip project (durations in weeks). The critical path is A–B–D–F–G with a total duration of 16 weeks, i.e., the analog design and layout set the tapeout date. The digital branch C–E has a float of 4 weeks; accelerating the digital work does not help the schedule at all, whereas every week gained in the analog design is a week gained for the project.</p>
+<p><a href="#tbl-project-cpm" class="quarto-xref">Table&nbsp;17</a> shows a simplified mixed-signal chip project (durations in weeks). The critical path is A–B–D–F–G with a total duration of 16 weeks, i.e., the analog design and layout set the tapeout date. The digital branch C–E has a float of 4 weeks; accelerating the digital work does not help the schedule at all, whereas every week gained in the analog design is a week gained for the project.</p>
 <div id="tbl-project-cpm" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-project-cpm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;16: Critical path analysis of a simplified mixed-signal chip project (durations in weeks)
+Table&nbsp;17: Critical path analysis of a simplified mixed-signal chip project (durations in weeks)
 </figcaption>
 <div aria-describedby="tbl-project-cpm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -10155,7 +10278,7 @@ Table&nbsp;16: Critical path analysis of a simplified mixed-signal chip project 
 </figure>
 </div>
 <p>When the tapeout date is fixed by a shuttle, the schedule is best built <strong>backward</strong> from this date: the latest finish of the last task is the shuttle deadline, and a negative float in the backward pass immediately shows that the plan is not feasible and scope or resources have to be adjusted—<em>before</em> the project starts, not two weeks before the tapeout. Keep in mind that the critical path can move during the project, e.g., when the digital branch runs into problems and consumes its float, and that the CPM assumes unlimited resources: if B and C are done by the same designer, they cannot run in parallel.</p>
-<p><a href="#fig-critical-path-explorer" class="quarto-xref">Figure&nbsp;104</a> steps through the forward and the backward pass of <a href="#tbl-project-cpm" class="quarto-xref">Table&nbsp;16</a> task by task. The durations can be changed. A tapeout deadline starts the backward pass from the shuttle date, and a deadline that comes too early shows up as negative float. One designer for B and C shows how the critical path moves.</p>
+<p><a href="#fig-critical-path-explorer" class="quarto-xref">Figure&nbsp;105</a> steps through the forward and the backward pass of <a href="#tbl-project-cpm" class="quarto-xref">Table&nbsp;17</a> task by task. The durations can be changed. A tapeout deadline starts the backward pass from the shuttle date, and a deadline that comes too early shows up as negative float. One designer for B and C shows how the critical path moves.</p>
 <!--| quarto-html-table-processing: none -->
 <style>
 /* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
@@ -10252,7 +10375,7 @@ body.quarto-dark #cpm-root .cpm-table td.cpm-new { box-shadow: inset 0 0 0 2px #
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-critical-path-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;104: Interactive critical path method on the project of <a href="#tbl-project-cpm" class="quarto-xref">Table&nbsp;16</a>: forward and backward pass step by step, with adjustable durations, a tapeout deadline, and one designer for B and C.
+Figure&nbsp;105: Interactive critical path method on the project of <a href="#tbl-project-cpm" class="quarto-xref">Table&nbsp;17</a>: forward and backward pass step by step, with adjustable durations, a tapeout deadline, and one designer for B and C.
 </figcaption>
 </figure>
 </div>
@@ -10561,17 +10684,17 @@ Figure&nbsp;104: Interactive critical path method on the project of <a href="#tb
   render(false);
 })();
 </script>
-<p>The project is the one of <a href="#tbl-project-cpm" class="quarto-xref">Table&nbsp;16</a>, with the durations of the table as the start values, so that the figure first shows the result of the table. The network draws each task as a box (activity on node) with ES, duration, and EF in the top row and LS, float, and LF in the bottom row, as the dashed key box at the bottom left shows. The arrows are the finish-to-start dependencies. The bar chart has one row per task: a filled bar from ES to EF (the earliest schedule) and below it an outlined bar from LS to LF (the latest schedule), so the float is the shift between the two. The gray dashed line marks the project end once the forward pass has found it. The dotted line marks the tapeout deadline, from then on green when the project ends in time and red when it does not. When the deadline comes before the project end, the latest starts can lie before week 0, and the week axis then reaches into negative weeks, with a darker vertical line at week 0. The table repeats the values in the form of <a href="#tbl-project-cpm" class="quarto-xref">Table&nbsp;16</a> and holds the duration of each task, from 1 to 12 weeks.</p>
-<p>The stepper walks through the method as the text describes it. The forward pass takes the tasks in an order in which every task comes after its predecessors (A to G, or A, C, B, D, E, F, G when C has to go first), and sets ES to the largest EF of the predecessors (0 for A) and EF <span class="math inline">\(=\)</span> ES <span class="math inline">\(+\)</span> duration. The backward pass takes them in the reverse order and sets LF to the smallest LS of the successors and LS <span class="math inline">\(=\)</span> LF <span class="math inline">\(-\)</span> duration. The last task gets the project end as its LF, or the deadline when one is set, which is the backward scheduling from a shuttle date. Orange marks the task of the step and the predecessor or successor whose value decides, in the network, the chart, and the table. The last step gives the float of each task by <a href="#eq-project-float" class="quarto-xref">Equation&nbsp;73</a> and draws the critical path in red. It consists of the tasks with the smallest float: zero without a deadline, negative when the deadline comes before the project end, and positive when the deadline leaves spare time. With a deadline, the result line names this rule and the smallest float. A float on the critical path is red and bold, the negative float of another task is red but not bold.</p>
-<p>“Tapeout deadline” sets the latest finish of G to the week in the box (1 to 80), and typing a week switches it on. “B and C by the same designer” gives up the unlimited resources of the CPM for these two tasks: one of them has to wait for the other, which the network shows as a dashed arrow and the table as an extra predecessor. The figure takes the order that ends the project earlier, B first when both orders end in the same week, and says which one it took. This is the simplest form of resource leveling and goes beyond the CPM of the text. “Reset” returns to the values of <a href="#tbl-project-cpm" class="quarto-xref">Table&nbsp;16</a>. All values are whole weeks.</p>
+<p>The project is the one of <a href="#tbl-project-cpm" class="quarto-xref">Table&nbsp;17</a>, with the durations of the table as the start values, so that the figure first shows the result of the table. The network draws each task as a box (activity on node) with ES, duration, and EF in the top row and LS, float, and LF in the bottom row, as the dashed key box at the bottom left shows. The arrows are the finish-to-start dependencies. The bar chart has one row per task: a filled bar from ES to EF (the earliest schedule) and below it an outlined bar from LS to LF (the latest schedule), so the float is the shift between the two. The gray dashed line marks the project end once the forward pass has found it. The dotted line marks the tapeout deadline, from then on green when the project ends in time and red when it does not. When the deadline comes before the project end, the latest starts can lie before week 0, and the week axis then reaches into negative weeks, with a darker vertical line at week 0. The table repeats the values in the form of <a href="#tbl-project-cpm" class="quarto-xref">Table&nbsp;17</a> and holds the duration of each task, from 1 to 12 weeks.</p>
+<p>The stepper walks through the method as the text describes it. The forward pass takes the tasks in an order in which every task comes after its predecessors (A to G, or A, C, B, D, E, F, G when C has to go first), and sets ES to the largest EF of the predecessors (0 for A) and EF <span class="math inline">\(=\)</span> ES <span class="math inline">\(+\)</span> duration. The backward pass takes them in the reverse order and sets LF to the smallest LS of the successors and LS <span class="math inline">\(=\)</span> LF <span class="math inline">\(-\)</span> duration. The last task gets the project end as its LF, or the deadline when one is set, which is the backward scheduling from a shuttle date. Orange marks the task of the step and the predecessor or successor whose value decides, in the network, the chart, and the table. The last step gives the float of each task by <a href="#eq-project-float" class="quarto-xref">Equation&nbsp;74</a> and draws the critical path in red. It consists of the tasks with the smallest float: zero without a deadline, negative when the deadline comes before the project end, and positive when the deadline leaves spare time. With a deadline, the result line names this rule and the smallest float. A float on the critical path is red and bold, the negative float of another task is red but not bold.</p>
+<p>“Tapeout deadline” sets the latest finish of G to the week in the box (1 to 80), and typing a week switches it on. “B and C by the same designer” gives up the unlimited resources of the CPM for these two tasks: one of them has to wait for the other, which the network shows as a dashed arrow and the table as an extra predecessor. The figure takes the order that ends the project earlier, B first when both orders end in the same week, and says which one it took. This is the simplest form of resource leveling and goes beyond the CPM of the text. “Reset” returns to the values of <a href="#tbl-project-cpm" class="quarto-xref">Table&nbsp;17</a>. All values are whole weeks.</p>
 </section>
 <section id="sec-project-raci" class="level2" data-number="12.7">
 <h2 data-number="12.7" class="anchored" data-anchor-id="sec-project-raci"><span class="header-section-number">12.7</span> Roles and Responsibilities</h2>
-<p>Each work package needs exactly <em>one</em> person who is accountable for its completion. A <strong>responsibility assignment matrix</strong>, also called <a href="https://en.wikipedia.org/wiki/Responsibility_assignment_matrix"><strong>RACI matrix</strong></a>, maps the work packages to the team members, stating who is <em>responsible</em> (does the work), <em>accountable</em> (owns the result and approves it; exactly one per task), <em>consulted</em> (gives input before), and <em>informed</em> (is notified after). <a href="#tbl-project-raci" class="quarto-xref">Table&nbsp;17</a> shows an example.</p>
+<p>Each work package needs exactly <em>one</em> person who is accountable for its completion. A <strong>responsibility assignment matrix</strong>, also called <a href="https://en.wikipedia.org/wiki/Responsibility_assignment_matrix"><strong>RACI matrix</strong></a>, maps the work packages to the team members, stating who is <em>responsible</em> (does the work), <em>accountable</em> (owns the result and approves it; exactly one per task), <em>consulted</em> (gives input before), and <em>informed</em> (is notified after). <a href="#tbl-project-raci" class="quarto-xref">Table&nbsp;18</a> shows an example.</p>
 <div id="tbl-project-raci" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-project-raci-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;17: Example RACI matrix of a small IC project (R: responsible, A: accountable, C: consulted, I: informed)
+Table&nbsp;18: Example RACI matrix of a small IC project (R: responsible, A: accountable, C: consulted, I: informed)
 </figcaption>
 <div aria-describedby="tbl-project-raci-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -10652,11 +10775,11 @@ Table&nbsp;17: Example RACI matrix of a small IC project (R: responsible, A: acc
 <section id="sec-project-risk" class="level2" data-number="12.8">
 <h2 data-number="12.8" class="anchored" data-anchor-id="sec-project-risk"><span class="header-section-number">12.8</span> Risk Management</h2>
 <p>A <strong>risk</strong> is an uncertain event that, if it occurs, affects the project goals. Risk management is a continuous loop of <em>identifying</em> risks, <em>assessing</em> them, planning <em>responses</em>, and <em>monitoring</em> them throughout the project <span class="citation" data-cites="PMI_PMBOK">(<a href="#ref-PMI_PMBOK" role="doc-biblioref">Project Management Institute 2021</a>)</span>. Risks are collected in a <strong>risk register</strong>; each risk is rated by its probability of occurrence <span class="math inline">\(P\)</span> and its impact <span class="math inline">\(I\)</span> (e.g., both on a scale from 1 to 5), and the product <span class="math inline">\(P \cdot I\)</span> is used to prioritize. The possible responses are to <em>avoid</em> the risk (change the plan so that it cannot occur), <em>mitigate</em> it (reduce <span class="math inline">\(P\)</span> or <span class="math inline">\(I\)</span>), <em>transfer</em> it (e.g., buy a silicon-proven IP block with a warranty), or <em>accept</em> it (with a contingency plan and budget reserve).</p>
-<p>Typical risks in IC projects and possible responses are listed in <a href="#tbl-project-risk" class="quarto-xref">Table&nbsp;18</a>.</p>
+<p>Typical risks in IC projects and possible responses are listed in <a href="#tbl-project-risk" class="quarto-xref">Table&nbsp;19</a>.</p>
 <div id="tbl-project-risk" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-project-risk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;18: Example risk register of an IC project (<span class="math inline">\(P\)</span>: probability, <span class="math inline">\(I\)</span>: impact, both rated 1 to 5)
+Table&nbsp;19: Example risk register of an IC project (<span class="math inline">\(P\)</span>: probability, <span class="math inline">\(I\)</span>: impact, both rated 1 to 5)
 </figcaption>
 <div aria-describedby="tbl-project-risk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -10728,7 +10851,7 @@ Table&nbsp;18: Example risk register of an IC project (<span class="math inline"
 </section>
 <section id="sec-project-reviews" class="level2" data-number="12.9">
 <h2 data-number="12.9" class="anchored" data-anchor-id="sec-project-reviews"><span class="header-section-number">12.9</span> Reviews and Tapeout Checklist</h2>
-<p><strong>Design reviews</strong> are the most effective and cheapest method to find errors before they reach silicon. A review is scheduled at each gate (<a href="#tbl-project-phases" class="quarto-xref">Table&nbsp;15</a>), prepared with documents distributed in advance, attended by experienced engineers who are not the authors of the design, and concluded with a written list of <strong>action items</strong>, each with an owner and a due date. The author presents the design intent, the specification versus simulation results over all corners, and the open issues; the reviewers ask the “what if” questions—What happens at power-up? What if the reference is not yet settled? What if the digital control sends an illegal state?</p>
+<p><strong>Design reviews</strong> are the most effective and cheapest method to find errors before they reach silicon. A review is scheduled at each gate (<a href="#tbl-project-phases" class="quarto-xref">Table&nbsp;16</a>), prepared with documents distributed in advance, attended by experienced engineers who are not the authors of the design, and concluded with a written list of <strong>action items</strong>, each with an owner and a due date. The author presents the design intent, the specification versus simulation results over all corners, and the open issues; the reviewers ask the “what if” questions—What happens at power-up? What if the reference is not yet settled? What if the digital control sends an illegal state?</p>
 <p>Right before the tapeout, a <strong>tapeout checklist</strong> ensures that nothing is forgotten under time pressure. The items are collected over many projects and grow with every lesson learned; typical entries are:</p>
 <ul>
 <li>DRC, LVS, ERC, antenna, and density checks clean on the final database, all waivers documented and approved by the foundry (see <a href="#sec-layout-checks" class="quarto-xref">Section&nbsp;4.7</a>)</li>
@@ -10745,7 +10868,7 @@ Table&nbsp;18: Example risk register of an IC project (<span class="math inline"
 <p>A quantitative method that combines schedule and cost is <strong>earned value management (EVM)</strong> <span class="citation" data-cites="PMI_PMBOK">(<a href="#ref-PMI_PMBOK" role="doc-biblioref">Project Management Institute 2021</a>)</span>. At a status date, the <em>planned value</em> (PV) is the budget of the work scheduled until this date, the <em>earned value</em> (EV) is the budget of the work actually completed, and the <em>actual cost</em> (AC) is what has actually been spent. The schedule and cost performance indices</p>
 <p><span id="eq-project-evm"><span class="math display">\[
 \text{SPI} = \frac{\text{EV}}{\text{PV}}, \qquad \text{CPI} = \frac{\text{EV}}{\text{AC}}
-\tag{74}\]</span></span></p>
+\tag{75}\]</span></span></p>
 <p>show a delay for SPI <span class="math inline">\(&lt; 1\)</span> and a cost overrun for CPI <span class="math inline">\(&lt; 1\)</span>. For example, if 40 person-weeks of work were planned until today, work worth 32 person-weeks has been completed, and 45 person-weeks have been spent, then SPI <span class="math inline">\(= 0.8\)</span> and CPI <span class="math inline">\(\approx 0.71\)</span>: the project is late <em>and</em> each completed work package costs more than estimated—a trend that rarely corrects itself without action.</p>
 <p>A simple and popular visualization in European companies is the <a href="https://de.wikipedia.org/wiki/Meilensteintrendanalyse"><strong>milestone trend analysis (MTA)</strong></a>: at every reporting date, the currently forecast date of each milestone is plotted. A horizontal line indicates a stable forecast, a rising line a milestone that keeps slipping—usually an early warning long before the milestone is officially missed.</p>
 <p>The technical data of the project need the same discipline: all design data (schematics, RTL, layouts, testbenches, scripts) are kept under <strong>version control</strong>, open issues are tracked in an <strong>issue tracker</strong>, and automated <strong>regression</strong> simulations show whether a change has broken something that worked before. Changes after the specification freeze go through the change-request process (<a href="#sec-project-goals" class="quarto-xref">Section&nbsp;12.1</a>). After the project, a short <strong>lessons-learned</strong> session collects what went well and what should be done differently; its results update the estimation data and the tapeout checklist for the next project.</p>
@@ -10870,6 +10993,9 @@ Kundert, Kenneth S. 1999. <span>“Introduction to <span>RF</span> Simulation an
 <div id="ref-Malcolm_1959" class="csl-entry" role="listitem">
 Malcolm, D. G., J. H. Roseboom, C. E. Clark, and W. Fazar. 1959. <span>“Application of a Technique for Research and Development Program Evaluation.”</span> <em>Operations Research</em> 7 (5): 646–69. <a href="https://doi.org/10.1287/opre.7.5.646">https://doi.org/10.1287/opre.7.5.646</a>.
 </div>
+<div id="ref-Mangelsdorf_2026" class="csl-entry" role="listitem">
+Mangelsdorf, Chris. 2026. <span>“The Mysterious Art of <span>IC</span> Debugging.”</span> <em>IEEE Solid-State Circuits Magazine</em> 18 (4): 14–18. <a href="https://doi.org/10.1109/MSSC.2026.3736865">https://doi.org/10.1109/MSSC.2026.3736865</a>.
+</div>
 <div id="ref-DeMicheli_Synthesis" class="csl-entry" role="listitem">
 Micheli, Giovanni De. 1994. <em>Synthesis and Optimization of Digital Circuits</em>. McGraw-Hill.
 </div>
@@ -10959,13 +11085,13 @@ Weste, Neil H. E., and David Money Harris. 2011. <em>CMOS VLSI Design: A Circuit
 </section><section class="quarto-appendix-contents" id="quarto-reuse"><h2 class="anchored quarto-appendix-heading">Reuse</h2><div class="quarto-appendix-contents"><div>Apache-2.0 license</div></div></section><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><div class="code-copy-outer-scaffold"><pre class="sourceCode quarto-appendix-bibtex code-with-copy"><code class="sourceCode bibtex">@online{pretl2026,
   author = {Pretl, Harald},
   title = {Design of {Complex} {Integrated} {Circuits}},
-  date = {2026-12-02},
+  date = {2026-12-28},
   url = {https://iic-jku.github.io/design-complex-ic},
   langid = {en-US}
 }
 </code></pre><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-pretl2026" class="csl-entry quarto-appendix-citeas" role="listitem">
 Pretl, Harald. 2026. <span>“Design of Complex Integrated
-Circuits.”</span> December 2. <a href="https://iic-jku.github.io/design-complex-ic">https://iic-jku.github.io/design-complex-ic</a>.
+Circuits.”</span> December 28. <a href="https://iic-jku.github.io/design-complex-ic">https://iic-jku.github.io/design-complex-ic</a>.
 </div></div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {

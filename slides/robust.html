@@ -7,8 +7,8 @@
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.11.9">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.10">
 
   <title>Design of Complex Integrated Circuits – Robust Design</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -464,12 +464,18 @@
 <h3>Failure-Mode Thinking</h3>
 <ul>
 <li>If the risk is very high, implement multiple <strong>design variants</strong> of a circuit on one tape-out, so the best variant (based on measurements) can be selected and refined for the next tape-out.</li>
-<li>Route internal nodes that are hard to measure (bias voltages, reference clocks, the output of a sub-block) to an <strong>analog test bus</strong> or a test multiplexer, and provide <strong>bypass</strong> and <strong>loop-back</strong> modes, so each block of a signal chain can be characterized in isolation.</li>
 </ul>
 </section>
 <section class="slide level3 unnumbered">
 <h3>Failure-Mode Thinking</h3>
 <ul>
+<li>Route internal nodes that are hard to measure (bias voltages, reference clocks, the output of a sub-block) to an <strong>analog test bus</strong> or a test multiplexer, and provide <strong>bypass</strong> and <strong>loop-back</strong> modes, so each block of a signal chain can be characterized in isolation. Design this test access together with the signal path and include it in the simulations: every added wire and switch brings parasitics, coupling, and asymmetry to a node that is often a sensitive one.</li>
+</ul>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Failure-Mode Thinking</h3>
+<ul>
+<li>Test access added in a hurry just before tape-out can itself cause the next failure <span class="citation" data-cites="Mangelsdorf_2026">(<a href="#/references" role="doc-biblioref" onclick="">Mangelsdorf 2026</a>)</span>.</li>
 <li>Make sure the circuit always reaches its intended operating point: self-biased circuits like bandgap references and current references can have a second, degenerate stable state (all currents zero) and need a <strong>start-up circuit</strong>. Power-up and power-down sequences, undefined reset states, and floating inputs of disabled blocks deserve dedicated simulations.</li>
 </ul>
 </section>
@@ -503,12 +509,12 @@
 <section class="slide level3 unnumbered scrollable">
 <h3>Debugging of ICs</h3>
 <ol type="1">
+<li><strong>Check the bench</strong> before suspecting the chip: supplies, bias, clock, board, socket, and instruments.</li>
 <li><strong>Reproduce</strong> the failure reliably and document the conditions (sample, supply, temperature, input signals); check whether all samples fail or only some (a design issue versus a production defect).</li>
-<li><strong>Isolate</strong> the failing block, e.g., using the test modes, bypass paths, and observable nodes built in during the design phase.</li>
-<li>Collect potential causes and form a <strong>hypothesis</strong> (the methods below help here).</li>
+<li><strong>Map the sensitivities</strong>: vary everything that is easy to vary, one parameter at a time, and note what makes the failure better or worse.</li>
 </ol>
 <aside class="notes">
-<p>If first silicon fails, the pressure to find a quick fix is high, and the temptation is to change several things at once based on a first guess. A disciplined procedure is usually faster:</p>
+<p>If first silicon fails, the pressure to find a quick fix is high, and the temptation is to change several things at once based on a first guess. A disciplined procedure is usually faster (a very readable account of IC debugging from the practitioner’s view is <span class="citation" data-cites="Mangelsdorf_2026">(<a href="#/references" role="doc-biblioref" onclick="">Mangelsdorf 2026</a>)</span>):</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -524,12 +530,296 @@
 <section class="slide level3 unnumbered scrollable">
 <h3>Debugging of ICs</h3>
 <ol start="4" type="1">
+<li><strong>Isolate</strong> the failing block, e.g., using the test modes, bypass paths, and observable nodes built in during the design phase.</li>
+<li><strong>Collect</strong> all potential causes and <strong>eliminate</strong> them one by one with experiments, until a single <strong>hypothesis</strong> is left (the methods below help here).</li>
 <li><strong>Confirm</strong> the hypothesis by reproducing the failure in simulation, and by predicting a further observation that is then checked in the lab.</li>
+</ol>
+</section>
+<section class="slide level3 unnumbered scrollable">
+<h3>Debugging of ICs</h3>
+<ol start="7" type="1">
 <li>Only then implement and verify the <strong>fix</strong>—first in simulation, then on silicon (e.g., by a FIB repair of a few samples) before the redesign is taped out.</li>
 </ol>
 </section>
-<section id="the-fishbone-diagram" class="slide level3" data-number="10.5.1">
-<h3><span class="header-section-number">10.5.1</span> The Fishbone Diagram</h3>
+<section id="first-power-up" class="slide level3" data-number="10.5.1">
+<h3><span class="header-section-number">10.5.1</span> First Power-Up</h3>
+<ul>
+<li>Set a <strong>current limit</strong> on every supply, and compare the supply currents with the simulated values, first in reset or power-down, then in operation.</li>
+<li>Measure the supply voltages, bias currents, and the clock <strong>at the device</strong>, not at the instrument, and look at the waveforms with an oscilloscope.</li>
+<li>Check the polarity, orientation, and pin assignment; move the cables, the socket, and the board gently to find a loose contact.</li>
+</ul>
+<aside class="notes">
+<p>A chip that appears completely dead is alarming, but after a careful verification a fault of this size is more often found on the bench than on the die. Before drawing any conclusion about the silicon:</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>First Power-Up</h3>
+<ul>
+<li>Verify the <strong>output path</strong> too: a broken level shifter, cable, or readout script looks just like a dead chip.</li>
+<li>Try the simplest function first, e.g., reading back a register or measuring a bias voltage.</li>
+<li>Repeat the test with a <strong>second sample</strong> (and, if available, a second board).</li>
+</ul>
+</section>
+<section id="parametric-failures" class="slide level3 unnumbered">
+<h3>Parametric Failures</h3>
+<ul>
+<li>The chip works, but misses a specification</li>
+<li>More common than a dead chip, and more difficult to find</li>
+<li>Large faults leave clear traces, small ones do not</li>
+</ul>
+<aside class="notes">
+<p>More common, and more difficult, are <strong>parametric failures</strong>, where the chip works but misses a specification by a small amount. Large faults leave clear traces, small ones do not.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="mapping-the-sensitivities" class="slide level3" data-number="10.5.2">
+<h3><span class="header-section-number">10.5.2</span> Mapping the Sensitivities</h3>
+<div id="tbl-debug-clues" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-debug-clues-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;14: Typical observations during IC debugging and the causes to check first.
+</figcaption>
+<div aria-describedby="tbl-debug-clues-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Observation</th>
+<th>Look first at</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Only some samples fail</td>
+<td>Production defect, mismatch, contact problem</td>
+</tr>
+<tr class="even">
+<td>Disappears at a lower clock frequency</td>
+<td>Setup time, incomplete settling, slow bias or reference recovery</td>
+</tr>
+<tr class="odd">
+<td>Digital errors independent of the clock frequency, worse at high supply and low temperature</td>
+<td>Hold time</td>
+</tr>
+<tr class="even">
+<td>Disappears at a higher supply voltage</td>
+<td>Headroom of analog stages, slow logic, IR drop</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<aside class="notes">
+<p>Supply voltage, temperature, clock frequency, bias settings, signal level, and the sample itself are knobs that can be turned within minutes. The dependence of the failure on them narrows down the causes before any detailed measurement is made. Precision is not needed at this stage: a hair dryer and freeze spray show whether temperature matters. <a href="#/tbl-debug-clues" class="quarto-xref">Table&nbsp;14</a> lists typical observations. They are hints about where to look first, not proofs.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Mapping the Sensitivities</h3>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Observation</th>
+<th>Look first at</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Appears only at high temperature</td>
+<td>Leakage, reduced headroom or speed</td>
+</tr>
+<tr class="even">
+<td>Differs from one power-up to the next</td>
+<td>Start-up circuit, missing reset, floating node</td>
+</tr>
+<tr class="odd">
+<td>High supply current after a disturbance, gone after a power cycle</td>
+<td>Latch-up (see <a href="../dcic.html#sec-latchup">Section&nbsp;9.2</a>)</td>
+</tr>
+<tr class="even">
+<td>Changes when another block is switched off</td>
+<td>Coupling via supply, ground, or substrate; shared bias</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>Two parameters are often varied together, e.g., supply voltage and clock frequency, with pass or fail marked for each combination. This <strong>shmoo plot</strong> shows at a glance how far the operating region extends, and whether its boundary has the expected shape.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-process-of-elimination" class="slide level3" data-number="10.5.3">
+<h3><span class="header-section-number">10.5.3</span> The Process of Elimination</h3>
+<ul>
+<li>Prefer experiments that <strong>split the chip</strong> into large parts, such as analog or digital, input or output stage. Switch off all blocks that should have no influence, and check that this is indeed the case.</li>
+<li>Do the <strong>quick experiments first</strong>, even if a more elaborate one promises a clearer answer. Most early experiments are inconclusive, but each of them adds to the picture and helps to plan the elaborate one.</li>
+</ul>
+<aside class="notes">
+<p>The core of debugging is what physicians call <strong>differential diagnosis</strong>: list all causes which can explain the symptoms, then find experiments that rule out some of them. A few rules make this efficient:</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>The Process of Elimination</h3>
+<ul>
+<li>Write down which experiment eliminated which cause. If all causes are eliminated, one of these conclusions was wrong: <strong>go back</strong> and ask whether the experiment really showed what it seemed to show.</li>
+<li>Beware of <a href="https://en.wikipedia.org/wiki/Confirmation_bias"><strong>confirmation bias</strong></a>: designers tend to suspect the block they were worried about during the design, and to collect evidence for this suspicion only. Look for the experiment that could <em>disprove</em> the favorite hypothesis, and ask a colleague who was not involved in the design.</li>
+</ul>
+</section>
+<section class="slide level3 unnumbered">
+<h3>The Process of Elimination</h3>
+<ul>
+<li>Simulation is essential to confirm a cause (step 6), but a poor place to start: if the simulation contained the problem, it would most likely have been found before tape-out.</li>
+</ul>
+</section>
+<section id="unusual-operation-as-a-diagnostic-tool" class="slide level3" data-number="10.5.4">
+<h3><span class="header-section-number">10.5.4</span> Unusual Operation as a Diagnostic Tool</h3>
+<p><span id="eq-pipeline-debug"><span class="math display">\[
+n = N - K
+\tag{66}\]</span></span></p>
+</section>
+<section id="example-finding-the-slow-pipeline-stage" class="slide level3 unnumbered">
+<h3>Example: Finding the Slow Pipeline Stage</h3>
+<ul>
+<li>The pipeline works at a low clock frequency, but fails at full speed. Which stage is too slow?</li>
+<li>Run the clock slowly, but <strong>shorten a single period</strong> to its full-speed value</li>
+<li>Only the slow stage makes an error, which then travels to the output</li>
+<li>Wrong value <span class="math inline">\(K\)</span> cycles later <span class="math inline">\(\rightarrow\)</span> stage <span class="math inline">\(n = N - K\)</span> is too slow</li>
+<li>Shorten the period step by step <span class="math inline">\(\rightarrow\)</span> speed limit of each stage</li>
+</ul>
+<aside class="notes">
+<p>Internal nodes are rarely accessible, so the chip has to reveal the fault through its regular pins. This often requires operating it in a way that makes no sense in the application. An example is a clocked pipeline (digital, or a switched-capacitor circuit) which works at a low clock frequency, but fails at full speed. Which stage is too slow? As shown in <a href="#/fig-pipeline-debug" class="quarto-xref">Figure&nbsp;97</a>, the clock is run slowly, but a <strong>single period is shortened</strong> to its full-speed value <span class="citation" data-cites="Mangelsdorf_2026">(<a href="#/references" role="doc-biblioref" onclick="">Mangelsdorf 2026</a>)</span>. Only a stage that is too slow makes an error in this one period, and the error then travels to the output at the slow clock. If the wrong value appears <span class="math inline">\(K\)</span> cycles after the short period, then in a pipeline of <span class="math inline">\(N\)</span> stages the slow one is</p>
+<p>If several stages are too slow, several output values are wrong. Shortening the period step by step gives the speed limit of each stage.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Unusual Operation as a Diagnostic Tool</h3>
+<div id="cell-fig-pipeline-debug" class="cell" data-execution_count="1">
+<div class="cell-output cell-output-display">
+<div id="fig-pipeline-debug" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-pipeline-debug-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img data-src="robust_files/figure-revealjs/fig-pipeline-debug-output-1.png" width="758" height="413">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pipeline-debug-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;97: Finding the slow stage of a pipeline with <span class="math inline">\(N = 5\)</span> stages: (a) pipeline with a slow stage 3; (b) slow clock with a single period shortened to the full-speed value, and the output data.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<aside class="notes">
+Finding the slow stage of a pipeline with <span class="math inline">\(N = 5\)</span> stages: (a) pipeline with a slow stage 3; (b) slow clock with a single period shortened to the full-speed value, and the output data. The wrong value appears <span class="math inline">\(K = 2\)</span> cycles after the short period, so the slow stage is <span class="math inline">\(n = N - K = 3\)</span>.
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="measuring-without-disturbing-the-circuit" class="slide level3" data-number="10.5.5">
+<h3><span class="header-section-number">10.5.5</span> Measuring without Disturbing the Circuit</h3>
+<ul>
+<li><strong>Oscilloscope probe:</strong> the long ground lead with its clip is an inductor. With roughly 1 nH/mm, a lead of 10 cm has 100 nH, and resonates with a probe capacitance of 10 pF at about 160 MHz. The ringing seen on the screen is then that of the probe. Use a short ground spring next to the signal instead.</li>
+</ul>
+<aside class="notes">
+<p>The measurement setup loads the circuit, and can create a problem that does not exist without it:</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Measuring without Disturbing the Circuit</h3>
+<ul>
+<li><strong>Multimeter:</strong> cables and input capacitance can make a sensitive node oscillate, and the meter injects noise. For DC measurements, place a large resistor <span class="math inline">\(R_\mathrm{s}\)</span> directly at the node. With the input resistance <span class="math inline">\(R_\mathrm{in}\)</span> of the meter, the reading is reduced by the factor <span class="math inline">\(R_\mathrm{in} / (R_\mathrm{s} + R_\mathrm{in})\)</span>, i.e., by 9 % for 1 MΩ and 10 MΩ, which has to be corrected.</li>
+</ul>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Measuring without Disturbing the Circuit</h3>
+<ul>
+<li><strong>Node capacitance on the board:</strong> drive a small square wave of amplitude <span class="math inline">\(\Delta V\)</span> into the node via a known resistor <span class="math inline">\(R\)</span>. Right after the edge the full step is across the resistor, so <span class="math inline">\(C = \Delta V / (R \cdot dV/dt)\)</span>, with the initial slope <span class="math inline">\(dV/dt\)</span> of the node voltage. The result includes the capacitance of the probe.</li>
+</ul>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Measuring without Disturbing the Circuit</h3>
+<ul>
+<li><strong>Time-domain reflectometry (TDR):</strong> the reflections of a fast step show the impedance along a cable, board trace, and bond wire versus distance, and thus the location of a mismatch or an open.</li>
+</ul>
+</section>
+<section id="the-fishbone-diagram" class="slide level3" data-number="10.5.6">
+<h3><span class="header-section-number">10.5.6</span> The Fishbone Diagram</h3>
 <ul>
 <li><strong>People</strong>: anyone involved in the process.</li>
 <li><strong>Methods</strong>: policies, procedures, rules, and regulations.</li>
@@ -539,7 +829,7 @@
 <li><strong>Environment</strong>: the conditions—location, time, temperature, culture—in which the process operates.</li>
 </ul>
 <aside class="notes">
-<p>During the root-cause analysis of a failure, a structured method of investigation helps; the <a href="https://en.wikipedia.org/wiki/Ishikawa_diagram"><strong>fishbone (Ishikawa) diagram</strong></a> shown in <a href="#/fig-fishbone" class="quarto-xref">Figure&nbsp;97</a> visualizes the cause-and-effect investigation <span class="citation" data-cites="Ishikawa_QC">(<a href="#/references" role="doc-biblioref" onclick="">Ishikawa 1976</a>)</span>. In a tree-like structure, the potential causes leading to an effect are organized, and details (branches) are added as debugging or brainstorming progresses. Causes are usually grouped into categories:</p>
+<p>During the root-cause analysis of a failure, a structured method of investigation helps; the <a href="https://en.wikipedia.org/wiki/Ishikawa_diagram"><strong>fishbone (Ishikawa) diagram</strong></a> shown in <a href="#/fig-fishbone" class="quarto-xref">Figure&nbsp;98</a> visualizes the cause-and-effect investigation <span class="citation" data-cites="Ishikawa_QC">(<a href="#/references" role="doc-biblioref" onclick="">Ishikawa 1976</a>)</span>. In a tree-like structure, the potential causes leading to an effect are organized, and details (branches) are added as debugging or brainstorming progresses. Causes are usually grouped into categories:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -554,7 +844,7 @@
 </section>
 <section class="slide level3 unnumbered">
 <h3>The Fishbone Diagram</h3>
-<div id="cell-fig-fishbone" class="cell" data-execution_count="1">
+<div id="cell-fig-fishbone" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div id="fig-fishbone" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig">
@@ -562,15 +852,15 @@
 <img data-src="robust_files/figure-revealjs/fig-fishbone-output-1.png" width="758" height="394">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fishbone-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;97: Fishbone (Ishikawa) diagram for structured root-cause analysis: the effect (the observed problem) forms the head, the main bones are the cause categories, and detailed causes are added as smaller branches during the investigation.
+Figure&nbsp;98: Fishbone (Ishikawa) diagram for structured root-cause analysis: the effect (the observed problem) forms the head, the main bones are the cause categories, and detailed causes are added as smaller branches during the investigation.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 </section>
-<section id="the-5-why-method" class="slide level3 scrollable" data-number="10.5.2">
-<h3><span class="header-section-number">10.5.2</span> The “5-Why” Method</h3>
+<section id="the-5-why-method" class="slide level3 scrollable" data-number="10.5.7">
+<h3><span class="header-section-number">10.5.7</span> The “5-Why” Method</h3>
 <ol type="1">
 <li>“<strong>Why</strong> did the robot stop?” → The circuit overloaded, causing a fuse to blow.</li>
 <li>“<strong>Why</strong> did the circuit overload?” → There was insufficient lubrication on the bearings, so they locked up.</li>
@@ -593,8 +883,8 @@ Figure&nbsp;97: Fishbone (Ishikawa) diagram for structured root-cause analysis: 
           display:block!important;
       }</style></aside>
 </section>
-<section id="focused-ion-beam-fib" class="slide level3" data-number="10.5.3">
-<h3><span class="header-section-number">10.5.3</span> Focused Ion Beam (FIB)</h3>
+<section id="focused-ion-beam-fib" class="slide level3" data-number="10.5.8">
+<h3><span class="header-section-number">10.5.8</span> Focused Ion Beam (FIB)</h3>
 <ul>
 <li>A FIB machine uses ions (e.g., Ga) to <strong>remove material</strong> from a sample by sputtering/milling, with a resolution down to about 10 nm.</li>
 <li>Using a reactive gas inside the vacuum chamber, FIB-assisted CVD can <strong>deposit structured layers</strong> of, e.g., tungsten, forming new electrical connections.</li>
@@ -627,12 +917,11 @@ Figure&nbsp;97: Fishbone (Ishikawa) diagram for structured root-cause analysis: 
           display:block!important;
       }</style></aside>
 </section>
-<section id="failure-analysis" class="slide level3" data-number="10.5.4">
-<h3><span class="header-section-number">10.5.4</span> Failure Analysis</h3>
+<section id="failure-analysis" class="slide level3" data-number="10.5.9">
+<h3><span class="header-section-number">10.5.9</span> Failure Analysis</h3>
 <ul>
 <li><strong>Micro-probing</strong>: fine needles (or FIB-created probe pads) contact internal nodes to measure voltages and waveforms directly.</li>
-<li><strong>Hot-spot detection</strong>: shorts, leaky junctions, and latched structures dissipate power locally, which can be localized by thermal imaging (e.g., lock-in thermography) or by <a href="https://en.wikipedia.org/wiki/Liquid_crystal">liquid-crystal</a> coatings changing their appearance with temperature.</li>
-<li><strong>Photon emission microscopy</strong>: forward-biased junctions, MOSFETs in saturation, and oxide breakdown emit weak light (mostly in the infrared), which can be detected, also through the backside of the die.</li>
+<li><strong>Hot-spot detection</strong>: shorts, leaky junctions, and latched structures dissipate power locally, which can be localized by thermal imaging (e.g., lock-in thermography) or by <a href="https://en.wikipedia.org/wiki/Liquid_crystal">liquid-crystal</a> coatings changing their appearance with temperature. Note that a hot component is not necessarily the faulty one: a weak pre-driver, for example, heats up the output stage it drives.</li>
 </ul>
 <aside class="notes">
 <p>Beyond electrical measurements at the pins, several physical failure-analysis techniques help to locate a fault on the die (a comprehensive overview is given in <span class="citation" data-cites="Gandhi_FADeskRef">(<a href="#/references" role="doc-biblioref" onclick="">Gandhi 2019</a>)</span>):</p>
@@ -651,6 +940,7 @@ Figure&nbsp;97: Fishbone (Ishikawa) diagram for structured root-cause analysis: 
 <section class="slide level3 unnumbered">
 <h3>Failure Analysis</h3>
 <ul>
+<li><strong>Photon emission microscopy</strong>: forward-biased junctions, MOSFETs in saturation, and oxide breakdown emit weak light (mostly in the infrared), which can be detected, also through the backside of the die.</li>
 <li><strong>X-ray</strong> inspection and <strong>acoustic microscopy</strong> reveal package defects like broken bond wires, voids, or delamination non-destructively; afterwards, the die can be exposed by <strong>decapsulation</strong> and inspected optically or in a scanning electron microscope (SEM).</li>
 </ul>
 </section>
@@ -675,6 +965,9 @@ Ishikawa, Kaoru. 1976. <em>Guide to Quality Control</em>. Asian Productivity Org
 </div>
 <div id="ref-Kinget_2005" class="csl-entry" role="listitem">
 Kinget, Peter R. 2005. <span>“Device Mismatch and Tradeoffs in the Design of Analog Circuits.”</span> <em>IEEE Journal of Solid-State Circuits</em> 40 (6): 1212–24. <a href="https://doi.org/10.1109/JSSC.2005.848021">https://doi.org/10.1109/JSSC.2005.848021</a>.
+</div>
+<div id="ref-Mangelsdorf_2026" class="csl-entry" role="listitem">
+Mangelsdorf, Chris. 2026. <span>“The Mysterious Art of <span>IC</span> Debugging.”</span> <em>IEEE Solid-State Circuits Magazine</em> 18 (4): 14–18. <a href="https://doi.org/10.1109/MSSC.2026.3736865">https://doi.org/10.1109/MSSC.2026.3736865</a>.
 </div>
 <div id="ref-Ohno_TPS" class="csl-entry" role="listitem">
 Ohno, Taiichi. 1988. <em>Toyota Production System: Beyond Large-Scale Production</em>. Productivity Press.

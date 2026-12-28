@@ -1,5 +1,572 @@
 [
   {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Design of Complex Integrated Circuits",
+    "section": "",
+    "text": "Design of Complex Integrated Circuits\n\n\n\nQuarto Publish\n\n\n(c) 2017-2026 Harald Pretl and co-authors, Department for Integrated Circuits (ICD), Johannes Kepler University, Linz (JKU)\nThis is the material for a graduate-level course on the design of complex integrated circuits, held at JKU under course number 336.048 (“VL Entwurf komplexer integrierter Schaltungen”). Follow this link to access the material.\nThe course covers how integrated circuits are built (MOSFET operation, CMOS technology, layout, packaging, testing, and the economics of chip making) and how they are designed (design methodology, ESD protection, latch-up, robust design techniques, circuit simulation, and project management).\nAll course material is made publicly available and shared under the Apache-2.0 license.\nWe happily accept pull requests to fix typos or add content! If you want to discuss something that is not clear, please open an issue!"
+  },
+  {
+    "objectID": "slides/methodology.html#sec-methodology-y",
+    "href": "slides/methodology.html#sec-methodology-y",
+    "title": "Design Methodology",
+    "section": "8.1 The Y-Diagram",
+    "text": "8.1 The Y-Diagram\n\nIn this chapter, basic knowledge of digital and analog circuit design is assumed; we discuss IC-specific design methodology topics which are usually not covered in entry-level courses. A comprehensive treatment of digital VLSI design and its methodology is given in (Weste and Harris 2011). We first introduce a mental model of the design space (the Y-diagram), then survey the available implementation styles and their trade-offs, and finally walk through the concrete design flows—the digital semicustom flow and the analog/mixed-signal custom flow—illustrated throughout with open-source EDA tools."
+  },
+  {
+    "objectID": "slides/methodology.html#sec-methodology-choices",
+    "href": "slides/methodology.html#sec-methodology-choices",
+    "title": "Design Methodology",
+    "section": "8.2 Digital Implementation Choices",
+    "text": "8.2 Digital Implementation Choices"
+  },
+  {
+    "objectID": "slides/methodology.html#sec-methodology-cells",
+    "href": "slides/methodology.html#sec-methodology-cells",
+    "title": "Design Methodology",
+    "section": "8.3 Cell-Based Design",
+    "text": "8.3 Cell-Based Design"
+  },
+  {
+    "objectID": "slides/methodology.html#sec-methodology-flow",
+    "href": "slides/methodology.html#sec-methodology-flow",
+    "title": "Design Methodology",
+    "section": "8.4 The Semicustom Design Flow",
+    "text": "8.4 The Semicustom Design Flow"
+  },
+  {
+    "objectID": "slides/methodology.html#sec-methodology-custom",
+    "href": "slides/methodology.html#sec-methodology-custom",
+    "title": "Design Methodology",
+    "section": "8.5 The Mixed-Signal/Custom Flow",
+    "text": "8.5 The Mixed-Signal/Custom Flow"
+  },
+  {
+    "objectID": "slides/methodology.html#sec-methodology-fpga",
+    "href": "slides/methodology.html#sec-methodology-fpga",
+    "title": "Design Methodology",
+    "section": "8.6 FPGAs",
+    "text": "8.6 FPGAs"
+  },
+  {
+    "objectID": "slides/economy.html#sec-economy-price",
+    "href": "slides/economy.html#sec-economy-price",
+    "title": "Economy of Integrated Circuits",
+    "section": "7.1 Selling Price and Total Cost",
+    "text": "7.1 Selling Price and Total Cost\n\nThe manufacturing of ICs is a large-scale business, requiring significant investment in research and development, and usually large volumes are built and sold. It is therefore rewarding to take a look at the economics of integrated circuits."
+  },
+  {
+    "objectID": "slides/economy.html#sec-economy-nre",
+    "href": "slides/economy.html#sec-economy-nre",
+    "title": "Economy of Integrated Circuits",
+    "section": "7.2 Non-Recurring Engineering Cost",
+    "text": "7.2 Non-Recurring Engineering Cost"
+  },
+  {
+    "objectID": "slides/economy.html#sec-economy-recurring",
+    "href": "slides/economy.html#sec-economy-recurring",
+    "title": "Economy of Integrated Circuits",
+    "section": "7.3 Recurring Cost",
+    "text": "7.3 Recurring Cost"
+  },
+  {
+    "objectID": "slides/economy.html#sec-economy-example",
+    "href": "slides/economy.html#sec-economy-example",
+    "title": "Economy of Integrated Circuits",
+    "section": "7.4 An Exemplary Calculation",
+    "text": "7.4 An Exemplary Calculation"
+  },
+  {
+    "objectID": "slides/mosfet.html#sec-mosfet-nutshell",
+    "href": "slides/mosfet.html#sec-mosfet-nutshell",
+    "title": "The MOSFET",
+    "section": "2.1 MOSFET Operation in a Nutshell",
+    "text": "2.1 MOSFET Operation in a Nutshell\n\nThis chapter on the metal-oxide-semiconductor field-effect transistor (MOSFET) is largely based on (Hu 2010; Razavi 2014; Tsividis and McAndrew 2011), which are also recommended as further reading. In contrast to our Analog Circuit Design course, where we treated the MOSFET essentially as a numerically-characterized black box, we will derive a simple, first-order model of the MOSFET from the physics of the device, and then discuss the most important second-order effects. The goal is to understand the basic operation of the MOSFET and its \\(I\\)/\\(V\\) characteristic, which will be used in later chapters for circuit design."
+  },
+  {
+    "objectID": "slides/mosfet.html#sec-mosfet-iv",
+    "href": "slides/mosfet.html#sec-mosfet-iv",
+    "title": "The MOSFET",
+    "section": "2.2 Basic I/V Characteristic of the MOSFET",
+    "text": "2.2 Basic I/V Characteristic of the MOSFET"
+  },
+  {
+    "objectID": "slides/mosfet.html#sec-mosfet-second-order",
+    "href": "slides/mosfet.html#sec-mosfet-second-order",
+    "title": "The MOSFET",
+    "section": "2.3 Second-Order Effects in the MOSFET",
+    "text": "2.3 Second-Order Effects in the MOSFET\n\nNote that in the CMOS technology shown in Figure 11, the bulk nodes of all the NMOS transistors are tied to the common substrate (\\(V_\\mathrm{SS}\\)), while the bulk nodes of all the PMOS transistors are tied to the \\(n\\)-well (\\(V_\\mathrm{DD}\\)). Since the \\(n\\)-wells are separated from the substrate (and can be separated between different PMOS devices), the bulk nodes of selected PMOS can be tied to different potentials than \\(V_\\mathrm{DD}\\) (e.g., to the source of the PMOS), which is called body biasing. This can be used to adjust the threshold voltage of the PMOS transistors or to avoid the bulk effect (see Section 2.3.1)."
+  },
+  {
+    "objectID": "slides/mosfet.html#sec-mosfet-ac",
+    "href": "slides/mosfet.html#sec-mosfet-ac",
+    "title": "The MOSFET",
+    "section": "2.4 MOSFET AC Operation",
+    "text": "2.4 MOSFET AC Operation"
+  },
+  {
+    "objectID": "slides/mosfet.html#sec-mosfet-ssm",
+    "href": "slides/mosfet.html#sec-mosfet-ssm",
+    "title": "The MOSFET",
+    "section": "2.5 MOSFET Small-Signal Model",
+    "text": "2.5 MOSFET Small-Signal Model"
+  },
+  {
+    "objectID": "slides/mosfet.html#sec-mosfet-scaling",
+    "href": "slides/mosfet.html#sec-mosfet-scaling",
+    "title": "The MOSFET",
+    "section": "2.6 MOSFET Scaling",
+    "text": "2.6 MOSFET Scaling"
+  },
+  {
+    "objectID": "slides/mosfet.html#sec-mosfet-sce",
+    "href": "slides/mosfet.html#sec-mosfet-sce",
+    "title": "The MOSFET",
+    "section": "2.7 MOSFET Short-Channel Effects",
+    "text": "2.7 MOSFET Short-Channel Effects"
+  },
+  {
+    "objectID": "slides/mosfet.html#sec-mosfet-ihp",
+    "href": "slides/mosfet.html#sec-mosfet-ihp",
+    "title": "The MOSFET",
+    "section": "2.8 Simulated Characteristics in IHP SG13",
+    "text": "2.8 Simulated Characteristics in IHP SG13\n\nThe evolution of the FinFET is the nanosheet MOSFET, first introduced at the 3 nm node (and used by all foundries at 2 nm) and shown in Figure 18 (c). One advantage is the even better electrostatic control of the gate over the channel, as the stacked channels are completely wrapped by the gate—hence also called gate-all-around (GAA) MOSFET. In addition, the stacked channels can be either \\(n\\)- or \\(p\\)-type (or mixed), and could even use different materials, like SiGe or GaAs, opening the door to 3D integration."
+  },
+  {
+    "objectID": "slides/mosfet.html#sec-mosfet-sizing",
+    "href": "slides/mosfet.html#sec-mosfet-sizing",
+    "title": "The MOSFET",
+    "section": "2.9 MOSFET Sizing",
+    "text": "2.9 MOSFET Sizing"
+  },
+  {
+    "objectID": "slides/mosfet.html#sec-mosfet-summary",
+    "href": "slides/mosfet.html#sec-mosfet-summary",
+    "title": "The MOSFET",
+    "section": "2.10 Summary",
+    "text": "2.10 Summary"
+  },
+  {
+    "objectID": "slides/mosfet.html#sec-mosfet-si-properties",
+    "href": "slides/mosfet.html#sec-mosfet-si-properties",
+    "title": "The MOSFET",
+    "section": "2.11 Appendix: Silicon Material Properties",
+    "text": "2.11 Appendix: Silicon Material Properties"
+  },
+  {
+    "objectID": "slides/robust.html#sec-robust-circuits",
+    "href": "slides/robust.html#sec-robust-circuits",
+    "title": "Robust Design",
+    "section": "10.1 Robust Circuits and Layouts",
+    "text": "10.1 Robust Circuits and Layouts"
+  },
+  {
+    "objectID": "slides/robust.html#sec-robust-corners",
+    "href": "slides/robust.html#sec-robust-corners",
+    "title": "Robust Design",
+    "section": "10.2 Corner Models",
+    "text": "10.2 Corner Models"
+  },
+  {
+    "objectID": "slides/robust.html#sec-robust-parasitics",
+    "href": "slides/robust.html#sec-robust-parasitics",
+    "title": "Robust Design",
+    "section": "10.3 Include the Parasitics",
+    "text": "10.3 Include the Parasitics"
+  },
+  {
+    "objectID": "slides/robust.html#sec-robust-failure-mode",
+    "href": "slides/robust.html#sec-robust-failure-mode",
+    "title": "Robust Design",
+    "section": "10.4 Failure-Mode Thinking",
+    "text": "10.4 Failure-Mode Thinking"
+  },
+  {
+    "objectID": "slides/robust.html#sec-robust-debug",
+    "href": "slides/robust.html#sec-robust-debug",
+    "title": "Robust Design",
+    "section": "10.5 Debugging of ICs",
+    "text": "10.5 Debugging of ICs"
+  },
+  {
+    "objectID": "slides/simulation.html#sec-simulation-mna",
+    "href": "slides/simulation.html#sec-simulation-mna",
+    "title": "Simulation of Integrated Circuits",
+    "section": "11.1 Formulating the Circuit Equations",
+    "text": "11.1 Formulating the Circuit Equations"
+  },
+  {
+    "objectID": "slides/simulation.html#sec-simulation-dc",
+    "href": "slides/simulation.html#sec-simulation-dc",
+    "title": "Simulation of Integrated Circuits",
+    "section": "11.2 DC Simulation",
+    "text": "11.2 DC Simulation"
+  },
+  {
+    "objectID": "slides/simulation.html#sec-simulation-ac",
+    "href": "slides/simulation.html#sec-simulation-ac",
+    "title": "Simulation of Integrated Circuits",
+    "section": "11.3 AC Simulation",
+    "text": "11.3 AC Simulation"
+  },
+  {
+    "objectID": "slides/simulation.html#sec-simulation-tran",
+    "href": "slides/simulation.html#sec-simulation-tran",
+    "title": "Simulation of Integrated Circuits",
+    "section": "11.4 Transient Simulation",
+    "text": "11.4 Transient Simulation"
+  },
+  {
+    "objectID": "slides/simulation.html#sec-simulation-advanced",
+    "href": "slides/simulation.html#sec-simulation-advanced",
+    "title": "Simulation of Integrated Circuits",
+    "section": "11.5 Advanced Simulation Modes",
+    "text": "11.5 Advanced Simulation Modes"
+  },
+  {
+    "objectID": "slides/simulation.html#sec-simulation-models",
+    "href": "slides/simulation.html#sec-simulation-models",
+    "title": "Simulation of Integrated Circuits",
+    "section": "11.6 Device Models",
+    "text": "11.6 Device Models"
+  },
+  {
+    "objectID": "slides/simulation.html#sec-simulation-digital",
+    "href": "slides/simulation.html#sec-simulation-digital",
+    "title": "Simulation of Integrated Circuits",
+    "section": "11.7 Digital Simulation",
+    "text": "11.7 Digital Simulation"
+  },
+  {
+    "objectID": "slides/simulation.html#sec-simulation-mixed",
+    "href": "slides/simulation.html#sec-simulation-mixed",
+    "title": "Simulation of Integrated Circuits",
+    "section": "11.8 Mixed-Signal Simulation",
+    "text": "11.8 Mixed-Signal Simulation"
+  },
+  {
+    "objectID": "slides/layout.html#sec-layout-tapeout",
+    "href": "slides/layout.html#sec-layout-tapeout",
+    "title": "The Layout",
+    "section": "4.1 Files and Tapeout",
+    "text": "4.1 Files and Tapeout\n\nThe layout is the 2D representation of the IC manufacturing data. While the schematic captures the electrical intent of a design, the layout captures its physical realization: in the layout tools, the design is drawn on several layers, which are the foundation for the generation of the photomasks used in IC production. Commercial layout tools are, e.g., Cadence Virtuoso, Siemens L-Edit, and open-source tools are Magic and KLayout. The layers are usually manipulated before the geometries are transferred to the masks (shrink, enlarge, invert, combination of several layers into one mask layer, optical proximity correction, etc.)."
+  },
+  {
+    "objectID": "slides/layout.html#sec-layout-layers",
+    "href": "slides/layout.html#sec-layout-layers",
+    "title": "The Layout",
+    "section": "4.2 Generic Layer Definition",
+    "text": "4.2 Generic Layer Definition\n\nThe layout is checked for compliance with the wafer-fab design rules in the design rule check (DRC), and for conformance with the intended circuit in the layout-versus-schematic (LVS) check, where a netlist extracted from the layout is compared to the netlist of the original schematic. If all checks pass, the layout data is sent to mask production—this step is called tapeout. The mask house processes the layout data and produces the photomasks used by the wafer fab (depending on technology complexity, between 10 and 80 masks).\nThe standard file format for layout data is GDSII, a hierarchical database in a binary stream format. A newer format with more efficient storage is OASIS, but GDSII is still very common."
+  },
+  {
+    "objectID": "slides/layout.html#sec-layout-devices",
+    "href": "slides/layout.html#sec-layout-devices",
+    "title": "The Layout",
+    "section": "4.3 Devices",
+    "text": "4.3 Devices"
+  },
+  {
+    "objectID": "slides/layout.html#sec-layout-drc",
+    "href": "slides/layout.html#sec-layout-drc",
+    "title": "The Layout",
+    "section": "4.4 Design Rules",
+    "text": "4.4 Design Rules"
+  },
+  {
+    "objectID": "slides/layout.html#sec-layout-analog",
+    "href": "slides/layout.html#sec-layout-analog",
+    "title": "The Layout",
+    "section": "4.5 Analog Layout Techniques",
+    "text": "4.5 Analog Layout Techniques\n\nThe complete layout rules of the open-source IHP SG13 PDK can be found in the SG13CMOS5L layout rules document and serve as a practical example of a production DRC rule set."
+  },
+  {
+    "objectID": "slides/layout.html#sec-layout-additional",
+    "href": "slides/layout.html#sec-layout-additional",
+    "title": "The Layout",
+    "section": "4.6 Additional Layout and Mask Structures",
+    "text": "4.6 Additional Layout and Mask Structures"
+  },
+  {
+    "objectID": "slides/layout.html#sec-layout-checks",
+    "href": "slides/layout.html#sec-layout-checks",
+    "title": "The Layout",
+    "section": "4.7 Layout Checks",
+    "text": "4.7 Layout Checks"
+  },
+  {
+    "objectID": "slides/layout.html#sec-layout-extraction",
+    "href": "slides/layout.html#sec-layout-extraction",
+    "title": "The Layout",
+    "section": "4.8 Layout Extraction",
+    "text": "4.8 Layout Extraction"
+  },
+  {
+    "objectID": "slides/testing.html#sec-testing-flow",
+    "href": "slides/testing.html#sec-testing-flow",
+    "title": "Testing",
+    "section": "6.1 Post-Silicon Production Flow",
+    "text": "6.1 Post-Silicon Production Flow\n\nIntegrated circuits must be tested for functionality and specification compliance before they are shipped. Defects introduced during manufacturing, as well as parameter variations, are unavoidable—not every IC on a wafer is a good device (the yield is below 100 %). Typical defect causes are doping errors and fluctuations, under- or over-etching, misalignment of layers, and contamination by particles. A comprehensive treatment of IC test is given in (Wang et al. 2006); the related field of hardware security and trust is covered in (Bhunia and Tehranipoor 2018)."
+  },
+  {
+    "objectID": "slides/testing.html#sec-testing-equipment",
+    "href": "slides/testing.html#sec-testing-equipment",
+    "title": "Testing",
+    "section": "6.2 Test Equipment",
+    "text": "6.2 Test Equipment"
+  },
+  {
+    "objectID": "slides/testing.html#sec-testing-challenges",
+    "href": "slides/testing.html#sec-testing-challenges",
+    "title": "Testing",
+    "section": "6.3 Mixed-Signal Testing Challenges",
+    "text": "6.3 Mixed-Signal Testing Challenges\n\nThe DIB is a custom-designed PCB that hosts the package socket (for testing packaged ICs) or connects to the probe card (for wafer testing). It also contains interface circuits that cannot be handled by the tester hardware resources (e.g., special components required by the DUT). Contact to the packaged DUT is made with spring-loaded “pogo pins” in the socket. For wafer probing, different probe-card types are used: cantilever probe cards (needles coming in at an angle), vertical (“buckling-beam” or “cobra”) probe cards, and membrane probe cards for high pin counts and fine pitches.\nHandlers (robotic pick-and-place or gravity-fed) insert the DUT into the test socket on the DIB. After the test, the ICs are sorted into bins (good = pass, bad = fail, possibly multiple pass grades). The handler can also provide a temperature-controlled environment for hot/cold testing in addition to room-temperature testing (the latter is preferred for cost reasons)."
+  },
+  {
+    "objectID": "slides/testing.html#sec-testing-plan",
+    "href": "slides/testing.html#sec-testing-plan",
+    "title": "Testing",
+    "section": "6.4 The Test Plan",
+    "text": "6.4 The Test Plan"
+  },
+  {
+    "objectID": "slides/testing.html#sec-testing-types",
+    "href": "slides/testing.html#sec-testing-types",
+    "title": "Testing",
+    "section": "6.5 Types of Tests",
+    "text": "6.5 Types of Tests"
+  },
+  {
+    "objectID": "slides/testing.html#sec-testing-cpk",
+    "href": "slides/testing.html#sec-testing-cpk",
+    "title": "Testing",
+    "section": "6.6 Process Capability Index",
+    "text": "6.6 Process Capability Index\n\nFor analog test parameters, the variation over production must stay inside the test limits, which are derived from the datasheet limits minus guard bands: the lower specification limit (LSL) and the upper specification limit (USL)."
+  },
+  {
+    "objectID": "slides/intro.html#sec-intro-scale",
+    "href": "slides/intro.html#sec-intro-scale",
+    "title": "Introduction",
+    "section": "1.1 How Small Is a Nanometer?",
+    "text": "1.1 How Small Is a Nanometer?"
+  },
+  {
+    "objectID": "slides/intro.html#sec-intro-history",
+    "href": "slides/intro.html#sec-intro-history",
+    "title": "Introduction",
+    "section": "1.2 A Brief History of Semiconductors",
+    "text": "1.2 A Brief History of Semiconductors"
+  },
+  {
+    "objectID": "slides/technology.html#sec-technology-wafer",
+    "href": "slides/technology.html#sec-technology-wafer",
+    "title": "IC Technology",
+    "section": "3.1 The Silicon Wafer",
+    "text": "3.1 The Silicon Wafer\n\nThis chapter walks through the manufacturing technology of integrated circuits: from the raw silicon wafer through the individual processing steps (doping, photolithography, etching, thin-film deposition, and interconnect formation) to a complete CMOS process flow. The treatment largely follows (Hu 2010)."
+  },
+  {
+    "objectID": "slides/technology.html#sec-technology-selective-doping",
+    "href": "slides/technology.html#sec-technology-selective-doping",
+    "title": "IC Technology",
+    "section": "3.2 Selective Doping",
+    "text": "3.2 Selective Doping"
+  },
+  {
+    "objectID": "slides/technology.html#sec-technology-litho",
+    "href": "slides/technology.html#sec-technology-litho",
+    "title": "IC Technology",
+    "section": "3.3 Photolithography",
+    "text": "3.3 Photolithography"
+  },
+  {
+    "objectID": "slides/technology.html#sec-technology-etching",
+    "href": "slides/technology.html#sec-technology-etching",
+    "title": "IC Technology",
+    "section": "3.4 Etching",
+    "text": "3.4 Etching"
+  },
+  {
+    "objectID": "slides/technology.html#sec-technology-doping",
+    "href": "slides/technology.html#sec-technology-doping",
+    "title": "IC Technology",
+    "section": "3.5 Doping Techniques",
+    "text": "3.5 Doping Techniques"
+  },
+  {
+    "objectID": "slides/technology.html#sec-technology-thin-film",
+    "href": "slides/technology.html#sec-technology-thin-film",
+    "title": "IC Technology",
+    "section": "3.6 Thin-Film Deposition",
+    "text": "3.6 Thin-Film Deposition"
+  },
+  {
+    "objectID": "slides/technology.html#sec-technology-interconnect",
+    "href": "slides/technology.html#sec-technology-interconnect",
+    "title": "IC Technology",
+    "section": "3.7 Interconnects",
+    "text": "3.7 Interconnects"
+  },
+  {
+    "objectID": "slides/technology.html#sec-technology-cmos-flow",
+    "href": "slides/technology.html#sec-technology-cmos-flow",
+    "title": "IC Technology",
+    "section": "3.8 An Exemplary CMOS Process Flow",
+    "text": "3.8 An Exemplary CMOS Process Flow\n\nThe classic dielectric between the metal layers is SiO2, but in order to reduce capacitive parasitics, low-k dielectrics (e.g., F- or C-doped SiO2) are used in modern processes. Between processing steps, CMP is used to planarize the surfaces."
+  },
+  {
+    "objectID": "slides/technology.html#sec-technology-ihp",
+    "href": "slides/technology.html#sec-technology-ihp",
+    "title": "IC Technology",
+    "section": "3.9 The Open-Source PDK IHP SG13",
+    "text": "3.9 The Open-Source PDK IHP SG13"
+  },
+  {
+    "objectID": "slides/technology.html#sec-technology-qualification",
+    "href": "slides/technology.html#sec-technology-qualification",
+    "title": "IC Technology",
+    "section": "3.10 Technology Qualification",
+    "text": "3.10 Technology Qualification"
+  },
+  {
+    "objectID": "slides/esd.html#sec-esd-basics",
+    "href": "slides/esd.html#sec-esd-basics",
+    "title": "Electrostatic Discharge and Latch-Up",
+    "section": "9.1 Electrostatic Discharge",
+    "text": "9.1 Electrostatic Discharge\n\nThis chapter covers two reliability hazards that every IC design must handle: electrostatic discharge (ESD), the sudden discharge of statically charged objects into the chip, and latch-up, the unwanted triggering of parasitic bipolar structures in CMOS. The treatment of ESD follows (Amerasekera and Duvvury 2002); overviews of ESD as a reliability concern, including protection structures, and of ESD test methods can be found in (Duvvury and Amerasekera 1993; Ker et al. 2001)."
+  },
+  {
+    "objectID": "slides/esd.html#sec-latchup",
+    "href": "slides/esd.html#sec-latchup",
+    "title": "Electrostatic Discharge and Latch-Up",
+    "section": "9.2 Latch-Up",
+    "text": "9.2 Latch-Up"
+  },
+  {
+    "objectID": "slides/packaging.html#sec-packaging-wafer-prep",
+    "href": "slides/packaging.html#sec-packaging-wafer-prep",
+    "title": "IC Packaging",
+    "section": "5.1 From Wafer to Packaged IC",
+    "text": "5.1 From Wafer to Packaged IC\n\nThe finished wafer is not yet a usable product: the individual dice have to be separated, connected, and protected. This chapter covers the path from the processed wafer to the packaged integrated circuit, the most important package families, thermal design, and the electrical parasitics that packages introduce."
+  },
+  {
+    "objectID": "slides/packaging.html#sec-packaging-bonding",
+    "href": "slides/packaging.html#sec-packaging-bonding",
+    "title": "IC Packaging",
+    "section": "5.2 Chip-to-Package Connection",
+    "text": "5.2 Chip-to-Package Connection"
+  },
+  {
+    "objectID": "slides/packaging.html#sec-packaging-types",
+    "href": "slides/packaging.html#sec-packaging-types",
+    "title": "IC Packaging",
+    "section": "5.3 Package Types",
+    "text": "5.3 Package Types"
+  },
+  {
+    "objectID": "slides/packaging.html#sec-packaging-thermal",
+    "href": "slides/packaging.html#sec-packaging-thermal",
+    "title": "IC Packaging",
+    "section": "5.4 Thermal Design",
+    "text": "5.4 Thermal Design"
+  },
+  {
+    "objectID": "slides/packaging.html#sec-packaging-parasitics",
+    "href": "slides/packaging.html#sec-packaging-parasitics",
+    "title": "IC Packaging",
+    "section": "5.5 Package Parasitics",
+    "text": "5.5 Package Parasitics"
+  },
+  {
+    "objectID": "slides/packaging.html#sec-packaging-qualification",
+    "href": "slides/packaging.html#sec-packaging-qualification",
+    "title": "IC Packaging",
+    "section": "5.6 Package Qualification",
+    "text": "5.6 Package Qualification"
+  },
+  {
+    "objectID": "slides/project.html#sec-project-goals",
+    "href": "slides/project.html#sec-project-goals",
+    "title": "Project Management",
+    "section": "12.1 Goals and Constraints",
+    "text": "12.1 Goals and Constraints"
+  },
+  {
+    "objectID": "slides/project.html#sec-project-phases",
+    "href": "slides/project.html#sec-project-phases",
+    "title": "Project Management",
+    "section": "12.2 Project Phases",
+    "text": "12.2 Project Phases"
+  },
+  {
+    "objectID": "slides/project.html#sec-project-sow",
+    "href": "slides/project.html#sec-project-sow",
+    "title": "Project Management",
+    "section": "12.3 Statement of Work",
+    "text": "12.3 Statement of Work"
+  },
+  {
+    "objectID": "slides/project.html#sec-project-wbs",
+    "href": "slides/project.html#sec-project-wbs",
+    "title": "Project Management",
+    "section": "12.4 Work Breakdown Structure",
+    "text": "12.4 Work Breakdown Structure"
+  },
+  {
+    "objectID": "slides/project.html#sec-project-estimation",
+    "href": "slides/project.html#sec-project-estimation",
+    "title": "Project Management",
+    "section": "12.5 Effort Estimation",
+    "text": "12.5 Effort Estimation"
+  },
+  {
+    "objectID": "slides/project.html#sec-project-gantt",
+    "href": "slides/project.html#sec-project-gantt",
+    "title": "Project Management",
+    "section": "12.6 Scheduling",
+    "text": "12.6 Scheduling"
+  },
+  {
+    "objectID": "slides/project.html#sec-project-raci",
+    "href": "slides/project.html#sec-project-raci",
+    "title": "Project Management",
+    "section": "12.7 Roles and Responsibilities",
+    "text": "12.7 Roles and Responsibilities"
+  },
+  {
+    "objectID": "slides/project.html#sec-project-risk",
+    "href": "slides/project.html#sec-project-risk",
+    "title": "Project Management",
+    "section": "12.8 Risk Management",
+    "text": "12.8 Risk Management"
+  },
+  {
+    "objectID": "slides/project.html#sec-project-reviews",
+    "href": "slides/project.html#sec-project-reviews",
+    "title": "Project Management",
+    "section": "12.9 Reviews and Tapeout Checklist",
+    "text": "12.9 Reviews and Tapeout Checklist"
+  },
+  {
+    "objectID": "slides/project.html#sec-project-tracking",
+    "href": "slides/project.html#sec-project-tracking",
+    "title": "Project Management",
+    "section": "12.10 Tracking and Control",
+    "text": "12.10 Tracking and Control"
+  },
+  {
+    "objectID": "slides/project.html#sec-project-team",
+    "href": "slides/project.html#sec-project-team",
+    "title": "Project Management",
+    "section": "12.11 Team and Communication",
+    "text": "12.11 Team and Communication"
+  },
+  {
+    "objectID": "slides/index.html",
+    "href": "slides/index.html",
+    "title": "Lecture Slides",
+    "section": "",
+    "text": "Slide decks generated from the lecture notes, one per chapter. Press S for speaker notes, C for the chalkboard, and ? for all shortcuts.\n\nIntroduction\nThe MOSFET\nIC Technology\nThe Layout\nIC Packaging\nTesting\nEconomy of Integrated Circuits\nDesign Methodology\nElectrostatic Discharge and Latch-Up\nRobust Design\nSimulation of Integrated Circuits\nProject Management"
+  },
+  {
     "objectID": "dcic.html#sec-intro-scale",
     "href": "dcic.html#sec-intro-scale",
     "title": "Design of Complex Integrated Circuits",
@@ -410,42 +977,42 @@
     "href": "dcic.html#sec-robust-failure-mode",
     "title": "Design of Complex Integrated Circuits",
     "section": "10.4 Failure-Mode Thinking",
-    "text": "10.4 Failure-Mode Thinking\nDuring the complete design phase, an important habit is “failure-mode thinking,” i.e., asking “what could go wrong?” (paranoia is a good trait in IC design). By anticipating potential issues, remedies and debug hooks can be built into the design. Some examples:\n\nIf feedback-loop stability is a concern, make the compensation components (feedback \\(R\\) and \\(C\\)) programmable (using register bits and transmission gates to switch components in and out).\nIf there is a critical bias point in the circuit, make it observable (connect it to a test pad via a T-gate) or programmable (adapt voltages or currents by programming, metal redesign, or FIB).\nFor complex logic functions, add spare logic gates nearby (a few NAND gates, inverters, latches, and delay elements) to allow fixing overlooked logic bugs in a metal-only redesign.\nIf circuit sizing is uncertain, place spare elements (\\(R\\), \\(C\\), MOSFETs, logic gates) that can be connected in a metal redesign, or by FIB for a handful of repaired samples; often, dummy elements can double in this role.\nIf the risk is very high, implement multiple design variants of a circuit on one tape-out, so the best variant (based on measurements) can be selected and refined for the next tape-out.\nRoute internal nodes that are hard to measure (bias voltages, reference clocks, the output of a sub-block) to an analog test bus or a test multiplexer, and provide bypass and loop-back modes, so each block of a signal chain can be characterized in isolation.\nMake sure the circuit always reaches its intended operating point: self-biased circuits like bandgap references and current references can have a second, degenerate stable state (all currents zero) and need a start-up circuit. Power-up and power-down sequences, undefined reset states, and floating inputs of disabled blocks deserve dedicated simulations.\n\nFor larger projects, this informal habit can be formalized as a failure mode and effects analysis (FMEA), in which potential failure modes are systematically listed and ranked by severity, likelihood, and detectability; FMEA is mandatory, e.g., for automotive ICs."
+    "text": "10.4 Failure-Mode Thinking\nDuring the complete design phase, an important habit is “failure-mode thinking,” i.e., asking “what could go wrong?” (paranoia is a good trait in IC design). By anticipating potential issues, remedies and debug hooks can be built into the design. Some examples:\n\nIf feedback-loop stability is a concern, make the compensation components (feedback \\(R\\) and \\(C\\)) programmable (using register bits and transmission gates to switch components in and out).\nIf there is a critical bias point in the circuit, make it observable (connect it to a test pad via a T-gate) or programmable (adapt voltages or currents by programming, metal redesign, or FIB).\nFor complex logic functions, add spare logic gates nearby (a few NAND gates, inverters, latches, and delay elements) to allow fixing overlooked logic bugs in a metal-only redesign.\nIf circuit sizing is uncertain, place spare elements (\\(R\\), \\(C\\), MOSFETs, logic gates) that can be connected in a metal redesign, or by FIB for a handful of repaired samples; often, dummy elements can double in this role.\nIf the risk is very high, implement multiple design variants of a circuit on one tape-out, so the best variant (based on measurements) can be selected and refined for the next tape-out.\nRoute internal nodes that are hard to measure (bias voltages, reference clocks, the output of a sub-block) to an analog test bus or a test multiplexer, and provide bypass and loop-back modes, so each block of a signal chain can be characterized in isolation. Design this test access together with the signal path and include it in the simulations: every added wire and switch brings parasitics, coupling, and asymmetry to a node that is often a sensitive one. Test access added in a hurry just before tape-out can itself cause the next failure (Mangelsdorf 2026).\nMake sure the circuit always reaches its intended operating point: self-biased circuits like bandgap references and current references can have a second, degenerate stable state (all currents zero) and need a start-up circuit. Power-up and power-down sequences, undefined reset states, and floating inputs of disabled blocks deserve dedicated simulations.\n\nFor larger projects, this informal habit can be formalized as a failure mode and effects analysis (FMEA), in which potential failure modes are systematically listed and ranked by severity, likelihood, and detectability; FMEA is mandatory, e.g., for automotive ICs."
   },
   {
     "objectID": "dcic.html#sec-robust-debug",
     "href": "dcic.html#sec-robust-debug",
     "title": "Design of Complex Integrated Circuits",
     "section": "10.5 Debugging of ICs",
-    "text": "10.5 Debugging of ICs\nIf first silicon fails, the pressure to find a quick fix is high, and the temptation is to change several things at once based on a first guess. A disciplined procedure is usually faster:\n\nReproduce the failure reliably and document the conditions (sample, supply, temperature, input signals); check whether all samples fail or only some (a design issue versus a production defect).\nIsolate the failing block, e.g., using the test modes, bypass paths, and observable nodes built in during the design phase.\nCollect potential causes and form a hypothesis (the methods below help here).\nConfirm the hypothesis by reproducing the failure in simulation, and by predicting a further observation that is then checked in the lab.\nOnly then implement and verify the fix—first in simulation, then on silicon (e.g., by a FIB repair of a few samples) before the redesign is taped out.\n\n\n10.5.1 The Fishbone Diagram\nDuring the root-cause analysis of a failure, a structured method of investigation helps; the fishbone (Ishikawa) diagram shown in Figure 97 visualizes the cause-and-effect investigation (Ishikawa 1976). In a tree-like structure, the potential causes leading to an effect are organized, and details (branches) are added as debugging or brainstorming progresses. Causes are usually grouped into categories:\n\nPeople: anyone involved in the process.\nMethods: policies, procedures, rules, and regulations.\nMachines: computers, tools, and equipment required to accomplish the job.\nMaterials: raw materials, parts, and consumables used to produce the final product.\nMeasurements: data generated from the process, used to evaluate its quality.\nEnvironment: the conditions—location, time, temperature, culture—in which the process operates.\n\n\n\n\n\n\n\n\n\nFigure 97: Fishbone (Ishikawa) diagram for structured root-cause analysis: the effect (the observed problem) forms the head, the main bones are the cause categories, and detailed causes are added as smaller branches during the investigation.\n\n\n\n\n\n\n\n10.5.2 The “5-Why” Method\nA helpful strategy to identify causes is the “5-why” method: ask “Why…?” five times in succession (five is just a rough number—more or less, depending on complexity); the method originates from the Toyota production system (Ohno 1988). An example:\n\n“Why did the robot stop?” → The circuit overloaded, causing a fuse to blow.\n“Why did the circuit overload?” → There was insufficient lubrication on the bearings, so they locked up.\n“Why was there insufficient lubrication?” → The oil pump is not circulating enough oil.\n“Why is the pump not circulating enough oil?” → The pump intake is clogged with metal shavings.\n“Why is the intake clogged?” → Because there is no filter on the pump.\n\nThis may sound simple, but in a complex setting (time pressure, pressure from management or customers), analyzing an issue with simple, structured methods is an effective way to make progress.\n\n\n10.5.3 Focused Ion Beam (FIB)\nThe focused ion beam (FIB) is an extremely helpful technique to modify on-chip circuitry, by cutting connections and/or creating new on-chip connections (it can also create probe pads for micro-probing) (Giannuzzi and Stevie 2005):\n\nA FIB machine uses ions (e.g., Ga) to remove material from a sample by sputtering/milling, with a resolution down to about 10 nm.\nUsing a reactive gas inside the vacuum chamber, FIB-assisted CVD can deposit structured layers of, e.g., tungsten, forming new electrical connections.\nSince the deposited layers are very thin, creating low-ohmic connections is difficult—so a cut is preferable to a new connection where possible.\n\nFIB access is easiest on the top metal layers; nets that are candidates for a FIB modification should therefore be routed (at least for a short section) on top metal, away from dense wiring, and not be covered by metal fill. For flip-chip packages or dense metal stacks, FIB modifications from the backside of the thinned die are possible, but considerably more difficult.\n\n\n10.5.4 Failure Analysis\nBeyond electrical measurements at the pins, several physical failure-analysis techniques help to locate a fault on the die (a comprehensive overview is given in (Gandhi 2019)):\n\nMicro-probing: fine needles (or FIB-created probe pads) contact internal nodes to measure voltages and waveforms directly.\nHot-spot detection: shorts, leaky junctions, and latched structures dissipate power locally, which can be localized by thermal imaging (e.g., lock-in thermography) or by liquid-crystal coatings changing their appearance with temperature.\nPhoton emission microscopy: forward-biased junctions, MOSFETs in saturation, and oxide breakdown emit weak light (mostly in the infrared), which can be detected, also through the backside of the die.\nX-ray inspection and acoustic microscopy reveal package defects like broken bond wires, voids, or delamination non-destructively; afterwards, the die can be exposed by decapsulation and inspected optically or in a scanning electron microscope (SEM)."
+    "text": "10.5 Debugging of ICs\nIf first silicon fails, the pressure to find a quick fix is high, and the temptation is to change several things at once based on a first guess. A disciplined procedure is usually faster (a very readable account of IC debugging from the practitioner’s view is (Mangelsdorf 2026)):\n\nCheck the bench before suspecting the chip: supplies, bias, clock, board, socket, and instruments.\nReproduce the failure reliably and document the conditions (sample, supply, temperature, input signals); check whether all samples fail or only some (a design issue versus a production defect).\nMap the sensitivities: vary everything that is easy to vary, one parameter at a time, and note what makes the failure better or worse.\nIsolate the failing block, e.g., using the test modes, bypass paths, and observable nodes built in during the design phase.\nCollect all potential causes and eliminate them one by one with experiments, until a single hypothesis is left (the methods below help here).\nConfirm the hypothesis by reproducing the failure in simulation, and by predicting a further observation that is then checked in the lab.\nOnly then implement and verify the fix—first in simulation, then on silicon (e.g., by a FIB repair of a few samples) before the redesign is taped out.\n\n\n10.5.1 First Power-Up\nA chip that appears completely dead is alarming, but after a careful verification a fault of this size is more often found on the bench than on the die. Before drawing any conclusion about the silicon:\n\nSet a current limit on every supply, and compare the supply currents with the simulated values, first in reset or power-down, then in operation.\nMeasure the supply voltages, bias currents, and the clock at the device, not at the instrument, and look at the waveforms with an oscilloscope.\nCheck the polarity, orientation, and pin assignment; move the cables, the socket, and the board gently to find a loose contact.\nVerify the output path too: a broken level shifter, cable, or readout script looks just like a dead chip.\nTry the simplest function first, e.g., reading back a register or measuring a bias voltage.\nRepeat the test with a second sample (and, if available, a second board).\n\nMore common, and more difficult, are parametric failures, where the chip works but misses a specification by a small amount. Large faults leave clear traces, small ones do not.\n\n\n10.5.2 Mapping the Sensitivities\nSupply voltage, temperature, clock frequency, bias settings, signal level, and the sample itself are knobs that can be turned within minutes. The dependence of the failure on them narrows down the causes before any detailed measurement is made. Precision is not needed at this stage: a hair dryer and freeze spray show whether temperature matters. Table 14 lists typical observations. They are hints about where to look first, not proofs.\n\n\n\nTable 14: Typical observations during IC debugging and the causes to check first.\n\n\n\n\n\n\n\n\n\nObservation\nLook first at\n\n\n\n\nOnly some samples fail\nProduction defect, mismatch, contact problem\n\n\nDisappears at a lower clock frequency\nSetup time, incomplete settling, slow bias or reference recovery\n\n\nDigital errors independent of the clock frequency, worse at high supply and low temperature\nHold time\n\n\nDisappears at a higher supply voltage\nHeadroom of analog stages, slow logic, IR drop\n\n\nAppears only at high temperature\nLeakage, reduced headroom or speed\n\n\nDiffers from one power-up to the next\nStart-up circuit, missing reset, floating node\n\n\nHigh supply current after a disturbance, gone after a power cycle\nLatch-up (see Section 9.2)\n\n\nChanges when another block is switched off\nCoupling via supply, ground, or substrate; shared bias\n\n\n\n\n\n\nTwo parameters are often varied together, e.g., supply voltage and clock frequency, with pass or fail marked for each combination. This shmoo plot shows at a glance how far the operating region extends, and whether its boundary has the expected shape.\n\n\n10.5.3 The Process of Elimination\nThe core of debugging is what physicians call differential diagnosis: list all causes which can explain the symptoms, then find experiments that rule out some of them. A few rules make this efficient:\n\nPrefer experiments that split the chip into large parts, such as analog or digital, input or output stage. Switch off all blocks that should have no influence, and check that this is indeed the case.\nDo the quick experiments first, even if a more elaborate one promises a clearer answer. Most early experiments are inconclusive, but each of them adds to the picture and helps to plan the elaborate one.\nWrite down which experiment eliminated which cause. If all causes are eliminated, one of these conclusions was wrong: go back and ask whether the experiment really showed what it seemed to show.\nBeware of confirmation bias: designers tend to suspect the block they were worried about during the design, and to collect evidence for this suspicion only. Look for the experiment that could disprove the favorite hypothesis, and ask a colleague who was not involved in the design.\nSimulation is essential to confirm a cause (step 6), but a poor place to start: if the simulation contained the problem, it would most likely have been found before tape-out.\n\n\n\n10.5.4 Unusual Operation as a Diagnostic Tool\nInternal nodes are rarely accessible, so the chip has to reveal the fault through its regular pins. This often requires operating it in a way that makes no sense in the application. An example is a clocked pipeline (digital, or a switched-capacitor circuit) which works at a low clock frequency, but fails at full speed. Which stage is too slow? As shown in Figure 97, the clock is run slowly, but a single period is shortened to its full-speed value (Mangelsdorf 2026). Only a stage that is too slow makes an error in this one period, and the error then travels to the output at the slow clock. If the wrong value appears \\(K\\) cycles after the short period, then in a pipeline of \\(N\\) stages the slow one is\n\\[\nn = N - K\n\\tag{66}\\]\nIf several stages are too slow, several output values are wrong. Shortening the period step by step gives the speed limit of each stage.\n\n\n\n\n\n\n\n\nFigure 97: Finding the slow stage of a pipeline with \\(N = 5\\) stages: (a) pipeline with a slow stage 3; (b) slow clock with a single period shortened to the full-speed value, and the output data. The wrong value appears \\(K = 2\\) cycles after the short period, so the slow stage is \\(n = N - K = 3\\).\n\n\n\n\n\n\n\n10.5.5 Measuring without Disturbing the Circuit\nThe measurement setup loads the circuit, and can create a problem that does not exist without it:\n\nOscilloscope probe: the long ground lead with its clip is an inductor. With roughly 1 nH/mm, a lead of 10 cm has 100 nH, and resonates with a probe capacitance of 10 pF at about 160 MHz. The ringing seen on the screen is then that of the probe. Use a short ground spring next to the signal instead.\nMultimeter: cables and input capacitance can make a sensitive node oscillate, and the meter injects noise. For DC measurements, place a large resistor \\(R_\\mathrm{s}\\) directly at the node. With the input resistance \\(R_\\mathrm{in}\\) of the meter, the reading is reduced by the factor \\(R_\\mathrm{in} / (R_\\mathrm{s} + R_\\mathrm{in})\\), i.e., by 9 % for 1 MΩ and 10 MΩ, which has to be corrected.\nNode capacitance on the board: drive a small square wave of amplitude \\(\\Delta V\\) into the node via a known resistor \\(R\\). Right after the edge the full step is across the resistor, so \\(C = \\Delta V / (R \\cdot dV/dt)\\), with the initial slope \\(dV/dt\\) of the node voltage. The result includes the capacitance of the probe.\nTime-domain reflectometry (TDR): the reflections of a fast step show the impedance along a cable, board trace, and bond wire versus distance, and thus the location of a mismatch or an open.\n\n\n\n10.5.6 The Fishbone Diagram\nDuring the root-cause analysis of a failure, a structured method of investigation helps; the fishbone (Ishikawa) diagram shown in Figure 98 visualizes the cause-and-effect investigation (Ishikawa 1976). In a tree-like structure, the potential causes leading to an effect are organized, and details (branches) are added as debugging or brainstorming progresses. Causes are usually grouped into categories:\n\nPeople: anyone involved in the process.\nMethods: policies, procedures, rules, and regulations.\nMachines: computers, tools, and equipment required to accomplish the job.\nMaterials: raw materials, parts, and consumables used to produce the final product.\nMeasurements: data generated from the process, used to evaluate its quality.\nEnvironment: the conditions—location, time, temperature, culture—in which the process operates.\n\n\n\n\n\n\n\n\n\nFigure 98: Fishbone (Ishikawa) diagram for structured root-cause analysis: the effect (the observed problem) forms the head, the main bones are the cause categories, and detailed causes are added as smaller branches during the investigation.\n\n\n\n\n\n\n\n10.5.7 The “5-Why” Method\nA helpful strategy to identify causes is the “5-why” method: ask “Why…?” five times in succession (five is just a rough number—more or less, depending on complexity); the method originates from the Toyota production system (Ohno 1988). An example:\n\n“Why did the robot stop?” → The circuit overloaded, causing a fuse to blow.\n“Why did the circuit overload?” → There was insufficient lubrication on the bearings, so they locked up.\n“Why was there insufficient lubrication?” → The oil pump is not circulating enough oil.\n“Why is the pump not circulating enough oil?” → The pump intake is clogged with metal shavings.\n“Why is the intake clogged?” → Because there is no filter on the pump.\n\nThis may sound simple, but in a complex setting (time pressure, pressure from management or customers), analyzing an issue with simple, structured methods is an effective way to make progress.\n\n\n10.5.8 Focused Ion Beam (FIB)\nThe focused ion beam (FIB) is an extremely helpful technique to modify on-chip circuitry, by cutting connections and/or creating new on-chip connections (it can also create probe pads for micro-probing) (Giannuzzi and Stevie 2005):\n\nA FIB machine uses ions (e.g., Ga) to remove material from a sample by sputtering/milling, with a resolution down to about 10 nm.\nUsing a reactive gas inside the vacuum chamber, FIB-assisted CVD can deposit structured layers of, e.g., tungsten, forming new electrical connections.\nSince the deposited layers are very thin, creating low-ohmic connections is difficult—so a cut is preferable to a new connection where possible.\n\nFIB access is easiest on the top metal layers; nets that are candidates for a FIB modification should therefore be routed (at least for a short section) on top metal, away from dense wiring, and not be covered by metal fill. For flip-chip packages or dense metal stacks, FIB modifications from the backside of the thinned die are possible, but considerably more difficult.\n\n\n10.5.9 Failure Analysis\nBeyond electrical measurements at the pins, several physical failure-analysis techniques help to locate a fault on the die (a comprehensive overview is given in (Gandhi 2019)):\n\nMicro-probing: fine needles (or FIB-created probe pads) contact internal nodes to measure voltages and waveforms directly.\nHot-spot detection: shorts, leaky junctions, and latched structures dissipate power locally, which can be localized by thermal imaging (e.g., lock-in thermography) or by liquid-crystal coatings changing their appearance with temperature. Note that a hot component is not necessarily the faulty one: a weak pre-driver, for example, heats up the output stage it drives.\nPhoton emission microscopy: forward-biased junctions, MOSFETs in saturation, and oxide breakdown emit weak light (mostly in the infrared), which can be detected, also through the backside of the die.\nX-ray inspection and acoustic microscopy reveal package defects like broken bond wires, voids, or delamination non-destructively; afterwards, the die can be exposed by decapsulation and inspected optically or in a scanning electron microscope (SEM)."
   },
   {
     "objectID": "dcic.html#sec-simulation-mna",
     "href": "dcic.html#sec-simulation-mna",
     "title": "Design of Complex Integrated Circuits",
     "section": "11.1 Formulating the Circuit Equations",
-    "text": "11.1 Formulating the Circuit Equations\nFor analog circuit simulation, the electrical network has to be formulated as a system of equations that the computer can solve. Most simulators use the modified nodal analysis (MNA) (Ho et al. 1975):Kirchhoff’s current law (KCL) is formulated for \\(N-1\\) nodes, using the node voltages as unknowns (one node serves as the reference or ground node, called node 0). For \\(R\\), \\(L\\), and \\(C\\), their characteristic equations are used:\n\\[\ni_\\mathrm{R} = \\frac{1}{R} ( v_1 - v_2 ), \\qquad\ni_\\mathrm{C} = C \\frac{ d( v_1 - v_2 )}{dt}, \\qquad\n\\frac{di_\\mathrm{L}}{dt} = \\frac{1}{L} (v_1 - v_2)\n\\]\nVoltage sources force a node voltage but contribute an unknown branch current; current sources force a branch current. The same holds for inductors, whose branch current is kept as an unknown so that their differential equation can be expressed.\nEach element contributes only to the few matrix entries belonging to its terminals, so a simulator builds the matrix by adding a fixed pattern (the element stamp) for every element in the netlist. As a node typically connects to only a few elements, the resulting matrices are very sparse.\n\n\n\n\n\n\nNote 7: MNA Example\n\n\n\nLet us perform the modified nodal analysis for the simple circuit in Figure 98. As a first step, the voltage nodes are numbered, and the directions of the branch currents are fixed. The KCL equations are formulated for each node except the reference node (current flowing out counts positive):\nNode \\(v_1\\): \\(i_\\mathrm{a} + i_\\mathrm{b} = 0\\), and node \\(v_2\\): \\(-i_\\mathrm{b} + i_\\mathrm{c} - i_\\mathrm{d} = 0\\).\nNext, the currents are expressed through the element equations. For node \\(v_1\\):\n\\[\ni_\\mathrm{a} + \\frac{v_1 - v_2}{R_1} = 0\n\\]\nand for node \\(v_2\\), using \\(i_\\mathrm{d} = I_\\mathrm{g}\\):\n\\[\n-\\frac{v_1 - v_2}{R_1} + \\frac{v_2}{R_2} - I_\\mathrm{g} = 0\n\\]\nThe current through the voltage source cannot be expressed by node voltages, so we keep it as an additional unknown and add the compensating equation \\(v_1 - V_\\mathrm{g} = 0\\). Finally, everything is put into matrix form:\n\\[\n\\begin{bmatrix}\n\\frac{1}{R_1} & -\\frac{1}{R_1} & 1 \\\\\n-\\frac{1}{R_1} & \\frac{1}{R_1} + \\frac{1}{R_2} & 0 \\\\\n1 & 0 & 0\n\\end{bmatrix}\n\\begin{bmatrix}\nv_1 \\\\ v_2 \\\\ i_\\mathrm{a}\n\\end{bmatrix}\n-\n\\begin{bmatrix}\n0 \\\\ I_\\mathrm{g} \\\\ V_\\mathrm{g}\n\\end{bmatrix}\n= 0\n\\tag{66}\\]\nEquation 66 has the form \\(\\mathbf{G} \\mathbf{x} - \\mathbf{w} = 0\\). Since the entries of \\(\\mathbf{G}\\) are constant in this example, the solution is simply \\(\\mathbf{x} = \\mathbf{G}^{-1} \\mathbf{w}\\). Note that \\(\\mathbf{G}\\) must be invertible (\\(\\det \\mathbf{G} \\neq 0\\)), otherwise no solution can be found—and this is also true inside circuit simulators (a typical cause is a floating node without a DC path to ground, or a loop of ideal voltage sources)! Simulators never compute \\(\\mathbf{G}^{-1}\\) explicitly but solve the system by sparse LU factorization.\n\n\n\n\n\n\n\n\nFigure 98: Example circuit for the modified nodal analysis: a voltage source \\(V_\\mathrm{g}\\), two resistors, and a current source \\(I_\\mathrm{g}\\). The node voltages \\(v_1\\), \\(v_2\\) (with node 0 as reference) and the branch currents \\(i_\\mathrm{a}\\) to \\(i_\\mathrm{d}\\) are annotated.\n\n\n\n\n\n\n\nFigure 99 builds Equation 66 the way a simulator does, one element stamp per step, and then solves it for element values you choose. Two variants of the circuit, one with a floating node and one with a loop of ideal voltage sources, end with a singular \\(\\mathbf{G}\\).\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nThis figure needs JavaScript.\n\n\n\nFigure 99: Interactive assembly of Equation 66 for the circuit of Figure 98, one element stamp per step, its solution for illustrative element values, and two variants of the circuit with a singular matrix.\n\n\n\n\n\nThe Next button steps through the elements in the order the example uses them: \\(R_1\\), \\(R_2\\), \\(I_\\mathrm{g}\\), then \\(V_\\mathrm{g}\\). Each step adds the element’s stamp to the matrix \\(\\mathbf{G}\\) and the source vector \\(\\mathbf{w}\\) of \\(\\mathbf{G}\\mathbf{x} - \\mathbf{w} = 0\\), with \\(\\mathbf{x} = [v_1, v_2, i_\\mathrm{a}]\\) as in Equation 66. A conductance \\(1/R\\) between nodes \\(m\\) and \\(n\\) adds \\(+1/R\\) at \\((m, m)\\) and \\((n, n)\\) and \\(-1/R\\) at \\((m, n)\\) and \\((n, m)\\) (row, column). A current source that drives \\(I\\) from node \\(m\\) into node \\(n\\) adds \\(-I\\) to row \\(m\\) and \\(+I\\) to row \\(n\\) of \\(\\mathbf{w}\\). A voltage source \\(V\\) with its + terminal at node \\(m\\) and its − terminal at node \\(n\\), whose branch current is the unknown \\(k\\) and flows into the + terminal as \\(i_\\mathrm{a}\\) does in Figure 98, adds \\(+1\\) at \\((m, k)\\) and \\((k, m)\\), \\(-1\\) at \\((n, k)\\) and \\((k, n)\\), and \\(+V\\) to row \\(k\\) of \\(\\mathbf{w}\\). Entries for node 0 drop out, as the reference node has no row and no column. After the last element, the matrix equation equals Equation 66.\nBack and Reset go one step back and to the empty matrix. The circuit buttons switch to the variants described below and keep the present step. In the schematic, the element of the present step is orange, the elements already stamped are black, and the others gray. In the equation, the entries the step touches have an orange background and their new terms orange text. Zeros are gray, the row labels name the node of each KCL row and the source of each extra row.\nThe solve step uses the values set with the sliders, which are illustrative: the example in the text is symbolic. It solves \\(\\mathbf{G}\\mathbf{x} = \\mathbf{w}\\) by Gaussian elimination with partial pivoting, which is the dense form of the LU factorization a simulator uses, and checks the KCL at both nodes with \\(i_\\mathrm{b} = (v_1 - v_2)/R_1\\), \\(i_\\mathrm{c} = v_2/R_2\\), and \\(i_\\mathrm{d} = I_\\mathrm{g}\\). The values are rounded half to even to three decimals for display, which keeps the printed terms of each KCL line adding up to the printed sum. In the KCL lines, the currents stand under the operators of the symbolic line, a negative current in parentheses.\nThe two other circuits show the causes of a singular \\(\\mathbf{G}\\) named in the example. With \\(C_1\\) and \\(C_2\\) in place of \\(R_1\\) and \\(R_2\\), both capacitors are open at dc (see Section 11.2), node \\(v_2\\) has no dc path, and row 2 and column 2 of \\(\\mathbf{G}\\) stay zero. With a second ideal source \\(V_\\mathrm{h}\\) in parallel with \\(V_\\mathrm{g}\\), the two sources form a loop, the system gains the unknown \\(i_\\mathrm{e}\\), and rows 3 and 4 of \\(\\mathbf{G}\\) are equal. In both cases \\(\\det \\mathbf{G} = 0\\). \\(V_\\mathrm{h}\\) needs no value, as the matrix is singular for any \\(V_\\mathrm{h}\\). Sliders that change nothing are dimmed and disabled: all four in the loop case, and all but \\(I_\\mathrm{g}\\) in the capacitor case, where \\(I_\\mathrm{g}\\) decides between no solution and infinitely many.\n\n11.1.1 Controlled Sources\nVoltage and current sources can also be controlled elements, like a voltage-controlled current source—such elements are needed, e.g., to model active devices like MOSFETs and BJTs:\n\nThe addition of voltage-controlled elements (VCVS, VCCS) is a straightforward extension of the MNA, as the node voltages are already part of the equation system.\nThe addition of current-controlled elements (CCVS, CCCS) requires sensing a branch current; conceptually, this is achieved by inserting a 0 V voltage source, which introduces an additional unknown branch current into the equation system that can then control the dependent source."
+    "text": "11.1 Formulating the Circuit Equations\nFor analog circuit simulation, the electrical network has to be formulated as a system of equations that the computer can solve. Most simulators use the modified nodal analysis (MNA) (Ho et al. 1975):Kirchhoff’s current law (KCL) is formulated for \\(N-1\\) nodes, using the node voltages as unknowns (one node serves as the reference or ground node, called node 0). For \\(R\\), \\(L\\), and \\(C\\), their characteristic equations are used:\n\\[\ni_\\mathrm{R} = \\frac{1}{R} ( v_1 - v_2 ), \\qquad\ni_\\mathrm{C} = C \\frac{ d( v_1 - v_2 )}{dt}, \\qquad\n\\frac{di_\\mathrm{L}}{dt} = \\frac{1}{L} (v_1 - v_2)\n\\]\nVoltage sources force a node voltage but contribute an unknown branch current; current sources force a branch current. The same holds for inductors, whose branch current is kept as an unknown so that their differential equation can be expressed.\nEach element contributes only to the few matrix entries belonging to its terminals, so a simulator builds the matrix by adding a fixed pattern (the element stamp) for every element in the netlist. As a node typically connects to only a few elements, the resulting matrices are very sparse.\n\n\n\n\n\n\nNote 7: MNA Example\n\n\n\nLet us perform the modified nodal analysis for the simple circuit in Figure 99. As a first step, the voltage nodes are numbered, and the directions of the branch currents are fixed. The KCL equations are formulated for each node except the reference node (current flowing out counts positive):\nNode \\(v_1\\): \\(i_\\mathrm{a} + i_\\mathrm{b} = 0\\), and node \\(v_2\\): \\(-i_\\mathrm{b} + i_\\mathrm{c} - i_\\mathrm{d} = 0\\).\nNext, the currents are expressed through the element equations. For node \\(v_1\\):\n\\[\ni_\\mathrm{a} + \\frac{v_1 - v_2}{R_1} = 0\n\\]\nand for node \\(v_2\\), using \\(i_\\mathrm{d} = I_\\mathrm{g}\\):\n\\[\n-\\frac{v_1 - v_2}{R_1} + \\frac{v_2}{R_2} - I_\\mathrm{g} = 0\n\\]\nThe current through the voltage source cannot be expressed by node voltages, so we keep it as an additional unknown and add the compensating equation \\(v_1 - V_\\mathrm{g} = 0\\). Finally, everything is put into matrix form:\n\\[\n\\begin{bmatrix}\n\\frac{1}{R_1} & -\\frac{1}{R_1} & 1 \\\\\n-\\frac{1}{R_1} & \\frac{1}{R_1} + \\frac{1}{R_2} & 0 \\\\\n1 & 0 & 0\n\\end{bmatrix}\n\\begin{bmatrix}\nv_1 \\\\ v_2 \\\\ i_\\mathrm{a}\n\\end{bmatrix}\n-\n\\begin{bmatrix}\n0 \\\\ I_\\mathrm{g} \\\\ V_\\mathrm{g}\n\\end{bmatrix}\n= 0\n\\tag{67}\\]\nEquation 67 has the form \\(\\mathbf{G} \\mathbf{x} - \\mathbf{w} = 0\\). Since the entries of \\(\\mathbf{G}\\) are constant in this example, the solution is simply \\(\\mathbf{x} = \\mathbf{G}^{-1} \\mathbf{w}\\). Note that \\(\\mathbf{G}\\) must be invertible (\\(\\det \\mathbf{G} \\neq 0\\)), otherwise no solution can be found—and this is also true inside circuit simulators (a typical cause is a floating node without a DC path to ground, or a loop of ideal voltage sources)! Simulators never compute \\(\\mathbf{G}^{-1}\\) explicitly but solve the system by sparse LU factorization.\n\n\n\n\n\n\n\n\nFigure 99: Example circuit for the modified nodal analysis: a voltage source \\(V_\\mathrm{g}\\), two resistors, and a current source \\(I_\\mathrm{g}\\). The node voltages \\(v_1\\), \\(v_2\\) (with node 0 as reference) and the branch currents \\(i_\\mathrm{a}\\) to \\(i_\\mathrm{d}\\) are annotated.\n\n\n\n\n\n\n\nFigure 100 builds Equation 67 the way a simulator does, one element stamp per step, and then solves it for element values you choose. Two variants of the circuit, one with a floating node and one with a loop of ideal voltage sources, end with a singular \\(\\mathbf{G}\\).\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nThis figure needs JavaScript.\n\n\n\nFigure 100: Interactive assembly of Equation 67 for the circuit of Figure 99, one element stamp per step, its solution for illustrative element values, and two variants of the circuit with a singular matrix.\n\n\n\n\n\nThe Next button steps through the elements in the order the example uses them: \\(R_1\\), \\(R_2\\), \\(I_\\mathrm{g}\\), then \\(V_\\mathrm{g}\\). Each step adds the element’s stamp to the matrix \\(\\mathbf{G}\\) and the source vector \\(\\mathbf{w}\\) of \\(\\mathbf{G}\\mathbf{x} - \\mathbf{w} = 0\\), with \\(\\mathbf{x} = [v_1, v_2, i_\\mathrm{a}]\\) as in Equation 67. A conductance \\(1/R\\) between nodes \\(m\\) and \\(n\\) adds \\(+1/R\\) at \\((m, m)\\) and \\((n, n)\\) and \\(-1/R\\) at \\((m, n)\\) and \\((n, m)\\) (row, column). A current source that drives \\(I\\) from node \\(m\\) into node \\(n\\) adds \\(-I\\) to row \\(m\\) and \\(+I\\) to row \\(n\\) of \\(\\mathbf{w}\\). A voltage source \\(V\\) with its + terminal at node \\(m\\) and its − terminal at node \\(n\\), whose branch current is the unknown \\(k\\) and flows into the + terminal as \\(i_\\mathrm{a}\\) does in Figure 99, adds \\(+1\\) at \\((m, k)\\) and \\((k, m)\\), \\(-1\\) at \\((n, k)\\) and \\((k, n)\\), and \\(+V\\) to row \\(k\\) of \\(\\mathbf{w}\\). Entries for node 0 drop out, as the reference node has no row and no column. After the last element, the matrix equation equals Equation 67.\nBack and Reset go one step back and to the empty matrix. The circuit buttons switch to the variants described below and keep the present step. In the schematic, the element of the present step is orange, the elements already stamped are black, and the others gray. In the equation, the entries the step touches have an orange background and their new terms orange text. Zeros are gray, the row labels name the node of each KCL row and the source of each extra row.\nThe solve step uses the values set with the sliders, which are illustrative: the example in the text is symbolic. It solves \\(\\mathbf{G}\\mathbf{x} = \\mathbf{w}\\) by Gaussian elimination with partial pivoting, which is the dense form of the LU factorization a simulator uses, and checks the KCL at both nodes with \\(i_\\mathrm{b} = (v_1 - v_2)/R_1\\), \\(i_\\mathrm{c} = v_2/R_2\\), and \\(i_\\mathrm{d} = I_\\mathrm{g}\\). The values are rounded half to even to three decimals for display, which keeps the printed terms of each KCL line adding up to the printed sum. In the KCL lines, the currents stand under the operators of the symbolic line, a negative current in parentheses.\nThe two other circuits show the causes of a singular \\(\\mathbf{G}\\) named in the example. With \\(C_1\\) and \\(C_2\\) in place of \\(R_1\\) and \\(R_2\\), both capacitors are open at dc (see Section 11.2), node \\(v_2\\) has no dc path, and row 2 and column 2 of \\(\\mathbf{G}\\) stay zero. With a second ideal source \\(V_\\mathrm{h}\\) in parallel with \\(V_\\mathrm{g}\\), the two sources form a loop, the system gains the unknown \\(i_\\mathrm{e}\\), and rows 3 and 4 of \\(\\mathbf{G}\\) are equal. In both cases \\(\\det \\mathbf{G} = 0\\). \\(V_\\mathrm{h}\\) needs no value, as the matrix is singular for any \\(V_\\mathrm{h}\\). Sliders that change nothing are dimmed and disabled: all four in the loop case, and all but \\(I_\\mathrm{g}\\) in the capacitor case, where \\(I_\\mathrm{g}\\) decides between no solution and infinitely many.\n\n11.1.1 Controlled Sources\nVoltage and current sources can also be controlled elements, like a voltage-controlled current source—such elements are needed, e.g., to model active devices like MOSFETs and BJTs:\n\nThe addition of voltage-controlled elements (VCVS, VCCS) is a straightforward extension of the MNA, as the node voltages are already part of the equation system.\nThe addition of current-controlled elements (CCVS, CCCS) requires sensing a branch current; conceptually, this is achieved by inserting a 0 V voltage source, which introduces an additional unknown branch current into the equation system that can then control the dependent source."
   },
   {
     "objectID": "dcic.html#sec-simulation-dc",
     "href": "dcic.html#sec-simulation-dc",
     "title": "Design of Complex Integrated Circuits",
     "section": "11.2 DC Simulation",
-    "text": "11.2 DC Simulation\nThe simulation of the dc operating point (.op in SPICE) is usually the first step in any circuit simulation; the dc sweep (.dc) repeats it while stepping a source value (or temperature), e.g., to obtain transfer characteristics. Before the circuit equations are derived, all capacitors are replaced by open circuits, and all inductors by short circuits. Some elements are nonlinear functions of voltage or current, leading to a nonlinear system of equations,\n\\[\n\\mathbf{G} \\mathbf{x} + \\mathbf{p}(\\mathbf{x}) - \\mathbf{w} = 0\n\\tag{67}\\]\nwhere \\(\\mathbf{p}(\\mathbf{x})\\) collects all nonlinear current and voltage relationships.\n\n11.2.1 Solving Nonlinear Equations\nThe nonlinear circuit equations of the dc analysis are solved with the Newton-Raphson algorithm. Newton’s iterative method for solving a nonlinear equation \\(f(x) = 0\\) in a single variable starts with an initial guess \\(x_0\\) and repeatedly evaluates\n\\[\nx_{n+1} = x_n - \\left[ \\frac{d}{dx} f(x_n) \\right]^{-1} f(x_n)\n\\]\nThe generalization to multiple variables involves the Jacobian matrix:\n\\[\n\\mathbf{x}_{n+1} = \\mathbf{x}_n - \\left[ \\mathbf{J}(\\mathbf{x}_n) \\right]^{-1} \\mathbf{F}(\\mathbf{x}_n)\n\\tag{68}\\]\nIn circuit terms, each Newton-Raphson iteration replaces every nonlinear element by its linearization at the present solution estimate—a companion model consisting of a conductance (the derivative) and a current source—and then solves the resulting linear MNA system. Close to the solution, the method converges quadratically; far from it, the iteration can overshoot or diverge, so simulators limit the voltage change per iteration (e.g., across \\(pn\\) junctions).\n\n\n11.2.2 Convergence\nNote that circuits sometimes have more than one dc solution (consider a flip-flop!), and the dc solution computed by the simulator may even be an unstable one. The iterative algorithm needs a convergence criterion, i.e., when to stop the iteration; SPICE uses three parameters (for higher accuracy, tighten these values at the cost of simulation speed):\n\nRELTOL: relative tolerance of voltages and currents from one iteration to the next; default 0.001 (0.1 %).\nVNTOL: absolute node-voltage tolerance; default 1 µV.\nABSTOL: absolute branch-current tolerance; default 1 pA.\n\nA non-converging dc simulation can be a serious issue, which tends to get worse with increasing circuit size. Things to try:\n\nThe starting point of the Newton-Raphson iteration matters, so provide initial guesses for critical nodes using the .nodeset statement (in contrast to .ic, which forces an initial condition for the transient simulation).\nFloating small resistances are critical for convergence and should be avoided; for probing currents, a 0 V voltage source is a better choice than a small resistor.\nVery-high-impedance nodes and strong nonlinearities (e.g., in diodes) may cause convergence issues. The simulator automatically places a conductance in parallel with such structures, controlled by the parameter GMIN (default \\(10^{-12}\\), i.e., 1 TΩ)—which itself can cause accuracy issues, e.g., in sample-and-hold circuits.\nAnother method to achieve convergence is source stepping: slowly ramp the voltage and current sources from zero to their final values, using the result of each step as the starting point for the next (alternatively, GMIN stepping can be used).\n\nFigure 100 steps through the Newton-Raphson iteration for a diode in series with a resistor. Set the start guess that a .nodeset would provide, switch the junction limiting of SPICE on or off, and see how many iterations the convergence test with RELTOL, VNTOL, and ABSTOL needs.\n\n\n\n\n\n\n\n\n\n\n\n\nThis figure needs JavaScript.\n\n\n\nFigure 100: Interactive Newton-Raphson iteration for a diode in series with a resistor (illustrative values, \\(V_\\mathrm{T}\\) of Section 2.3.5): (a) companion models in the I/V plane, (b) error per iteration and the convergence test with RELTOL, VNTOL, and ABSTOL.\n\n\n\n\n\nThe figure solves the node equation of a voltage source \\(V_\\mathrm{s}\\) that drives a diode through a resistor \\(R\\), \\(f(v) = (V_\\mathrm{s} - v)/R - I_\\mathrm{S} (e^{v/V_\\mathrm{T}} - 1) = 0\\), which is Equation 67 with the diode voltage \\(v\\) as the only unknown. The diode follows the ideal exponential law with the saturation current \\(I_\\mathrm{S}\\) (the diode of SPICE with emission coefficient 1 and no series resistance). \\(V_\\mathrm{s} = 5\\,\\text{V}\\), \\(R = 1\\,\\text{k}\\Omega\\), and \\(I_\\mathrm{S} = 10\\,\\text{fA}\\) (the default of the ngspice diode model) are illustrative, \\(V_\\mathrm{T}= 25.8\\,\\text{mV}\\) is the thermal voltage at 300 K of Section 2.3.5, and the solution is \\(v^* = 0.6912\\,\\text{V}\\). Iteration \\(n\\) replaces the diode by its companion model at a voltage \\(u\\), the conductance \\(G_\\mathrm{eq} = (I_\\mathrm{S}/V_\\mathrm{T})\\, e^{u/V_\\mathrm{T}}\\) in parallel with the current source \\(I_\\mathrm{eq} = i_\\mathrm{D}(u) - G_\\mathrm{eq} u\\), and the linear circuit gives \\(v_n\\). Without limiting, \\(u = v_{n-1}\\), and this is the Newton step \\(v_n = v_{n-1} - f(v_{n-1})/f'(v_{n-1})\\) of the text.\nThe slider sets the start guess \\(v_0\\), the guess that a .nodeset provides, the toggle switches the junction limiting on, and the RELTOL buttons choose the relative tolerance. Start, Back, Next, and Run to end move through the iterations of the run, and on a focused button of the figure, the arrow keys do the same.\nPanel (a) shows the diode characteristic \\(i_\\mathrm{D}(v)\\) (blue) and the load line \\((V_\\mathrm{s} - v)/R\\) (orange), which cross at \\(v^*\\). The companion model of the present iteration is the tangent to the diode characteristic at \\(u\\) (green, its touch point as a blue ring), and it crosses the load line at the new estimate \\(v_n\\) (black dot, the one before as a circle, older ones in gray). Where the touch point lies far above the plot, an arrow at the top marks where the tangent leaves the plot, and the diode current at \\(u\\) is printed above it. Before the first iteration, a dotted blue line rises from \\(i = 0\\) to the start point \\(v_0\\) on the diode characteristic, with such an arrow where its diode current lies above the plot. The red arrow below \\(i = 0\\) shows how the limiting moved the diode voltage from \\(v_{n-1}\\) to \\(u\\). The readout prints \\(u\\), \\(i_\\mathrm{D}(u)\\), \\(G_\\mathrm{eq}\\), \\(I_\\mathrm{eq}\\), and \\(v_n\\).\nJunction limiting follows DEVpnjlim of ngspice with \\(V_\\mathrm{crit} = V_\\mathrm{T}\\ln\\!\\big(V_\\mathrm{T}/(\\sqrt{2}\\, I_\\mathrm{S})\\big) = 0.728\\,\\text{V}\\): when \\(v_{n-1}\\) lies above \\(V_\\mathrm{crit}\\) and more than \\(2V_\\mathrm{T}\\) above the last linearization voltage \\(u'\\), the diode is linearized at \\(u = u' + V_\\mathrm{T}\\big(2 + \\ln((v_{n-1} - u')/V_\\mathrm{T}- 2)\\big)\\) instead (at \\(u = V_\\mathrm{T}\\ln(v_{n-1}/V_\\mathrm{T})\\) after \\(u' = 0\\)), so its current rises by the factor \\(e^2 \\big((v_{n-1} - u')/V_\\mathrm{T}- 2\\big)\\) instead of \\(e^{(v_{n-1} - u')/V_\\mathrm{T}}\\). ngspice always applies this limiting, the off position shows the plain iteration of the text.\nPanel (b) shows on a log axis the error \\(|v_n - v^*|\\) (black), which the simulator does not know, the step \\(|\\Delta v| = |v_n - v_{n-1}|\\), which it tests (blue), and the tolerance of the voltage test (dashed). Close to the solution, the error roughly squares from one iteration to the next, \\(|v_{n} - v^*| \\approx |v_{n-1} - v^*|^2/(2V_\\mathrm{T})\\), which is the quadratic convergence of the text. Errors below \\(10^{-14}\\,\\text{V}\\) sit on the bottom edge as triangles. The table lists the last six iterations with the two tests of ngspice. The node voltage passes if \\(|\\Delta v| \\le \\mathtt{RELTOL} \\cdot \\max(|v_{n-1}|, |v_n|) + \\mathtt{VNTOL}\\), and the current \\(i = (V_\\mathrm{s} - v)/R\\) through the source, an unknown of the MNA, passes if \\(|\\Delta i| = |i_n - i_{n-1}|\\) is at most \\(\\mathtt{RELTOL} \\cdot \\max(|i_{n-1}|, |i_n|) + \\mathtt{ABSTOL}\\), with VNTOL and ABSTOL at their defaults. With \\(\\mathtt{RELTOL} = 0.01\\), a step of \\(V_\\mathrm{T}\\) passes the voltage test above about 2.6 V, and it is the current test that keeps the iteration going. As in ngspice, neither the first iteration nor one whose diode voltage was limited counts as converged, and the run stops after \\(\\mathtt{itl1} = 100\\) iterations, the default of ngspice for the operating point.\nThe figure runs a plain Newton iteration from \\(v_0\\). ngspice holds a node with a .nodeset at its value for at least the first two iterations, which for a start up to about \\(V_\\mathrm{crit}\\) adds two iterations to the count of the figure with limiting on. Without a .nodeset, ngspice linearizes the diode at \\(V_\\mathrm{crit}\\) in the first iteration, which comes close to a start at \\(v_0 = 0.73\\,\\text{V}\\) with limiting on. GMIN in parallel with the diode is left out, at \\(10^{-12}\\,\\text{S}\\) it hardly matters here."
+    "text": "11.2 DC Simulation\nThe simulation of the dc operating point (.op in SPICE) is usually the first step in any circuit simulation; the dc sweep (.dc) repeats it while stepping a source value (or temperature), e.g., to obtain transfer characteristics. Before the circuit equations are derived, all capacitors are replaced by open circuits, and all inductors by short circuits. Some elements are nonlinear functions of voltage or current, leading to a nonlinear system of equations,\n\\[\n\\mathbf{G} \\mathbf{x} + \\mathbf{p}(\\mathbf{x}) - \\mathbf{w} = 0\n\\tag{68}\\]\nwhere \\(\\mathbf{p}(\\mathbf{x})\\) collects all nonlinear current and voltage relationships.\n\n11.2.1 Solving Nonlinear Equations\nThe nonlinear circuit equations of the dc analysis are solved with the Newton-Raphson algorithm. Newton’s iterative method for solving a nonlinear equation \\(f(x) = 0\\) in a single variable starts with an initial guess \\(x_0\\) and repeatedly evaluates\n\\[\nx_{n+1} = x_n - \\left[ \\frac{d}{dx} f(x_n) \\right]^{-1} f(x_n)\n\\]\nThe generalization to multiple variables involves the Jacobian matrix:\n\\[\n\\mathbf{x}_{n+1} = \\mathbf{x}_n - \\left[ \\mathbf{J}(\\mathbf{x}_n) \\right]^{-1} \\mathbf{F}(\\mathbf{x}_n)\n\\tag{69}\\]\nIn circuit terms, each Newton-Raphson iteration replaces every nonlinear element by its linearization at the present solution estimate—a companion model consisting of a conductance (the derivative) and a current source—and then solves the resulting linear MNA system. Close to the solution, the method converges quadratically; far from it, the iteration can overshoot or diverge, so simulators limit the voltage change per iteration (e.g., across \\(pn\\) junctions).\n\n\n11.2.2 Convergence\nNote that circuits sometimes have more than one dc solution (consider a flip-flop!), and the dc solution computed by the simulator may even be an unstable one. The iterative algorithm needs a convergence criterion, i.e., when to stop the iteration; SPICE uses three parameters (for higher accuracy, tighten these values at the cost of simulation speed):\n\nRELTOL: relative tolerance of voltages and currents from one iteration to the next; default 0.001 (0.1 %).\nVNTOL: absolute node-voltage tolerance; default 1 µV.\nABSTOL: absolute branch-current tolerance; default 1 pA.\n\nA non-converging dc simulation can be a serious issue, which tends to get worse with increasing circuit size. Things to try:\n\nThe starting point of the Newton-Raphson iteration matters, so provide initial guesses for critical nodes using the .nodeset statement (in contrast to .ic, which forces an initial condition for the transient simulation).\nFloating small resistances are critical for convergence and should be avoided; for probing currents, a 0 V voltage source is a better choice than a small resistor.\nVery-high-impedance nodes and strong nonlinearities (e.g., in diodes) may cause convergence issues. The simulator automatically places a conductance in parallel with such structures, controlled by the parameter GMIN (default \\(10^{-12}\\), i.e., 1 TΩ)—which itself can cause accuracy issues, e.g., in sample-and-hold circuits.\nAnother method to achieve convergence is source stepping: slowly ramp the voltage and current sources from zero to their final values, using the result of each step as the starting point for the next (alternatively, GMIN stepping can be used).\n\nFigure 101 steps through the Newton-Raphson iteration for a diode in series with a resistor. Set the start guess that a .nodeset would provide, switch the junction limiting of SPICE on or off, and see how many iterations the convergence test with RELTOL, VNTOL, and ABSTOL needs.\n\n\n\n\n\n\n\n\n\n\n\n\nThis figure needs JavaScript.\n\n\n\nFigure 101: Interactive Newton-Raphson iteration for a diode in series with a resistor (illustrative values, \\(V_\\mathrm{T}\\) of Section 2.3.5): (a) companion models in the I/V plane, (b) error per iteration and the convergence test with RELTOL, VNTOL, and ABSTOL.\n\n\n\n\n\nThe figure solves the node equation of a voltage source \\(V_\\mathrm{s}\\) that drives a diode through a resistor \\(R\\), \\(f(v) = (V_\\mathrm{s} - v)/R - I_\\mathrm{S} (e^{v/V_\\mathrm{T}} - 1) = 0\\), which is Equation 68 with the diode voltage \\(v\\) as the only unknown. The diode follows the ideal exponential law with the saturation current \\(I_\\mathrm{S}\\) (the diode of SPICE with emission coefficient 1 and no series resistance). \\(V_\\mathrm{s} = 5\\,\\text{V}\\), \\(R = 1\\,\\text{k}\\Omega\\), and \\(I_\\mathrm{S} = 10\\,\\text{fA}\\) (the default of the ngspice diode model) are illustrative, \\(V_\\mathrm{T}= 25.8\\,\\text{mV}\\) is the thermal voltage at 300 K of Section 2.3.5, and the solution is \\(v^* = 0.6912\\,\\text{V}\\). Iteration \\(n\\) replaces the diode by its companion model at a voltage \\(u\\), the conductance \\(G_\\mathrm{eq} = (I_\\mathrm{S}/V_\\mathrm{T})\\, e^{u/V_\\mathrm{T}}\\) in parallel with the current source \\(I_\\mathrm{eq} = i_\\mathrm{D}(u) - G_\\mathrm{eq} u\\), and the linear circuit gives \\(v_n\\). Without limiting, \\(u = v_{n-1}\\), and this is the Newton step \\(v_n = v_{n-1} - f(v_{n-1})/f'(v_{n-1})\\) of the text.\nThe slider sets the start guess \\(v_0\\), the guess that a .nodeset provides, the toggle switches the junction limiting on, and the RELTOL buttons choose the relative tolerance. Start, Back, Next, and Run to end move through the iterations of the run, and on a focused button of the figure, the arrow keys do the same.\nPanel (a) shows the diode characteristic \\(i_\\mathrm{D}(v)\\) (blue) and the load line \\((V_\\mathrm{s} - v)/R\\) (orange), which cross at \\(v^*\\). The companion model of the present iteration is the tangent to the diode characteristic at \\(u\\) (green, its touch point as a blue ring), and it crosses the load line at the new estimate \\(v_n\\) (black dot, the one before as a circle, older ones in gray). Where the touch point lies far above the plot, an arrow at the top marks where the tangent leaves the plot, and the diode current at \\(u\\) is printed above it. Before the first iteration, a dotted blue line rises from \\(i = 0\\) to the start point \\(v_0\\) on the diode characteristic, with such an arrow where its diode current lies above the plot. The red arrow below \\(i = 0\\) shows how the limiting moved the diode voltage from \\(v_{n-1}\\) to \\(u\\). The readout prints \\(u\\), \\(i_\\mathrm{D}(u)\\), \\(G_\\mathrm{eq}\\), \\(I_\\mathrm{eq}\\), and \\(v_n\\).\nJunction limiting follows DEVpnjlim of ngspice with \\(V_\\mathrm{crit} = V_\\mathrm{T}\\ln\\!\\big(V_\\mathrm{T}/(\\sqrt{2}\\, I_\\mathrm{S})\\big) = 0.728\\,\\text{V}\\): when \\(v_{n-1}\\) lies above \\(V_\\mathrm{crit}\\) and more than \\(2V_\\mathrm{T}\\) above the last linearization voltage \\(u'\\), the diode is linearized at \\(u = u' + V_\\mathrm{T}\\big(2 + \\ln((v_{n-1} - u')/V_\\mathrm{T}- 2)\\big)\\) instead (at \\(u = V_\\mathrm{T}\\ln(v_{n-1}/V_\\mathrm{T})\\) after \\(u' = 0\\)), so its current rises by the factor \\(e^2 \\big((v_{n-1} - u')/V_\\mathrm{T}- 2\\big)\\) instead of \\(e^{(v_{n-1} - u')/V_\\mathrm{T}}\\). ngspice always applies this limiting, the off position shows the plain iteration of the text.\nPanel (b) shows on a log axis the error \\(|v_n - v^*|\\) (black), which the simulator does not know, the step \\(|\\Delta v| = |v_n - v_{n-1}|\\), which it tests (blue), and the tolerance of the voltage test (dashed). Close to the solution, the error roughly squares from one iteration to the next, \\(|v_{n} - v^*| \\approx |v_{n-1} - v^*|^2/(2V_\\mathrm{T})\\), which is the quadratic convergence of the text. Errors below \\(10^{-14}\\,\\text{V}\\) sit on the bottom edge as triangles. The table lists the last six iterations with the two tests of ngspice. The node voltage passes if \\(|\\Delta v| \\le \\mathtt{RELTOL} \\cdot \\max(|v_{n-1}|, |v_n|) + \\mathtt{VNTOL}\\), and the current \\(i = (V_\\mathrm{s} - v)/R\\) through the source, an unknown of the MNA, passes if \\(|\\Delta i| = |i_n - i_{n-1}|\\) is at most \\(\\mathtt{RELTOL} \\cdot \\max(|i_{n-1}|, |i_n|) + \\mathtt{ABSTOL}\\), with VNTOL and ABSTOL at their defaults. With \\(\\mathtt{RELTOL} = 0.01\\), a step of \\(V_\\mathrm{T}\\) passes the voltage test above about 2.6 V, and it is the current test that keeps the iteration going. As in ngspice, neither the first iteration nor one whose diode voltage was limited counts as converged, and the run stops after \\(\\mathtt{itl1} = 100\\) iterations, the default of ngspice for the operating point.\nThe figure runs a plain Newton iteration from \\(v_0\\). ngspice holds a node with a .nodeset at its value for at least the first two iterations, which for a start up to about \\(V_\\mathrm{crit}\\) adds two iterations to the count of the figure with limiting on. Without a .nodeset, ngspice linearizes the diode at \\(V_\\mathrm{crit}\\) in the first iteration, which comes close to a start at \\(v_0 = 0.73\\,\\text{V}\\) with limiting on. GMIN in parallel with the diode is left out, at \\(10^{-12}\\,\\text{S}\\) it hardly matters here."
   },
   {
     "objectID": "dcic.html#sec-simulation-ac",
     "href": "dcic.html#sec-simulation-ac",
     "title": "Design of Complex Integrated Circuits",
     "section": "11.3 AC Simulation",
-    "text": "11.3 AC Simulation\nFor the small-signal ac simulation (.ac in SPICE), the large-signal operating point is first calculated using the dc simulation. The circuit is then linearized around this operating point (the nonlinear elements are replaced by their small-signal conductances, which are the entries of the Jacobian from Equation 68), and the complex impedances of \\(L\\) and \\(C\\) are incorporated in a phasor analysis. The frequency is swept from \\(f_\\mathrm{min}\\) to \\(f_\\mathrm{max}\\), and for each frequency the complex linear matrix equations of the form\n\\[\n\\left[ \\mathbf{G} + j \\omega \\mathbf{C} \\right]\\mathbf{x} - \\mathbf{w} = 0\n\\tag{69}\\]\nare solved, where \\(\\mathbf{C}\\) holds the capacitances and inductances (the latter in the rows of the inductor branch currents). Due to the linearization, the ac simulation can not show effects like distortion, clipping, or frequency translation! Also, use the ac simulation with care when evaluating the stability of circuits: stability is only shown for the selected operating point—in another operating point, the circuit may behave differently. For assessing the stability of feedback loops, breaking the loop by hand is error-prone (it disturbs the loading and the operating point); dedicated loop-gain methods like the one in (Tian et al. 2001) (available as stb analysis in Spectre) measure the loop gain without opening the loop.\n\n11.3.1 Noise Simulation\nThe ac framework also provides the noise analysis (.noise in SPICE): small-signal noise sources are added to the circuit automatically (thermal noise for resistors; additionally shot noise and flicker noise for active devices). By computing the transfer function of each noise source to an output port (efficiently done for all sources at once using the adjoint network), the noise contributions are summed in power at the output, and dividing this output noise power by the squared magnitude of the gain \\(|A|^2\\) (or the output noise voltage density by \\(|A|\\)) yields the input-referred noise. The contribution list per device is a valuable design aid to identify the dominant noise sources. Since .noise is based on .ac, nonlinear noise effects (as in mixers, oscillators, or sampled circuits) can not be simulated this way. For modeling purposes, a noiseless resistor is sometimes needed: it can be built from a VCCS, or by setting the resistor’s local temperature to 0 K if the simulator supports it."
+    "text": "11.3 AC Simulation\nFor the small-signal ac simulation (.ac in SPICE), the large-signal operating point is first calculated using the dc simulation. The circuit is then linearized around this operating point (the nonlinear elements are replaced by their small-signal conductances, which are the entries of the Jacobian from Equation 69), and the complex impedances of \\(L\\) and \\(C\\) are incorporated in a phasor analysis. The frequency is swept from \\(f_\\mathrm{min}\\) to \\(f_\\mathrm{max}\\), and for each frequency the complex linear matrix equations of the form\n\\[\n\\left[ \\mathbf{G} + j \\omega \\mathbf{C} \\right]\\mathbf{x} - \\mathbf{w} = 0\n\\tag{70}\\]\nare solved, where \\(\\mathbf{C}\\) holds the capacitances and inductances (the latter in the rows of the inductor branch currents). Due to the linearization, the ac simulation can not show effects like distortion, clipping, or frequency translation! Also, use the ac simulation with care when evaluating the stability of circuits: stability is only shown for the selected operating point—in another operating point, the circuit may behave differently. For assessing the stability of feedback loops, breaking the loop by hand is error-prone (it disturbs the loading and the operating point); dedicated loop-gain methods like the one in (Tian et al. 2001) (available as stb analysis in Spectre) measure the loop gain without opening the loop.\n\n11.3.1 Noise Simulation\nThe ac framework also provides the noise analysis (.noise in SPICE): small-signal noise sources are added to the circuit automatically (thermal noise for resistors; additionally shot noise and flicker noise for active devices). By computing the transfer function of each noise source to an output port (efficiently done for all sources at once using the adjoint network), the noise contributions are summed in power at the output, and dividing this output noise power by the squared magnitude of the gain \\(|A|^2\\) (or the output noise voltage density by \\(|A|\\)) yields the input-referred noise. The contribution list per device is a valuable design aid to identify the dominant noise sources. Since .noise is based on .ac, nonlinear noise effects (as in mixers, oscillators, or sampled circuits) can not be simulated this way. For modeling purposes, a noiseless resistor is sometimes needed: it can be built from a VCCS, or by setting the resistor’s local temperature to 0 K if the simulator supports it."
   },
   {
     "objectID": "dcic.html#sec-simulation-tran",
     "href": "dcic.html#sec-simulation-tran",
     "title": "Design of Complex Integrated Circuits",
     "section": "11.4 Transient Simulation",
-    "text": "11.4 Transient Simulation\nIn the transient analysis (.tran in SPICE), inductors and capacitors must be considered with their differential equations, so the circuit is described by a system of differential-algebraic equations (DAEs) of the general form\n\\[\n\\mathbf{C} \\frac{d}{dt} \\mathbf{x} + \\mathbf{G} \\mathbf{x} + \\mathbf{p}(\\mathbf{x}) - \\mathbf{w}(t) = 0\n\\tag{70}\\]\nFor solving the DAEs, the time-derivative operator is replaced by a discrete-time approximation, and the resulting finite-difference equations are solved one time point at a time. At each time point, this results in a nonlinear algebraic system just like in the dc analysis, which is solved by Newton-Raphson iteration (with the solution of the previous time point as a good starting guess).\n\n11.4.1 Discrete-Time Integration Methods\nThe discrete-time approximations mostly used in circuit simulators are listed in Table 14 (with the time step \\(\\Delta T = t_{k+1} - t_k\\)).\n\n\n\nTable 14: Discrete-time integration methods used in circuit simulation\n\n\n\n\n\n\n\n\n\nMethod\nApproximation\n\n\n\n\nForward Euler (FE)\n\\(\\frac{d}{dt}v(t_k) \\approx \\frac{1}{\\Delta T} [ v(t_{k+1}) - v(t_k) ]\\)\n\n\nBackward Euler (BE)\n\\(\\frac{d}{dt}v(t_{k+1}) \\approx \\frac{1}{\\Delta T} [ v(t_{k+1}) - v(t_k) ]\\)\n\n\nTrapezoidal rule (TR)\n\\(\\frac{d}{dt}v(t_{k+1}) \\approx \\frac{2}{\\Delta T} [ v(t_{k+1}) - v(t_k) ] - \\frac{d}{dt}v(t_{k})\\)\n\n\n2nd-order backward difference (Gear2)\n\\(\\frac{d}{dt}v(t_{k+1}) \\approx \\frac{3}{2\\Delta T} v(t_{k+1}) - \\frac{2}{\\Delta T} v(t_k) + \\frac{1}{2\\Delta T} v(t_{k-1})\\)\n\n\n\n\n\n\nIf the time steps are small enough, the approximation of the differential operator is adequate; circuit simulators change the time step dynamically during the simulation to trade off accuracy against simulation time. The step size is controlled by estimating the local truncation error of the integration method: the step is reduced when signals change quickly (and a time point is rejected if the error is too large), and enlarged when signals are smooth. If Newton-Raphson fails to converge at a time point, the step is reduced as well—repeated failure ends in the infamous “timestep too small” error. Regarding the choice of method:\n\nFE is an explicit method and is numerically unstable for stiff circuits (with widely separated time constants, which is the normal case), unless the time step is tiny; therefore, it is not used in general-purpose circuit simulators.\nTR and Gear2 are the most heavily used integration methods in circuit simulation.\nFor a fixed time step, the most accurate method is TR, followed by Gear2.\nTR is overly sensitive to errors of previous time steps, so do not use it with a loose RELTOL!\nFor abrupt signal changes, BE and TR adapt quickly, but beware of the artificial ringing introduced by TR.\nGear2 is efficient when simulating with tight tolerances or smooth waveforms.\nBE, TR, and Gear2 are stable on stiff circuits, but BE shows strong artificial numerical damping (TR shows none, Gear2 weak damping).\n\nOverall, Gear2 is a robust choice for most circuits. Note that simulator defaults differ: ngspice, for example, uses TR by default, and switches to Gear integration with .options method=gear (the order is set by maxord).\nFigure 101 applies the four methods of Table 14 with a fixed time step to an RC circuit and to a lossless LC tank. The interactive figure shows at which step each method becomes unstable or rings on the RC circuit, and how much the oscillation of the tank grows or decays per period, with FE growing at any step. A table lists the error factor per step and the amplitude ratio per period.\n\n\n\n\n\n\n\n\n\nTime step ΔT/τ\n\n\nFixed step (a simulator adapts it), normalized values, Gear2 starts with one BE step.\n\n\n\n\n\n\nThis figure needs JavaScript.\n\n\n\nFigure 101: Interactive comparison of the integration methods of Table 14 at a fixed time step \\(\\Delta T\\), normalized to the time constant \\(\\tau\\): (a) step response of an RC circuit with \\(\\tau = RC\\), (b) lossless LC tank released from \\(v = V_0\\) with \\(\\tau = 1/\\omega_0\\), each against its exact solution (gray).\n\n\n\n\n\nThe slider sets the fixed time step \\(\\Delta T\\) relative to the time constant \\(\\tau\\), with \\(\\tau = RC\\) in panel (a) and \\(\\tau = 1/\\omega_0 = \\sqrt{LC}\\) in panel (b), so that one value serves both circuits (\\(\\Delta T/\\tau = \\omega_0 \\Delta T\\) for the tank). All values are normalized: in (a), the source steps from 0 to \\(V\\) at \\(t = 0\\), and in (b), the capacitor starts at \\(v = V_0\\) with no current in the inductor. Each method computes \\(v(t_{k+1})\\) from the earlier time points by setting its approximation of the derivative from Table 14 equal to the circuit equation, \\(\\tau\\,dv/dt = V - v\\) in (a), and \\(C\\,dv/dt = -i\\) with \\(L\\,di/dt = v\\) in (b). Gear2 needs \\(v(t_{k-1})\\), so its first step is one BE step.\nEach panel shows the exact solution as a gray band, \\(v/V = 1 - e^{-t/\\tau}\\) in (a) and \\(v/V_0 = \\cos \\omega_0 t\\) in (b), and the time points of FE (orange circles), BE (blue squares), TR (green triangles), and Gear2 (purple diamonds), joined by straight lines as a waveform viewer draws them. The markers appear once the time points lie far enough apart. The dashed lines mark the final value \\(V\\) in (a) and the amplitude \\(\\pm V_0\\) in (b), the solid gray line marks zero. A curve that leaves the plot is cut at its edge, and an arrow next to its label marks a curve that ends off scale. The buttons in the table show and hide each method, and where the labels at the right edge crowd, as in (a) at small steps, the swatches in the table tell the curves apart.\nThe table lists the factor by which each method multiplies the error \\(v - V\\) of (a) per step: \\(1 - \\Delta T/\\tau\\) for FE, \\(1/(1 + \\Delta T/\\tau)\\) for BE, and \\((1 - \\Delta T/2\\tau)/(1 + \\Delta T/2\\tau)\\) for TR, against \\(e^{-\\Delta T/\\tau}\\) for the exact solution. A magnitude above 1 lets the error grow. A negative factor flips the sign of the error at every step, so the waveform alternates around the final value: for TR above \\(\\Delta T = 2\\tau\\), this is the artificial ringing that the bullets above warn about. Beyond the end of the slider, the factor of TR approaches \\(-1\\), and the ringing decays ever more slowly. Since Gear2 uses two past time points, its error is the sum of two geometric sequences, and the table gives the larger of its two factors, with their angle where they form a complex pair. Such a pair makes the waveform overshoot the final value slightly, by at most 3 % over the slider range. Near \\(\\Delta T = \\tau/2\\), the two factors of Gear2 nearly coincide (both are 0.5 at \\(\\Delta T = \\tau/2\\)), and the larger one alone does not describe the curve, whose error decays more slowly than this factor.\nFor (b), the table lists the ratio of the amplitudes after and before one period \\(2\\pi\\tau\\) of the exact solution, which is the factor per step of the amplitude (for Gear2 the larger one) raised to the number of steps per period, \\(2\\pi\\tau/\\Delta T\\). FE lets the amplitude grow at every step, since \\(|1 + j\\omega_0 \\Delta T| &gt; 1\\) for any step. The BE start step costs Gear2 extra amplitude in the first period, so its curve in (b) loses more there than the table says: the table gives the rate once Gear2 has started. The words next to the numbers name the behavior, in red where the error or the amplitude grows. In a stiff circuit, the time step follows the slow signals, so the fast time constants see a large \\(\\Delta T/\\tau\\), at the right end of the slider and beyond, at every step.\n\n\n11.4.2 Using the Transient Simulation\nDepending on the simulation task, the proper integration method should be selected, keeping potential numerical ringing and damping in mind when evaluating results. Some practical notes:\n\nSince no noise is modeled in the plain transient simulation, the startup of oscillators or bi-stable circuits can be inhibited—if so, a start-up pulse or an initial condition is required!\nThe transient simulation can be an effective fallback to find a dc operating point if .op does not converge, by slowly ramping all dc sources from zero to their final values.\nIf high accuracy is needed, tighten the tolerance parameters (RELTOL, VNTOL, ABSTOL) and limit the maximum time step (TMAX).\nNonlinearity is inherently captured in .tran—but noise is not!\nWhen applying an FFT to transient results, make sure that all transients have settled (use TSTART to delay the recording of the output). As the time points are not equidistant, the waveform is interpolated before the FFT; limit TMAX accordingly, and use coherent sampling or a window function to avoid spectral leakage."
+    "text": "11.4 Transient Simulation\nIn the transient analysis (.tran in SPICE), inductors and capacitors must be considered with their differential equations, so the circuit is described by a system of differential-algebraic equations (DAEs) of the general form\n\\[\n\\mathbf{C} \\frac{d}{dt} \\mathbf{x} + \\mathbf{G} \\mathbf{x} + \\mathbf{p}(\\mathbf{x}) - \\mathbf{w}(t) = 0\n\\tag{71}\\]\nFor solving the DAEs, the time-derivative operator is replaced by a discrete-time approximation, and the resulting finite-difference equations are solved one time point at a time. At each time point, this results in a nonlinear algebraic system just like in the dc analysis, which is solved by Newton-Raphson iteration (with the solution of the previous time point as a good starting guess).\n\n11.4.1 Discrete-Time Integration Methods\nThe discrete-time approximations mostly used in circuit simulators are listed in Table 15 (with the time step \\(\\Delta T = t_{k+1} - t_k\\)).\n\n\n\nTable 15: Discrete-time integration methods used in circuit simulation\n\n\n\n\n\n\n\n\n\nMethod\nApproximation\n\n\n\n\nForward Euler (FE)\n\\(\\frac{d}{dt}v(t_k) \\approx \\frac{1}{\\Delta T} [ v(t_{k+1}) - v(t_k) ]\\)\n\n\nBackward Euler (BE)\n\\(\\frac{d}{dt}v(t_{k+1}) \\approx \\frac{1}{\\Delta T} [ v(t_{k+1}) - v(t_k) ]\\)\n\n\nTrapezoidal rule (TR)\n\\(\\frac{d}{dt}v(t_{k+1}) \\approx \\frac{2}{\\Delta T} [ v(t_{k+1}) - v(t_k) ] - \\frac{d}{dt}v(t_{k})\\)\n\n\n2nd-order backward difference (Gear2)\n\\(\\frac{d}{dt}v(t_{k+1}) \\approx \\frac{3}{2\\Delta T} v(t_{k+1}) - \\frac{2}{\\Delta T} v(t_k) + \\frac{1}{2\\Delta T} v(t_{k-1})\\)\n\n\n\n\n\n\nIf the time steps are small enough, the approximation of the differential operator is adequate; circuit simulators change the time step dynamically during the simulation to trade off accuracy against simulation time. The step size is controlled by estimating the local truncation error of the integration method: the step is reduced when signals change quickly (and a time point is rejected if the error is too large), and enlarged when signals are smooth. If Newton-Raphson fails to converge at a time point, the step is reduced as well—repeated failure ends in the infamous “timestep too small” error. Regarding the choice of method:\n\nFE is an explicit method and is numerically unstable for stiff circuits (with widely separated time constants, which is the normal case), unless the time step is tiny; therefore, it is not used in general-purpose circuit simulators.\nTR and Gear2 are the most heavily used integration methods in circuit simulation.\nFor a fixed time step, the most accurate method is TR, followed by Gear2.\nTR is overly sensitive to errors of previous time steps, so do not use it with a loose RELTOL!\nFor abrupt signal changes, BE and TR adapt quickly, but beware of the artificial ringing introduced by TR.\nGear2 is efficient when simulating with tight tolerances or smooth waveforms.\nBE, TR, and Gear2 are stable on stiff circuits, but BE shows strong artificial numerical damping (TR shows none, Gear2 weak damping).\n\nOverall, Gear2 is a robust choice for most circuits. Note that simulator defaults differ: ngspice, for example, uses TR by default, and switches to Gear integration with .options method=gear (the order is set by maxord).\nFigure 102 applies the four methods of Table 15 with a fixed time step to an RC circuit and to a lossless LC tank. The interactive figure shows at which step each method becomes unstable or rings on the RC circuit, and how much the oscillation of the tank grows or decays per period, with FE growing at any step. A table lists the error factor per step and the amplitude ratio per period.\n\n\n\n\n\n\n\n\n\nTime step ΔT/τ\n\n\nFixed step (a simulator adapts it), normalized values, Gear2 starts with one BE step.\n\n\n\n\n\n\nThis figure needs JavaScript.\n\n\n\nFigure 102: Interactive comparison of the integration methods of Table 15 at a fixed time step \\(\\Delta T\\), normalized to the time constant \\(\\tau\\): (a) step response of an RC circuit with \\(\\tau = RC\\), (b) lossless LC tank released from \\(v = V_0\\) with \\(\\tau = 1/\\omega_0\\), each against its exact solution (gray).\n\n\n\n\n\nThe slider sets the fixed time step \\(\\Delta T\\) relative to the time constant \\(\\tau\\), with \\(\\tau = RC\\) in panel (a) and \\(\\tau = 1/\\omega_0 = \\sqrt{LC}\\) in panel (b), so that one value serves both circuits (\\(\\Delta T/\\tau = \\omega_0 \\Delta T\\) for the tank). All values are normalized: in (a), the source steps from 0 to \\(V\\) at \\(t = 0\\), and in (b), the capacitor starts at \\(v = V_0\\) with no current in the inductor. Each method computes \\(v(t_{k+1})\\) from the earlier time points by setting its approximation of the derivative from Table 15 equal to the circuit equation, \\(\\tau\\,dv/dt = V - v\\) in (a), and \\(C\\,dv/dt = -i\\) with \\(L\\,di/dt = v\\) in (b). Gear2 needs \\(v(t_{k-1})\\), so its first step is one BE step.\nEach panel shows the exact solution as a gray band, \\(v/V = 1 - e^{-t/\\tau}\\) in (a) and \\(v/V_0 = \\cos \\omega_0 t\\) in (b), and the time points of FE (orange circles), BE (blue squares), TR (green triangles), and Gear2 (purple diamonds), joined by straight lines as a waveform viewer draws them. The markers appear once the time points lie far enough apart. The dashed lines mark the final value \\(V\\) in (a) and the amplitude \\(\\pm V_0\\) in (b), the solid gray line marks zero. A curve that leaves the plot is cut at its edge, and an arrow next to its label marks a curve that ends off scale. The buttons in the table show and hide each method, and where the labels at the right edge crowd, as in (a) at small steps, the swatches in the table tell the curves apart.\nThe table lists the factor by which each method multiplies the error \\(v - V\\) of (a) per step: \\(1 - \\Delta T/\\tau\\) for FE, \\(1/(1 + \\Delta T/\\tau)\\) for BE, and \\((1 - \\Delta T/2\\tau)/(1 + \\Delta T/2\\tau)\\) for TR, against \\(e^{-\\Delta T/\\tau}\\) for the exact solution. A magnitude above 1 lets the error grow. A negative factor flips the sign of the error at every step, so the waveform alternates around the final value: for TR above \\(\\Delta T = 2\\tau\\), this is the artificial ringing that the bullets above warn about. Beyond the end of the slider, the factor of TR approaches \\(-1\\), and the ringing decays ever more slowly. Since Gear2 uses two past time points, its error is the sum of two geometric sequences, and the table gives the larger of its two factors, with their angle where they form a complex pair. Such a pair makes the waveform overshoot the final value slightly, by at most 3 % over the slider range. Near \\(\\Delta T = \\tau/2\\), the two factors of Gear2 nearly coincide (both are 0.5 at \\(\\Delta T = \\tau/2\\)), and the larger one alone does not describe the curve, whose error decays more slowly than this factor.\nFor (b), the table lists the ratio of the amplitudes after and before one period \\(2\\pi\\tau\\) of the exact solution, which is the factor per step of the amplitude (for Gear2 the larger one) raised to the number of steps per period, \\(2\\pi\\tau/\\Delta T\\). FE lets the amplitude grow at every step, since \\(|1 + j\\omega_0 \\Delta T| &gt; 1\\) for any step. The BE start step costs Gear2 extra amplitude in the first period, so its curve in (b) loses more there than the table says: the table gives the rate once Gear2 has started. The words next to the numbers name the behavior, in red where the error or the amplitude grows. In a stiff circuit, the time step follows the slow signals, so the fast time constants see a large \\(\\Delta T/\\tau\\), at the right end of the slider and beyond, at every step.\n\n\n11.4.2 Using the Transient Simulation\nDepending on the simulation task, the proper integration method should be selected, keeping potential numerical ringing and damping in mind when evaluating results. Some practical notes:\n\nSince no noise is modeled in the plain transient simulation, the startup of oscillators or bi-stable circuits can be inhibited—if so, a start-up pulse or an initial condition is required!\nThe transient simulation can be an effective fallback to find a dc operating point if .op does not converge, by slowly ramping all dc sources from zero to their final values.\nIf high accuracy is needed, tighten the tolerance parameters (RELTOL, VNTOL, ABSTOL) and limit the maximum time step (TMAX).\nNonlinearity is inherently captured in .tran—but noise is not!\nWhen applying an FFT to transient results, make sure that all transients have settled (use TSTART to delay the recording of the output). As the time points are not equidistant, the waveform is interpolated before the FFT; limit TMAX accordingly, and use coherent sampling or a window function to avoid spectral leakage."
   },
   {
     "objectID": "dcic.html#sec-simulation-advanced",
@@ -459,7 +1026,7 @@
     "href": "dcic.html#sec-simulation-models",
     "title": "Design of Complex Integrated Circuits",
     "section": "11.6 Device Models",
-    "text": "11.6 Device Models\nTo include active devices (diodes, BJTs, MOSFETs) in the circuit simulation, numerically efficient compact models have been developed and implemented in the simulators. Exemplary MOSFET model families (dozens have been developed over time):\n\nThe SPICE level-1 model (the most basic model with a minimum number of parameters).\nThe BSIM family (mainly BSIM3 and BSIM4 for planar bulk CMOS, BSIM-CMG for FinFETs), the widespread industry standard.\nThe PSP model, well suited for analog/mixed-signal/RF design.\n\nThe standard models are maintained under the umbrella of the Compact Model Coalition (CMC) and are distributed as Verilog-A code. Open-source simulators use them via a Verilog-A compiler like OpenVAF, whose compiled models are loaded by ngspice (through the OSDI interface) and VACASK.\nFor modeling production variations, corner and Monte-Carlo model sets are provided by the foundry (see Section 10.2).\n\n11.6.1 SPICE Level-1\nThe original MOSFET model implemented in SPICE, also known as the Shichman-Hodges model, is based on the following equations (with \\(K_\\mathrm{p} = \\mu C'_\\mathrm{ox}\\) and \\(V_\\mathrm{th}= V_\\mathrm{th0} + \\gamma ( \\sqrt{2 \\Phi_\\mathrm{B}- V_\\mathrm{BS} } - \\sqrt{2 \\Phi_\\mathrm{B}} )\\)):\n\\[\nI_\\mathrm{D}= \\frac{1}{2} K_\\mathrm{p} \\frac{W}{L - 2 L_\\mathrm{D}} \\left[ 2 (V_\\mathrm{GS}- V_\\mathrm{th}) V_\\mathrm{DS}- V_\\mathrm{DS}^2 \\right] ( 1 + \\lambda V_\\mathrm{DS}) \\quad \\text{(triode)}\n\\]\n\\[\nI_\\mathrm{D}= \\frac{1}{2} K_\\mathrm{p} \\frac{W}{L - 2 L_\\mathrm{D}} (V_\\mathrm{GS}- V_\\mathrm{th})^2 ( 1 + \\lambda V_\\mathrm{DS}) \\quad \\text{(saturation)}\n\\]\nThis model includes neither subthreshold conduction nor any short-channel effects, so it should not be used below roughly 4 µm gate length! In addition, since its \\(C_\\mathrm{GS}\\) changes abruptly between the saturation and triode regions, computation algorithms often experience convergence difficulties with it.\n\n\n11.6.2 BSIM3 and BSIM4\nThe Berkeley BSIM models are the industry standard since version 3 (especially BSIM3v3) (Cheng and Hu 1999). They are source-referenced, threshold-voltage-based models and properly capture effects like mobility reduction, velocity saturation, DIBL, non-uniform doping, poly depletion, geometric scaling, and extrinsic parasitics (often modeled by embedding the intrinsic device in a subcircuit). BSIM4 adds gate current, gate-induced drain/source leakage, and improved flicker-noise modeling. The main disadvantage of the BSIM models is a lack of symmetry around \\(V_\\mathrm{DS}= 0\\), which can be critical when a MOSFET operates as an analog switch with small \\(V_\\mathrm{DS}\\). This is fixed in the charge-based successor model BSIM-BULK (formerly BSIM6).\n\n\n11.6.3 PSP\nThe PSP model (Gildenblat et al. 2006) is a symmetric, surface-potential-based model, created by merging the SP model (Pennsylvania State University) and MOS Model 11 (Philips), and selected by the CMC as an industry standard. It accurately models \\(g_\\mathrm{m}/I_\\mathrm{D}\\) in all operating regions as well as distortion—especially at small \\(V_\\mathrm{DS}\\), where BSIM has issues. In addition, PSP provides detailed and accurate noise models (including induced gate noise and the correlation between gate and drain noise) and takes non-quasi-static (NQS) effects into account. IHP SG13 uses PSP models for the core and I/O MOSFETs.\n\n\n11.6.4 NQS Effects\nThe quasi-static assumption underlying most compact models is that the terminal voltages change slowly enough for the channel charge to follow instantaneously. If this assumption is violated (e.g., in RF operation), NQS effects must be considered. Following (Bagheri and Tsividis 1985), a simple first-order model of the NQS effect is an additional gate resistance of\n\\[\nR_\\mathrm{G,nqs} = \\frac{1}{5 g_\\mathrm{m}}\n\\tag{71}\\]"
+    "text": "11.6 Device Models\nTo include active devices (diodes, BJTs, MOSFETs) in the circuit simulation, numerically efficient compact models have been developed and implemented in the simulators. Exemplary MOSFET model families (dozens have been developed over time):\n\nThe SPICE level-1 model (the most basic model with a minimum number of parameters).\nThe BSIM family (mainly BSIM3 and BSIM4 for planar bulk CMOS, BSIM-CMG for FinFETs), the widespread industry standard.\nThe PSP model, well suited for analog/mixed-signal/RF design.\n\nThe standard models are maintained under the umbrella of the Compact Model Coalition (CMC) and are distributed as Verilog-A code. Open-source simulators use them via a Verilog-A compiler like OpenVAF, whose compiled models are loaded by ngspice (through the OSDI interface) and VACASK.\nFor modeling production variations, corner and Monte-Carlo model sets are provided by the foundry (see Section 10.2).\n\n11.6.1 SPICE Level-1\nThe original MOSFET model implemented in SPICE, also known as the Shichman-Hodges model, is based on the following equations (with \\(K_\\mathrm{p} = \\mu C'_\\mathrm{ox}\\) and \\(V_\\mathrm{th}= V_\\mathrm{th0} + \\gamma ( \\sqrt{2 \\Phi_\\mathrm{B}- V_\\mathrm{BS} } - \\sqrt{2 \\Phi_\\mathrm{B}} )\\)):\n\\[\nI_\\mathrm{D}= \\frac{1}{2} K_\\mathrm{p} \\frac{W}{L - 2 L_\\mathrm{D}} \\left[ 2 (V_\\mathrm{GS}- V_\\mathrm{th}) V_\\mathrm{DS}- V_\\mathrm{DS}^2 \\right] ( 1 + \\lambda V_\\mathrm{DS}) \\quad \\text{(triode)}\n\\]\n\\[\nI_\\mathrm{D}= \\frac{1}{2} K_\\mathrm{p} \\frac{W}{L - 2 L_\\mathrm{D}} (V_\\mathrm{GS}- V_\\mathrm{th})^2 ( 1 + \\lambda V_\\mathrm{DS}) \\quad \\text{(saturation)}\n\\]\nThis model includes neither subthreshold conduction nor any short-channel effects, so it should not be used below roughly 4 µm gate length! In addition, since its \\(C_\\mathrm{GS}\\) changes abruptly between the saturation and triode regions, computation algorithms often experience convergence difficulties with it.\n\n\n11.6.2 BSIM3 and BSIM4\nThe Berkeley BSIM models are the industry standard since version 3 (especially BSIM3v3) (Cheng and Hu 1999). They are source-referenced, threshold-voltage-based models and properly capture effects like mobility reduction, velocity saturation, DIBL, non-uniform doping, poly depletion, geometric scaling, and extrinsic parasitics (often modeled by embedding the intrinsic device in a subcircuit). BSIM4 adds gate current, gate-induced drain/source leakage, and improved flicker-noise modeling. The main disadvantage of the BSIM models is a lack of symmetry around \\(V_\\mathrm{DS}= 0\\), which can be critical when a MOSFET operates as an analog switch with small \\(V_\\mathrm{DS}\\). This is fixed in the charge-based successor model BSIM-BULK (formerly BSIM6).\n\n\n11.6.3 PSP\nThe PSP model (Gildenblat et al. 2006) is a symmetric, surface-potential-based model, created by merging the SP model (Pennsylvania State University) and MOS Model 11 (Philips), and selected by the CMC as an industry standard. It accurately models \\(g_\\mathrm{m}/I_\\mathrm{D}\\) in all operating regions as well as distortion—especially at small \\(V_\\mathrm{DS}\\), where BSIM has issues. In addition, PSP provides detailed and accurate noise models (including induced gate noise and the correlation between gate and drain noise) and takes non-quasi-static (NQS) effects into account. IHP SG13 uses PSP models for the core and I/O MOSFETs.\n\n\n11.6.4 NQS Effects\nThe quasi-static assumption underlying most compact models is that the terminal voltages change slowly enough for the channel charge to follow instantaneously. If this assumption is violated (e.g., in RF operation), NQS effects must be considered. Following (Bagheri and Tsividis 1985), a simple first-order model of the NQS effect is an additional gate resistance of\n\\[\nR_\\mathrm{G,nqs} = \\frac{1}{5 g_\\mathrm{m}}\n\\tag{72}\\]"
   },
   {
     "objectID": "dcic.html#sec-simulation-digital",
@@ -487,7 +1054,7 @@
     "href": "dcic.html#sec-project-phases",
     "title": "Design of Complex Integrated Circuits",
     "section": "12.2 Project Phases",
-    "text": "12.2 Project Phases\nThe technical work of an IC project follows the V-model (Forsberg and Mooz 1991): on the descending branch, the system is decomposed from the specification over the architecture into blocks, which are designed and laid out; on the ascending branch, the blocks are verified and integrated, and the complete chip is verified against the specification. Each level of the descending branch defines the test criteria for the same level on the ascending branch—the block specification is the reference for block verification, and the chip specification the reference for silicon characterization. In contrast to software, the tip of the V contains the tapeout and fabrication, which cannot be iterated quickly.\nTable 15 lists typical phases, each concluded by a milestone that marks a decision point (a gate) at which the results are reviewed before the next phase is started.\n\n\n\nTable 15: Typical phases and milestones of an IC project\n\n\n\n\n\n\n\n\n\n\nPhase\nMain activities\nMilestone (gate)\n\n\n\n\nDefinition\nRequirements, feasibility, technology choice, budget\nSpecification and project plan frozen\n\n\nArchitecture\nSystem modeling, block partitioning, block specifications, test and debug concept\nArchitecture review\n\n\nDesign\nSchematic/RTL design, block simulation and verification\nDesign review\n\n\nLayout\nFloor plan, block layout, P&R, top-level assembly, PEX simulation\nLayout review\n\n\nTapeout\nDRC/LVS/ERC sign-off, final verification, database release\nTapeout\n\n\nFabrication\nTest PCB, test program, lab setup (in parallel to the fab run)\nSilicon arrival\n\n\nEvaluation\nFunctional test, characterization, debug\nEvaluation report\n\n\nQualification\nReliability tests, production test release (products only)\nRelease to production\n\n\n\n\n\n\nFor the design phase itself, iterative (“agile”) ways of working have proven useful, especially for RTL and software, where regression tests can be run automatically. The hard gate at tapeout, however, remains; iterations have to converge before it."
+    "text": "12.2 Project Phases\nThe technical work of an IC project follows the V-model (Forsberg and Mooz 1991): on the descending branch, the system is decomposed from the specification over the architecture into blocks, which are designed and laid out; on the ascending branch, the blocks are verified and integrated, and the complete chip is verified against the specification. Each level of the descending branch defines the test criteria for the same level on the ascending branch—the block specification is the reference for block verification, and the chip specification the reference for silicon characterization. In contrast to software, the tip of the V contains the tapeout and fabrication, which cannot be iterated quickly.\nTable 16 lists typical phases, each concluded by a milestone that marks a decision point (a gate) at which the results are reviewed before the next phase is started.\n\n\n\nTable 16: Typical phases and milestones of an IC project\n\n\n\n\n\n\n\n\n\n\nPhase\nMain activities\nMilestone (gate)\n\n\n\n\nDefinition\nRequirements, feasibility, technology choice, budget\nSpecification and project plan frozen\n\n\nArchitecture\nSystem modeling, block partitioning, block specifications, test and debug concept\nArchitecture review\n\n\nDesign\nSchematic/RTL design, block simulation and verification\nDesign review\n\n\nLayout\nFloor plan, block layout, P&R, top-level assembly, PEX simulation\nLayout review\n\n\nTapeout\nDRC/LVS/ERC sign-off, final verification, database release\nTapeout\n\n\nFabrication\nTest PCB, test program, lab setup (in parallel to the fab run)\nSilicon arrival\n\n\nEvaluation\nFunctional test, characterization, debug\nEvaluation report\n\n\nQualification\nReliability tests, production test release (products only)\nRelease to production\n\n\n\n\n\n\nFor the design phase itself, iterative (“agile”) ways of working have proven useful, especially for RTL and software, where regression tests can be run automatically. The hard gate at tapeout, however, remains; iterations have to converge before it."
   },
   {
     "objectID": "dcic.html#sec-project-sow",
@@ -501,49 +1068,49 @@
     "href": "dcic.html#sec-project-wbs",
     "title": "Design of Complex Integrated Circuits",
     "section": "12.4 Work Breakdown Structure",
-    "text": "12.4 Work Breakdown Structure\nTo arrive at the individual work packages for the SOW, it is useful to employ a work breakdown structure (WBS) to derive the tasks iteratively: the WBS breaks the project down into several deliverables; each deliverable consists of work packages (WPs), and each work package can consist of several work units, as shown in Figure 102.\n\n\n\n\n\n\n\n\nFigure 102: Work breakdown structure (WBS): the project is broken down into deliverables, each deliverable into work packages (WP), and each work package into work units.\n\n\n\n\n\nA few rules help to create a useful WBS (Project Management Institute 2019):\n\n100 % rule: the WBS contains the complete work of the project—no more and no less—and the children of each element add up to 100 % of the parent’s work. Work that does not appear in the WBS will not be planned, staffed, or budgeted.\nDeliverable-oriented: the elements are outcomes (e.g., “bandgap reference, verified layout”), not activities or departments. This makes progress measurable.\nMutually exclusive: no work is contained in two elements, otherwise it is counted twice.\nAdequate granularity: a work package is small enough to be estimated and assigned to one responsible person, and large enough to be worth tracking; a common heuristic is a size between one day and a few weeks of effort.\n\nEach work package is described in a short WBS dictionary entry: responsible person, content, inputs, deliverables, effort estimate, and completion criterion. The completion criterion (“done” means, e.g., “schematic reviewed, all corners and Monte-Carlo simulations pass, results documented”) prevents the familiar situation where a task stays “90 % complete” for weeks.\nIn IC projects, a WBS built only from the circuit blocks misses a large part of the work. Typically forgotten are top-level verification and mixed-signal simulations, the pad ring and ESD concept (see Section 9), package selection and bonding diagram (see Section 5), test PCB and test program (see Section 6.4), tapeout checks, documentation, and project management itself."
+    "text": "12.4 Work Breakdown Structure\nTo arrive at the individual work packages for the SOW, it is useful to employ a work breakdown structure (WBS) to derive the tasks iteratively: the WBS breaks the project down into several deliverables; each deliverable consists of work packages (WPs), and each work package can consist of several work units, as shown in Figure 103.\n\n\n\n\n\n\n\n\nFigure 103: Work breakdown structure (WBS): the project is broken down into deliverables, each deliverable into work packages (WP), and each work package into work units.\n\n\n\n\n\nA few rules help to create a useful WBS (Project Management Institute 2019):\n\n100 % rule: the WBS contains the complete work of the project—no more and no less—and the children of each element add up to 100 % of the parent’s work. Work that does not appear in the WBS will not be planned, staffed, or budgeted.\nDeliverable-oriented: the elements are outcomes (e.g., “bandgap reference, verified layout”), not activities or departments. This makes progress measurable.\nMutually exclusive: no work is contained in two elements, otherwise it is counted twice.\nAdequate granularity: a work package is small enough to be estimated and assigned to one responsible person, and large enough to be worth tracking; a common heuristic is a size between one day and a few weeks of effort.\n\nEach work package is described in a short WBS dictionary entry: responsible person, content, inputs, deliverables, effort estimate, and completion criterion. The completion criterion (“done” means, e.g., “schematic reviewed, all corners and Monte-Carlo simulations pass, results documented”) prevents the familiar situation where a task stays “90 % complete” for weeks.\nIn IC projects, a WBS built only from the circuit blocks misses a large part of the work. Typically forgotten are top-level verification and mixed-signal simulations, the pad ring and ESD concept (see Section 9), package selection and bonding diagram (see Section 5), test PCB and test program (see Section 6.4), tapeout checks, documentation, and project management itself."
   },
   {
     "objectID": "dcic.html#sec-project-estimation",
     "href": "dcic.html#sec-project-estimation",
     "title": "Design of Complex Integrated Circuits",
     "section": "12.5 Effort Estimation",
-    "text": "12.5 Effort Estimation\nEstimates are needed for every work package. It is important to distinguish effort (person-days of work) from duration (calendar time): a work package with 10 person-days of effort does not finish in two weeks if the responsible designer also supports the lab and attends meetings. Plan with a realistic availability of 60 % to 80 % of the working time for project work.\nSingle-value estimates hide the uncertainty. The three-point estimate of the PERT method (Malcolm et al. 1959) asks for an optimistic (\\(t_o\\)), a most likely (\\(t_m\\)), and a pessimistic (\\(t_p\\)) duration, and approximates the expected duration and its standard deviation by\n\\[\nt_e = \\frac{t_o + 4 t_m + t_p}{6}, \\qquad \\sigma_t = \\frac{t_p - t_o}{6}.\n\\tag{72}\\]\nFor a bandgap reference with \\(t_o = 5\\) days, \\(t_m = 8\\) days, and \\(t_p = 17\\) days, the expected duration is \\(t_e = 9\\) days with \\(\\sigma_t = 2\\) days. Note that \\(t_e &gt; t_m\\): the duration distribution of engineering tasks is skewed, since there are many more ways for a task to take longer than planned than to finish early. For a sequence of independent tasks, the expected durations add up, and so do the variances \\(\\sigma_t^2\\).\nEstimates improve with historical data (how long did the last PLL take?), with bottom-up estimation by the people doing the work, and when the pessimistic value explicitly includes the rework after a failed review. Three well-known observations should be kept in mind:\n\nBrooks’s law (Brooks, Jr. 1995): “Adding manpower to a late software project makes it later.” New team members need training by the experienced ones, and the communication overhead grows with the number of pairs, \\(n(n-1)/2\\), in a team of \\(n\\) persons. The same holds for IC projects.\nParkinson’s law: work expands to fill the time available. Generous buffers hidden in every task are consumed; it is better to estimate tasks realistically and to hold an explicit project buffer before the tapeout.\nVerification effort is regularly underestimated. It is not a phase at the end, but runs in parallel to the design from the first block on (see Section 11 and Section 10.2)."
+    "text": "12.5 Effort Estimation\nEstimates are needed for every work package. It is important to distinguish effort (person-days of work) from duration (calendar time): a work package with 10 person-days of effort does not finish in two weeks if the responsible designer also supports the lab and attends meetings. Plan with a realistic availability of 60 % to 80 % of the working time for project work.\nSingle-value estimates hide the uncertainty. The three-point estimate of the PERT method (Malcolm et al. 1959) asks for an optimistic (\\(t_o\\)), a most likely (\\(t_m\\)), and a pessimistic (\\(t_p\\)) duration, and approximates the expected duration and its standard deviation by\n\\[\nt_e = \\frac{t_o + 4 t_m + t_p}{6}, \\qquad \\sigma_t = \\frac{t_p - t_o}{6}.\n\\tag{73}\\]\nFor a bandgap reference with \\(t_o = 5\\) days, \\(t_m = 8\\) days, and \\(t_p = 17\\) days, the expected duration is \\(t_e = 9\\) days with \\(\\sigma_t = 2\\) days. Note that \\(t_e &gt; t_m\\): the duration distribution of engineering tasks is skewed, since there are many more ways for a task to take longer than planned than to finish early. For a sequence of independent tasks, the expected durations add up, and so do the variances \\(\\sigma_t^2\\).\nEstimates improve with historical data (how long did the last PLL take?), with bottom-up estimation by the people doing the work, and when the pessimistic value explicitly includes the rework after a failed review. Three well-known observations should be kept in mind:\n\nBrooks’s law (Brooks, Jr. 1995): “Adding manpower to a late software project makes it later.” New team members need training by the experienced ones, and the communication overhead grows with the number of pairs, \\(n(n-1)/2\\), in a team of \\(n\\) persons. The same holds for IC projects.\nParkinson’s law: work expands to fill the time available. Generous buffers hidden in every task are consumed; it is better to estimate tasks realistically and to hold an explicit project buffer before the tapeout.\nVerification effort is regularly underestimated. It is not a phase at the end, but runs in parallel to the design from the first block on (see Section 11 and Section 10.2)."
   },
   {
     "objectID": "dcic.html#sec-project-gantt",
     "href": "dcic.html#sec-project-gantt",
     "title": "Design of Complex Integrated Circuits",
     "section": "12.6 Scheduling",
-    "text": "12.6 Scheduling\nA Gantt chart is one way to visualize and maintain a project schedule; it is usually updated regularly during the project. The elements of a Gantt chart are:\n\nTask names\nStart/finish dates or durations of the tasks\nDependency relationships between the tasks\nLag relationships (start-to-start, finish-to-start, etc.)\nTask responsibilities (who does it)\nRequired resources\n\nFigure 103 shows an exemplary Gantt chart with task groups, task progress, a milestone, and dependencies.\n\n\n\n\n\n\n\n\nFigure 103: Exemplary Gantt chart of a 16-week project: bars show the task durations, dark fill the completed fraction, the diamond a milestone, and the arrows finish-to-start dependencies.\n\n\n\n\n\nThe Gantt chart shows when tasks happen, but not directly which tasks determine the end date. This is answered by the critical path method (CPM) (Kelley, Jr. and Walker 1959). In a forward pass through the dependency network, the earliest start (ES) and earliest finish (EF \\(=\\) ES \\(+\\) duration) of each task are calculated, where ES is the maximum EF of all predecessors. In a backward pass from the project end, the latest finish (LF) and latest start (LS \\(=\\) LF \\(-\\) duration) are calculated, where LF is the minimum LS of all successors. The difference\n\\[\n\\text{Float} = \\text{LS} - \\text{ES} = \\text{LF} - \\text{EF}\n\\tag{73}\\]\nis the time by which a task can slip without delaying the project. Tasks with zero float form the critical path; any delay on it delays the tapeout.\nTable 16 shows a simplified mixed-signal chip project (durations in weeks). The critical path is A–B–D–F–G with a total duration of 16 weeks, i.e., the analog design and layout set the tapeout date. The digital branch C–E has a float of 4 weeks; accelerating the digital work does not help the schedule at all, whereas every week gained in the analog design is a week gained for the project.\n\n\n\nTable 16: Critical path analysis of a simplified mixed-signal chip project (durations in weeks)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nTask\nDescription\nDuration\nPredecessors\nES\nEF\nLS\nLF\nFloat\n\n\n\n\nA\nSpecification and architecture\n2\n–\n0\n2\n0\n2\n0\n\n\nB\nAnalog design\n6\nA\n2\n8\n2\n8\n0\n\n\nC\nDigital RTL design and verification\n4\nA\n2\n6\n6\n10\n4\n\n\nD\nAnalog layout\n4\nB\n8\n12\n8\n12\n0\n\n\nE\nDigital synthesis and P&R\n2\nC\n6\n8\n10\n12\n4\n\n\nF\nTop-level integration and verification\n3\nD, E\n12\n15\n12\n15\n0\n\n\nG\nSign-off and tapeout\n1\nF\n15\n16\n15\n16\n0\n\n\n\n\n\n\nWhen the tapeout date is fixed by a shuttle, the schedule is best built backward from this date: the latest finish of the last task is the shuttle deadline, and a negative float in the backward pass immediately shows that the plan is not feasible and scope or resources have to be adjusted—before the project starts, not two weeks before the tapeout. Keep in mind that the critical path can move during the project, e.g., when the digital branch runs into problems and consumes its float, and that the CPM assumes unlimited resources: if B and C are done by the same designer, they cannot run in parallel.\nFigure 104 steps through the forward and the backward pass of Table 16 task by task. The durations can be changed. A tapeout deadline starts the backward pass from the shuttle date, and a deadline that comes too early shows up as negative float. One designer for B and C shows how the critical path moves.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nThis figure needs JavaScript.\n\n\n\nFigure 104: Interactive critical path method on the project of Table 16: forward and backward pass step by step, with adjustable durations, a tapeout deadline, and one designer for B and C.\n\n\n\n\n\nThe project is the one of Table 16, with the durations of the table as the start values, so that the figure first shows the result of the table. The network draws each task as a box (activity on node) with ES, duration, and EF in the top row and LS, float, and LF in the bottom row, as the dashed key box at the bottom left shows. The arrows are the finish-to-start dependencies. The bar chart has one row per task: a filled bar from ES to EF (the earliest schedule) and below it an outlined bar from LS to LF (the latest schedule), so the float is the shift between the two. The gray dashed line marks the project end once the forward pass has found it. The dotted line marks the tapeout deadline, from then on green when the project ends in time and red when it does not. When the deadline comes before the project end, the latest starts can lie before week 0, and the week axis then reaches into negative weeks, with a darker vertical line at week 0. The table repeats the values in the form of Table 16 and holds the duration of each task, from 1 to 12 weeks.\nThe stepper walks through the method as the text describes it. The forward pass takes the tasks in an order in which every task comes after its predecessors (A to G, or A, C, B, D, E, F, G when C has to go first), and sets ES to the largest EF of the predecessors (0 for A) and EF \\(=\\) ES \\(+\\) duration. The backward pass takes them in the reverse order and sets LF to the smallest LS of the successors and LS \\(=\\) LF \\(-\\) duration. The last task gets the project end as its LF, or the deadline when one is set, which is the backward scheduling from a shuttle date. Orange marks the task of the step and the predecessor or successor whose value decides, in the network, the chart, and the table. The last step gives the float of each task by Equation 73 and draws the critical path in red. It consists of the tasks with the smallest float: zero without a deadline, negative when the deadline comes before the project end, and positive when the deadline leaves spare time. With a deadline, the result line names this rule and the smallest float. A float on the critical path is red and bold, the negative float of another task is red but not bold.\n“Tapeout deadline” sets the latest finish of G to the week in the box (1 to 80), and typing a week switches it on. “B and C by the same designer” gives up the unlimited resources of the CPM for these two tasks: one of them has to wait for the other, which the network shows as a dashed arrow and the table as an extra predecessor. The figure takes the order that ends the project earlier, B first when both orders end in the same week, and says which one it took. This is the simplest form of resource leveling and goes beyond the CPM of the text. “Reset” returns to the values of Table 16. All values are whole weeks."
+    "text": "12.6 Scheduling\nA Gantt chart is one way to visualize and maintain a project schedule; it is usually updated regularly during the project. The elements of a Gantt chart are:\n\nTask names\nStart/finish dates or durations of the tasks\nDependency relationships between the tasks\nLag relationships (start-to-start, finish-to-start, etc.)\nTask responsibilities (who does it)\nRequired resources\n\nFigure 104 shows an exemplary Gantt chart with task groups, task progress, a milestone, and dependencies.\n\n\n\n\n\n\n\n\nFigure 104: Exemplary Gantt chart of a 16-week project: bars show the task durations, dark fill the completed fraction, the diamond a milestone, and the arrows finish-to-start dependencies.\n\n\n\n\n\nThe Gantt chart shows when tasks happen, but not directly which tasks determine the end date. This is answered by the critical path method (CPM) (Kelley, Jr. and Walker 1959). In a forward pass through the dependency network, the earliest start (ES) and earliest finish (EF \\(=\\) ES \\(+\\) duration) of each task are calculated, where ES is the maximum EF of all predecessors. In a backward pass from the project end, the latest finish (LF) and latest start (LS \\(=\\) LF \\(-\\) duration) are calculated, where LF is the minimum LS of all successors. The difference\n\\[\n\\text{Float} = \\text{LS} - \\text{ES} = \\text{LF} - \\text{EF}\n\\tag{74}\\]\nis the time by which a task can slip without delaying the project. Tasks with zero float form the critical path; any delay on it delays the tapeout.\nTable 17 shows a simplified mixed-signal chip project (durations in weeks). The critical path is A–B–D–F–G with a total duration of 16 weeks, i.e., the analog design and layout set the tapeout date. The digital branch C–E has a float of 4 weeks; accelerating the digital work does not help the schedule at all, whereas every week gained in the analog design is a week gained for the project.\n\n\n\nTable 17: Critical path analysis of a simplified mixed-signal chip project (durations in weeks)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nTask\nDescription\nDuration\nPredecessors\nES\nEF\nLS\nLF\nFloat\n\n\n\n\nA\nSpecification and architecture\n2\n–\n0\n2\n0\n2\n0\n\n\nB\nAnalog design\n6\nA\n2\n8\n2\n8\n0\n\n\nC\nDigital RTL design and verification\n4\nA\n2\n6\n6\n10\n4\n\n\nD\nAnalog layout\n4\nB\n8\n12\n8\n12\n0\n\n\nE\nDigital synthesis and P&R\n2\nC\n6\n8\n10\n12\n4\n\n\nF\nTop-level integration and verification\n3\nD, E\n12\n15\n12\n15\n0\n\n\nG\nSign-off and tapeout\n1\nF\n15\n16\n15\n16\n0\n\n\n\n\n\n\nWhen the tapeout date is fixed by a shuttle, the schedule is best built backward from this date: the latest finish of the last task is the shuttle deadline, and a negative float in the backward pass immediately shows that the plan is not feasible and scope or resources have to be adjusted—before the project starts, not two weeks before the tapeout. Keep in mind that the critical path can move during the project, e.g., when the digital branch runs into problems and consumes its float, and that the CPM assumes unlimited resources: if B and C are done by the same designer, they cannot run in parallel.\nFigure 105 steps through the forward and the backward pass of Table 17 task by task. The durations can be changed. A tapeout deadline starts the backward pass from the shuttle date, and a deadline that comes too early shows up as negative float. One designer for B and C shows how the critical path moves.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nThis figure needs JavaScript.\n\n\n\nFigure 105: Interactive critical path method on the project of Table 17: forward and backward pass step by step, with adjustable durations, a tapeout deadline, and one designer for B and C.\n\n\n\n\n\nThe project is the one of Table 17, with the durations of the table as the start values, so that the figure first shows the result of the table. The network draws each task as a box (activity on node) with ES, duration, and EF in the top row and LS, float, and LF in the bottom row, as the dashed key box at the bottom left shows. The arrows are the finish-to-start dependencies. The bar chart has one row per task: a filled bar from ES to EF (the earliest schedule) and below it an outlined bar from LS to LF (the latest schedule), so the float is the shift between the two. The gray dashed line marks the project end once the forward pass has found it. The dotted line marks the tapeout deadline, from then on green when the project ends in time and red when it does not. When the deadline comes before the project end, the latest starts can lie before week 0, and the week axis then reaches into negative weeks, with a darker vertical line at week 0. The table repeats the values in the form of Table 17 and holds the duration of each task, from 1 to 12 weeks.\nThe stepper walks through the method as the text describes it. The forward pass takes the tasks in an order in which every task comes after its predecessors (A to G, or A, C, B, D, E, F, G when C has to go first), and sets ES to the largest EF of the predecessors (0 for A) and EF \\(=\\) ES \\(+\\) duration. The backward pass takes them in the reverse order and sets LF to the smallest LS of the successors and LS \\(=\\) LF \\(-\\) duration. The last task gets the project end as its LF, or the deadline when one is set, which is the backward scheduling from a shuttle date. Orange marks the task of the step and the predecessor or successor whose value decides, in the network, the chart, and the table. The last step gives the float of each task by Equation 74 and draws the critical path in red. It consists of the tasks with the smallest float: zero without a deadline, negative when the deadline comes before the project end, and positive when the deadline leaves spare time. With a deadline, the result line names this rule and the smallest float. A float on the critical path is red and bold, the negative float of another task is red but not bold.\n“Tapeout deadline” sets the latest finish of G to the week in the box (1 to 80), and typing a week switches it on. “B and C by the same designer” gives up the unlimited resources of the CPM for these two tasks: one of them has to wait for the other, which the network shows as a dashed arrow and the table as an extra predecessor. The figure takes the order that ends the project earlier, B first when both orders end in the same week, and says which one it took. This is the simplest form of resource leveling and goes beyond the CPM of the text. “Reset” returns to the values of Table 17. All values are whole weeks."
   },
   {
     "objectID": "dcic.html#sec-project-raci",
     "href": "dcic.html#sec-project-raci",
     "title": "Design of Complex Integrated Circuits",
     "section": "12.7 Roles and Responsibilities",
-    "text": "12.7 Roles and Responsibilities\nEach work package needs exactly one person who is accountable for its completion. A responsibility assignment matrix, also called RACI matrix, maps the work packages to the team members, stating who is responsible (does the work), accountable (owns the result and approves it; exactly one per task), consulted (gives input before), and informed (is notified after). Table 17 shows an example.\n\n\n\nTable 17: Example RACI matrix of a small IC project (R: responsible, A: accountable, C: consulted, I: informed)\n\n\n\n\n\n\n\n\n\n\n\n\n\nWork package\nProject lead\nAnalog designer\nDigital designer\nLayout\nTest engineer\n\n\n\n\nChip specification\nA\nR\nR\nC\nC\n\n\nBandgap reference\nI\nA/R\n–\nC\nC\n\n\nDigital control (RTL)\nI\nC\nA/R\n–\nC\n\n\nTop-level layout\nI\nC\nC\nA/R\nI\n\n\nTapeout sign-off\nA\nR\nR\nR\nI\n\n\nTest program\nI\nC\nC\n–\nA/R\n\n\n\n\n\n\nThe matrix makes gaps (a task without an owner) and overloads (one person responsible for everything critical) visible. The latter is a common risk in small IC teams, where a single expert is often the only one who knows a block well enough to debug it."
+    "text": "12.7 Roles and Responsibilities\nEach work package needs exactly one person who is accountable for its completion. A responsibility assignment matrix, also called RACI matrix, maps the work packages to the team members, stating who is responsible (does the work), accountable (owns the result and approves it; exactly one per task), consulted (gives input before), and informed (is notified after). Table 18 shows an example.\n\n\n\nTable 18: Example RACI matrix of a small IC project (R: responsible, A: accountable, C: consulted, I: informed)\n\n\n\n\n\n\n\n\n\n\n\n\n\nWork package\nProject lead\nAnalog designer\nDigital designer\nLayout\nTest engineer\n\n\n\n\nChip specification\nA\nR\nR\nC\nC\n\n\nBandgap reference\nI\nA/R\n–\nC\nC\n\n\nDigital control (RTL)\nI\nC\nA/R\n–\nC\n\n\nTop-level layout\nI\nC\nC\nA/R\nI\n\n\nTapeout sign-off\nA\nR\nR\nR\nI\n\n\nTest program\nI\nC\nC\n–\nA/R\n\n\n\n\n\n\nThe matrix makes gaps (a task without an owner) and overloads (one person responsible for everything critical) visible. The latter is a common risk in small IC teams, where a single expert is often the only one who knows a block well enough to debug it."
   },
   {
     "objectID": "dcic.html#sec-project-risk",
     "href": "dcic.html#sec-project-risk",
     "title": "Design of Complex Integrated Circuits",
     "section": "12.8 Risk Management",
-    "text": "12.8 Risk Management\nA risk is an uncertain event that, if it occurs, affects the project goals. Risk management is a continuous loop of identifying risks, assessing them, planning responses, and monitoring them throughout the project (Project Management Institute 2021). Risks are collected in a risk register; each risk is rated by its probability of occurrence \\(P\\) and its impact \\(I\\) (e.g., both on a scale from 1 to 5), and the product \\(P \\cdot I\\) is used to prioritize. The possible responses are to avoid the risk (change the plan so that it cannot occur), mitigate it (reduce \\(P\\) or \\(I\\)), transfer it (e.g., buy a silicon-proven IP block with a warranty), or accept it (with a contingency plan and budget reserve).\nTypical risks in IC projects and possible responses are listed in Table 18.\n\n\n\nTable 18: Example risk register of an IC project (\\(P\\): probability, \\(I\\): impact, both rated 1 to 5)\n\n\n\n\n\n\n\n\n\n\n\n\nRisk\n\\(P\\)\n\\(I\\)\n\\(P \\cdot I\\)\nResponse\n\n\n\n\nFunctional bug found after tapeout\n3\n5\n15\nMitigate: verification plan with coverage metrics, reviews, spare cells and metal-fix options (see Section 10.5)\n\n\nLate or immature PDK or IP\n3\n4\n12\nMitigate: early test chip, qualified IP only, freeze PDK version\n\n\nKey designer leaves or is unavailable\n2\n5\n10\nMitigate: reviews, documentation, second person per critical block\n\n\nPerformance missed due to layout parasitics\n3\n3\n9\nMitigate: parasitic estimates in early simulations, PEX simulations (see Section 10.3)\n\n\nShuttle date missed\n2\n4\n8\nAvoid: backward scheduling with buffer; accept: identify alternative shuttle\n\n\nSpecification change by customer\n2\n3\n6\nMitigate: specification freeze and change-request process\n\n\n\n\n\n\nThe largest risk of an IC project, a non-functional first silicon, is best addressed with a combination of measures: thorough verification, design reviews by colleagues who did not design the block, a tapeout checklist, test chips for new circuit concepts, built-in observability and programmability (see Section 10), and a schedule and budget that already contain a realistic probability of a metal re-spin."
+    "text": "12.8 Risk Management\nA risk is an uncertain event that, if it occurs, affects the project goals. Risk management is a continuous loop of identifying risks, assessing them, planning responses, and monitoring them throughout the project (Project Management Institute 2021). Risks are collected in a risk register; each risk is rated by its probability of occurrence \\(P\\) and its impact \\(I\\) (e.g., both on a scale from 1 to 5), and the product \\(P \\cdot I\\) is used to prioritize. The possible responses are to avoid the risk (change the plan so that it cannot occur), mitigate it (reduce \\(P\\) or \\(I\\)), transfer it (e.g., buy a silicon-proven IP block with a warranty), or accept it (with a contingency plan and budget reserve).\nTypical risks in IC projects and possible responses are listed in Table 19.\n\n\n\nTable 19: Example risk register of an IC project (\\(P\\): probability, \\(I\\): impact, both rated 1 to 5)\n\n\n\n\n\n\n\n\n\n\n\n\nRisk\n\\(P\\)\n\\(I\\)\n\\(P \\cdot I\\)\nResponse\n\n\n\n\nFunctional bug found after tapeout\n3\n5\n15\nMitigate: verification plan with coverage metrics, reviews, spare cells and metal-fix options (see Section 10.5)\n\n\nLate or immature PDK or IP\n3\n4\n12\nMitigate: early test chip, qualified IP only, freeze PDK version\n\n\nKey designer leaves or is unavailable\n2\n5\n10\nMitigate: reviews, documentation, second person per critical block\n\n\nPerformance missed due to layout parasitics\n3\n3\n9\nMitigate: parasitic estimates in early simulations, PEX simulations (see Section 10.3)\n\n\nShuttle date missed\n2\n4\n8\nAvoid: backward scheduling with buffer; accept: identify alternative shuttle\n\n\nSpecification change by customer\n2\n3\n6\nMitigate: specification freeze and change-request process\n\n\n\n\n\n\nThe largest risk of an IC project, a non-functional first silicon, is best addressed with a combination of measures: thorough verification, design reviews by colleagues who did not design the block, a tapeout checklist, test chips for new circuit concepts, built-in observability and programmability (see Section 10), and a schedule and budget that already contain a realistic probability of a metal re-spin."
   },
   {
     "objectID": "dcic.html#sec-project-reviews",
     "href": "dcic.html#sec-project-reviews",
     "title": "Design of Complex Integrated Circuits",
     "section": "12.9 Reviews and Tapeout Checklist",
-    "text": "12.9 Reviews and Tapeout Checklist\nDesign reviews are the most effective and cheapest method to find errors before they reach silicon. A review is scheduled at each gate (Table 15), prepared with documents distributed in advance, attended by experienced engineers who are not the authors of the design, and concluded with a written list of action items, each with an owner and a due date. The author presents the design intent, the specification versus simulation results over all corners, and the open issues; the reviewers ask the “what if” questions—What happens at power-up? What if the reference is not yet settled? What if the digital control sends an illegal state?\nRight before the tapeout, a tapeout checklist ensures that nothing is forgotten under time pressure. The items are collected over many projects and grow with every lesson learned; typical entries are:\n\nDRC, LVS, ERC, antenna, and density checks clean on the final database, all waivers documented and approved by the foundry (see Section 4.7)\nPost-layout (PEX) simulations of all critical blocks over corners and temperature (see Section 10.2)\nESD and latch-up checks, pad ring and bonding diagram matched to the package (see Section 9 and Section 5)\nSeal ring, chip ID/revision marking, alignment and test structures present\nTop-level netlist and layout versions tagged in the version control system; the final GDSII checksum recorded\nTest concept and test PCB ready to start in parallel to the fabrication (see Section 6.4)"
+    "text": "12.9 Reviews and Tapeout Checklist\nDesign reviews are the most effective and cheapest method to find errors before they reach silicon. A review is scheduled at each gate (Table 16), prepared with documents distributed in advance, attended by experienced engineers who are not the authors of the design, and concluded with a written list of action items, each with an owner and a due date. The author presents the design intent, the specification versus simulation results over all corners, and the open issues; the reviewers ask the “what if” questions—What happens at power-up? What if the reference is not yet settled? What if the digital control sends an illegal state?\nRight before the tapeout, a tapeout checklist ensures that nothing is forgotten under time pressure. The items are collected over many projects and grow with every lesson learned; typical entries are:\n\nDRC, LVS, ERC, antenna, and density checks clean on the final database, all waivers documented and approved by the foundry (see Section 4.7)\nPost-layout (PEX) simulations of all critical blocks over corners and temperature (see Section 10.2)\nESD and latch-up checks, pad ring and bonding diagram matched to the package (see Section 9 and Section 5)\nSeal ring, chip ID/revision marking, alignment and test structures present\nTop-level netlist and layout versions tagged in the version control system; the final GDSII checksum recorded\nTest concept and test PCB ready to start in parallel to the fabrication (see Section 6.4)"
   },
   {
     "objectID": "dcic.html#sec-project-tracking",
     "href": "dcic.html#sec-project-tracking",
     "title": "Design of Complex Integrated Circuits",
     "section": "12.10 Tracking and Control",
-    "text": "12.10 Tracking and Control\nA plan is only useful if the actual progress is regularly compared against it. Short, regular status meetings (weekly in most IC teams) track the progress of the work packages, the open action items, and the top risks. Progress should be measured by completed deliverables with a clear completion criterion (Section 12.4), not by the fraction of time spent.\nA quantitative method that combines schedule and cost is earned value management (EVM) (Project Management Institute 2021). At a status date, the planned value (PV) is the budget of the work scheduled until this date, the earned value (EV) is the budget of the work actually completed, and the actual cost (AC) is what has actually been spent. The schedule and cost performance indices\n\\[\n\\text{SPI} = \\frac{\\text{EV}}{\\text{PV}}, \\qquad \\text{CPI} = \\frac{\\text{EV}}{\\text{AC}}\n\\tag{74}\\]\nshow a delay for SPI \\(&lt; 1\\) and a cost overrun for CPI \\(&lt; 1\\). For example, if 40 person-weeks of work were planned until today, work worth 32 person-weeks has been completed, and 45 person-weeks have been spent, then SPI \\(= 0.8\\) and CPI \\(\\approx 0.71\\): the project is late and each completed work package costs more than estimated—a trend that rarely corrects itself without action.\nA simple and popular visualization in European companies is the milestone trend analysis (MTA): at every reporting date, the currently forecast date of each milestone is plotted. A horizontal line indicates a stable forecast, a rising line a milestone that keeps slipping—usually an early warning long before the milestone is officially missed.\nThe technical data of the project need the same discipline: all design data (schematics, RTL, layouts, testbenches, scripts) are kept under version control, open issues are tracked in an issue tracker, and automated regression simulations show whether a change has broken something that worked before. Changes after the specification freeze go through the change-request process (Section 12.1). After the project, a short lessons-learned session collects what went well and what should be done differently; its results update the estimation data and the tapeout checklist for the next project."
+    "text": "12.10 Tracking and Control\nA plan is only useful if the actual progress is regularly compared against it. Short, regular status meetings (weekly in most IC teams) track the progress of the work packages, the open action items, and the top risks. Progress should be measured by completed deliverables with a clear completion criterion (Section 12.4), not by the fraction of time spent.\nA quantitative method that combines schedule and cost is earned value management (EVM) (Project Management Institute 2021). At a status date, the planned value (PV) is the budget of the work scheduled until this date, the earned value (EV) is the budget of the work actually completed, and the actual cost (AC) is what has actually been spent. The schedule and cost performance indices\n\\[\n\\text{SPI} = \\frac{\\text{EV}}{\\text{PV}}, \\qquad \\text{CPI} = \\frac{\\text{EV}}{\\text{AC}}\n\\tag{75}\\]\nshow a delay for SPI \\(&lt; 1\\) and a cost overrun for CPI \\(&lt; 1\\). For example, if 40 person-weeks of work were planned until today, work worth 32 person-weeks has been completed, and 45 person-weeks have been spent, then SPI \\(= 0.8\\) and CPI \\(\\approx 0.71\\): the project is late and each completed work package costs more than estimated—a trend that rarely corrects itself without action.\nA simple and popular visualization in European companies is the milestone trend analysis (MTA): at every reporting date, the currently forecast date of each milestone is plotted. A horizontal line indicates a stable forecast, a rising line a milestone that keeps slipping—usually an early warning long before the milestone is officially missed.\nThe technical data of the project need the same discipline: all design data (schematics, RTL, layouts, testbenches, scripts) are kept under version control, open issues are tracked in an issue tracker, and automated regression simulations show whether a change has broken something that worked before. Changes after the specification freeze go through the change-request process (Section 12.1). After the project, a short lessons-learned session collects what went well and what should be done differently; its results update the estimation data and the tapeout checklist for the next project."
   },
   {
     "objectID": "dcic.html#sec-project-team",
@@ -558,572 +1125,5 @@
     "title": "Design of Complex Integrated Circuits",
     "section": "Footnotes",
     "text": "Footnotes\n\n\nThe mobility value used here is not fully consistent with the process constant \\(K_\\mathrm{n} = \\mu_\\mathrm{n}C'_\\mathrm{ox}= 280\\,\\mu\\text{A/V}^2\\) in Table 1, which (with \\(C'_\\mathrm{ox}= 17.3\\,\\text{fF/µm}^2\\)) would imply an effective \\(\\mu_\\mathrm{n}\\approx 160\\,\\text{cm}^2/(\\text{V}\\cdot\\text{s})\\). The effective mobility depends strongly on the vertical field and thus on bias; such spread between simple hand-calculation parameters is normal and is one more reason to verify all sizing choices by simulation.↩︎"
-  },
-  {
-    "objectID": "slides/economy.html#sec-economy-price",
-    "href": "slides/economy.html#sec-economy-price",
-    "title": "Economy of Integrated Circuits",
-    "section": "7.1 Selling Price and Total Cost",
-    "text": "7.1 Selling Price and Total Cost\n\nThe manufacturing of ICs is a large-scale business, requiring significant investment in research and development, and usually large volumes are built and sold. It is therefore rewarding to take a look at the economics of integrated circuits."
-  },
-  {
-    "objectID": "slides/economy.html#sec-economy-nre",
-    "href": "slides/economy.html#sec-economy-nre",
-    "title": "Economy of Integrated Circuits",
-    "section": "7.2 Non-Recurring Engineering Cost",
-    "text": "7.2 Non-Recurring Engineering Cost"
-  },
-  {
-    "objectID": "slides/economy.html#sec-economy-recurring",
-    "href": "slides/economy.html#sec-economy-recurring",
-    "title": "Economy of Integrated Circuits",
-    "section": "7.3 Recurring Cost",
-    "text": "7.3 Recurring Cost"
-  },
-  {
-    "objectID": "slides/economy.html#sec-economy-example",
-    "href": "slides/economy.html#sec-economy-example",
-    "title": "Economy of Integrated Circuits",
-    "section": "7.4 An Exemplary Calculation",
-    "text": "7.4 An Exemplary Calculation"
-  },
-  {
-    "objectID": "slides/intro.html#sec-intro-scale",
-    "href": "slides/intro.html#sec-intro-scale",
-    "title": "Introduction",
-    "section": "1.1 How Small Is a Nanometer?",
-    "text": "1.1 How Small Is a Nanometer?"
-  },
-  {
-    "objectID": "slides/intro.html#sec-intro-history",
-    "href": "slides/intro.html#sec-intro-history",
-    "title": "Introduction",
-    "section": "1.2 A Brief History of Semiconductors",
-    "text": "1.2 A Brief History of Semiconductors"
-  },
-  {
-    "objectID": "slides/testing.html#sec-testing-flow",
-    "href": "slides/testing.html#sec-testing-flow",
-    "title": "Testing",
-    "section": "6.1 Post-Silicon Production Flow",
-    "text": "6.1 Post-Silicon Production Flow\n\nIntegrated circuits must be tested for functionality and specification compliance before they are shipped. Defects introduced during manufacturing, as well as parameter variations, are unavoidable—not every IC on a wafer is a good device (the yield is below 100 %). Typical defect causes are doping errors and fluctuations, under- or over-etching, misalignment of layers, and contamination by particles. A comprehensive treatment of IC test is given in (Wang et al. 2006); the related field of hardware security and trust is covered in (Bhunia and Tehranipoor 2018)."
-  },
-  {
-    "objectID": "slides/testing.html#sec-testing-equipment",
-    "href": "slides/testing.html#sec-testing-equipment",
-    "title": "Testing",
-    "section": "6.2 Test Equipment",
-    "text": "6.2 Test Equipment"
-  },
-  {
-    "objectID": "slides/testing.html#sec-testing-challenges",
-    "href": "slides/testing.html#sec-testing-challenges",
-    "title": "Testing",
-    "section": "6.3 Mixed-Signal Testing Challenges",
-    "text": "6.3 Mixed-Signal Testing Challenges\n\nThe DIB is a custom-designed PCB that hosts the package socket (for testing packaged ICs) or connects to the probe card (for wafer testing). It also contains interface circuits that cannot be handled by the tester hardware resources (e.g., special components required by the DUT). Contact to the packaged DUT is made with spring-loaded “pogo pins” in the socket. For wafer probing, different probe-card types are used: cantilever probe cards (needles coming in at an angle), vertical (“buckling-beam” or “cobra”) probe cards, and membrane probe cards for high pin counts and fine pitches.\nHandlers (robotic pick-and-place or gravity-fed) insert the DUT into the test socket on the DIB. After the test, the ICs are sorted into bins (good = pass, bad = fail, possibly multiple pass grades). The handler can also provide a temperature-controlled environment for hot/cold testing in addition to room-temperature testing (the latter is preferred for cost reasons)."
-  },
-  {
-    "objectID": "slides/testing.html#sec-testing-plan",
-    "href": "slides/testing.html#sec-testing-plan",
-    "title": "Testing",
-    "section": "6.4 The Test Plan",
-    "text": "6.4 The Test Plan"
-  },
-  {
-    "objectID": "slides/testing.html#sec-testing-types",
-    "href": "slides/testing.html#sec-testing-types",
-    "title": "Testing",
-    "section": "6.5 Types of Tests",
-    "text": "6.5 Types of Tests"
-  },
-  {
-    "objectID": "slides/testing.html#sec-testing-cpk",
-    "href": "slides/testing.html#sec-testing-cpk",
-    "title": "Testing",
-    "section": "6.6 Process Capability Index",
-    "text": "6.6 Process Capability Index\n\nFor analog test parameters, the variation over production must stay inside the test limits, which are derived from the datasheet limits minus guard bands: the lower specification limit (LSL) and the upper specification limit (USL)."
-  },
-  {
-    "objectID": "slides/mosfet.html#sec-mosfet-nutshell",
-    "href": "slides/mosfet.html#sec-mosfet-nutshell",
-    "title": "The MOSFET",
-    "section": "2.1 MOSFET Operation in a Nutshell",
-    "text": "2.1 MOSFET Operation in a Nutshell\n\nThis chapter on the metal-oxide-semiconductor field-effect transistor (MOSFET) is largely based on (Hu 2010; Razavi 2014; Tsividis and McAndrew 2011), which are also recommended as further reading. In contrast to our Analog Circuit Design course, where we treated the MOSFET essentially as a numerically-characterized black box, we will derive a simple, first-order model of the MOSFET from the physics of the device, and then discuss the most important second-order effects. The goal is to understand the basic operation of the MOSFET and its \\(I\\)/\\(V\\) characteristic, which will be used in later chapters for circuit design."
-  },
-  {
-    "objectID": "slides/mosfet.html#sec-mosfet-iv",
-    "href": "slides/mosfet.html#sec-mosfet-iv",
-    "title": "The MOSFET",
-    "section": "2.2 Basic I/V Characteristic of the MOSFET",
-    "text": "2.2 Basic I/V Characteristic of the MOSFET"
-  },
-  {
-    "objectID": "slides/mosfet.html#sec-mosfet-second-order",
-    "href": "slides/mosfet.html#sec-mosfet-second-order",
-    "title": "The MOSFET",
-    "section": "2.3 Second-Order Effects in the MOSFET",
-    "text": "2.3 Second-Order Effects in the MOSFET\n\nNote that in the CMOS technology shown in Figure 11, the bulk nodes of all the NMOS transistors are tied to the common substrate (\\(V_\\mathrm{SS}\\)), while the bulk nodes of all the PMOS transistors are tied to the \\(n\\)-well (\\(V_\\mathrm{DD}\\)). Since the \\(n\\)-wells are separated from the substrate (and can be separated between different PMOS devices), the bulk nodes of selected PMOS can be tied to different potentials than \\(V_\\mathrm{DD}\\) (e.g., to the source of the PMOS), which is called body biasing. This can be used to adjust the threshold voltage of the PMOS transistors or to avoid the bulk effect (see Section 2.3.1)."
-  },
-  {
-    "objectID": "slides/mosfet.html#sec-mosfet-ac",
-    "href": "slides/mosfet.html#sec-mosfet-ac",
-    "title": "The MOSFET",
-    "section": "2.4 MOSFET AC Operation",
-    "text": "2.4 MOSFET AC Operation"
-  },
-  {
-    "objectID": "slides/mosfet.html#sec-mosfet-ssm",
-    "href": "slides/mosfet.html#sec-mosfet-ssm",
-    "title": "The MOSFET",
-    "section": "2.5 MOSFET Small-Signal Model",
-    "text": "2.5 MOSFET Small-Signal Model"
-  },
-  {
-    "objectID": "slides/mosfet.html#sec-mosfet-scaling",
-    "href": "slides/mosfet.html#sec-mosfet-scaling",
-    "title": "The MOSFET",
-    "section": "2.6 MOSFET Scaling",
-    "text": "2.6 MOSFET Scaling"
-  },
-  {
-    "objectID": "slides/mosfet.html#sec-mosfet-sce",
-    "href": "slides/mosfet.html#sec-mosfet-sce",
-    "title": "The MOSFET",
-    "section": "2.7 MOSFET Short-Channel Effects",
-    "text": "2.7 MOSFET Short-Channel Effects"
-  },
-  {
-    "objectID": "slides/mosfet.html#sec-mosfet-ihp",
-    "href": "slides/mosfet.html#sec-mosfet-ihp",
-    "title": "The MOSFET",
-    "section": "2.8 Simulated Characteristics in IHP SG13",
-    "text": "2.8 Simulated Characteristics in IHP SG13\n\nThe evolution of the FinFET is the nanosheet MOSFET, first introduced at the 3 nm node (and used by all foundries at 2 nm) and shown in Figure 18 (c). One advantage is the even better electrostatic control of the gate over the channel, as the stacked channels are completely wrapped by the gate—hence also called gate-all-around (GAA) MOSFET. In addition, the stacked channels can be either \\(n\\)- or \\(p\\)-type (or mixed), and could even use different materials, like SiGe or GaAs, opening the door to 3D integration."
-  },
-  {
-    "objectID": "slides/mosfet.html#sec-mosfet-sizing",
-    "href": "slides/mosfet.html#sec-mosfet-sizing",
-    "title": "The MOSFET",
-    "section": "2.9 MOSFET Sizing",
-    "text": "2.9 MOSFET Sizing"
-  },
-  {
-    "objectID": "slides/mosfet.html#sec-mosfet-summary",
-    "href": "slides/mosfet.html#sec-mosfet-summary",
-    "title": "The MOSFET",
-    "section": "2.10 Summary",
-    "text": "2.10 Summary"
-  },
-  {
-    "objectID": "slides/mosfet.html#sec-mosfet-si-properties",
-    "href": "slides/mosfet.html#sec-mosfet-si-properties",
-    "title": "The MOSFET",
-    "section": "2.11 Appendix: Silicon Material Properties",
-    "text": "2.11 Appendix: Silicon Material Properties"
-  },
-  {
-    "objectID": "slides/robust.html#sec-robust-circuits",
-    "href": "slides/robust.html#sec-robust-circuits",
-    "title": "Robust Design",
-    "section": "10.1 Robust Circuits and Layouts",
-    "text": "10.1 Robust Circuits and Layouts"
-  },
-  {
-    "objectID": "slides/robust.html#sec-robust-corners",
-    "href": "slides/robust.html#sec-robust-corners",
-    "title": "Robust Design",
-    "section": "10.2 Corner Models",
-    "text": "10.2 Corner Models"
-  },
-  {
-    "objectID": "slides/robust.html#sec-robust-parasitics",
-    "href": "slides/robust.html#sec-robust-parasitics",
-    "title": "Robust Design",
-    "section": "10.3 Include the Parasitics",
-    "text": "10.3 Include the Parasitics"
-  },
-  {
-    "objectID": "slides/robust.html#sec-robust-failure-mode",
-    "href": "slides/robust.html#sec-robust-failure-mode",
-    "title": "Robust Design",
-    "section": "10.4 Failure-Mode Thinking",
-    "text": "10.4 Failure-Mode Thinking"
-  },
-  {
-    "objectID": "slides/robust.html#sec-robust-debug",
-    "href": "slides/robust.html#sec-robust-debug",
-    "title": "Robust Design",
-    "section": "10.5 Debugging of ICs",
-    "text": "10.5 Debugging of ICs"
-  },
-  {
-    "objectID": "slides/layout.html#sec-layout-tapeout",
-    "href": "slides/layout.html#sec-layout-tapeout",
-    "title": "The Layout",
-    "section": "4.1 Files and Tapeout",
-    "text": "4.1 Files and Tapeout\n\nThe layout is the 2D representation of the IC manufacturing data. While the schematic captures the electrical intent of a design, the layout captures its physical realization: in the layout tools, the design is drawn on several layers, which are the foundation for the generation of the photomasks used in IC production. Commercial layout tools are, e.g., Cadence Virtuoso, Siemens L-Edit, and open-source tools are Magic and KLayout. The layers are usually manipulated before the geometries are transferred to the masks (shrink, enlarge, invert, combination of several layers into one mask layer, optical proximity correction, etc.)."
-  },
-  {
-    "objectID": "slides/layout.html#sec-layout-layers",
-    "href": "slides/layout.html#sec-layout-layers",
-    "title": "The Layout",
-    "section": "4.2 Generic Layer Definition",
-    "text": "4.2 Generic Layer Definition\n\nThe layout is checked for compliance with the wafer-fab design rules in the design rule check (DRC), and for conformance with the intended circuit in the layout-versus-schematic (LVS) check, where a netlist extracted from the layout is compared to the netlist of the original schematic. If all checks pass, the layout data is sent to mask production—this step is called tapeout. The mask house processes the layout data and produces the photomasks used by the wafer fab (depending on technology complexity, between 10 and 80 masks).\nThe standard file format for layout data is GDSII, a hierarchical database in a binary stream format. A newer format with more efficient storage is OASIS, but GDSII is still very common."
-  },
-  {
-    "objectID": "slides/layout.html#sec-layout-devices",
-    "href": "slides/layout.html#sec-layout-devices",
-    "title": "The Layout",
-    "section": "4.3 Devices",
-    "text": "4.3 Devices"
-  },
-  {
-    "objectID": "slides/layout.html#sec-layout-drc",
-    "href": "slides/layout.html#sec-layout-drc",
-    "title": "The Layout",
-    "section": "4.4 Design Rules",
-    "text": "4.4 Design Rules"
-  },
-  {
-    "objectID": "slides/layout.html#sec-layout-analog",
-    "href": "slides/layout.html#sec-layout-analog",
-    "title": "The Layout",
-    "section": "4.5 Analog Layout Techniques",
-    "text": "4.5 Analog Layout Techniques\n\nThe complete layout rules of the open-source IHP SG13 PDK can be found in the SG13CMOS5L layout rules document and serve as a practical example of a production DRC rule set."
-  },
-  {
-    "objectID": "slides/layout.html#sec-layout-additional",
-    "href": "slides/layout.html#sec-layout-additional",
-    "title": "The Layout",
-    "section": "4.6 Additional Layout and Mask Structures",
-    "text": "4.6 Additional Layout and Mask Structures"
-  },
-  {
-    "objectID": "slides/layout.html#sec-layout-checks",
-    "href": "slides/layout.html#sec-layout-checks",
-    "title": "The Layout",
-    "section": "4.7 Layout Checks",
-    "text": "4.7 Layout Checks"
-  },
-  {
-    "objectID": "slides/layout.html#sec-layout-extraction",
-    "href": "slides/layout.html#sec-layout-extraction",
-    "title": "The Layout",
-    "section": "4.8 Layout Extraction",
-    "text": "4.8 Layout Extraction"
-  },
-  {
-    "objectID": "slides/project.html#sec-project-goals",
-    "href": "slides/project.html#sec-project-goals",
-    "title": "Project Management",
-    "section": "12.1 Goals and Constraints",
-    "text": "12.1 Goals and Constraints"
-  },
-  {
-    "objectID": "slides/project.html#sec-project-phases",
-    "href": "slides/project.html#sec-project-phases",
-    "title": "Project Management",
-    "section": "12.2 Project Phases",
-    "text": "12.2 Project Phases"
-  },
-  {
-    "objectID": "slides/project.html#sec-project-sow",
-    "href": "slides/project.html#sec-project-sow",
-    "title": "Project Management",
-    "section": "12.3 Statement of Work",
-    "text": "12.3 Statement of Work"
-  },
-  {
-    "objectID": "slides/project.html#sec-project-wbs",
-    "href": "slides/project.html#sec-project-wbs",
-    "title": "Project Management",
-    "section": "12.4 Work Breakdown Structure",
-    "text": "12.4 Work Breakdown Structure"
-  },
-  {
-    "objectID": "slides/project.html#sec-project-estimation",
-    "href": "slides/project.html#sec-project-estimation",
-    "title": "Project Management",
-    "section": "12.5 Effort Estimation",
-    "text": "12.5 Effort Estimation"
-  },
-  {
-    "objectID": "slides/project.html#sec-project-gantt",
-    "href": "slides/project.html#sec-project-gantt",
-    "title": "Project Management",
-    "section": "12.6 Scheduling",
-    "text": "12.6 Scheduling"
-  },
-  {
-    "objectID": "slides/project.html#sec-project-raci",
-    "href": "slides/project.html#sec-project-raci",
-    "title": "Project Management",
-    "section": "12.7 Roles and Responsibilities",
-    "text": "12.7 Roles and Responsibilities"
-  },
-  {
-    "objectID": "slides/project.html#sec-project-risk",
-    "href": "slides/project.html#sec-project-risk",
-    "title": "Project Management",
-    "section": "12.8 Risk Management",
-    "text": "12.8 Risk Management"
-  },
-  {
-    "objectID": "slides/project.html#sec-project-reviews",
-    "href": "slides/project.html#sec-project-reviews",
-    "title": "Project Management",
-    "section": "12.9 Reviews and Tapeout Checklist",
-    "text": "12.9 Reviews and Tapeout Checklist"
-  },
-  {
-    "objectID": "slides/project.html#sec-project-tracking",
-    "href": "slides/project.html#sec-project-tracking",
-    "title": "Project Management",
-    "section": "12.10 Tracking and Control",
-    "text": "12.10 Tracking and Control"
-  },
-  {
-    "objectID": "slides/project.html#sec-project-team",
-    "href": "slides/project.html#sec-project-team",
-    "title": "Project Management",
-    "section": "12.11 Team and Communication",
-    "text": "12.11 Team and Communication"
-  },
-  {
-    "objectID": "slides/esd.html#sec-esd-basics",
-    "href": "slides/esd.html#sec-esd-basics",
-    "title": "Electrostatic Discharge and Latch-Up",
-    "section": "9.1 Electrostatic Discharge",
-    "text": "9.1 Electrostatic Discharge\n\nThis chapter covers two reliability hazards that every IC design must handle: electrostatic discharge (ESD), the sudden discharge of statically charged objects into the chip, and latch-up, the unwanted triggering of parasitic bipolar structures in CMOS. The treatment of ESD follows (Amerasekera and Duvvury 2002); overviews of ESD as a reliability concern, including protection structures, and of ESD test methods can be found in (Duvvury and Amerasekera 1993; Ker et al. 2001)."
-  },
-  {
-    "objectID": "slides/esd.html#sec-latchup",
-    "href": "slides/esd.html#sec-latchup",
-    "title": "Electrostatic Discharge and Latch-Up",
-    "section": "9.2 Latch-Up",
-    "text": "9.2 Latch-Up"
-  },
-  {
-    "objectID": "slides/technology.html#sec-technology-wafer",
-    "href": "slides/technology.html#sec-technology-wafer",
-    "title": "IC Technology",
-    "section": "3.1 The Silicon Wafer",
-    "text": "3.1 The Silicon Wafer\n\nThis chapter walks through the manufacturing technology of integrated circuits: from the raw silicon wafer through the individual processing steps (doping, photolithography, etching, thin-film deposition, and interconnect formation) to a complete CMOS process flow. The treatment largely follows (Hu 2010)."
-  },
-  {
-    "objectID": "slides/technology.html#sec-technology-selective-doping",
-    "href": "slides/technology.html#sec-technology-selective-doping",
-    "title": "IC Technology",
-    "section": "3.2 Selective Doping",
-    "text": "3.2 Selective Doping"
-  },
-  {
-    "objectID": "slides/technology.html#sec-technology-litho",
-    "href": "slides/technology.html#sec-technology-litho",
-    "title": "IC Technology",
-    "section": "3.3 Photolithography",
-    "text": "3.3 Photolithography"
-  },
-  {
-    "objectID": "slides/technology.html#sec-technology-etching",
-    "href": "slides/technology.html#sec-technology-etching",
-    "title": "IC Technology",
-    "section": "3.4 Etching",
-    "text": "3.4 Etching"
-  },
-  {
-    "objectID": "slides/technology.html#sec-technology-doping",
-    "href": "slides/technology.html#sec-technology-doping",
-    "title": "IC Technology",
-    "section": "3.5 Doping Techniques",
-    "text": "3.5 Doping Techniques"
-  },
-  {
-    "objectID": "slides/technology.html#sec-technology-thin-film",
-    "href": "slides/technology.html#sec-technology-thin-film",
-    "title": "IC Technology",
-    "section": "3.6 Thin-Film Deposition",
-    "text": "3.6 Thin-Film Deposition"
-  },
-  {
-    "objectID": "slides/technology.html#sec-technology-interconnect",
-    "href": "slides/technology.html#sec-technology-interconnect",
-    "title": "IC Technology",
-    "section": "3.7 Interconnects",
-    "text": "3.7 Interconnects"
-  },
-  {
-    "objectID": "slides/technology.html#sec-technology-cmos-flow",
-    "href": "slides/technology.html#sec-technology-cmos-flow",
-    "title": "IC Technology",
-    "section": "3.8 An Exemplary CMOS Process Flow",
-    "text": "3.8 An Exemplary CMOS Process Flow\n\nThe classic dielectric between the metal layers is SiO2, but in order to reduce capacitive parasitics, low-k dielectrics (e.g., F- or C-doped SiO2) are used in modern processes. Between processing steps, CMP is used to planarize the surfaces."
-  },
-  {
-    "objectID": "slides/technology.html#sec-technology-ihp",
-    "href": "slides/technology.html#sec-technology-ihp",
-    "title": "IC Technology",
-    "section": "3.9 The Open-Source PDK IHP SG13",
-    "text": "3.9 The Open-Source PDK IHP SG13"
-  },
-  {
-    "objectID": "slides/technology.html#sec-technology-qualification",
-    "href": "slides/technology.html#sec-technology-qualification",
-    "title": "IC Technology",
-    "section": "3.10 Technology Qualification",
-    "text": "3.10 Technology Qualification"
-  },
-  {
-    "objectID": "slides/index.html",
-    "href": "slides/index.html",
-    "title": "Lecture Slides",
-    "section": "",
-    "text": "Slide decks generated from the lecture notes, one per chapter. Press S for speaker notes, C for the chalkboard, and ? for all shortcuts.\n\nIntroduction\nThe MOSFET\nIC Technology\nThe Layout\nIC Packaging\nTesting\nEconomy of Integrated Circuits\nDesign Methodology\nElectrostatic Discharge and Latch-Up\nRobust Design\nSimulation of Integrated Circuits\nProject Management"
-  },
-  {
-    "objectID": "slides/methodology.html#sec-methodology-y",
-    "href": "slides/methodology.html#sec-methodology-y",
-    "title": "Design Methodology",
-    "section": "8.1 The Y-Diagram",
-    "text": "8.1 The Y-Diagram\n\nIn this chapter, basic knowledge of digital and analog circuit design is assumed; we discuss IC-specific design methodology topics which are usually not covered in entry-level courses. A comprehensive treatment of digital VLSI design and its methodology is given in (Weste and Harris 2011). We first introduce a mental model of the design space (the Y-diagram), then survey the available implementation styles and their trade-offs, and finally walk through the concrete design flows—the digital semicustom flow and the analog/mixed-signal custom flow—illustrated throughout with open-source EDA tools."
-  },
-  {
-    "objectID": "slides/methodology.html#sec-methodology-choices",
-    "href": "slides/methodology.html#sec-methodology-choices",
-    "title": "Design Methodology",
-    "section": "8.2 Digital Implementation Choices",
-    "text": "8.2 Digital Implementation Choices"
-  },
-  {
-    "objectID": "slides/methodology.html#sec-methodology-cells",
-    "href": "slides/methodology.html#sec-methodology-cells",
-    "title": "Design Methodology",
-    "section": "8.3 Cell-Based Design",
-    "text": "8.3 Cell-Based Design"
-  },
-  {
-    "objectID": "slides/methodology.html#sec-methodology-flow",
-    "href": "slides/methodology.html#sec-methodology-flow",
-    "title": "Design Methodology",
-    "section": "8.4 The Semicustom Design Flow",
-    "text": "8.4 The Semicustom Design Flow"
-  },
-  {
-    "objectID": "slides/methodology.html#sec-methodology-custom",
-    "href": "slides/methodology.html#sec-methodology-custom",
-    "title": "Design Methodology",
-    "section": "8.5 The Mixed-Signal/Custom Flow",
-    "text": "8.5 The Mixed-Signal/Custom Flow"
-  },
-  {
-    "objectID": "slides/methodology.html#sec-methodology-fpga",
-    "href": "slides/methodology.html#sec-methodology-fpga",
-    "title": "Design Methodology",
-    "section": "8.6 FPGAs",
-    "text": "8.6 FPGAs"
-  },
-  {
-    "objectID": "slides/simulation.html#sec-simulation-mna",
-    "href": "slides/simulation.html#sec-simulation-mna",
-    "title": "Simulation of Integrated Circuits",
-    "section": "11.1 Formulating the Circuit Equations",
-    "text": "11.1 Formulating the Circuit Equations"
-  },
-  {
-    "objectID": "slides/simulation.html#sec-simulation-dc",
-    "href": "slides/simulation.html#sec-simulation-dc",
-    "title": "Simulation of Integrated Circuits",
-    "section": "11.2 DC Simulation",
-    "text": "11.2 DC Simulation"
-  },
-  {
-    "objectID": "slides/simulation.html#sec-simulation-ac",
-    "href": "slides/simulation.html#sec-simulation-ac",
-    "title": "Simulation of Integrated Circuits",
-    "section": "11.3 AC Simulation",
-    "text": "11.3 AC Simulation"
-  },
-  {
-    "objectID": "slides/simulation.html#sec-simulation-tran",
-    "href": "slides/simulation.html#sec-simulation-tran",
-    "title": "Simulation of Integrated Circuits",
-    "section": "11.4 Transient Simulation",
-    "text": "11.4 Transient Simulation"
-  },
-  {
-    "objectID": "slides/simulation.html#sec-simulation-advanced",
-    "href": "slides/simulation.html#sec-simulation-advanced",
-    "title": "Simulation of Integrated Circuits",
-    "section": "11.5 Advanced Simulation Modes",
-    "text": "11.5 Advanced Simulation Modes"
-  },
-  {
-    "objectID": "slides/simulation.html#sec-simulation-models",
-    "href": "slides/simulation.html#sec-simulation-models",
-    "title": "Simulation of Integrated Circuits",
-    "section": "11.6 Device Models",
-    "text": "11.6 Device Models"
-  },
-  {
-    "objectID": "slides/simulation.html#sec-simulation-digital",
-    "href": "slides/simulation.html#sec-simulation-digital",
-    "title": "Simulation of Integrated Circuits",
-    "section": "11.7 Digital Simulation",
-    "text": "11.7 Digital Simulation"
-  },
-  {
-    "objectID": "slides/simulation.html#sec-simulation-mixed",
-    "href": "slides/simulation.html#sec-simulation-mixed",
-    "title": "Simulation of Integrated Circuits",
-    "section": "11.8 Mixed-Signal Simulation",
-    "text": "11.8 Mixed-Signal Simulation"
-  },
-  {
-    "objectID": "slides/packaging.html#sec-packaging-wafer-prep",
-    "href": "slides/packaging.html#sec-packaging-wafer-prep",
-    "title": "IC Packaging",
-    "section": "5.1 From Wafer to Packaged IC",
-    "text": "5.1 From Wafer to Packaged IC\n\nThe finished wafer is not yet a usable product: the individual dice have to be separated, connected, and protected. This chapter covers the path from the processed wafer to the packaged integrated circuit, the most important package families, thermal design, and the electrical parasitics that packages introduce."
-  },
-  {
-    "objectID": "slides/packaging.html#sec-packaging-bonding",
-    "href": "slides/packaging.html#sec-packaging-bonding",
-    "title": "IC Packaging",
-    "section": "5.2 Chip-to-Package Connection",
-    "text": "5.2 Chip-to-Package Connection"
-  },
-  {
-    "objectID": "slides/packaging.html#sec-packaging-types",
-    "href": "slides/packaging.html#sec-packaging-types",
-    "title": "IC Packaging",
-    "section": "5.3 Package Types",
-    "text": "5.3 Package Types"
-  },
-  {
-    "objectID": "slides/packaging.html#sec-packaging-thermal",
-    "href": "slides/packaging.html#sec-packaging-thermal",
-    "title": "IC Packaging",
-    "section": "5.4 Thermal Design",
-    "text": "5.4 Thermal Design"
-  },
-  {
-    "objectID": "slides/packaging.html#sec-packaging-parasitics",
-    "href": "slides/packaging.html#sec-packaging-parasitics",
-    "title": "IC Packaging",
-    "section": "5.5 Package Parasitics",
-    "text": "5.5 Package Parasitics"
-  },
-  {
-    "objectID": "slides/packaging.html#sec-packaging-qualification",
-    "href": "slides/packaging.html#sec-packaging-qualification",
-    "title": "IC Packaging",
-    "section": "5.6 Package Qualification",
-    "text": "5.6 Package Qualification"
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Design of Complex Integrated Circuits",
-    "section": "",
-    "text": "Design of Complex Integrated Circuits\n\n\n\nQuarto Publish\n\n\n(c) 2017-2026 Harald Pretl and co-authors, Department for Integrated Circuits (ICD), Johannes Kepler University, Linz (JKU)\nThis is the material for a graduate-level course on the design of complex integrated circuits, held at JKU under course number 336.048 (“VL Entwurf komplexer integrierter Schaltungen”). Follow this link to access the material.\nThe course covers how integrated circuits are built (MOSFET operation, CMOS technology, layout, packaging, testing, and the economics of chip making) and how they are designed (design methodology, ESD protection, latch-up, robust design techniques, circuit simulation, and project management).\nAll course material is made publicly available and shared under the Apache-2.0 license.\nWe happily accept pull requests to fix typos or add content! If you want to discuss something that is not clear, please open an issue!"
   }
 ]
